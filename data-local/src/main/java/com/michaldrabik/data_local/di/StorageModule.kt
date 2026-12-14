@@ -37,9 +37,7 @@ class StorageModule {
 
   @Provides
   @Singleton
-  internal fun providesMigrations(
-    @ApplicationContext context: Context,
-  ): Migrations = Migrations(context)
+  internal fun providesMigrations(): Migrations = Migrations()
 
   @Provides
   @Singleton

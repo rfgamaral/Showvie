@@ -67,7 +67,6 @@ class SettingsTraktCase @Inject constructor(
         val new = it.copy(
           traktQuickSyncEnabled = defaults.traktQuickSyncEnabled,
           traktQuickRemoveEnabled = defaults.traktQuickRemoveEnabled,
-          traktQuickRateEnabled = defaults.traktQuickRateEnabled,
         )
         settingsRepository.update(new)
       }

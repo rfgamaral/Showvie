@@ -60,7 +60,6 @@ class SettingsMapper @Inject constructor() {
       showCollectionShows = settings.showCollectionShows,
       showCollectionMovies = settings.showCollectionMovies,
       widgetsShowLabel = settings.widgetsShowLabel,
-      traktQuickRateEnabled = settings.quickRateEnabled,
       listsSortBy = enumValueOf(settings.listsSortBy),
       progressUpcomingEnabled = settings.progressUpcomingEnabled,
     )
@@ -105,7 +104,6 @@ class SettingsMapper @Inject constructor() {
       showCollectionShows = settings.showCollectionShows,
       showCollectionMovies = settings.showCollectionMovies,
       widgetsShowLabel = settings.widgetsShowLabel,
-      quickRateEnabled = settings.traktQuickRateEnabled,
       listsSortBy = settings.listsSortBy.name,
       progressUpcomingEnabled = settings.progressUpcomingEnabled,
     )

@@ -1,6 +1,10 @@
+def name = '1.0.0'
+def (major, minor, patch) = name.tokenize('.')*.toInteger()
+assert minor < 100 && patch < 100
+
 ext.versions = [
-    versionCode: 927,
-    versionName: '3.62.0',
+    versionCode: major * 10000 + minor * 100 + patch,
+    versionName: name,
 
     minSdk     : 24,
     compileSdk : 37,

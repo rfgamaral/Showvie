@@ -79,7 +79,6 @@ object TestData {
       showCollectionMovies = false,
       widgetsShowLabel = false,
       myMoviesRecentIsEnabled = false,
-      quickRateEnabled = false,
       listsSortBy = "",
       progressUpcomingEnabled = false,
     )

@@ -33,7 +33,6 @@ data class Settings(
   val showCollectionShows: Boolean,
   val showCollectionMovies: Boolean,
   val widgetsShowLabel: Boolean,
-  val traktQuickRateEnabled: Boolean,
   val listsSortBy: SortOrder,
   val progressUpcomingEnabled: Boolean,
 ) {
@@ -73,7 +72,6 @@ data class Settings(
         showCollectionMovies = true,
         showCollectionShows = true,
         widgetsShowLabel = true,
-        traktQuickRateEnabled = false,
         listsSortBy = SortOrder.NEWEST,
         progressUpcomingEnabled = true,
       )
