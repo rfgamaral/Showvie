@@ -117,7 +117,6 @@
   <string name="textWatchlist">待看列表</string>
   <string name="textWatchlistIncoming">即将到来</string>
   <string name="textNewAlwaysAtTop">始终置顶新剧集</string>
-  <string name="textPremiumAd">成为支持者并获得额外功能！点击查看更多信息。</string>
   <string name="menuPin">置顶</string>
   <string name="menuUnpin">取消置顶</string>
   <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">设为「暂缓中」</string>
@@ -136,5 +135,4 @@
   <string name="errorNoInternetConnection">无互联网连接。请检查您的网络。</string>
   <string name="errorTraktSyncGeneral">Trakt.tv 同步错误。\n请检查您的网络连接后重试。</string>
   <string name="errorTraktLocked">您的 Trakt.tv 账号目前已被锁定。\n请在 https://support.trakt.tv/ 联系 Trakt.tv 客服解锁。</string>
-  <string name="errorSubscriptionsNotAvailable">Google Play 服务在此设备上无法使用。</string>
 </resources>

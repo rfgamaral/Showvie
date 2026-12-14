@@ -11,7 +11,6 @@ object NavigationArgs {
   const val ARG_PERSON_ARGS = "ARG_PERSON_ARGS"
   const val ARG_OPTIONS = "ARG_OPTIONS"
   const val ARG_TITLE = "ARG_TITLE"
-  const val ARG_ITEM = "ARG_ITEM"
 
   const val ARG_LIST = "ARG_LIST"
   const val ARG_COMMENT = "ARG_COMMENT"

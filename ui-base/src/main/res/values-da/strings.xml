@@ -124,7 +124,6 @@
   <string name="textWatchlist">Se Senere</string>
   <string name="textWatchlistIncoming">Kommende</string>
   <string name="textNewAlwaysAtTop">Nye afsnit altid først</string>
-  <string name="textPremiumAd">Bliv supporter og få adgang til bonusfunktioner! Klik for at se mere.</string>
   <string name="menuPin">Fastgør til toppen</string>
   <string name="menuUnpin">Frigør fra toppen</string>
   <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Fastgør til \'på pause\'</string>
@@ -143,5 +142,4 @@
   <string name="errorNoInternetConnection">Ingen internetforbindelse. Tjek venligst din forbindelse.</string>
   <string name="errorTraktSyncGeneral">Trakt.tv synkroniseringsfejl.\nTjek venligst din internetforbindelse og prøv igen.</string>
   <string name="errorTraktLocked">Din Trakt.tv konto er låst i øjeblikket.\nKontakt venligst Trakt.tv support på https://support.trakt.tv/ for at låse op for din konto.</string>
-  <string name="errorSubscriptionsNotAvailable">Google Play Abonnementer er ikke tilgængelige på denne enhed.</string>
 </resources>

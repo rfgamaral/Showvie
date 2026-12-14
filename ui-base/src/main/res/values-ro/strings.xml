@@ -129,7 +129,6 @@
     <string name="textWatchlist">Lista de urmărire</string>
     <string name="textWatchlistIncoming">Urmează</string>
     <string name="textNewAlwaysAtTop">Episoadele noi întotdeauna primele</string>
-    <string name="textPremiumAd">Devino susținător și obține acces la funcții bonus! Click pentru a vedea mai multe.</string>
     <string name="menuPin">Fixează în partea de sus</string>
     <string name="menuUnpin">Anulează fixarea din partea de sus</string>
     <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Fixează la „În așteptare”</string>
@@ -148,5 +147,4 @@
     <string name="errorNoInternetConnection">Nu există conexiune la Internet. Vă rugăm să verificați conexiunea.</string>
     <string name="errorTraktSyncGeneral">Eroare de sincronizare Trakt.tv.\nVă rugăm să verificați conexiunea la internet și să încercați din nou.</string>
     <string name="errorTraktLocked">Contul dvs. Trakt.tv este blocat în prezent.\nVă rugăm să contactați serviciul de asistență Trakt.tv la adresa https://support.trakt.tv/ pentru a vă debloca contul.</string>
-    <string name="errorSubscriptionsNotAvailable">Abonamentele Google Play nu sunt disponibile pe acest dispozitiv.</string>
 </resources>

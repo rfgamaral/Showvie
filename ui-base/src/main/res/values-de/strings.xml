@@ -119,7 +119,6 @@
   <string name="textWatchlist">Watchlist</string>
   <string name="textWatchlistIncoming">Demnächst</string>
   <string name="textNewAlwaysAtTop">Neue Folgen immer zuerst</string>
-  <string name="textPremiumAd">Werde Unterstützer und erhalte Zugang zu Bonusfunktionen! Klicke hier, um mehr zu sehen.</string>
   <string name="menuPin">Oben anpinnen</string>
   <string name="menuUnpin">Pin von Oben lösen</string>
   <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Pin auf \'Angehalten\'</string>
@@ -138,5 +137,4 @@
   <string name="errorNoInternetConnection">Kein Internet. Bitte überprüfe deine Verbindung.</string>
   <string name="errorTraktSyncGeneral">Synchronisierungsfehler mit Trakt.tv.\nBitte prüfe deine Internetverbindung und versuch es erneut.</string>
   <string name="errorTraktLocked">Dein Trakt.tv-Account ist derzeit gesperrt.\nWende dich an den Support unter https://support.trakt.tv/.</string>
-  <string name="errorSubscriptionsNotAvailable">Google Play Abonnements sind auf diesem Gerät nicht verfügbar.</string>
 </resources>

@@ -15,24 +15,19 @@ class SettingsWidgetsRepository @Inject constructor(
 ) {
 
   companion object Key {
-    private const val THEME_WIDGET = "KEY_THEME_WIDGET"
-    private const val THEME_WIDGET_TRANSPARENT = "KEY_THEME_WIDGET_TRANSPARENT"
-
     private const val WIDGET_CALENDAR_MODE = "WIDGET_CALENDAR_MODE"
     private const val WIDGET_CALENDAR_MOVIES_MODE = "WIDGET_CALENDAR_MOVIES_MODE"
   }
 
-  var widgetsTheme: Int
+  val widgetsTheme: Int
     get() {
       return UiModeManager.MODE_NIGHT_YES
     }
-    set(value) = preferences.edit(true) { putInt(THEME_WIDGET, value) }
 
-  var widgetsTransparency: Int
+  val widgetsTransparency: Int
     get() {
       return 100
     }
-    set(value) = preferences.edit(true) { putInt(THEME_WIDGET_TRANSPARENT, value) }
 
   fun getWidgetCalendarMode(
     mode: Mode,
@@ -57,10 +52,5 @@ class SettingsWidgetsRepository @Inject constructor(
       Mode.MOVIES -> WIDGET_CALENDAR_MOVIES_MODE
     }
     preferences.edit(true) { putString("$key$widgetId", calendarMode.name) }
-  }
-
-  fun revokePremium() {
-    widgetsTheme = UiModeManager.MODE_NIGHT_YES
-    widgetsTransparency = 100
   }
 }

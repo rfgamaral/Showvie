@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="textTraktLoginSuccess">Ai fost autorizat cu succes.</string>
-    <string name="textTraktVipLoginSuccess">Ai fost autorizat cu succes. În calitate de VIP Trakt, poți folosi acum toate funcțiile Showvie Premium gratuit!</string>
     <string name="textTraktSyncStarted">Sincronizarea a început. Va continua să ruleze în fundal.</string>
     <string name="textTraktSyncStart">Sincronizează acum</string>
     <string name="textTraktSyncSchedule">Program</string>
