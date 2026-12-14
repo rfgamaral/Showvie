@@ -88,7 +88,7 @@ class BackupImportViewModel @Inject constructor(
       return jsonAdapter.fromJson(jsonInput)
     } catch (error: Throwable) {
       rethrowCancellation(error) {
-        errorState.update { Error("Invalid Showly backup file.\n${error.localizedMessage}") }
+        errorState.update { Error("Invalid Showvie backup file.\n${error.localizedMessage}") }
         Logger.record(error, "BackupImportViewModel::createImportData()")
       }
       return null
