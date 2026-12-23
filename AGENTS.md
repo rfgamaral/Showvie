@@ -10,7 +10,7 @@ An Android app for tracking TV shows and movies, forked from Showly to become an
 
 - Build: `./gradlew :app:assembleDebug`
 - Test: `./gradlew testDebugUnitTest`
-- Lint: `ktlint` 1.5.0, from the repository root.
+- Lint: `./gradlew ktlint`
 
 A build needs `app/keystore.properties` and the API keys in `local.properties`, as the README describes.
 

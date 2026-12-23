@@ -35,3 +35,23 @@ allprojects {
 task clean(type: Delete) {
   delete rootProject.buildDir
 }
+
+configurations {
+  ktlint
+}
+
+dependencies {
+  ktlint(libs.ktlint) {
+    attributes {
+      attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
+    }
+  }
+}
+
+tasks.register("ktlint", JavaExec) {
+  group = "verification"
+  description = "Checks Kotlin code style with ktlint."
+  classpath = configurations.ktlint
+  mainClass = "com.pinterest.ktlint.Main"
+  args "**/*.kt", "**/*.kts", "!**/build/**"
+}
