@@ -1,0 +1,28 @@
+# Documents
+
+The decisions behind Showvie and the direction it's taking, one document for each area.
+
+## Documents
+
+### Project
+
+- [upstream.md](upstream.md): rebasing on Showly, and keeping it simple.
+- [free-app.md](free-app.md): every feature free for everyone.
+- [distribution.md](distribution.md): Orion Store, and the fastlane files it reads.
+- [legal.md](legal.md): the GPLv3 license and what every release needs.
+
+### Versions and data
+
+- [app-version.md](app-version.md): the app's version numbers, and when they change.
+- [database.md](database.md): the database's version, and when schema changes need migrations.
+- [backups.md](backups.md): the backup format's version, and reading older files.
+
+## Rules
+
+1. Document decisions and the reasons for them, so new work can build on them.
+2. Describe Showvie, not what it changed from or how things used to be.
+3. Leave out details that the code already shows or that will go out of date.
+4. One area per document, named for it.
+5. Start from [template.md](template.md).
+6. Edit a document in place when a decision changes, so it always describes the current one.
+7. Keep the lists above current.
