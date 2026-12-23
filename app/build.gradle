@@ -40,12 +40,19 @@ android {
   }
 
   signingConfigs {
-    def keystorePropertiesFile = rootProject.file("app/keystore.properties")
-    def keystoreProperties = new Properties()
-    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
-
+    debug {
+      storeFile file("debug.keystore")
+      storePassword "android"
+      keyAlias "androiddebugkey"
+      keyPassword "android"
+    }
     release {
-      storeFile file("keystore")
+      def keystoreProperties = new Properties()
+      def propertiesFile = file("keystore.properties")
+      if (propertiesFile.isFile()) {
+        propertiesFile.withInputStream { keystoreProperties.load(it) }
+      }
+      storeFile file("release.keystore")
       storePassword keystoreProperties['storePassword']
       keyAlias keystoreProperties['keyAlias']
       keyPassword keystoreProperties['keyPassword']
@@ -56,6 +63,7 @@ android {
     debug {
       applicationIdSuffix '.debug'
       versionNameSuffix '-debug'
+      signingConfig signingConfigs.debug
       minifyEnabled false
       proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
       manifestPlaceholders = [
@@ -87,6 +95,16 @@ android {
   }
 
   namespace 'com.michaldrabik.showly2'
+}
+
+androidComponents {
+  onVariants(selector().withBuildType('release')) { variant ->
+    if (!android.signingConfigs.release.isSigningReady()) {
+      variant.lifecycleTasks.registerPreBuild(tasks.register('checkReleaseSigning') {
+        doLast { throw new GradleException('Set storePassword, keyAlias and keyPassword in app/keystore.properties to sign a release.') }
+      })
+    }
+  }
 }
 
 dependencies {
