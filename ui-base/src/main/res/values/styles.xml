@@ -15,7 +15,7 @@
     <item name="textColorOnSurface">@color/colorWhite</item>
     <item name="textColorGridTitle">@color/colorWhite</item>
     <item name="textColorTab">#A1A1A1</item>
-    <item name="textColorTabSelected">@color/colorWhite</item>
+    <item name="textColorTabSelected">@color/colorAccentAlt</item>
     <item name="textColorChip">?android:textColorPrimary</item>
     <item name="textColorChipSelected">@color/colorAccent</item>
     <item name="colorBackgroundChipSelected">@color/colorBackground</item>
@@ -29,7 +29,7 @@
 
     <item name="colorBottomMenuBackground">@color/colorPrimary</item>
     <item name="colorBottomMenuItem">#838383</item>
-    <item name="colorBottomMenuItemChecked">@color/colorWhite</item>
+    <item name="colorBottomMenuItemChecked">@color/colorAccentAlt</item>
     <item name="colorBottomMenuSeparator">#464646</item>
     <item name="colorBottomMenuIndicator">#E6323339</item>
 
@@ -307,7 +307,7 @@
 
   <style name="ShowlySwitch.Overlay" parent="">
     <item name="colorPrimary">@color/colorAccent</item>
-    <item name="colorPrimaryContainer">#4DF44336</item>
+    <item name="colorPrimaryContainer">#4D3591E4</item>
   </style>
 
   <style name="ShowlyChip" parent="Widget.Material3.Chip.Suggestion">

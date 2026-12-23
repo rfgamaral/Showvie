@@ -10,6 +10,7 @@ The decisions behind Showvie and the direction it's taking, one document for eac
 - [free-app.md](free-app.md): every feature free for everyone.
 - [distribution.md](distribution.md): Orion Store, and the fastlane files it reads.
 - [legal.md](legal.md): the GPLv3 license and what every release needs.
+- [branding.md](branding.md): the icon, its source files and the assets made from them, and the app's colors.
 
 ### Versions and data
 
