@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Showvie</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #12141B; color: #FFFFFF; font: 16px system-ui, sans-serif; text-align: center; }
+    img { width: 96px; height: 96px; }
+    a { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 6px; font-size: 14px; background: #3591E4; color: #FFFFFF; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icon.png" alt="Showvie icon">
+    <p>Returning to Showvie…</p>
+    <a id="open" href="showvie://mdblist">Open Showvie</a>
+  </main>
+  <script>
+    // Hands MDBList's sign-in result to the app when Android doesn't open it from this link directly
+    const target = "showvie://mdblist" + location.search;
+    document.getElementById("open").href = target;
+    location.replace(target);
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.showvie",
+      "sha256_cert_fingerprints": [
+        "E7:8E:90:86:80:E6:F0:32:8B:F9:FF:14:AA:D2:B1:DA:52:A6:1E:11:35:E7:D7:75:CD:B8:F6:19:B1:63:CA:E9"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.showvie.debug",
+      "sha256_cert_fingerprints": [
+        "62:4B:1D:CF:3A:D4:39:77:BA:DA:E7:30:26:32:61:D2:3A:67:C9:17:98:98:B1:98:33:BF:45:D7:CA:8D:CE:4F"
+      ]
+    }
+  }
+]

@@ -24,6 +24,7 @@ Every icon in the app and the repository is made from them:
 - A grayscale copy for debug builds, so they're easy to tell apart from releases.
 - The round logo on screens and widgets, and the notification icon.
 - The store icon that [distribution.md](distribution.md) describes.
+- The icon on the website that [website.md](website.md) describes.
 
 The S stays inside the adaptive icon's safe zone, so no launcher shape cuts it. The store icon is a full square without rounded corners, since stores and launchers apply their own.
 

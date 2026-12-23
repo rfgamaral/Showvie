@@ -11,6 +11,7 @@ The decisions behind Showvie and the direction it's taking, one document for eac
 - [distribution.md](distribution.md): Orion Store, and the fastlane files it reads.
 - [legal.md](legal.md): the GPLv3 license and what every release needs.
 - [branding.md](branding.md): the icon, its source files and the assets made from them, and the app's colors.
+- [website.md](website.md): the website for sign-in redirects, app links and the public icon.
 - [signing.md](signing.md): the release keystore, debug keys, and signing on CI.
 
 ### Versions and data
