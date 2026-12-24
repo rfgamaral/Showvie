@@ -32,10 +32,10 @@ abstract class BaseWidgetProvider : AppWidgetProvider() {
 
   protected fun getBackgroundResId() =
     when (settingsRepository.widgets.widgetsTransparency) {
-      75 -> R.drawable.bg_widget_75
+      25 -> R.drawable.bg_widget_75
       50 -> R.drawable.bg_widget_50
-      25 -> R.drawable.bg_widget_25
-      0 -> R.drawable.bg_widget_0
+      75 -> R.drawable.bg_widget_25
+      100 -> R.drawable.bg_widget_0
       else -> R.drawable.bg_widget
     }
 

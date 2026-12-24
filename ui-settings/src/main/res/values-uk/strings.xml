@@ -39,6 +39,14 @@
   <string name="textSettingsMoviesEnabledTitle">Фільми</string>
   <string name="textSettingsMoviesEnabledSummary">Увімкнути/вимкнути підтримку фільмів. Додаток перезавантажиться.</string>
   <string name="textSettingsWidgets">Віджети</string>
+  <string name="textSettingsThemeWidgetsTitle">Тема</string>
+  <string name="textSettingsThemeWidgetsSummary">Оберіть тему віджетів.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Фон</string>
+  <string name="textSettingsWidgetsTransparencySummary">Встановити рівень прозорості фону віджетів.</string>
+  <string name="textThemeDark">Темна</string>
+  <string name="textThemeLight">Світла</string>
+  <string name="textThemeSystem">Системна</string>
+  <string name="textWidgetOpaque">Непрозорий</string>
   <string name="textSettingsWidgetsLabelsTitle">Назви</string>
   <string name="textSettingsWidgetsLabelsSummary">Показувати напівпрозорі назви віджетів.</string>
   <string name="textSettingsStreamingsDisclaimer">Дані стримінгових сервісів надаються</string>

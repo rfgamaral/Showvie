@@ -14,11 +14,11 @@ import android.net.Uri
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.widget.RemoteViews
-import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import com.michaldrabik.common.Config
 import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_model.CalendarMode
+import com.michaldrabik.ui_model.WidgetTheme
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
@@ -44,13 +44,12 @@ class CalendarWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun getLayoutResId(): Int {
-    val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
-    return when {
-      isLight -> R.layout.widget_calendar_day
-      else -> R.layout.widget_calendar_night
+  override fun getLayoutResId() =
+    when (settingsRepository.widgets.widgetsTheme) {
+      WidgetTheme.DARK -> R.layout.widget_calendar_night
+      WidgetTheme.LIGHT -> R.layout.widget_calendar_day
+      WidgetTheme.SYSTEM -> R.layout.widget_calendar_system
     }
-  }
 
   @Inject lateinit var factory: CalendarWidgetViewsFactory.Factory
 

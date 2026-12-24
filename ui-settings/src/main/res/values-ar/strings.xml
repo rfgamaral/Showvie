@@ -39,6 +39,14 @@
   <string name="textSettingsMoviesEnabledTitle">أفلام</string>
   <string name="textSettingsMoviesEnabledSummary">تفعيل/إلغاء تفعيل عرض الأفلام في التطبيق، سيتم إعادة تشغيله.</string>
   <string name="textSettingsWidgets">التطبيقات المصغّرة</string>
+  <string name="textSettingsThemeWidgetsTitle">المظهر</string>
+  <string name="textSettingsThemeWidgetsSummary">إختر مظهر التطبيقات المصغّرة.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">الخلفية</string>
+  <string name="textSettingsWidgetsTransparencySummary">تعيين مستوى شفافية الخلفية للتطبيقات المصغّرة.</string>
+  <string name="textThemeDark">داكن</string>
+  <string name="textThemeLight">فاتح</string>
+  <string name="textThemeSystem">إستخدم مظهر النظام</string>
+  <string name="textWidgetOpaque">غير شفاف</string>
   <string name="textSettingsWidgetsLabelsTitle">العناوين</string>
   <string name="textSettingsWidgetsLabelsSummary">إظهار العناوين في التطبيقات المصغّرة.</string>
   <string name="textSettingsStreamingsDisclaimer">يتم توفير بيانات خدمات البث بواسطة</string>

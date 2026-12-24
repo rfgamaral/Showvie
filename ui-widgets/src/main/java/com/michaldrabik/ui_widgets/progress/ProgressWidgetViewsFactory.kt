@@ -7,7 +7,6 @@ import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
-import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
@@ -19,6 +18,7 @@ import com.michaldrabik.ui_model.ImageStatus
 import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_progress.progress.cases.ProgressItemsCase
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem
+import com.michaldrabik.ui_model.WidgetTheme
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
 import com.michaldrabik.ui_widgets.R
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider.Companion.EXTRA_EPISODE_ID
@@ -191,21 +191,19 @@ class ProgressWidgetViewsFactory @Inject constructor(
       setTextViewText(R.id.progressWidgetHeaderTitle, context.getString(item.textResId))
     }
 
-  private fun getItemLayout(): Int {
-    val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
-    return when {
-      isLight -> R.layout.widget_progress_item_day
-      else -> R.layout.widget_progress_item_night
+  private fun getItemLayout() =
+    when (settingsRepository.widgets.widgetsTheme) {
+      WidgetTheme.DARK -> R.layout.widget_progress_item_night
+      WidgetTheme.LIGHT -> R.layout.widget_progress_item_day
+      WidgetTheme.SYSTEM -> R.layout.widget_progress_item_system
     }
-  }
 
-  private fun getHeaderLayout(): Int {
-    val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
-    return when {
-      isLight -> R.layout.widget_header_day
-      else -> R.layout.widget_header_night
+  private fun getHeaderLayout() =
+    when (settingsRepository.widgets.widgetsTheme) {
+      WidgetTheme.DARK -> R.layout.widget_header_night
+      WidgetTheme.LIGHT -> R.layout.widget_header_day
+      WidgetTheme.SYSTEM -> R.layout.widget_header_system
     }
-  }
 
   override fun getItemId(position: Int) =
     when (val item = adapterItems.getOrNull(position)) {

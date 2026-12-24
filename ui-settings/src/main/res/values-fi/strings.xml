@@ -39,6 +39,14 @@
   <string name="textSettingsMoviesEnabledTitle">Elokuvat</string>
   <string name="textSettingsMoviesEnabledSummary">Ota elokuvat käyttöön/poista ne käytöstä. Sovellus käynnistyy uudelleen.</string>
   <string name="textSettingsWidgets">Widgetit</string>
+  <string name="textSettingsThemeWidgetsTitle">Teema</string>
+  <string name="textSettingsThemeWidgetsSummary">Valitse widgettien teema.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Tausta</string>
+  <string name="textSettingsWidgetsTransparencySummary">Aseta widgettien taustan läpinäkyvyys.</string>
+  <string name="textThemeDark">Tumma</string>
+  <string name="textThemeLight">Vaalea</string>
+  <string name="textThemeSystem">Järjestelmä</string>
+  <string name="textWidgetOpaque">Läpinäkymätön</string>
   <string name="textSettingsWidgetsLabelsTitle">Nimet</string>
   <string name="textSettingsWidgetsLabelsSummary">Näytä läpikuultavat widgettien otsikot.</string>
   <string name="textSettingsStreamingsDisclaimer">Suoratoistopalveluiden tiedot tarjoaa</string>

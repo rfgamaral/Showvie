@@ -3,49 +3,42 @@ package com.michaldrabik.ui_settings.sections.widgets
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import com.michaldrabik.ui_model.Settings
+import com.michaldrabik.ui_base.common.WidgetsProvider
+import com.michaldrabik.ui_model.WidgetTheme
 import com.michaldrabik.ui_settings.sections.widgets.cases.SettingsWidgetsMainCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class SettingsWidgetsViewModel @Inject constructor(
   private val mainCase: SettingsWidgetsMainCase,
+  @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
-  private val settingsState = MutableStateFlow<Settings?>(null)
+  private val settingsState = MutableStateFlow(SettingsWidgetsUiState())
+  val uiState = settingsState.asStateFlow()
 
   fun loadSettings() {
     viewModelScope.launch {
-      refreshSettings()
+      settingsState.value = mainCase.getSettings()
     }
   }
 
-  fun enableWidgetsTitles(
-    enable: Boolean,
-    context: Context,
-  ) {
+  fun setTheme(theme: WidgetTheme) = updateSettings { mainCase.setTheme(theme) }
+
+  fun setTransparency(transparency: Int) = updateSettings { mainCase.setTransparency(transparency) }
+
+  fun enableWidgetsTitles(enable: Boolean) = updateSettings { mainCase.enableWidgetsTitles(enable) }
+
+  private fun updateSettings(update: suspend () -> Unit) {
     viewModelScope.launch {
-      mainCase.enableWidgetsTitles(enable, context)
-      refreshSettings()
+      update()
+      (context as WidgetsProvider).requestAllWidgetsUpdate()
+      settingsState.value = mainCase.getSettings()
     }
   }
-
-  private suspend fun refreshSettings() {
-    settingsState.value = mainCase.getSettings()
-  }
-
-  val uiState = settingsState
-    .map { SettingsWidgetsUiState(settings = it) }
-    .stateIn(
-      scope = viewModelScope,
-      started = SharingStarted.WhileSubscribed(SUBSCRIBE_STOP_TIMEOUT),
-      initialValue = SettingsWidgetsUiState(),
-    )
 }

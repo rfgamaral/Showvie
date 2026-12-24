@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="@dimen/searchViewHeight"
+  android:theme="@style/AppTheme.Widget.Light"
+  >
+
+  <ImageView
+    android:id="@+id/searchWidgetBackground"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:importantForAccessibility="no"
+    android:scaleType="fitXY"
+    android:src="@drawable/bg_widget_search"
+    />
+
+  <include layout="@layout/widget_search" />
+
+</FrameLayout>

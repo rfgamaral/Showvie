@@ -41,6 +41,14 @@
   <string name="textSettingsNewsEnabledTitle">Nyheder</string>
   <string name="textSettingsNewsEnabledSummary">Aktiver/deaktiver nyhedssektionen. Appen vil genstarte.</string>
   <string name="textSettingsWidgets">Widgets</string>
+  <string name="textSettingsThemeWidgetsTitle">Tema</string>
+  <string name="textSettingsThemeWidgetsSummary">Vælg widget tema.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Baggrund</string>
+  <string name="textSettingsWidgetsTransparencySummary">Indstil niveauet af widget baggrund gennemsigtighed.</string>
+  <string name="textThemeDark">Mørk</string>
+  <string name="textThemeLight">Lys</string>
+  <string name="textThemeSystem">System</string>
+  <string name="textWidgetOpaque">Uigennemsigtig</string>
   <string name="textSettingsWidgetsLabelsTitle">Titler</string>
   <string name="textSettingsWidgetsLabelsSummary">Vis gennemsigtige widget titler.</string>
   <string name="textSettingsStreamingsDisclaimer">Streamingtjenester data er leveret af</string>

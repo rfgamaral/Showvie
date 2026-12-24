@@ -1,0 +1,12 @@
+<resources>
+  <item name="widget_progress_system" type="layout">@layout/widget_progress_night</item>
+  <item name="widget_progress_item_system" type="layout">@layout/widget_progress_item_night</item>
+  <item name="widget_calendar_system" type="layout">@layout/widget_calendar_night</item>
+  <item name="widget_calendar_item_system" type="layout">@layout/widget_calendar_item_night</item>
+  <item name="widget_movies_progress_system" type="layout">@layout/widget_movies_progress_night</item>
+  <item name="widget_movies_progress_item_system" type="layout">@layout/widget_movies_progress_item_night</item>
+  <item name="widget_movies_calendar_system" type="layout">@layout/widget_movies_calendar_night</item>
+  <item name="widget_movies_calendar_item_system" type="layout">@layout/widget_movies_calendar_item_night</item>
+  <item name="widget_header_system" type="layout">@layout/widget_header_night</item>
+  <item name="widget_search_system" type="layout">@layout/widget_search_night</item>
+</resources>

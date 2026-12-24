@@ -73,7 +73,7 @@
       android:gravity="start"
       android:text="Shows Progress"
       android:textAlignment="viewStart"
-      android:textColor="@color/colorWhite"
+      android:textColor="?android:attr/textColorPrimary"
       android:textSize="10sp"
       />
 

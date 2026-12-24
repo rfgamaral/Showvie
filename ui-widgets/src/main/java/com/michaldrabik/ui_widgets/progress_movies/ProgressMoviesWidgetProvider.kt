@@ -13,10 +13,10 @@ import android.net.Uri
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.widget.RemoteViews
-import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.WidgetTheme
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
@@ -44,13 +44,12 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun getLayoutResId(): Int {
-    val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
-    return when {
-      isLight -> R.layout.widget_movies_progress_day
-      else -> R.layout.widget_movies_progress_night
+  override fun getLayoutResId() =
+    when (settingsRepository.widgets.widgetsTheme) {
+      WidgetTheme.DARK -> R.layout.widget_movies_progress_night
+      WidgetTheme.LIGHT -> R.layout.widget_movies_progress_day
+      WidgetTheme.SYSTEM -> R.layout.widget_movies_progress_system
     }
-  }
 
   @Inject lateinit var factory: Provider<ProgressMoviesWidgetViewsFactory>
 

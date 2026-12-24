@@ -39,6 +39,14 @@
   <string name="textSettingsMoviesEnabledTitle">Фильмы</string>
   <string name="textSettingsMoviesEnabledSummary">Включить/отключить поддержку фильмов. Приложение будет перезапущено.</string>
   <string name="textSettingsWidgets">Виджеты</string>
+  <string name="textSettingsThemeWidgetsTitle">Тема</string>
+  <string name="textSettingsThemeWidgetsSummary">Выберите тему виджетов.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Фон</string>
+  <string name="textSettingsWidgetsTransparencySummary">Установить уровень прозрачности фона виджетов.</string>
+  <string name="textThemeDark">Темная</string>
+  <string name="textThemeLight">Светлая</string>
+  <string name="textThemeSystem">Системная</string>
+  <string name="textWidgetOpaque">Непрозрачная</string>
   <string name="textSettingsWidgetsLabelsTitle">Названия</string>
   <string name="textSettingsWidgetsLabelsSummary">Отображение полупрозрачных заголовков виджетов.</string>
   <string name="textSettingsStreamingsDisclaimer">Данные сервисов вещания предоставляются</string>

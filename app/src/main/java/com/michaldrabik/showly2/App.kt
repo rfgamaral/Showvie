@@ -16,6 +16,7 @@ import com.michaldrabik.ui_widgets.calendar.CalendarWidgetProvider
 import com.michaldrabik.ui_widgets.calendar_movies.CalendarMoviesWidgetProvider
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider
 import com.michaldrabik.ui_widgets.progress_movies.ProgressMoviesWidgetProvider
+import com.michaldrabik.ui_widgets.search.SearchWidgetProvider
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
@@ -106,6 +107,11 @@ class App :
     setupSettings()
     setupStrictMode()
     setupNotificationChannels()
+  }
+
+  override fun requestAllWidgetsUpdate() {
+    super.requestAllWidgetsUpdate()
+    SearchWidgetProvider.requestUpdate(this, settingsRepository.widgets)
   }
 
   override fun requestShowsWidgetsUpdate() {

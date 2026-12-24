@@ -39,6 +39,14 @@
   <string name="textSettingsMoviesEnabledTitle">Filmler</string>
   <string name="textSettingsMoviesEnabledSummary">Film desteğini etkinleştirin/devre dışı bırakın. Uygulama yeniden başlatılacaktır.</string>
   <string name="textSettingsWidgets">Widget’lar</string>
+  <string name="textSettingsThemeWidgetsTitle">Tema</string>
+  <string name="textSettingsThemeWidgetsSummary">Widget\'ların temasını seçin.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Arka Plan</string>
+  <string name="textSettingsWidgetsTransparencySummary">Widget\'ların arka plan şeffaflık düzeyini ayarlayın.</string>
+  <string name="textThemeDark">Karanlık</string>
+  <string name="textThemeLight">Aydınlık</string>
+  <string name="textThemeSystem">Sistem</string>
+  <string name="textWidgetOpaque">Mat</string>
   <string name="textSettingsWidgetsLabelsTitle">Başlıklar</string>
   <string name="textSettingsWidgetsLabelsSummary">Yarı saydam widget başlıklarını görüntüleyin.</string>
   <string name="textSettingsStreamingsDisclaimer">Akış hizmetleri verileri tarafından sağlanır</string>

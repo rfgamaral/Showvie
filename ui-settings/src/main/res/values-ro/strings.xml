@@ -41,6 +41,14 @@
     <string name="textSettingsNewsEnabledTitle">Știri</string>
     <string name="textSettingsNewsEnabledSummary">Activează/dezactivează secțiunea de știri. Aplicația se va reporni.</string>
     <string name="textSettingsWidgets">Widgeturi</string>
+    <string name="textSettingsThemeWidgetsTitle">Teme</string>
+    <string name="textSettingsThemeWidgetsSummary">Selectați tema widgeturilor.</string>
+    <string name="textSettingsWidgetsTransparencyTitle">Fundal</string>
+    <string name="textSettingsWidgetsTransparencySummary">Setează nivelul de transparență al fundalului widgeturilor.</string>
+    <string name="textThemeDark">Întunecat</string>
+    <string name="textThemeLight">Luminos</string>
+    <string name="textThemeSystem">Sistem</string>
+    <string name="textWidgetOpaque">Opac</string>
     <string name="textSettingsWidgetsLabelsTitle">Titluri</string>
     <string name="textSettingsWidgetsLabelsSummary">Afișează titlurile widgeturilor translucide.</string>
     <string name="textSettingsStreamingsDisclaimer">Datele privind serviciile de streaming sunt furnizate de</string>

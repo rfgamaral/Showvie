@@ -1,10 +1,12 @@
 package com.michaldrabik.repository.settings
 
-import android.app.UiModeManager
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.michaldrabik.common.Mode
+import com.michaldrabik.repository.utilities.EnumPreference
+import com.michaldrabik.repository.utilities.IntPreference
 import com.michaldrabik.ui_model.CalendarMode
+import com.michaldrabik.ui_model.WidgetTheme
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
@@ -15,19 +17,14 @@ class SettingsWidgetsRepository @Inject constructor(
 ) {
 
   companion object Key {
+    private const val WIDGET_THEME = "WIDGET_THEME"
+    private const val WIDGET_TRANSPARENCY = "WIDGET_TRANSPARENCY"
     private const val WIDGET_CALENDAR_MODE = "WIDGET_CALENDAR_MODE"
     private const val WIDGET_CALENDAR_MOVIES_MODE = "WIDGET_CALENDAR_MOVIES_MODE"
   }
 
-  val widgetsTheme: Int
-    get() {
-      return UiModeManager.MODE_NIGHT_YES
-    }
-
-  val widgetsTransparency: Int
-    get() {
-      return 100
-    }
+  var widgetsTheme by EnumPreference(preferences, WIDGET_THEME, WidgetTheme.SYSTEM, WidgetTheme::class.java)
+  var widgetsTransparency by IntPreference(preferences, WIDGET_TRANSPARENCY)
 
   fun getWidgetCalendarMode(
     mode: Mode,

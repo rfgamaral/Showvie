@@ -13,10 +13,92 @@
     android:id="@+id/settingsCategoryWidgets"
     style="@style/Settings.Category"
     android:text="@string/textSettingsWidgets"
-    app:layout_constraintBottom_toTopOf="@id/settingsWidgetsLabels"
+    app:layout_constraintBottom_toTopOf="@id/settingsWidgetsTheme"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent"
     />
+
+  <LinearLayout
+    android:id="@+id/settingsWidgetsTheme"
+    style="@style/Settings.ItemLayout"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    app:layout_constraintBottom_toTopOf="@id/settingsWidgetsTransparency"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsCategoryWidgets"
+    >
+
+    <LinearLayout
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginEnd="@dimen/spaceSmall"
+      android:layout_weight="1"
+      android:orientation="vertical"
+      >
+
+      <TextView
+        style="@style/Settings.Title"
+        android:text="@string/textSettingsThemeWidgetsTitle"
+        />
+
+      <TextView
+        style="@style/Settings.Summary"
+        android:text="@string/textSettingsThemeWidgetsSummary"
+        />
+
+    </LinearLayout>
+
+    <TextView
+      android:id="@+id/settingsWidgetsThemeValue"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:textColor="?attr/colorAccent"
+      tools:text="@string/textThemeSystem"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/settingsWidgetsTransparency"
+    style="@style/Settings.ItemLayout"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    app:layout_constraintBottom_toTopOf="@id/settingsWidgetsLabels"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsWidgetsTheme"
+    >
+
+    <LinearLayout
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginEnd="@dimen/spaceSmall"
+      android:layout_weight="1"
+      android:orientation="vertical"
+      >
+
+      <TextView
+        style="@style/Settings.Title"
+        android:text="@string/textSettingsWidgetsTransparencyTitle"
+        />
+
+      <TextView
+        style="@style/Settings.Summary"
+        android:text="@string/textSettingsWidgetsTransparencySummary"
+        />
+
+    </LinearLayout>
+
+    <TextView
+      android:id="@+id/settingsWidgetsTransparencyValue"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:textColor="?attr/colorAccent"
+      tools:text="@string/textWidgetOpaque"
+      />
+
+  </LinearLayout>
 
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsWidgetsLabels"
@@ -24,7 +106,7 @@
     app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsCategoryWidgets"
+    app:layout_constraintTop_toBottomOf="@id/settingsWidgetsTransparency"
     >
 
     <TextView

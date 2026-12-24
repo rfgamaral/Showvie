@@ -7,7 +7,6 @@ import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
-import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import androidx.core.os.bundleOf
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
@@ -25,6 +24,7 @@ import com.michaldrabik.ui_progress.calendar.cases.items.CalendarFutureCase
 import com.michaldrabik.ui_progress.calendar.cases.items.CalendarRecentsCase
 import com.michaldrabik.ui_progress.calendar.recycler.CalendarListItem
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_MODE_CLICK
+import com.michaldrabik.ui_model.WidgetTheme
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
 import com.michaldrabik.ui_widgets.R
 import dagger.assisted.Assisted
@@ -189,21 +189,19 @@ class CalendarWidgetViewsFactory @AssistedInject constructor(
     return remoteView
   }
 
-  private fun getItemLayout(): Int {
-    val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
-    return when {
-      isLight -> R.layout.widget_calendar_item_day
-      else -> R.layout.widget_calendar_item_night
+  private fun getItemLayout() =
+    when (settingsRepository.widgets.widgetsTheme) {
+      WidgetTheme.DARK -> R.layout.widget_calendar_item_night
+      WidgetTheme.LIGHT -> R.layout.widget_calendar_item_day
+      WidgetTheme.SYSTEM -> R.layout.widget_calendar_item_system
     }
-  }
 
-  private fun getHeaderLayout(): Int {
-    val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
-    return when {
-      isLight -> R.layout.widget_header_day
-      else -> R.layout.widget_header_night
+  private fun getHeaderLayout() =
+    when (settingsRepository.widgets.widgetsTheme) {
+      WidgetTheme.DARK -> R.layout.widget_header_night
+      WidgetTheme.LIGHT -> R.layout.widget_header_day
+      WidgetTheme.SYSTEM -> R.layout.widget_header_system
     }
-  }
 
   override fun getItemId(position: Int) =
     when (val item = adapterItems.getOrNull(position)) {

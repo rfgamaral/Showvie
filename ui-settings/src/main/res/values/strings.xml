@@ -45,6 +45,14 @@
   <string name="textSettingsMoviesEnabledTitle">Movies</string>
   <string name="textSettingsMoviesEnabledSummary">Enable/disable movies support. App will restart.</string>
   <string name="textSettingsWidgets">Widgets</string>
+  <string name="textSettingsThemeWidgetsTitle">Theme</string>
+  <string name="textSettingsThemeWidgetsSummary">Choose a theme for your widgets.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Background</string>
+  <string name="textSettingsWidgetsTransparencySummary">Set the transparency of widget backgrounds.</string>
+  <string name="textThemeDark">Dark</string>
+  <string name="textThemeLight">Light</string>
+  <string name="textThemeSystem">System</string>
+  <string name="textWidgetOpaque">Opaque</string>
   <string name="textSettingsWidgetsLabelsTitle">Titles</string>
   <string name="textSettingsWidgetsLabelsSummary">Display translucent widgets titles.</string>
   <string name="textSettingsStreamingsDisclaimer">Streaming services data is provided by</string>

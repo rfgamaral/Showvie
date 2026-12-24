@@ -39,6 +39,14 @@
   <string name="textSettingsMoviesEnabledTitle">Films</string>
   <string name="textSettingsMoviesEnabledSummary">Activer/désactiver la prise en compte des films. L\'application va redémarrer.</string>
   <string name="textSettingsWidgets">Widgets</string>
+  <string name="textSettingsThemeWidgetsTitle">Thème</string>
+  <string name="textSettingsThemeWidgetsSummary">Sélectionnez le thème des widgets.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Fond</string>
+  <string name="textSettingsWidgetsTransparencySummary">Définir le niveau de transparence du fond des widgets.</string>
+  <string name="textThemeDark">Sombre</string>
+  <string name="textThemeLight">Clair</string>
+  <string name="textThemeSystem">Système</string>
+  <string name="textWidgetOpaque">Opaque</string>
   <string name="textSettingsWidgetsLabelsTitle">Titres</string>
   <string name="textSettingsWidgetsLabelsSummary">Afficher les titres translucides des widgets.</string>
   <string name="textSettingsStreamingsDisclaimer">Les données des services de streaming sont fournies par</string>

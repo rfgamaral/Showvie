@@ -39,6 +39,14 @@
   <string name="textSettingsMoviesEnabledTitle">Filme</string>
   <string name="textSettingsMoviesEnabledSummary">Aktiviere/Deaktiviere die Unterstützung für Filme. Die App wird neu gestartet.</string>
   <string name="textSettingsWidgets">Widgets</string>
+  <string name="textSettingsThemeWidgetsTitle">Thema</string>
+  <string name="textSettingsThemeWidgetsSummary">Widget-Thema auswählen.</string>
+  <string name="textSettingsWidgetsTransparencyTitle">Hintergrund</string>
+  <string name="textSettingsWidgetsTransparencySummary">Hintergrundtransparenz der Widgets.</string>
+  <string name="textThemeDark">Dunkel</string>
+  <string name="textThemeLight">Hell</string>
+  <string name="textThemeSystem">System</string>
+  <string name="textWidgetOpaque">Undurchsichtig</string>
   <string name="textSettingsWidgetsLabelsTitle">Titel</string>
   <string name="textSettingsWidgetsLabelsSummary">Zeige transparente Widgets-Titel an.</string>
   <string name="textSettingsStreamingsDisclaimer">Streaming-Daten werden bereitgestellt von</string>
