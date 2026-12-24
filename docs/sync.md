@@ -30,6 +30,8 @@ MDBList can still reference a title that TMDB no longer serves. When a TMDB look
 
 Instant Upload queues watch history, watchlist, personal ratings, list items and show status in Room. The latest pending change for an item replaces its predecessor. Acknowledging an upload removes only that queued version. The worker sends pending changes before importing. A rejected batch stays pending and blocks import of its category so a failed upload cannot be silently overwritten. Unrelated categories can still sync.
 
+When [Android changes the default network](https://developer.android.com/develop/connectivity/network-ops/reading-network-state), Showvie closes idle connections. This prevents a retry from reusing an unreachable socket after airplane mode or a Wi-Fi handoff. The clients share the connection pool and keep credentials and logging separate.
+
 Showvie compares incoming data with the last confirmed items. A first import leaves unrelated local data alone. A later import can remove an unchanged watch or rating that disappeared from the account. If a previously linked list disappears, Showvie removes a confirmed, unchanged copy and detaches a restored, edited or locally described list to preserve local work.
 
 An unchanged account watch or show status leaves local corrections alone. If a new connection has a conflicting dropped or on-hold status, Showvie keeps the local choice. Watchlist and custom list entries use the creation time of the confirmed local entry. A remote deletion can then remove the original entry without erasing a later addition of the same title. Showvie tracks the last confirmed list name separately from item edits so an import can apply a remote rename while preserving a local one.

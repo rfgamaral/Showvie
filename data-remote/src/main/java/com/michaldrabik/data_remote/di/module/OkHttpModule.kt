@@ -1,5 +1,7 @@
 package com.michaldrabik.data_remote.di.module
 
+import android.net.ConnectivityManager
+import android.net.Network
 import com.michaldrabik.data_remote.BuildConfig
 import com.michaldrabik.data_remote.tmdb.TmdbInterceptor
 import dagger.Module
@@ -21,15 +23,32 @@ object OkHttpModule {
   @Provides
   @Singleton
   @Named("okHttpBase")
-  fun providesBaseOkHttp(): OkHttpClient = createBaseOkHttpClient().build()
+  fun providesBaseOkHttp(networks: ConnectivityManager): OkHttpClient {
+    val client = OkHttpClient
+      .Builder()
+      .writeTimeout(TIMEOUT_DURATION)
+      .readTimeout(TIMEOUT_DURATION)
+      .callTimeout(TIMEOUT_DURATION)
+      .build()
+    networks.registerDefaultNetworkCallback(
+      object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) = client.connectionPool.evictAll()
+
+        override fun onLost(network: Network) = client.connectionPool.evictAll()
+      },
+    )
+    return client
+  }
 
   @Provides
   @Singleton
   @Named("okHttpTmdb")
   fun providesTmdbOkHttp(
+    @Named("okHttpBase") client: OkHttpClient,
     httpLoggingInterceptor: HttpLoggingInterceptor,
     tmdbInterceptor: TmdbInterceptor,
-  ) = createBaseOkHttpClient()
+  ) = client
+    .newBuilder()
     .addInterceptor(tmdbInterceptor)
     .addInterceptor(httpLoggingInterceptor)
     .build()
@@ -37,10 +56,13 @@ object OkHttpModule {
   @Provides
   @Singleton
   @Named("okHttpAws")
-  fun providesAwsOkHttp(httpLoggingInterceptor: HttpLoggingInterceptor) =
-    createBaseOkHttpClient()
-      .addInterceptor(httpLoggingInterceptor)
-      .build()
+  fun providesAwsOkHttp(
+    @Named("okHttpBase") client: OkHttpClient,
+    httpLoggingInterceptor: HttpLoggingInterceptor,
+  ) = client
+    .newBuilder()
+    .addInterceptor(httpLoggingInterceptor)
+    .build()
 
   @Provides
   @Singleton
@@ -52,11 +74,4 @@ object OkHttpModule {
         else -> HttpLoggingInterceptor.Level.NONE
       }
     }
-
-  private fun createBaseOkHttpClient() =
-    OkHttpClient
-      .Builder()
-      .writeTimeout(TIMEOUT_DURATION)
-      .readTimeout(TIMEOUT_DURATION)
-      .callTimeout(TIMEOUT_DURATION)
 }
