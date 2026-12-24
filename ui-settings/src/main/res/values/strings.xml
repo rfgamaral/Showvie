@@ -32,6 +32,12 @@
   <string name="textSettingsShowsNotificationsSummary">Receive notifications about new movies, episodes, seasons for shows you are following.</string>
   <string name="textSettingsShowsNotificationsRationale">Please grant the application a permission to display notifications.\n\nWould you like to do it now?</string>
   <string name="textSettingsMisc">Misc</string>
+  <string name="textSettingsReportBugTitle">Report a Bug</string>
+  <string name="textSettingsReportBugSummary">Report a problem on GitHub Issues.</string>
+  <string name="textSettingsDiscussionsTitle">Questions &amp; Ideas</string>
+  <string name="textSettingsDiscussionsSummary">Ask a question or suggest a feature on GitHub Discussions.</string>
+  <string name="textSettingsContactDeveloperTitle">Contact Developer</string>
+  <string name="textSettingsContactEmail" translatable="false">showvie@ricardoamaral.dev</string>
   <string name="textSettingsDeleteCacheTitle">Clear Images Cache</string>
   <string name="textSettingsDeleteCacheSummary">Click to clear local images cache. This may help if shows images are not being loaded correctly.</string>
   <string name="textSettingsLogoutTitle">Sign out of MDBList?</string>

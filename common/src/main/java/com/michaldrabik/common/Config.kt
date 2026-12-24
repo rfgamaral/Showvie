@@ -15,6 +15,9 @@ object Config {
 
   const val AWS_IMAGE_BASE_URL = "https://showly2.s3.eu-west-2.amazonaws.com/images/"
 
+  private const val GITHUB_URL = "https://github.com/rfgamaral/Showvie"
+  const val GITHUB_BUG_REPORT_URL = "$GITHUB_URL/issues/new?template=bug-problem-report.md"
+  const val GITHUB_DISCUSSIONS_URL = "$GITHUB_URL/discussions"
   const val MDBLIST_URL = "https://mdblist.com/"
   const val JUST_WATCH_URL = "https://www.justwatch.com/"
   const val TMDB_URL = "https://www.themoviedb.org/"

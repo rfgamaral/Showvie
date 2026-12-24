@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">Отримувати сповіщення про нові фільми, серії, сезони, за якими ви стежите.</string>
   <string name="textSettingsShowsNotificationsRationale">Будь ласка, надайте додатку дозвіл на показ сповіщень.\n\nВи хотіли б зробити це зараз?</string>
   <string name="textSettingsMisc">Інше</string>
+  <string name="textSettingsReportBugTitle">Повідомити про помилку</string>
+  <string name="textSettingsReportBugSummary">Опишіть проблему в GitHub Issues.</string>
+  <string name="textSettingsDiscussionsTitle">Запитання та ідеї</string>
+  <string name="textSettingsDiscussionsSummary">Поставте запитання або запропонуйте нову функцію в GitHub Discussions.</string>
+  <string name="textSettingsContactDeveloperTitle">Зв’язатися з розробником</string>
   <string name="textSettingsDeleteCacheTitle">Очистити кеш зображень</string>
   <string name="textSettingsDeleteCacheSummary">Натисніть, щоб очистити кеш локальних зображень. Це може допомогти, якщо зображення серіалів не завантажуються коректно.</string>
   <string name="textSettingsLogoutTitle">Вихід з MDBList</string>

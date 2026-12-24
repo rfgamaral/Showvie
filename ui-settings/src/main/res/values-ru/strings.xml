@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">Получать уведомления о новых фильмах, эпизодах, сезонах для сериалов, на которые вы подписаны.</string>
   <string name="textSettingsShowsNotificationsRationale">Пожалуйста, предоставьте приложению разрешение на отображение уведомлений.\n\nХотели бы вы сделать это сейчас?</string>
   <string name="textSettingsMisc">Прочее</string>
+  <string name="textSettingsReportBugTitle">Сообщить об ошибке</string>
+  <string name="textSettingsReportBugSummary">Опишите проблему в GitHub Issues.</string>
+  <string name="textSettingsDiscussionsTitle">Вопросы и идеи</string>
+  <string name="textSettingsDiscussionsSummary">Задайте вопрос или предложите новую функцию в GitHub Discussions.</string>
+  <string name="textSettingsContactDeveloperTitle">Связаться с разработчиком</string>
   <string name="textSettingsDeleteCacheTitle">Очистить кеш изображений</string>
   <string name="textSettingsDeleteCacheSummary">Нажмите, чтобы очистить кэш локальных изображений. Это может помочь, если изображения загружаются некорректно.</string>
   <string name="textSettingsLogoutTitle">Выход из MDBList</string>

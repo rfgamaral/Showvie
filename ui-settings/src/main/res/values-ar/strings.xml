@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">تلقي إشعارات للأفلام والحلقات والمواسم الجديدة للمحتويات التي تتابعها.</string>
   <string name="textSettingsShowsNotificationsRationale">الرجاء منح التطبيق الإذن لعرض الإشعارات. \n\nهل ترغب في القيام بذلك الآن؟</string>
   <string name="textSettingsMisc">إعدادات متنوعة</string>
+  <string name="textSettingsReportBugTitle">الإبلاغ عن خطأ</string>
+  <string name="textSettingsReportBugSummary">أبلغ عن مشكلة عبر GitHub Issues.</string>
+  <string name="textSettingsDiscussionsTitle">أسئلة وأفكار</string>
+  <string name="textSettingsDiscussionsSummary">اطرح سؤالًا أو اقترح ميزة عبر GitHub Discussions.</string>
+  <string name="textSettingsContactDeveloperTitle">التواصل مع المطوّر</string>
   <string name="textSettingsDeleteCacheTitle">مسح بيانات الصور في الذاكرة المؤقتة</string>
   <string name="textSettingsDeleteCacheSummary">إضغط لتنفيذ الإجراء، إذا واجهتك مشكلة في تحميل الصور، جرب الضغط هنا.</string>
   <string name="textSettingsLogoutTitle">تسجيل الخروج من MDBList</string>

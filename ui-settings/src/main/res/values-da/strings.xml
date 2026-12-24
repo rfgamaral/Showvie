@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">Modtag notifikationer om nye film, afsnit, sæsoner for serier du følger.</string>
   <string name="textSettingsShowsNotificationsRationale">Giv venligst applikationen tilladelse til at vise notifikationer.\n\nVil du gerne gøre det nu?</string>
   <string name="textSettingsMisc">Diverse</string>
+  <string name="textSettingsReportBugTitle">Rapportér en fejl</string>
+  <string name="textSettingsReportBugSummary">Rapportér et problem på GitHub Issues.</string>
+  <string name="textSettingsDiscussionsTitle">Spørgsmål og idéer</string>
+  <string name="textSettingsDiscussionsSummary">Stil et spørgsmål eller foreslå en funktion på GitHub Discussions.</string>
+  <string name="textSettingsContactDeveloperTitle">Kontakt udvikleren</string>
   <string name="textSettingsDeleteCacheTitle">Ryd Billede Cache</string>
   <string name="textSettingsDeleteCacheSummary">Klik for at rydde den lokale cache for billeder. Dette kan hjælpe hvis billeder ikke bliver indlæst korrekt.</string>
   <string name="textSettingsLogoutTitle">MDBList Log Ud</string>

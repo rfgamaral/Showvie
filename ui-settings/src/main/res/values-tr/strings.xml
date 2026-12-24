@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">Takip ettiğiniz dizilerin yeni bölümleri/sezonları ve yeni filmler hakkında bildirimler alın.</string>
   <string name="textSettingsShowsNotificationsRationale">Lütfen uygulamaya bildirim göstermesi için izin verin\n\nBunu şimdi yapmak ister misiniz?</string>
   <string name="textSettingsMisc">Çeşitli</string>
+  <string name="textSettingsReportBugTitle">Hata bildir</string>
+  <string name="textSettingsReportBugSummary">GitHub Issues üzerinden bir sorun bildir.</string>
+  <string name="textSettingsDiscussionsTitle">Sorular ve fikirler</string>
+  <string name="textSettingsDiscussionsSummary">GitHub Discussions üzerinden soru sor veya yeni bir özellik öner.</string>
+  <string name="textSettingsContactDeveloperTitle">Geliştiriciyle iletişime geç</string>
   <string name="textSettingsDeleteCacheTitle">Görüntü Önbelleğini Temizle</string>
   <string name="textSettingsDeleteCacheSummary">Yerel görüntü önbelleğini temizlemek için dokunun. Bu, dizi görüntülerinin doğru yüklenmediğinde yardımcı olabilir.</string>
   <string name="textSettingsLogoutTitle">MDBList Çıkış Yap</string>

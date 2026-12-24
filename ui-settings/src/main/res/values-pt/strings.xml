@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">Receber notificações sobre novos filmes, episódios, temporadas para séries que você está seguindo.</string>
   <string name="textSettingsShowsNotificationsRationale">Por favor, conceda permissão à aplicação para exibir notificações.\n\nGostaria de fazê-lo agora?</string>
   <string name="textSettingsMisc">Outros</string>
+  <string name="textSettingsReportBugTitle">Relatar um erro</string>
+  <string name="textSettingsReportBugSummary">Relate um problema no GitHub Issues.</string>
+  <string name="textSettingsDiscussionsTitle">Perguntas e ideias</string>
+  <string name="textSettingsDiscussionsSummary">Faça uma pergunta ou sugira um recurso no GitHub Discussions.</string>
+  <string name="textSettingsContactDeveloperTitle">Entrar em contato com o desenvolvedor</string>
   <string name="textSettingsDeleteCacheTitle">Limpar cache de imagens</string>
   <string name="textSettingsDeleteCacheSummary">Clique para limpar o cache de imagens locais. Isso pode ajudar se imagens não estão sendo carregadas corretamente.</string>
   <string name="textSettingsLogoutTitle">MDBList Sair</string>

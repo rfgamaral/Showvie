@@ -1,6 +1,9 @@
 package com.michaldrabik.ui_settings.sections.misc
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.viewModels
@@ -37,6 +40,9 @@ class SettingsMiscFragment : BaseFragment<SettingsMiscViewModel>(R.layout.fragme
 
   private fun setupView() {
     with(binding) {
+      settingsReportBug.onClick { openWebLink(Config.GITHUB_BUG_REPORT_URL) }
+      settingsDiscussions.onClick { openWebLink(Config.GITHUB_DISCUSSIONS_URL) }
+      settingsContactDeveloper.onClick { contactDeveloper() }
       settingsDeleteCache.onClick { viewModel.deleteImagesCache(requireAppContext()) }
 
       settingsMdbListLink.onClick { openWebLink(Config.MDBLIST_URL) }
@@ -57,5 +63,14 @@ class SettingsMiscFragment : BaseFragment<SettingsMiscViewModel>(R.layout.fragme
 
   private fun openWebLink(url: String) {
     openWebUrl(url) ?: showSnack(MessageEvent.Info(R.string.errorCouldNotFindApp))
+  }
+
+  private fun contactDeveloper() {
+    val email = getString(R.string.textSettingsContactEmail)
+    try {
+      startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$email")))
+    } catch (_: ActivityNotFoundException) {
+      showSnack(MessageEvent.Info(R.string.errorCouldNotFindApp))
+    }
   }
 }

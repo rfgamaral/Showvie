@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">Vastaanota ilmoituksia uusista elokuvista sekä seuraamiesi sarjojen jaksoista ja tuotantokausista.</string>
   <string name="textSettingsShowsNotificationsRationale">Myönnä sovellukselle ilmoitusten näyttöoikeus.\n\nHaluatko tämän nyt?</string>
   <string name="textSettingsMisc">Sekalaiset</string>
+  <string name="textSettingsReportBugTitle">Ilmoita virheestä</string>
+  <string name="textSettingsReportBugSummary">Ilmoita ongelmasta GitHub Issues -palvelussa.</string>
+  <string name="textSettingsDiscussionsTitle">Kysymykset ja ideat</string>
+  <string name="textSettingsDiscussionsSummary">Esitä kysymys tai ehdota ominaisuutta GitHub Discussions -palvelussa.</string>
+  <string name="textSettingsContactDeveloperTitle">Ota yhteyttä kehittäjään</string>
   <string name="textSettingsDeleteCacheTitle">Tyhjennä kuvavälimuisti</string>
   <string name="textSettingsDeleteCacheSummary">Tyhjennä paikallinen kuvavälimuisti napauttamalla. Tämä saattaa auttaa, jos sarjojen kuvat eivät lataudu oikein.</string>
   <string name="textSettingsLogoutTitle">MDBList-uloskirjaus</string>

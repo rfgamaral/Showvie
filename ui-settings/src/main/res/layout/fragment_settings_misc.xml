@@ -17,6 +17,60 @@
     />
 
   <LinearLayout
+    android:id="@+id/settingsReportBug"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsReportBugTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsReportBugSummary"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/settingsDiscussions"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsDiscussionsTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsDiscussionsSummary"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/settingsContactDeveloper"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsContactDeveloperTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsContactEmail"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
     android:id="@+id/settingsDeleteCache"
     style="@style/Settings.ItemLayout"
     android:layout_width="match_parent"

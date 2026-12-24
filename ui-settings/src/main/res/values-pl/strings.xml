@@ -28,6 +28,11 @@
   <string name="textSettingsShowsNotificationsSummary">Otrzymuj powiadomienia o nowych filmach, odcinkach, sezonach.</string>
   <string name="textSettingsShowsNotificationsRationale">Aplikacja potrzebuje twojej zgody aby poprawnie wyświetlać powiadomienia.\n\nCzy chcesz jej udzielić teraz?</string>
   <string name="textSettingsMisc">Różne</string>
+  <string name="textSettingsReportBugTitle">Zgłoś błąd</string>
+  <string name="textSettingsReportBugSummary">Zgłoś problem w GitHub Issues.</string>
+  <string name="textSettingsDiscussionsTitle">Pytania i pomysły</string>
+  <string name="textSettingsDiscussionsSummary">Zadaj pytanie lub zaproponuj nową funkcję w GitHub Discussions.</string>
+  <string name="textSettingsContactDeveloperTitle">Skontaktuj się z twórcą</string>
   <string name="textSettingsDeleteCacheTitle">Wyczyść Obrazki</string>
   <string name="textSettingsDeleteCacheSummary">Kliknij aby wyczyścić pamięć podręczną obrazków jeżeli występują problemy z ich ładowaniem.</string>
   <string name="textSettingsLogoutTitle">MDBList Wylogowanie</string>
