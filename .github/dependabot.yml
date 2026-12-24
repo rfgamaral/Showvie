@@ -17,7 +17,9 @@ updates:
         patterns:
           - "*"
   - package-ecosystem: npm
-    directory: /website
+    directories:
+      - /website
+      - /email
     schedule:
       interval: weekly
     groups:
