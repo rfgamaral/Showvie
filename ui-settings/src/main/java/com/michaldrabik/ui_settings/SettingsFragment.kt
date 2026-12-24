@@ -57,16 +57,10 @@ class SettingsFragment : BaseFragment<SettingsViewModel>(R.layout.fragment_setti
     )
   }
 
-  override fun onStop() {
-    binding.settingsFilters.clear()
-    viewModel.setFilter(null)
-    super.onStop()
-  }
-
   private fun setupView() {
     with(binding) {
       settingsToolbar.setOnClickListener { activity?.onBackPressed() }
-      settingsFilters.onFilterClick = { viewModel.setFilter(it) }
+      settingsFilters.onFilterChanged = viewModel::setFilter
     }
   }
 

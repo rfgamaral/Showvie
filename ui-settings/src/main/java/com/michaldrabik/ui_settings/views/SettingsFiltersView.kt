@@ -7,8 +7,6 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.core.view.children
-import com.google.android.material.chip.Chip
-import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_settings.databinding.ViewSettingsFiltersBinding
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.BACKUP
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.GENERAL
@@ -26,51 +24,24 @@ class SettingsFiltersView : FrameLayout {
 
   private val binding = ViewSettingsFiltersBinding.inflate(LayoutInflater.from(context), this)
 
-  var onFilterClick: ((SettingsFilter?) -> Unit)? = null
-  private var selectedFilter: SettingsFilter? = null
+  var onFilterChanged: ((SettingsFilter?) -> Unit)? = null
 
   init {
     layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
-    initView()
-  }
-
-  private fun initView() {
     with(binding) {
-      mdbListChip.onClick(safe = false) {
-        selectedFilter = if (selectedFilter == MDBLIST) null else MDBLIST
-        onFilterClick?.invoke(selectedFilter)
+      chipsGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+        val filter = when (checkedIds.firstOrNull()) {
+          mdbListChip.id -> MDBLIST
+          generalChip.id -> GENERAL
+          notificationsChip.id -> NOTIFICATIONS
+          spoilersChip.id -> SPOILERS
+          widgetsChip.id -> WIDGETS
+          backupChip.id -> BACKUP
+          miscChip.id -> MISC
+          else -> null
+        }
+        onFilterChanged?.invoke(filter)
       }
-      generalChip.onClick(safe = false) {
-        selectedFilter = if (selectedFilter == GENERAL) null else GENERAL
-        onFilterClick?.invoke(selectedFilter)
-      }
-      notificationsChip.onClick(safe = false) {
-        selectedFilter = if (selectedFilter == NOTIFICATIONS) null else NOTIFICATIONS
-        onFilterClick?.invoke(selectedFilter)
-      }
-      spoilersChip.onClick(safe = false) {
-        selectedFilter = if (selectedFilter == SPOILERS) null else SPOILERS
-        onFilterClick?.invoke(selectedFilter)
-      }
-      widgetsChip.onClick(safe = false) {
-        selectedFilter = if (selectedFilter == WIDGETS) null else WIDGETS
-        onFilterClick?.invoke(selectedFilter)
-      }
-      backupChip.onClick(safe = false) {
-        selectedFilter = if (selectedFilter == BACKUP) null else BACKUP
-        onFilterClick?.invoke(selectedFilter)
-      }
-      miscChip.onClick(safe = false) {
-        selectedFilter = if (selectedFilter == MISC) null else MISC
-        onFilterClick?.invoke(selectedFilter)
-      }
-    }
-  }
-
-  fun clear() {
-    selectedFilter = null
-    binding.chipsGroup.children.forEach {
-      (it as? Chip)?.isChecked = false
     }
   }
 
