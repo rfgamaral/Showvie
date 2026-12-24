@@ -24,6 +24,7 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.SortOrder.RATING
 import com.michaldrabik.ui_model.SortOrder.RUNTIME
 import com.michaldrabik.ui_model.SortOrder.USER_RATING
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_progress_movies.R
 import com.michaldrabik.ui_progress_movies.databinding.ViewProgressMoviesMainItemBinding
 import com.michaldrabik.ui_progress_movies.progress.recycler.ProgressMovieListItem
@@ -132,7 +133,7 @@ class ProgressMoviesItemView : MovieView<ProgressMovieListItem.MovieItem> {
           progressMovieItemRating.visibleIf(hasRating)
           progressMovieItemRatingStar.visibleIf(hasRating)
           progressMovieItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.textColorPrimary)
-          progressMovieItemRating.text = String.format(Locale.ENGLISH, "%d", item.userRating)
+          progressMovieItemRating.text = item.userRating.ratingText()
         }
         else -> {
           progressMovieItemRating.gone()

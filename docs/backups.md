@@ -2,15 +2,18 @@
 
 ## Context
 
-Users can export their data to a backup file and import it later, also into another install. The file records the version of its format, `SCHEME_VERSION` in `BackupConfig`, so that a file in an older format can still be read after the format changes.
+A user can move a library between installations without connecting an account. Local database row numbers can change on the new device. Season progress can be calculated from the watched episodes.
 
 ## Decision
 
-Showvie's backup format started at version 1. Import reads files in Showvie's format.
+Showvie writes version 1 of its Android JSON format. Before the first release the format can change in place. Import checks the version and accepts the current format only. After release an incompatible change needs a new format version and a reader for every released version.
 
-When the format changes in a way that older files can't be read with the current one, `SCHEME_VERSION` is bumped, and import gets a way to read every older version.
+The file uses TMDB IDs for titles, watched episodes, pinned and on-hold titles and personal ratings. Season and episode ratings keep the parent show and numbers, and ratings keep half points. List entries keep the media type, TMDB ID, position and dates. A linked list also carries its MDBList ID, so a restore can reconnect the list without creating a duplicate.
+
+Restore uses the [catalog](catalog.md) to fill in missing details. It recalculates season completion from the episode records. List counts and identities must agree with the saved items before import.
 
 ## Consequences
 
-- A backup made with any Showvie version can be imported into any later one.
-- Compatible changes, such as a new optional field, don't need a new version.
+- A backup carries local history, watchlists, hidden items, progress, ratings and custom lists. A hidden movie or an unwatched hidden show can travel between devices even when the account cannot store that status.
+- A restore can need network access to TMDB. It does not sign in, send changes to MDBList or restore pending uploads, account credentials or the last sync time.
+- A development backup with an incompatible layout is outside the compatibility guarantee. Compatible additions after release can use optional fields.

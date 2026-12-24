@@ -23,16 +23,10 @@ android {
 
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     consumerProguardFiles "consumer-rules.pro"
-  }
 
-  buildTypes.all {
-    Properties properties = new Properties()
-    properties.load(project.rootProject.file('local.properties').newDataInputStream())
-
-    buildConfigField("String", "TRAKT_CLIENT_ID", properties.getProperty("traktClientId"))
-    buildConfigField("String", "TMDB_API_KEY", properties.getProperty("tmdbApiKey"))
-    buildConfigField("String", "VER_NAME", "\"${versions.versionName}\"")
-    buildConfigField("int", "VER_CODE", "${versions.versionCode}")
+    buildConfigField("String", "MDBLIST_CLIENT_ID", rootProject.localProperty("mdblistClientId") ?: '""')
+    buildConfigField("String", "MDBLIST_REDIRECT_URI", "\"${rootProject.mdblistRedirectUri}\"")
+    buildConfigField("String", "TMDB_API_KEY", rootProject.localProperty("tmdbApiKey"))
   }
 
   buildTypes {
@@ -67,7 +61,7 @@ dependencies {
   implementation libs.hilt.android
   ksp libs.hilt.compiler
 
-  testImplementation libs.junit
+  testImplementation libs.bundles.testing
 
   coreLibraryDesugaring libs.android.desugar
 }

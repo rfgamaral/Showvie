@@ -21,6 +21,7 @@ import com.michaldrabik.ui_base.utilities.extensions.setOutboundRipple
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.SortOrder
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_my_movies.R
 import com.michaldrabik.ui_my_movies.databinding.ViewCollectionMovieBinding
 import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesItem
@@ -83,7 +84,7 @@ class MyMovieAllView : MovieView<MyMoviesItem> {
       item.userRating?.let {
         collectionMovieUserStarIcon.visible()
         collectionMovieUserRating.visible()
-        collectionMovieUserRating.text = String.format(ENGLISH, "%d", it)
+        collectionMovieUserRating.text = it.ratingText()
       }
 
       if (item.movie.runtime > 0 && item.sortOrder == SortOrder.RUNTIME) {

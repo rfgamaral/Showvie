@@ -28,6 +28,7 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.SortOrder.RATING
 import com.michaldrabik.ui_model.SortOrder.USER_RATING
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.databinding.ViewProgressItemBinding
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem
@@ -167,7 +168,7 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
           progressItemRating.visibleIf(!isNew && !isUpcoming && hasRating)
           progressItemRatingStar.visibleIf(!isNew && !isUpcoming && hasRating)
           progressItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.textColorPrimary)
-          progressItemRating.text = String.format(ENGLISH, "%d", episodeItem.userRating)
+          progressItemRating.text = episodeItem.userRating.ratingText()
         }
         else -> {
           progressItemRating.gone()

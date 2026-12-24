@@ -19,7 +19,7 @@ import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottom
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
@@ -34,8 +34,9 @@ import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_episodes.details.EpisodeDetailsBottomSheet
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.EpisodeBundle
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Season
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_show.R
 import com.michaldrabik.ui_show.databinding.FragmentShowDetailsEpisodesBinding
@@ -44,7 +45,7 @@ import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.OpenEpisodeDat
 import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.OpenEpisodeDetails
 import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.OpenRateSeason
 import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.OpenSeasonDateSelection
-import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.RemoveFromTrakt
+import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.RemoveFromMdbList
 import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.RequestWidgetsUpdate
 import com.michaldrabik.ui_show.episodes.recycler.EpisodesAdapter
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
@@ -61,8 +62,8 @@ class ShowDetailsEpisodesFragment :
 
   companion object {
     fun createBundle(
-      showId: IdTrakt,
-      seasonId: IdTrakt,
+      showId: IdTmdb,
+      seasonId: IdTmdb,
     ): Bundle =
       bundleOf(
         NavigationArgs.ARG_OPTIONS to Options(showId, seasonId),
@@ -169,6 +170,13 @@ class ShowDetailsEpisodesFragment :
         }
         episodes?.let {
           episodesAdapter?.setItems(it)
+          val number = arguments?.getInt(NavigationArgs.ARG_EPISODE_NUMBER, 0) ?: 0
+          if (number > 0) {
+            arguments?.remove(NavigationArgs.ARG_EPISODE_NUMBER)
+            it.find { item -> item.episode.number == number }?.let { target ->
+              viewModel.openEpisodeDetails(target.episode, target.isWatched)
+            }
+          }
           if (isInitialLoad == true) {
             episodesRecycler.scheduleLayoutAnimation()
           }
@@ -205,14 +213,14 @@ class ShowDetailsEpisodesFragment :
       episodesSeasonMyRating.visibleIf(ratingState.userRating != null)
       ratingState.userRating?.let {
         episodesSeasonMyStarIcon.isEnabled = true
-        episodesSeasonMyRating.text = String.format(Locale.ENGLISH, "%d", it.rating)
+        episodesSeasonMyRating.text = it.rating.ratingText()
       }
     }
   }
 
   private fun handleEvent(event: ShowDetailsEpisodesEvent<*>) {
     when (event) {
-      is RemoveFromTrakt -> openRemoveTraktSheet(event)
+      is RemoveFromMdbList -> openRemoveMdbListSheet(event)
       is OpenEpisodeDetails -> openEpisodeDetails(event.bundle, event.isWatched)
       is OpenRateSeason -> openRateSeasonDialog(event.season)
       is OpenEpisodeDateSelection -> openDateSelectionDialog(event.episode)
@@ -259,14 +267,14 @@ class ShowDetailsEpisodesFragment :
     navigateToSafe(R.id.actionEpisodesFragmentToEpisodesDetails, bundle)
   }
 
-  private fun openRemoveTraktSheet(event: RemoveFromTrakt) {
-    setFragmentResultListener(NavigationArgs.REQUEST_REMOVE_TRAKT) { _, bundle ->
+  private fun openRemoveMdbListSheet(event: RemoveFromMdbList) {
+    setFragmentResultListener(NavigationArgs.REQUEST_REMOVE_MDBLIST) { _, bundle ->
       if (bundle.getBoolean(NavigationArgs.RESULT, false)) {
-        val text = resources.getString(R.string.textTraktSyncRemovedFromTrakt)
+        val text = resources.getString(R.string.textMdbListSyncComplete)
         (requireActivity() as SnackbarHost).provideSnackbarLayout().showInfoSnackbar(text)
       }
     }
-    val args = RemoveTraktBottomSheet.createBundle(event.traktIds, event.mode)
+    val args = RemoveMdbListBottomSheet.createBundle(event.tmdbIds, event.mode)
     navigateToSafe(event.actionId, args)
   }
 
@@ -281,8 +289,9 @@ class ShowDetailsEpisodesFragment :
     }
 
     val bundle = RatingsBottomSheet.createBundle(
-      id = season.ids.trakt,
+      id = season.ids.tmdb,
       type = Type.SEASON,
+      showId = requireParcelable<Options>(NavigationArgs.ARG_OPTIONS).showId,
       seasonNumber = season.number,
     )
     navigateToSafe(R.id.actionEpisodesFragmentToRating, bundle)
@@ -319,7 +328,7 @@ class ShowDetailsEpisodesFragment :
 
   @Parcelize
   data class Options(
-    val showId: IdTrakt,
-    val seasonId: IdTrakt,
+    val showId: IdTmdb,
+    val seasonId: IdTmdb,
   ) : Parcelable
 }

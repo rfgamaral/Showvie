@@ -17,6 +17,7 @@ import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.Episode
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_show.R
 import com.michaldrabik.ui_show.databinding.ViewEpisodeBinding
 import java.util.Locale.ENGLISH
@@ -68,7 +69,7 @@ class EpisodeView : ConstraintLayout {
       item.myRating?.let {
         episodeMyStarIcon.visible()
         episodeMyRating.visible()
-        episodeMyRating.text = String.format(ENGLISH, "%d", item.myRating.rating)
+        episodeMyRating.text = item.myRating.rating.ratingText()
       }
 
       if (!hasAired) {

@@ -98,7 +98,7 @@
 -keep,allowobfuscation interface <1>
 
 -keep class com.michaldrabik.data_remote.tmdb.model.** { *; }
--keep class com.michaldrabik.data_remote.trakt.model.** { *; }
+-keep class com.michaldrabik.data_remote.mdblist.** { *; }
 -keep class com.michaldrabik.data_remote.aws.model.** { *; }
 -keep class com.michaldrabik.data_remote.gcloud.model.** { *; }
 

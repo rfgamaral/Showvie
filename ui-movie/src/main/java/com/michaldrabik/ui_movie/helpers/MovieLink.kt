@@ -5,7 +5,7 @@ import com.michaldrabik.ui_base.common.AppCountry
 
 enum class MovieLink {
   IMDB,
-  TRAKT,
+  MDBLIST,
   TMDB,
   METACRITIC,
   ROTTEN,
@@ -19,8 +19,8 @@ enum class MovieLink {
     IMDB -> {
       "https://www.imdb.com/title/$id"
     }
-    TRAKT -> {
-      "https://trakt.tv/search/trakt/$id?id_type=movie"
+    MDBLIST -> {
+      "https://mdblist.com/movie/$id"
     }
     TMDB -> {
       "https://www.themoviedb.org/movie/$id"

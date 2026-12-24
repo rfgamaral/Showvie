@@ -5,7 +5,6 @@ import android.content.Context
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -18,10 +17,9 @@ import com.michaldrabik.ui_base.utilities.extensions.expandTouch
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_comments.databinding.ViewCommentBinding
-import com.michaldrabik.ui_comments.utilities.refreshTextSelection
 import com.michaldrabik.ui_model.Comment
+import com.michaldrabik.ui_model.ratingText
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 class CommentView : ConstraintLayout {
 
@@ -71,7 +69,7 @@ class CommentView : ConstraintLayout {
     with(binding) {
       commentSpacer.setGuidelineBegin(if (comment.isReply()) commentSpace else 0)
       commentHeader.text = context.getString(R.string.textCommentedOn, comment.user.username)
-      commentDate.text = comment.updatedAt?.toLocalZone()?.let { dateFormat?.format(it) }
+      commentDate.text = (comment.updatedAt ?: comment.createdAt)?.toLocalZone()?.let { dateFormat?.format(it) }
 
       if (comment.isMe) {
         commentDate.setTextColor(colorTextAccent)
@@ -79,32 +77,31 @@ class CommentView : ConstraintLayout {
       }
 
       commentRating.visibleIf(comment.userRating > 0)
-      commentRating.text = String.format(Locale.ENGLISH, "%d", comment.userRating)
+      commentRating.text = comment.userRating.ratingText()
       commentReplies.visibleIf(comment.replies > 0 && !comment.isLoading && !comment.hasRepliesLoaded)
       commentRepliesCount.visibleIf(comment.replies > 0 && !comment.isLoading && !comment.hasRepliesLoaded)
       commentRepliesCount.text = comment.replies.toString()
-      commentProgress.visibleIf(comment.isLoading || comment.isLoading)
+      commentProgress.visibleIf(comment.isLoading)
       commentSpacerLine.visibleIf(comment.isReply())
-      commentReply.visibleIf(comment.isSignedIn && !comment.isLoading)
-      commentDelete.visibleIf(comment.isSignedIn && comment.isMe && comment.replies == 0L && !comment.isLoading)
+      commentReply.visibleIf(!comment.isLoading)
+      commentDelete.visibleIf(comment.isMe && comment.replies == 0L && !comment.isLoading)
 
       if (comment.hasSpoilers()) {
         with(commentText) {
           text = context.getString(R.string.textSpoilersWarning)
           commentText.setTypeface(null, Typeface.BOLD_ITALIC)
           commentText.setTextColor(colorTextSecondary)
-          setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_DOWN && !commentText.hasSelection()) {
-              text = comment.comment
-              commentText.setTypeface(null, Typeface.NORMAL)
-              commentText.setTextColor(colorTextPrimary)
-              this@CommentView.callOnClick()
-            }
-            false
+          setOnClickListener {
+            text = comment.comment
+            setTypeface(null, Typeface.NORMAL)
+            setTextColor(colorTextPrimary)
+            setOnClickListener(null)
+            setTextIsSelectable(true)
           }
         }
       } else {
         commentText.text = comment.comment
+        commentText.setTextIsSelectable(true)
       }
 
       if (comment.user.avatarUrl.isNotEmpty()) {
@@ -120,7 +117,8 @@ class CommentView : ConstraintLayout {
 
   private fun clear() {
     with(binding) {
-      commentText.refreshTextSelection()
+      commentText.setOnClickListener(null)
+      commentText.setTextIsSelectable(false)
       commentText.setTypeface(null, Typeface.NORMAL)
       commentText.setTextColor(colorTextPrimary)
       commentDate.setTextColor(colorTextSecondary)

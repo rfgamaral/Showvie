@@ -1,0 +1,166 @@
+package com.michaldrabik.ui_base.mdblist
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.hilt.work.HiltWorker
+import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
+import androidx.work.ForegroundInfo
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import androidx.work.workDataOf
+import com.michaldrabik.common.extensions.nowUtcMillis
+import com.michaldrabik.data_remote.mdblist.MdbListApi
+import com.michaldrabik.data_remote.mdblist.MdbListSession
+import com.michaldrabik.data_remote.mdblist.model.RejectedItemsException
+import com.michaldrabik.ui_base.R
+import com.michaldrabik.ui_base.common.WidgetsProvider
+import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.MdbListSyncAuthError
+import com.michaldrabik.ui_base.events.MdbListSyncError
+import com.michaldrabik.ui_base.events.MdbListSyncProgress
+import com.michaldrabik.ui_base.events.MdbListSyncStart
+import com.michaldrabik.ui_base.events.MdbListSyncSuccess
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncRunner
+import com.michaldrabik.ui_base.utilities.extensions.notificationManager
+import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
+import com.michaldrabik.ui_model.MdbListSyncSchedule
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedInject
+import kotlinx.coroutines.sync.withLock
+import java.util.concurrent.TimeUnit.MINUTES
+import javax.inject.Named
+
+@SuppressLint("MissingPermission")
+@HiltWorker
+class MdbListSyncWorker @AssistedInject constructor(
+  @Assisted context: Context,
+  @Assisted workerParams: WorkerParameters,
+  private val account: MdbListAccount,
+  private val session: MdbListSession,
+  private val remote: MdbListApi,
+  private val events: EventsManager,
+  private val history: MdbListHistory,
+  private val collection: MdbListCollection,
+  private val lists: MdbListLists,
+  private val ratings: MdbListRatings,
+  private val quickSync: QuickSyncRunner,
+  @Named("networkPreferences") private val preferences: SharedPreferences,
+) : MdbListNotificationWorker(context, workerParams) {
+  companion object {
+    const val TAG_ID = "MDBLIST_SYNC_WORK_ID"
+    const val KEY_LAST_SYNC_TIMESTAMP = "last_sync"
+    internal const val LAST_FULL_IMPORT = "last_full_import"
+    private const val PERIODIC = "MDBLIST_PERIODIC"
+    private const val MANUAL = "MDBLIST_MANUAL"
+    private const val PROGRESS = 823
+    private const val RESULT = 827
+    private const val AUTOMATIC = "automatic"
+    private val network get() = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+
+    fun scheduleOneOff(workManager: WorkManager) {
+      val request = OneTimeWorkRequestBuilder<MdbListSyncWorker>()
+        .setConstraints(network)
+        .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+        .addTag(TAG_ID)
+        .build()
+      workManager.enqueueUniqueWork(MANUAL, ExistingWorkPolicy.KEEP, request)
+    }
+
+    fun schedulePeriodic(
+      workManager: WorkManager,
+      schedule: MdbListSyncSchedule,
+      cancelExisting: Boolean,
+    ) {
+      if (cancelExisting || schedule == MdbListSyncSchedule.OFF) workManager.cancelUniqueWork(PERIODIC)
+      if (schedule == MdbListSyncSchedule.OFF) return
+      val request = PeriodicWorkRequestBuilder<MdbListSyncWorker>(15, MINUTES)
+        .setConstraints(network)
+        .setInitialDelay(15, MINUTES)
+        .setInputData(workDataOf(AUTOMATIC to true))
+        .addTag(TAG_ID)
+        .build()
+      workManager.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP, request)
+    }
+  }
+
+  override suspend fun getForegroundInfo() = ForegroundInfo(PROGRESS, createProgressNotification(null))
+
+  override suspend fun doWork() =
+    account.syncLock.withLock {
+      val automatic = inputData.getBoolean(AUTOMATIC, false)
+      if (!session.isAuthorized()) {
+        if (!automatic) events.sendEvent(MdbListSyncAuthError)
+        return@withLock Result.failure()
+      }
+      if (automatic && !shouldCheck()) return@withLock Result.success()
+      var refreshWidgets = false
+      try {
+        events.sendEvent(MdbListSyncStart)
+        val pending = quickSync.run()
+        val versions = SyncPolicy.versions(remote.fetchSyncActivity())
+        val full = !automatic || SyncPolicy.refreshAll(nowUtcMillis(), preferences.getLong(LAST_FULL_IMPORT, 0))
+
+        suspend fun sync(
+          key: String,
+          message: Int,
+          run: suspend () -> Unit,
+        ) {
+          if (key in pending.rejected) return
+          val version = versions.getValue(key)
+          if (!full && version == preferences.getString(key, null)) return
+          val status = context.getString(message)
+          events.sendEvent(MdbListSyncProgress(status))
+          if (!automatic) notificationManager().notify(PROGRESS, createProgressNotification(status))
+          if (key in listOf("history", "watchlist", "dropped")) refreshWidgets = true
+          run()
+          preferences.edit().putString(key, version).apply()
+        }
+        sync("history", R.string.textSyncWatched, history::sync)
+        sync("watchlist", R.string.textSyncWatchlist, collection::watchlist)
+        sync("dropped", R.string.textSyncDropped, collection::status)
+        sync("ratings", R.string.textSyncRatings, ratings::sync)
+        sync("lists", R.string.textSyncLists, lists::sync)
+        if (pending.rejected.isNotEmpty()) throw RejectedItemsException()
+        val now = nowUtcMillis()
+        val editor = preferences.edit().putLong(KEY_LAST_SYNC_TIMESTAMP, now)
+        if (full) editor.putLong(LAST_FULL_IMPORT, now)
+        editor.apply()
+        events.sendEvent(MdbListSyncSuccess)
+        if (!automatic) notificationManager().notify(RESULT, createSuccessNotification())
+        Result.success()
+      } catch (error: Throwable) {
+        rethrowCancellation(error)
+        val connected = session.isAuthorized()
+        events.sendEvent(if (connected) MdbListSyncError else MdbListSyncAuthError)
+        if (!automatic) {
+          val message = when {
+            !connected -> R.string.errorMdbListAuthorization
+            session.isRateLimited -> R.string.errorMdbListRequestLimit
+            else -> R.string.textMdbListSyncErrorFull
+          }
+          notificationManager().notify(RESULT, createErrorNotification(message))
+        }
+        if (automatic && connected && error !is RejectedItemsException) Result.retry() else Result.failure()
+      } finally {
+        if (refreshWidgets) (applicationContext as WidgetsProvider).requestAllWidgetsUpdate()
+        if (!automatic) notificationManager().cancel(PROGRESS)
+      }
+    }
+
+  private fun shouldCheck() =
+    SyncPolicy.shouldCheck(
+      now = nowUtcMillis(),
+      last = preferences.getLong(KEY_LAST_SYNC_TIMESTAMP, 0),
+      limit = session.dailyLimit,
+      remaining = session.remaining,
+      reset = session.resetAt,
+      retry = session.retryAt,
+    )
+}

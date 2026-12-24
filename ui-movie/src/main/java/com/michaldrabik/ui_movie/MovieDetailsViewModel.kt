@@ -8,7 +8,7 @@ import com.michaldrabik.common.errors.ShowlyError.ResourceNotFoundError
 import com.michaldrabik.common.extensions.dateFromMillis
 import com.michaldrabik.common.extensions.nowUtc
 import com.michaldrabik.common.extensions.toUtcZone
-import com.michaldrabik.repository.UserTraktManager
+import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.Logger
@@ -21,17 +21,17 @@ import com.michaldrabik.ui_base.utilities.extensions.launchDelayed
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.ProgressDateSelectionType.ALWAYS_ASK
 import com.michaldrabik.ui_model.RatingState
 import com.michaldrabik.ui_model.SpoilersSettings
-import com.michaldrabik.ui_model.TraktRating
 import com.michaldrabik.ui_model.Translation
+import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_movie.MovieDetailsEvent.Finish
-import com.michaldrabik.ui_movie.MovieDetailsEvent.RemoveFromTrakt
+import com.michaldrabik.ui_movie.MovieDetailsEvent.RemoveFromMdbList
 import com.michaldrabik.ui_movie.MovieDetailsEvent.RequestWidgetsUpdate
 import com.michaldrabik.ui_movie.MovieDetailsUiState.FollowedState
 import com.michaldrabik.ui_movie.cases.MovieDetailsHiddenCase
@@ -64,7 +64,7 @@ class MovieDetailsViewModel @Inject constructor(
   private val hiddenCase: MovieDetailsHiddenCase,
   private val listsCase: MovieDetailsListsCase,
   private val settingsRepository: SettingsRepository,
-  private val userManager: UserTraktManager,
+  private val userManager: MdbListSession,
   private val imagesProvider: MovieImagesProvider,
   private val dateFormatProvider: DateFormatProvider,
   private val announcementManager: AnnouncementManager,
@@ -86,7 +86,7 @@ class MovieDetailsViewModel @Inject constructor(
   val parentMovieState = movieState.asStateFlow()
   val parentFollowedState = followedState.asStateFlow()
 
-  fun loadDetails(id: IdTrakt) {
+  fun loadDetails(id: IdTmdb) {
     viewModelScope.launch {
       val progressJob = launchDelayed(700) {
         movieLoadingState.value = true
@@ -135,7 +135,7 @@ class MovieDetailsViewModel @Inject constructor(
             rethrowCancellation(error)
           }
           is ResourceNotFoundError -> {
-            // Malformed Trakt data or duplicate show.
+            // Malformed MdbList data or duplicate show.
             messageChannel.send(MessageEvent.Info(R.string.errorMalformedMovie))
             Logger.record(error, "MovieDetailsViewModel::loadDetails(${id.id})")
           }
@@ -189,7 +189,7 @@ class MovieDetailsViewModel @Inject constructor(
         ratingState.value = RatingState(rateLoading = true)
         val rating = ratingsCase.loadRating(movie)
         ratingState.value =
-          RatingState(rateLoading = false, userRating = rating ?: TraktRating.EMPTY)
+          RatingState(rateLoading = false, userRating = rating ?: UserRating.EMPTY)
       } catch (error: Throwable) {
         ratingState.value = RatingState(rateLoading = false)
         rethrowCancellation(error)
@@ -242,29 +242,24 @@ class MovieDetailsViewModel @Inject constructor(
         isHidden -> hiddenCase.removeFromHidden(movie)
       }
 
-      val traktQuickRemoveEnabled = settingsRepository.load().traktQuickRemoveEnabled
-      val showRemoveTrakt = userManager.isAuthorized() && traktQuickRemoveEnabled
+      val mdbListQuickRemoveEnabled = settingsRepository.load().mdbListQuickRemoveEnabled
+      val showRemoveMdbList = userManager.isAuthorized() && mdbListQuickRemoveEnabled
 
       val state = FollowedState.idle()
       when {
         isMyMovie -> {
           followedState.value = state
-          if (showRemoveTrakt) {
-            eventChannel.send(RemoveFromTrakt(R.id.actionMovieDetailsFragmentToRemoveTraktProgress))
+          if (showRemoveMdbList) {
+            eventChannel.send(RemoveFromMdbList(R.id.actionMovieDetailsFragmentToRemoveMdbListProgress))
           }
         }
         isWatchlist -> {
           followedState.value = state
-          if (showRemoveTrakt) {
-            eventChannel.send(RemoveFromTrakt(R.id.actionMovieDetailsFragmentToRemoveTraktWatchlist))
+          if (showRemoveMdbList) {
+            eventChannel.send(RemoveFromMdbList(R.id.actionMovieDetailsFragmentToRemoveMdbListWatchlist))
           }
         }
-        isHidden -> {
-          followedState.value = state
-          if (showRemoveTrakt) {
-            eventChannel.send(RemoveFromTrakt(R.id.actionMovieDetailsFragmentToRemoveTraktHidden))
-          }
-        }
+        isHidden -> followedState.value = state
         else -> {
           error("Unexpected movie state.")
         }
@@ -274,7 +269,7 @@ class MovieDetailsViewModel @Inject constructor(
     }
   }
 
-  fun removeMalformedMovie(id: IdTrakt) {
+  fun removeMalformedMovie(id: IdTmdb) {
     viewModelScope.launch {
       try {
         mainCase.removeMalformedMovie(id)

@@ -7,10 +7,10 @@ import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.MdbListSyncAuthError
+import com.michaldrabik.ui_base.events.MdbListSyncError
+import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.ReloadData
-import com.michaldrabik.ui_base.events.TraktSyncAuthError
-import com.michaldrabik.ui_base.events.TraktSyncError
-import com.michaldrabik.ui_base.events.TraktSyncSuccess
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.findReplace
@@ -25,7 +25,7 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SpoilersSettings
-import com.michaldrabik.ui_model.TraktRating
+import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_my_shows.main.FollowedShowsUiState
 import com.michaldrabik.ui_my_shows.myshows.cases.MyShowsLoadShowsCase
 import com.michaldrabik.ui_my_shows.myshows.cases.MyShowsRatingsCase
@@ -104,13 +104,13 @@ class MyShowsViewModel @Inject constructor(
             itemType = Type.ALL_SHOWS_ITEM,
             show = it,
             type = POSTER,
-            userRating = ratings[it.ids.trakt],
+            userRating = ratings[it.ids.tmdb],
             sortOrder = sortOrder,
             spoilers = spoilers,
           )
         }.awaitAll()
 
-      val seasons = loadShowsCase.loadSeasonsForShows(shows.map { it.show.traktId })
+      val seasons = loadShowsCase.loadSeasonsForShows(shows.map { it.show.tmdbId })
       val allShows = loadShowsCase.filterSectionShows(
         allShows = shows,
         allSeasons = seasons,
@@ -123,7 +123,7 @@ class MyShowsViewModel @Inject constructor(
         loadShowsCase
           .loadRecentShows()
           .map {
-            toListItemAsync(Type.RECENT_SHOWS, it, ImageType.FANART, ratings[it.ids.trakt], null, spoilers)
+            toListItemAsync(Type.RECENT_SHOWS, it, ImageType.FANART, ratings[it.ids.tmdb], null, spoilers)
           }.awaitAll()
       } else {
         emptyList()
@@ -203,7 +203,7 @@ class MyShowsViewModel @Inject constructor(
     itemType: Type,
     show: Show,
     type: ImageType = POSTER,
-    userRating: TraktRating?,
+    userRating: UserRating?,
     sortOrder: SortOrder?,
     spoilers: SpoilersSettings,
   ) = async {
@@ -229,9 +229,9 @@ class MyShowsViewModel @Inject constructor(
 
   private fun onEvent(event: EventSync) =
     when (event) {
-      is TraktSyncSuccess -> loadShows()
-      is TraktSyncError -> loadShows()
-      is TraktSyncAuthError -> loadShows()
+      is MdbListSyncSuccess -> loadShows()
+      is MdbListSyncError -> loadShows()
+      is MdbListSyncAuthError -> loadShows()
       is ReloadData -> loadShows()
       else -> Unit
     }

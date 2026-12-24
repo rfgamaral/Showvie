@@ -10,6 +10,7 @@ import com.michaldrabik.ui_base.common.views.MovieView
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_statistics_movies.R
 import com.michaldrabik.ui_statistics_movies.databinding.ViewStatisticsMoviesRateItemBinding
 import com.michaldrabik.ui_statistics_movies.views.ratings.recycler.StatisticsMoviesRatingItem
@@ -39,7 +40,7 @@ class StatisticsMoviesRateItemView : MovieView<StatisticsMoviesRatingItem> {
     clear()
     with(binding) {
       viewMovieRateItemTitle.text = item.movie.title
-      viewMovieRateItemRating.text = "${item.rating.rating}"
+      viewMovieRateItemRating.text = item.rating.rating.ratingText()
     }
     loadImage(item)
   }

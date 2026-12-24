@@ -43,22 +43,17 @@ class MovieDetailsRatingsFragment :
     with(uiState) {
       with(binding) {
         ratings?.let {
-          if (movieDetailsRatings.isBound() && !isRefreshingRatings) {
-            return
-          }
-          movieDetailsRatings.bind(ratings)
           movie?.let {
-            movieDetailsRatings.onTraktClick = { openMovieLink(MovieLink.TRAKT, movie.traktId.toString()) }
+            movieDetailsRatings.onTmdbClick = { openMovieLink(MovieLink.TMDB, movie.tmdbId.toString()) }
             movieDetailsRatings.onImdbClick = { openMovieLink(MovieLink.IMDB, movie.ids.imdb.id) }
             movieDetailsRatings.onMetaClick = { openMovieLink(MovieLink.METACRITIC, movie.title) }
             movieDetailsRatings.onRottenClick = {
-              val url = it.rottenTomatoesUrl
-              if (!url.isNullOrBlank()) {
-                openWebUrl(url) ?: openMovieLink(MovieLink.ROTTEN, "${movie.title} ${movie.year}")
-              } else {
-                openMovieLink(MovieLink.ROTTEN, "${movie.title} ${movie.year}")
-              }
+              openMovieLink(MovieLink.ROTTEN, "${movie.title} ${movie.year}")
             }
+            movieDetailsRatings.onMdbListClick = { values ->
+              values.mdbListId?.let { id -> openMovieLink(MovieLink.MDBLIST, id) }
+            }
+            movieDetailsRatings.bind(ratings)
           }
         }
       }

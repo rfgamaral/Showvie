@@ -13,8 +13,8 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.BaseBottomSheetFragment
 import com.michaldrabik.ui_base.R
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet.Mode
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet.Mode
 import com.michaldrabik.ui_base.databinding.ViewContextMenuBinding
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
@@ -29,13 +29,13 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.extensions.withFailListener
 import com.michaldrabik.ui_base.utilities.extensions.withSuccessListener
 import com.michaldrabik.ui_base.utilities.viewBinding
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageStatus
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_OPTIONS
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_ITEM_MENU
-import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_TRAKT
+import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_MDBLIST
 import com.michaldrabik.ui_navigation.java.NavigationArgs.RESULT
 
 abstract class ContextMenuBottomSheet : BaseBottomSheetFragment(R.layout.view_context_menu) {
@@ -45,11 +45,11 @@ abstract class ContextMenuBottomSheet : BaseBottomSheetFragment(R.layout.view_co
     private const val ARG_DETAILS_ENABLED = "ARG_DETAILS_ENABLED"
 
     fun createBundle(
-      idTrakt: IdTrakt,
+      idTmdb: IdTmdb,
       showPinButtons: Boolean = false,
       detailsEnabled: Boolean = true,
     ) = bundleOf(
-      ARG_ID to idTrakt,
+      ARG_ID to idTmdb,
       ARG_OPTIONS to bundleOf(
         ARG_SHOW_PIN_BUTTONS to showPinButtons,
         ARG_DETAILS_ENABLED to detailsEnabled,
@@ -59,7 +59,7 @@ abstract class ContextMenuBottomSheet : BaseBottomSheetFragment(R.layout.view_co
 
   protected val binding by viewBinding(ViewContextMenuBinding::bind)
 
-  protected val itemId by lazy { requireParcelable<IdTrakt>(ARG_ID) }
+  protected val itemId by lazy { requireParcelable<IdTmdb>(ARG_ID) }
   private val showPinButtons by lazy { requireParcelable<Bundle>(ARG_OPTIONS).getBoolean(ARG_SHOW_PIN_BUTTONS) }
   private val detailsEnabled by lazy { requireParcelable<Bundle>(ARG_OPTIONS).getBoolean(ARG_DETAILS_ENABLED) }
 
@@ -117,18 +117,18 @@ abstract class ContextMenuBottomSheet : BaseBottomSheetFragment(R.layout.view_co
     }
   }
 
-  protected fun openRemoveTraktSheet(
+  protected fun openRemoveMdbListSheet(
     @IdRes action: Int,
     mode: Mode,
   ) {
-    setFragmentResultListener(REQUEST_REMOVE_TRAKT) { _, bundle ->
+    setFragmentResultListener(REQUEST_REMOVE_MDBLIST) { _, bundle ->
       if (bundle.getBoolean(RESULT, false)) {
-        val text = resources.getQuantityString(R.plurals.textTraktQuickSyncComplete, 1)
+        val text = resources.getQuantityString(R.plurals.textMdbListQuickSyncComplete, 1)
         (requireActivity() as SnackbarHost).provideSnackbarLayout().showInfoSnackbar(text)
       }
       close()
     }
-    val args = RemoveTraktBottomSheet.createBundle(itemId, mode)
+    val args = RemoveMdbListBottomSheet.createBundle(itemId, mode)
     navigateTo(action, args)
   }
 

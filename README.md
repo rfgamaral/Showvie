@@ -47,28 +47,6 @@ The OSS version for Android available in this repo is completely free of all Goo
   <img src="https://github.com/user-attachments/assets/255505c5-ddc4-4ae6-b130-1ef47057e9b8" width="160" alt="Screenshot 4">
 </div>
 
-## Project Setup
-
-1. Clone repository and open project in the latest version of Android Studio.
-2. Create a `keystore.properties` file and put it in the `/app` folder.
-3. Add the following properties into the `keystore.properties` file (values are not important at this moment):
-
-   ```ini
-   keyAlias=github
-   keyPassword=github
-   storePassword=github
-   ```
-
-4. Add your [Trakt.tv](https://trakt.tv/oauth/applications), [TMDB](https://developers.themoviedb.org/3/) API keys as
-   following properties into your `local.properties` file located in the root directory of the project:
-
-   ```ini
-   traktClientId="your trakt client id"
-   tmdbApiKey="your tmdb api key (v4)"
-   ```
-
-5. Rebuild and start the app.
-
 ## Issues & Contributions
 
 Feel free to post problems with the app as GitHub [Issues](https://github.com/trakt/showly/issues).
@@ -131,3 +109,60 @@ Twitter: https://twitter.com/AppShowly
 Landing Page: www.showlyapp.com
 
 Email: showlyapp@gmail.com
+
+## Building from source
+
+You'll need JDK 21 and Android SDK Platform 37. Set `ANDROID_HOME` to your Android SDK directory. Android Studio is optional.
+
+1. Clone the repository and open a terminal in the project root.
+2. Add your [TMDB API Read Access Token (v4)](https://www.themoviedb.org/settings/api) to `local.properties` in that directory. Create the file if needed.
+
+   ```properties
+   tmdbApiKey="your TMDB read access token"
+   ```
+
+3. Run `./gradlew :app:assembleDebug` to build the APK. Gradle signs it with the included `app/debug.keystore`.
+
+Run `./gradlew testDebugUnitTest ktlint` for unit tests and lint checks. The build and tests work without an MDBList account.
+
+### Testing MDBList locally
+
+Debug builds can use a local redirect with an explicit port. Release builds require an HTTPS redirect on a domain you control.
+
+To test sign-in locally, you'll need `adb` from Android SDK Platform-Tools and an emulator or a device connected via USB.
+
+Use a test account. Sync can change your MDBList data, and comments you post are public.
+
+1. Register a [Public PKCE app](https://mdblist.com/developer) with `http://127.0.0.1:8000/mdblist/` as the redirect URI, including the trailing slash. Showvie requests the `write` scope.
+2. Add your client ID and the same redirect URI to `local.properties`.
+
+   ```properties
+   mdblistClientId="your MDBList client ID"
+   mdblistRedirectUri="http://127.0.0.1:8000/mdblist/"
+   ```
+
+3. From the project root, start the JDK's web server for the [sign-in page](website/public/mdblist/index.html). Leave it running while you sign in.
+
+   ```sh
+   cd website/public
+   jwebserver -p 8000 -o none
+   ```
+
+4. In a second terminal at the project root, forward the device's port to your computer and install the debug build.
+
+   ```sh
+   adb reverse tcp:8000 tcp:8000
+   ./gradlew :app:installDebug
+   ```
+
+5. In Showvie, go to **Settings → Connect to MDBList** and approve access in the browser. If the browser stays open, tap **Open Showvie**. If Android asks which app to open, choose the gray Showvie icon.
+
+Once you're signed in, stop the server with Ctrl+C and run `adb reverse --remove tcp:8000`.
+
+### Publishing a fork with MDBList support
+
+If you distribute an independent app, use your own application ID, signing certificate, and domain.
+
+1. Register a [Public PKCE app](https://mdblist.com/developer) with an HTTPS redirect on your domain. Set `mdblistClientId` and `mdblistRedirectUri` in `local.properties` to the registered values.
+2. Serve the [return page](website/public/mdblist/index.html) at that URL. Use your own fallback scheme in the page, the Android manifest, and `MdbListSession` so the browser opens the right app when Showvie is also installed.
+3. Publish [`assetlinks.json`](website/public/.well-known/assetlinks.json) at `/.well-known/assetlinks.json` on the same host. Replace Showvie's entries with your application ID and the SHA-256 fingerprint of your signing certificate.

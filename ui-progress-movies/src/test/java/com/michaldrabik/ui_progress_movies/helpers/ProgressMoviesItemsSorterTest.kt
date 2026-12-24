@@ -21,7 +21,7 @@ class ProgressMoviesItemsSorterTest {
         movie = Movie.EMPTY,
         image = Image.createUnknown(ImageType.POSTER),
         isPinned = false,
-        userRating = it,
+        userRating = it.toFloat(),
         spoilers = SpoilersSettings.INITIAL,
       )
     }

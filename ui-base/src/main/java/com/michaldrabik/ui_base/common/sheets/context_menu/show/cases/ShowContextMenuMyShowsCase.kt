@@ -5,13 +5,15 @@ import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.data_remote.RemoteDataSource
+import com.michaldrabik.repository.OnHoldItemsRepository
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.repository.shows.ShowsRepository
-import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveTraktUiEvent
+import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
@@ -24,6 +26,8 @@ import com.michaldrabik.data_local.database.model.Season as SeasonDb
 
 @ViewModelScoped
 class ShowContextMenuMyShowsCase @Inject constructor(
+  private val quickSyncManager: QuickSyncManager,
+  private val onHold: OnHoldItemsRepository,
   private val dispatchers: CoroutineDispatchers,
   private val localSource: LocalDataSource,
   private val transactions: TransactionsProvider,
@@ -35,17 +39,17 @@ class ShowContextMenuMyShowsCase @Inject constructor(
   private val announcementManager: AnnouncementManager,
 ) {
 
-  suspend fun moveToMyShows(traktId: IdTrakt) =
+  suspend fun moveToMyShows(tmdbId: IdTmdb) =
     withContext(dispatchers.IO) {
-      val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(traktId))
+      val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
 
       val (isWatchlist, isHidden) = awaitAll(
-        async { showsRepository.watchlistShows.exists(traktId) },
-        async { showsRepository.hiddenShows.exists(traktId) },
+        async { showsRepository.watchlistShows.exists(tmdbId) },
+        async { showsRepository.hiddenShows.exists(tmdbId) },
       )
 
-      val seasons = remoteSource.trakt
-        .fetchSeasons(traktId.id)
+      val seasons = remoteSource.tmdb
+        .fetchSeasons(tmdbId.id)
         .map { mappers.season.fromNetwork(it) }
         .filter { it.episodes.isNotEmpty() }
         .filter { if (!showSpecials()) !it.isSpecial() else true }
@@ -53,24 +57,24 @@ class ShowContextMenuMyShowsCase @Inject constructor(
       val episodes = seasons.flatMap { it.episodes }
 
       transactions.withTransaction {
-        val localSeasons = localSource.seasons.getAllByShowId(traktId.id)
-        val localEpisodes = localSource.episodes.getAllByShowId(traktId.id)
-        val lastWatchedAt = localEpisodes.maxByOrNull { it.lastWatchedAt != null }?.lastWatchedAt?.toMillis() ?: 0L
+        val localSeasons = localSource.seasons.getAllByShowId(tmdbId.id)
+        val localEpisodes = localSource.episodes.getAllByShowId(tmdbId.id)
+        val lastWatchedAt = localEpisodes.maxOfOrNull { it.lastWatchedAt?.toMillis() ?: 0L } ?: 0L
 
-        showsRepository.myShows.insert(traktId, lastWatchedAt)
+        showsRepository.myShows.insert(tmdbId, lastWatchedAt)
 
         val seasonsToAdd = mutableListOf<SeasonDb>()
         val episodesToAdd = mutableListOf<EpisodeDb>()
 
         seasons.forEach { season ->
-          if (localSeasons.none { it.idTrakt == season.ids.trakt.id }) {
-            seasonsToAdd.add(mappers.season.toDatabase(season, traktId, false))
+          if (localSeasons.none { it.idTmdb == season.ids.tmdb.id }) {
+            seasonsToAdd.add(mappers.season.toDatabase(season, tmdbId, false))
           }
         }
         episodes.forEach { episode ->
-          if (localEpisodes.none { it.idTrakt == episode.ids.trakt.id }) {
+          if (localEpisodes.none { it.idTmdb == episode.ids.tmdb.id }) {
             val season = seasons.find { it.number == episode.season }!!
-            episodesToAdd.add(mappers.episode.toDatabase(episode, season, traktId, false, null, null))
+            episodesToAdd.add(mappers.episode.toDatabase(episode, season, tmdbId, false, null))
           }
         }
 
@@ -81,24 +85,28 @@ class ShowContextMenuMyShowsCase @Inject constructor(
       pinnedItemsRepository.removePinnedItem(show)
       announcementManager.refreshShowsAnnouncements()
 
-      RemoveTraktUiEvent(removeWatchlist = isWatchlist, removeHidden = isHidden)
+      RemoveMdbListUiEvent(removeWatchlist = isWatchlist, removeHidden = isHidden)
     }
 
   suspend fun removeFromMyShows(
-    traktId: IdTrakt,
+    tmdbId: IdTmdb,
     removeLocalData: Boolean,
   ) = withContext(dispatchers.IO) {
-    val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(traktId))
+    val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
     transactions.withTransaction {
-      showsRepository.myShows.delete(show.ids.trakt)
+      showsRepository.myShows.delete(show.ids.tmdb)
+      if (onHold.isOnHold(show)) {
+        onHold.removeItem(show)
+        quickSyncManager.scheduleStatus(show.tmdbId, onHold = false, remove = true)
+      }
 
       if (removeLocalData) {
-        localSource.episodes.deleteAllUnwatchedForShow(show.traktId)
-        val seasons = localSource.seasons.getAllByShowId(show.traktId)
-        val episodes = localSource.episodes.getAllByShowId(show.traktId)
+        localSource.episodes.deleteAllUnwatchedForShow(show.tmdbId)
+        val seasons = localSource.seasons.getAllByShowId(show.tmdbId)
+        val episodes = localSource.episodes.getAllByShowId(show.tmdbId)
         val toDelete = mutableListOf<SeasonDb>()
         seasons.forEach { season ->
-          if (episodes.none { it.idSeason == season.idTrakt }) {
+          if (episodes.none { it.idSeason == season.idTmdb }) {
             toDelete.add(season)
           }
         }

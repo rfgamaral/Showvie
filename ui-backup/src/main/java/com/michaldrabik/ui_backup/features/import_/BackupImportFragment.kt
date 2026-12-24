@@ -16,6 +16,7 @@ import com.michaldrabik.ui_backup.features.import_.model.BackupImportStatus.Idle
 import com.michaldrabik.ui_backup.features.import_.model.BackupImportStatus.Importing
 import com.michaldrabik.ui_backup.features.import_.model.BackupImportStatus.Initializing
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.events.MessageEvent.Error
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
@@ -133,6 +134,7 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
       renderImportStatus(uiState)
 
       if (isSuccess) {
+        (requireContext().applicationContext as WidgetsProvider).requestAllWidgetsUpdate()
         showSuccessSnack()
         viewModel.clearState()
       }

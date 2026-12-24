@@ -32,7 +32,7 @@ import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation.REMOVE
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation.SAVE
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
@@ -50,14 +50,14 @@ import com.michaldrabik.ui_base.utilities.extensions.requireLong
 import com.michaldrabik.ui_base.utilities.extensions.screenHeight
 import com.michaldrabik.ui_base.utilities.extensions.screenWidth
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
+import com.michaldrabik.ui_base.utilities.extensions.titleDetails
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.extensions.withFailListener
 import com.michaldrabik.ui_base.utilities.extensions.withSuccessListener
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_comments.fragment.CommentsFragment
-import com.michaldrabik.ui_model.Genre
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageFamily.SHOW
 import com.michaldrabik.ui_model.ImageStatus.UNAVAILABLE
@@ -67,20 +67,20 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SpoilersSettings
 import com.michaldrabik.ui_model.Tip.SHOW_DETAILS_GALLERY
 import com.michaldrabik.ui_model.Translation
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_FAMILY
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_TYPE
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_MANAGE_LISTS
-import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_TRAKT
+import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_MDBLIST
 import com.michaldrabik.ui_show.ShowDetailsEvent.Finish
-import com.michaldrabik.ui_show.ShowDetailsEvent.RemoveFromTrakt
+import com.michaldrabik.ui_show.ShowDetailsEvent.RemoveFromMdbList
 import com.michaldrabik.ui_show.databinding.FragmentShowDetailsBinding
 import com.michaldrabik.ui_show.views.AddToShowsButton
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
-import java.util.Locale.ENGLISH
 
 @SuppressLint("SetTextI18n", "DefaultLocale", "SourceLockedOrientationActivity")
 @AndroidEntryPoint
@@ -91,7 +91,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
 
   override val viewModel by viewModels<ShowDetailsViewModel>()
 
-  private val showId by lazy { IdTrakt(requireLong(ARG_SHOW_ID)) }
+  private val showId by lazy { IdTmdb(requireLong(ARG_SHOW_ID)) }
 
   private val imageHeight by lazy {
     if (resources.configuration.orientation == ORIENTATION_PORTRAIT) {
@@ -181,7 +181,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
   private fun handleEvent(event: Event<*>) {
     when (event) {
       is Finish -> requireActivity().onBackPressed()
-      is RemoveFromTrakt -> openRemoveTraktSheet(event)
+      is RemoveFromMdbList -> openRemoveMdbListSheet(event)
     }
   }
 
@@ -203,12 +203,8 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
             val args = LinksBottomSheet.createBundle(show)
             navigateToSafe(R.id.actionShowDetailsFragmentToLinks, args)
           }
-          showDetailsActions.shareChip.run {
-            isEnabled = show.ids.imdb.id
-              .isNotBlank()
-            alpha = if (isEnabled) 1.0F else 0.35F
-            onClick { openShareSheet(show) }
-          }
+          showDetailsActions.shareChip.onClick { openShareSheet(show) }
+          showDetailsActions.commentsChip.visibleIf(meta?.isSignedIn == true)
           showDetailsActions.commentsChip.onClick {
             val bundle = CommentsFragment.createBundle(show)
             navigateToSafe(R.id.actionShowDetailsFragmentToComments, bundle)
@@ -291,28 +287,14 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
   }
 
   private fun renderExtraInfo(show: Show) {
-    val year = if (show.year > 0) String.format(ENGLISH, "%d", show.year) else ""
-    val country = if (show.country.isNotBlank()) String.format(ENGLISH, "(%s)", show.country) else ""
-    val genres = show.genres
-      .take(5)
-      .mapNotNull { Genre.fromSlug(it) }
-      .joinToString(", ") { getString(it.displayName) }
-
-    var extraInfoText = getString(
-      R.string.textShowExtraInfo,
-      show.network,
-      year,
-      country.uppercase(),
-      "⏲ ${show.runtime}",
-      getString(R.string.textMinutesShort),
-      genres,
+    val year = show.year.takeIf { it > 0 }?.toString()
+    val premiere = listOfNotNull(show.network, year).joinToString(" ").trim()
+    binding.showDetailsExtraInfo.text = requireContext().titleDetails(
+      premiere,
+      show.country,
+      show.runtime,
+      show.genres,
     )
-
-    if (genres.isEmpty()) {
-      extraInfoText = extraInfoText.trim().removeSuffix("|")
-    }
-
-    binding.showDetailsExtraInfo.text = extraInfoText
   }
 
   private fun renderRating(rating: RatingState) {
@@ -321,7 +303,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
       alpha = if (isEnabled) 1.0F else 0.35F
 
       text = if (rating.hasRating()) {
-        "${rating.userRating?.rating} / 10"
+        "${rating.userRating?.rating.ratingText()} / 10"
       } else {
         getString(R.string.textRate)
       }
@@ -371,28 +353,33 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
     showSnack(event)
   }
 
-  private fun openRemoveTraktSheet(event: RemoveFromTrakt) {
-    setFragmentResultListener(REQUEST_REMOVE_TRAKT) { _, bundle ->
+  private fun openRemoveMdbListSheet(event: RemoveFromMdbList) {
+    setFragmentResultListener(REQUEST_REMOVE_MDBLIST) { _, bundle ->
       if (bundle.getBoolean(NavigationArgs.RESULT, false)) {
-        val text = resources.getString(R.string.textTraktSyncRemovedFromTrakt)
+        val text = resources.getString(R.string.textMdbListSyncComplete)
         (requireActivity() as SnackbarHost).provideSnackbarLayout().showInfoSnackbar(text)
 
-        if (event.actionId == R.id.actionShowDetailsFragmentToRemoveTraktProgress) {
+        if (event.actionId == R.id.actionShowDetailsFragmentToRemoveMdbListProgress) {
           viewModel.refreshSeasons()
         }
       }
     }
-    val args = RemoveTraktBottomSheet.createBundle(event.traktIds, event.mode)
+    val args = RemoveMdbListBottomSheet.createBundle(event.tmdbIds, event.mode)
     navigateToSafe(event.actionId, args)
   }
 
   private fun openShareSheet(show: Show) {
     val intent = Intent().apply {
-      val text = "${show.title}:" +
-        "\n" +
-        "https://www.imdb.com/title/${show.ids.imdb.id}" +
-        "\n" +
-        "https://trakt.tv/shows/${show.ids.slug.id}"
+      val text = buildList {
+        add(show.title)
+        add("https://www.themoviedb.org/tv/${show.tmdbId}")
+        if (show.ids.imdb.id
+            .isNotBlank()
+        ) {
+          add("https://www.imdb.com/title/${show.ids.imdb.id}")
+          add("https://mdblist.com/show/${show.ids.imdb.id}")
+        }
+      }.joinToString("\n")
       action = Intent.ACTION_SEND
       putExtra(Intent.EXTRA_TEXT, text)
       type = "text/plain"

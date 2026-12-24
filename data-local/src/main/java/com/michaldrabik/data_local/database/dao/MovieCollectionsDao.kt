@@ -11,18 +11,18 @@ interface MovieCollectionsDao :
   BaseDao<MovieCollection>,
   MovieCollectionsLocalDataSource {
 
-  @Query("SELECT * FROM movies_collections WHERE id_trakt == :traktId")
-  override suspend fun getById(traktId: Long): MovieCollection?
+  @Query("SELECT * FROM movies_collections WHERE id_tmdb == :tmdbId")
+  override suspend fun getById(tmdbId: Long): MovieCollection?
 
-  @Query("SELECT * FROM movies_collections WHERE id_trakt_movie == :movieTraktId")
-  override suspend fun getByMovieId(movieTraktId: Long): List<MovieCollection>
+  @Query("SELECT * FROM movies_collections WHERE id_tmdb_movie == :movieTmdbId")
+  override suspend fun getByMovieId(movieTmdbId: Long): List<MovieCollection>
 
   @Transaction
   override suspend fun replaceByMovieId(
-    movieTraktId: Long,
+    movieTmdbId: Long,
     entities: List<MovieCollection>,
   ) {
-    val deleteCollections = getByMovieId(movieTraktId).map { it.idTrakt }
+    val deleteCollections = getByMovieId(movieTmdbId).map { it.idTmdb }
 
     deleteCollectionsItems(deleteCollections)
     deleteCollections(deleteCollections)
@@ -30,13 +30,16 @@ interface MovieCollectionsDao :
     insert(entities)
   }
 
+  @Query("DELETE FROM movies_collections")
+  override suspend fun clearCollections()
+
   override suspend fun insertAll(items: List<MovieCollection>) {
     insert(items)
   }
 
-  @Query("DELETE FROM movies_collections WHERE id_trakt IN (:collectionIds)")
+  @Query("DELETE FROM movies_collections WHERE id_tmdb IN (:collectionIds)")
   suspend fun deleteCollections(collectionIds: List<Long>)
 
-  @Query("DELETE FROM movies_collections_items WHERE id_trakt_collection IN (:collectionIds)")
+  @Query("DELETE FROM movies_collections_items WHERE id_tmdb_collection IN (:collectionIds)")
   suspend fun deleteCollectionsItems(collectionIds: List<Long>)
 }

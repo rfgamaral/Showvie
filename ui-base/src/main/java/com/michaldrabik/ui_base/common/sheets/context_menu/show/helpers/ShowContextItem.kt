@@ -9,7 +9,7 @@ data class ShowContextItem(
   val show: Show,
   val image: Image,
   val translation: Translation?,
-  val userRating: Int?,
+  val userRating: Float?,
   val isMyShow: Boolean,
   val isWatchlist: Boolean,
   val isHidden: Boolean,

@@ -10,6 +10,7 @@ import com.michaldrabik.ui_base.common.views.ShowView
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_statistics.R
 import com.michaldrabik.ui_statistics.databinding.ViewStatisticsRateItemBinding
 import com.michaldrabik.ui_statistics.views.ratings.recycler.StatisticsRatingItem
@@ -39,7 +40,7 @@ class StatisticsRateItemView : ShowView<StatisticsRatingItem> {
     clear()
     with(binding) {
       viewRateItemTitle.text = item.show.title
-      viewRateItemRating.text = "${item.rating.rating}"
+      viewRateItemRating.text = item.rating.rating.ratingText()
     }
     loadImage(item)
   }

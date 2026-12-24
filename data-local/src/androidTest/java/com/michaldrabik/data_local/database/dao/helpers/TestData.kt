@@ -9,20 +9,14 @@ object TestData {
 
   fun createShow() =
     Show(
-      idTrakt = 1,
-      idTvdb = 1,
       idTmdb = 1,
+      idTvdb = 1,
       idImdb = "idImdb",
-      idSlug = "idSlug",
-      idTvrage = 1,
       title = "Title",
       year = 2000,
       overview = "Overview",
       firstAired = "FirstAired",
       runtime = 60,
-      airtimeDay = "AirtimeDay",
-      airtimeTime = "AirtimeTime",
-      airtimeTimezone = "AirtimeTimezone",
       certification = "Certification",
       network = "Network",
       country = "Country",
@@ -31,7 +25,6 @@ object TestData {
       status = "Status",
       rating = 0F,
       votes = 0L,
-      commentCount = 0L,
       genres = "Genres",
       airedEpisodes = 0,
       createdAt = 0,
@@ -62,9 +55,9 @@ object TestData {
       discoverFilterGenres = "",
       discoverFilterNetworks = "",
       discoverFilterFeed = "",
-      traktSyncSchedule = "",
-      traktQuickSyncEnabled = false,
-      traktQuickRemoveEnabled = false,
+      mdbListSyncSchedule = "",
+      mdbListQuickSyncEnabled = false,
+      mdbListQuickRemoveEnabled = false,
       watchlistSortBy = "",
       archiveShowsSortBy = "",
       archiveShowsIncludeStatistics = false,
@@ -85,11 +78,8 @@ object TestData {
 
   fun createEpisode() =
     Episode(
-      idTrakt = 1,
+      idTmdb = 1,
       idSeason = 1,
-      idShowTrakt = 1,
-      idShowTvdb = 1,
-      idShowImdb = "",
       idShowTmdb = 1,
       seasonNumber = 1,
       episodeNumber = 1,
@@ -97,19 +87,17 @@ object TestData {
       episodeOverview = "",
       title = "",
       firstAired = null,
-      commentsCount = 0,
       rating = 0F,
       runtime = 60,
       votesCount = 0,
       isWatched = false,
-      lastExportedAt = null,
       lastWatchedAt = null,
     )
 
   fun createSeason() =
     Season(
-      idTrakt = 1,
-      idShowTrakt = 1,
+      idTmdb = 1,
+      idShowTmdb = 1,
       seasonNumber = 1,
       seasonTitle = "",
       seasonOverview = "",

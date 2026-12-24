@@ -8,7 +8,7 @@ class CommentItemDiffCallback : DiffUtil.ItemCallback<Comment>() {
   override fun areItemsTheSame(
     oldItem: Comment,
     newItem: Comment,
-  ) = oldItem.id == newItem.id
+  ) = oldItem.matches(newItem)
 
   override fun areContentsTheSame(
     oldItem: Comment,

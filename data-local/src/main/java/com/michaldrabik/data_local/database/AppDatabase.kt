@@ -11,6 +11,8 @@ import com.michaldrabik.data_local.database.dao.DiscoverShowsDao
 import com.michaldrabik.data_local.database.dao.EpisodeTranslationsDao
 import com.michaldrabik.data_local.database.dao.EpisodesDao
 import com.michaldrabik.data_local.database.dao.EpisodesSyncLogDao
+import com.michaldrabik.data_local.database.dao.MdbListSyncLogDao
+import com.michaldrabik.data_local.database.dao.MdbListSyncQueueDao
 import com.michaldrabik.data_local.database.dao.MovieCollectionsDao
 import com.michaldrabik.data_local.database.dao.MovieCollectionsItemsDao
 import com.michaldrabik.data_local.database.dao.MovieImagesDao
@@ -36,11 +38,8 @@ import com.michaldrabik.data_local.database.dao.ShowRatingsDao
 import com.michaldrabik.data_local.database.dao.ShowStreamingsDao
 import com.michaldrabik.data_local.database.dao.ShowTranslationsDao
 import com.michaldrabik.data_local.database.dao.ShowsDao
-import com.michaldrabik.data_local.database.dao.TraktSyncLogDao
-import com.michaldrabik.data_local.database.dao.TraktSyncQueueDao
 import com.michaldrabik.data_local.database.dao.TranslationsMoviesSyncLogDao
 import com.michaldrabik.data_local.database.dao.TranslationsSyncLogDao
-import com.michaldrabik.data_local.database.dao.UserDao
 import com.michaldrabik.data_local.database.dao.WatchlistMoviesDao
 import com.michaldrabik.data_local.database.dao.WatchlistShowsDao
 import com.michaldrabik.data_local.database.migrations.DATABASE_VERSION
@@ -53,6 +52,8 @@ import com.michaldrabik.data_local.database.model.DiscoverShow
 import com.michaldrabik.data_local.database.model.Episode
 import com.michaldrabik.data_local.database.model.EpisodeTranslation
 import com.michaldrabik.data_local.database.model.EpisodesSyncLog
+import com.michaldrabik.data_local.database.model.MdbListSyncLog
+import com.michaldrabik.data_local.database.model.MdbListSyncQueue
 import com.michaldrabik.data_local.database.model.Movie
 import com.michaldrabik.data_local.database.model.MovieCollection
 import com.michaldrabik.data_local.database.model.MovieCollectionItem
@@ -78,11 +79,8 @@ import com.michaldrabik.data_local.database.model.ShowImage
 import com.michaldrabik.data_local.database.model.ShowRatings
 import com.michaldrabik.data_local.database.model.ShowStreaming
 import com.michaldrabik.data_local.database.model.ShowTranslation
-import com.michaldrabik.data_local.database.model.TraktSyncLog
-import com.michaldrabik.data_local.database.model.TraktSyncQueue
 import com.michaldrabik.data_local.database.model.TranslationsMoviesSyncLog
 import com.michaldrabik.data_local.database.model.TranslationsSyncLog
-import com.michaldrabik.data_local.database.model.User
 import com.michaldrabik.data_local.database.model.WatchlistMovie
 import com.michaldrabik.data_local.database.model.WatchlistShow
 
@@ -103,7 +101,6 @@ import com.michaldrabik.data_local.database.model.WatchlistShow
     RelatedMovie::class,
     ShowImage::class,
     MovieImage::class,
-    User::class,
     Season::class,
     Person::class,
     PersonShowMovie::class,
@@ -116,8 +113,8 @@ import com.michaldrabik.data_local.database.model.WatchlistShow
     MoviesSyncLog::class,
     TranslationsSyncLog::class,
     TranslationsMoviesSyncLog::class,
-    TraktSyncQueue::class,
-    TraktSyncLog::class,
+    MdbListSyncQueue::class,
+    MdbListSyncLog::class,
     ShowTranslation::class,
     MovieTranslation::class,
     EpisodeTranslation::class,
@@ -163,8 +160,6 @@ abstract class AppDatabase : RoomDatabase() {
 
   abstract fun movieImagesDao(): MovieImagesDao
 
-  abstract fun userDao(): UserDao
-
   abstract fun recentSearchDao(): RecentSearchDao
 
   abstract fun episodesDao(): EpisodesDao
@@ -181,7 +176,7 @@ abstract class AppDatabase : RoomDatabase() {
 
   abstract fun settingsDao(): SettingsDao
 
-  abstract fun traktSyncLogDao(): TraktSyncLogDao
+  abstract fun mdbListSyncLogDao(): MdbListSyncLogDao
 
   abstract fun moviesSyncLogDao(): MoviesSyncLogDao
 
@@ -191,7 +186,7 @@ abstract class AppDatabase : RoomDatabase() {
 
   abstract fun translationsMoviesSyncLogDao(): TranslationsMoviesSyncLogDao
 
-  abstract fun traktSyncQueueDao(): TraktSyncQueueDao
+  abstract fun mdbListSyncQueueDao(): MdbListSyncQueueDao
 
   abstract fun showTranslationsDao(): ShowTranslationsDao
 

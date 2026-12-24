@@ -121,6 +121,7 @@
 
   <ImageView
     android:id="@+id/commentReplies"
+    android:contentDescription="@string/textShowReplies"
     android:layout_width="20dp"
     android:layout_height="20dp"
     android:layout_marginEnd="@dimen/spaceTiny"
@@ -155,6 +156,7 @@
 
   <ImageView
     android:id="@+id/commentReply"
+    android:contentDescription="@string/textReply"
     android:layout_width="22dp"
     android:layout_height="22dp"
     android:visibility="gone"
@@ -170,6 +172,7 @@
 
   <ImageView
     android:id="@+id/commentDelete"
+    android:contentDescription="@string/textCommentConfirmDeleteTitle"
     android:layout_width="22dp"
     android:layout_height="22dp"
     android:layout_marginStart="@dimen/spaceMedium"

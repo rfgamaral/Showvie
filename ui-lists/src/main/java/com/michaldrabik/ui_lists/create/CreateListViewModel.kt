@@ -79,7 +79,7 @@ class CreateListViewModel @Inject constructor(
   ) {
     when (ErrorHelper.parse(error)) {
       AccountLimitsError -> {
-        messageChannel.send(MessageEvent.Error(R.string.errorAccountListsLimitsReached))
+        messageChannel.send(MessageEvent.Error(R.string.errorMdbListRequestLimit))
       }
       else -> {
         messageChannel.send(MessageEvent.Error(defaultErrorMessage))

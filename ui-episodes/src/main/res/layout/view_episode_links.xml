@@ -43,7 +43,7 @@
     />
 
   <com.michaldrabik.ui_base.common.sheets.links.views.LinkItemView
-    android:id="@+id/viewEpisodeLinksTrakt"
+    android:id="@+id/viewEpisodeLinksMdbList"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
     android:layout_marginStart="@dimen/spaceNormal"
@@ -52,8 +52,8 @@
     app:layout_constraintEnd_toStartOf="@id/viewEpisodeLinksGuideline"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/viewEpisodeLinksTitle"
-    custom:icon="@drawable/ic_trakt"
-    custom:text="Trakt.tv"
+    custom:icon="@drawable/ic_mdblist"
+    custom:text="MDBList"
     />
 
   <com.michaldrabik.ui_base.common.sheets.links.views.LinkItemView
@@ -65,7 +65,7 @@
     android:layout_marginEnd="@dimen/spaceSmall"
     app:layout_constraintEnd_toStartOf="@id/viewEpisodeLinksGuideline"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/viewEpisodeLinksTrakt"
+    app:layout_constraintTop_toBottomOf="@id/viewEpisodeLinksMdbList"
     custom:icon="@drawable/ic_imdb"
     custom:text="IMDb"
     />

@@ -3,14 +3,22 @@ package com.michaldrabik.ui_widgets
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.widget.RemoteViews
+import android.widget.RemoteViewsService
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.Settings
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 abstract class BaseWidgetProvider : AppWidgetProvider() {
 
   companion object {
+    private const val MAX_COLLECTION_ROWS = 48
     const val ACTION_CLICK = "ACTION_CLICK"
     const val EXTRA_MODE_CLICK = "EXTRA_MODE_CLICK"
     const val EXTRA_SHOW_ID = "EXTRA_SHOW_ID"
@@ -36,13 +44,50 @@ abstract class BaseWidgetProvider : AppWidgetProvider() {
     appWidgetManager: AppWidgetManager,
     appWidgetIds: IntArray?,
   ) {
-    requireSettings()
-    super.onUpdate(context, appWidgetManager, appWidgetIds)
+    if (appWidgetIds == null || appWidgetIds.isEmpty()) return
+    val pending = goAsync()
+    CoroutineScope(Dispatchers.IO).launch {
+      try {
+        settings = settingsRepository.load()
+        for (id in appWidgetIds) updateWidget(context.applicationContext, appWidgetManager, id)
+      } catch (error: Exception) {
+        Timber.e(error, "Unable to update widgets")
+      } finally {
+        pending.finish()
+      }
+    }
   }
 
-  private fun requireSettings() {
-    if (!this::settings.isInitialized) {
-      settings = runBlocking { settingsRepository.load() }
+  protected abstract fun updateWidget(
+    context: Context,
+    appWidgetManager: AppWidgetManager,
+    widgetId: Int,
+  )
+
+  protected fun AppWidgetManager.updateCollection(
+    widgetId: Int,
+    views: RemoteViews,
+    listId: Int,
+    service: Intent,
+    load: () -> RemoteViewsService.RemoteViewsFactory,
+  ) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+      views.setRemoteAdapter(listId, service)
+      updateAppWidget(widgetId, views)
+      notifyAppWidgetViewDataChanged(widgetId, listId)
+      return
     }
+
+    val factory = load()
+    factory.onDataSetChanged()
+    val collection = RemoteViews.RemoteCollectionItems
+      .Builder()
+      .setViewTypeCount(factory.viewTypeCount)
+      .setHasStableIds(factory.hasStableIds())
+    repeat(minOf(factory.count, MAX_COLLECTION_ROWS)) { position ->
+      collection.addItem(factory.getItemId(position), factory.getViewAt(position))
+    }
+    views.setRemoteAdapter(listId, collection.build())
+    updateAppWidget(widgetId, views)
   }
 }

@@ -16,7 +16,7 @@
     android:layout_marginEnd="@dimen/spaceNormal"
     android:checked="true"
     android:gravity="center"
-    android:text="@string/textRemoveFromTrakt"
+    android:text="@string/textRemoveFromMdbList"
     />
 
 </merge>

@@ -8,6 +8,12 @@ Until Showvie's first release, there are no users with data to carry.
 
 ## Decision
 
+TMDB identifies each show, movie, season, episode, collection and person. References to more than one kind of media include the kind because TMDB numbers can overlap. Seasons and episodes keep their parent identifiers so a history or rating can be matched without a title search.
+
+A custom list has a local key and an optional MDBList list ID. Linking a list leaves its local items intact. Pending [sync](sync.md) changes and the last confirmed account values are separate from the user's library, so disconnecting can clear both without losing local progress.
+
+A rating and its pending upload are written in one transaction. Each upload keeps its original value, time and parent information. That lets a season rating be removed after the local record disappears and prevents a later local-only change from being sent by an earlier upload.
+
 Showvie's database started at version 1, with no migrations. `Migrations.kt` holds `DATABASE_VERSION` and the list of migrations, and `StorageModule` registers that list.
 
 Until the first release, a schema change goes straight into the entities, with no migration and no version bump. From the first release on, every schema change bumps `DATABASE_VERSION` and adds a migration to the list.

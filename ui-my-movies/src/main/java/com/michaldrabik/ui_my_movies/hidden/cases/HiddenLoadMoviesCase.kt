@@ -14,9 +14,9 @@ import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SpoilersSettings
-import com.michaldrabik.ui_model.TraktRating
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_model.UpcomingFilter
+import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_my_movies.common.helpers.CollectionItemSorter
 import com.michaldrabik.ui_my_movies.common.recycler.CollectionListItem
 import dagger.hilt.android.scopes.ViewModelScoped
@@ -62,8 +62,8 @@ class HiddenLoadMoviesCase @Inject constructor(
         .map {
           toListItemAsync(
             movie = it,
-            translation = translations[it.traktId],
-            userRating = ratings[it.ids.trakt],
+            translation = translations[it.tmdbId],
+            userRating = ratings[it.ids.tmdb],
             dateFormat = dateFormat,
             fullDateFormat = fullDateFormat,
             sortOrder = sortOrder,
@@ -131,7 +131,7 @@ class HiddenLoadMoviesCase @Inject constructor(
   private fun CoroutineScope.toListItemAsync(
     movie: Movie,
     translation: Translation?,
-    userRating: TraktRating?,
+    userRating: UserRating?,
     dateFormat: DateTimeFormatter,
     fullDateFormat: DateTimeFormatter,
     sortOrder: SortOrder,

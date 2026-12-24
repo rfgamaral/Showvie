@@ -20,10 +20,12 @@ import com.michaldrabik.ui_progress_movies.progress.recycler.ProgressMovieListIt
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_MOVIE_ID
 import com.michaldrabik.ui_widgets.R
 import com.michaldrabik.ui_widgets.progress_movies.ProgressMoviesWidgetProvider.Companion.EXTRA_CHECK_MOVIE_ID
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.runBlocking
+import javax.inject.Inject
 
-class ProgressMoviesWidgetViewsFactory(
-  private val context: Context,
+class ProgressMoviesWidgetViewsFactory @Inject constructor(
+  @ApplicationContext private val context: Context,
   private val loadItemsCase: ProgressMoviesItemsCase,
   private val settingsRepository: SettingsRepository,
 ) : RemoteViewsService.RemoteViewsFactory {
@@ -73,12 +75,12 @@ class ProgressMoviesWidgetViewsFactory(
       setTextViewText(R.id.progressMoviesWidgetItemSubtitle2, description)
 
       val fillIntent = Intent().apply {
-        putExtras(bundleOf(EXTRA_MOVIE_ID to item.movie.traktId))
+        putExtras(bundleOf(EXTRA_MOVIE_ID to item.movie.tmdbId))
       }
       setOnClickFillInIntent(R.id.progressMoviesWidgetItem, fillIntent)
 
       val checkFillIntent = Intent().apply {
-        putExtras(bundleOf(EXTRA_CHECK_MOVIE_ID to item.movie.traktId))
+        putExtras(bundleOf(EXTRA_CHECK_MOVIE_ID to item.movie.tmdbId))
       }
       setOnClickFillInIntent(R.id.progressMoviesWidgetItemCheckButton, checkFillIntent)
     }
@@ -96,6 +98,7 @@ class ProgressMoviesWidgetViewsFactory(
       val bitmap = Glide
         .with(context)
         .asBitmap()
+        .onlyRetrieveFromCache(true)
         .load(item.image.fullFileUrl)
         .transform(CenterCrop(), RoundedCorners(imageCorner))
         .submit(imageWidth, imageHeight)
@@ -119,7 +122,7 @@ class ProgressMoviesWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.movie?.traktId ?: position.toLong()
+  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.movie?.tmdbId ?: position.toLong()
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 

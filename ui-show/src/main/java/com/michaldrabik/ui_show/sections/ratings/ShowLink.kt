@@ -5,7 +5,7 @@ import com.michaldrabik.ui_base.common.AppCountry
 
 enum class ShowLink {
   IMDB,
-  TRAKT,
+  MDBLIST,
   TVDB,
   TMDB,
   METACRITIC,
@@ -20,8 +20,8 @@ enum class ShowLink {
     IMDB -> {
       "https://www.imdb.com/title/$id"
     }
-    TRAKT -> {
-      "https://trakt.tv/search/trakt/$id?id_type=show"
+    MDBLIST -> {
+      "https://mdblist.com/show/$id"
     }
     TVDB -> {
       "https://www.thetvdb.com/?id=$id&tab=series"

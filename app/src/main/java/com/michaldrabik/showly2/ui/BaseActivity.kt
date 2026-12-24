@@ -1,16 +1,16 @@
 package com.michaldrabik.showly2.ui
 
-import android.annotation.SuppressLint
-import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
 import com.michaldrabik.showly2.R
 import com.michaldrabik.showly2.fcm.FcmExtra
+import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
 import com.michaldrabik.ui_base.Logger
-import com.michaldrabik.ui_base.common.OnTraktAuthorizeListener
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_EPISODE_NUMBER
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SEASON_NUMBER
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_MOVIE_ID
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
@@ -26,7 +26,11 @@ abstract class BaseActivity : AppCompatActivity() {
 
   protected fun findNavHostFragment() = supportFragmentManager.findFragmentById(R.id.navigationHost) as? NavHostFragment
 
-  protected abstract fun handleSearchWidgetClick(bundle: Bundle?)
+  protected fun openSearch() {
+    findNavHostFragment()?.findNavController()?.run {
+      if (currentDestination?.id != R.id.searchFragment) navigate(R.id.actionNavigateSearchFragment)
+    }
+  }
 
   fun handleNotification(
     extras: Bundle?,
@@ -34,52 +38,32 @@ abstract class BaseActivity : AppCompatActivity() {
   ) {
     if (extras == null) return
     if (extras.containsKey(SearchWidgetProvider.EXTRA_WIDGET_SEARCH_CLICK)) {
-      handleSearchWidgetClick(extras)
+      openSearch()
       return
     }
-    actionKeys.forEach {
-      if (extras.containsKey(it)) {
-        handleShowMovieExtra(extras, it, action)
-      }
-    }
+    val key = actionKeys.firstOrNull(extras::containsKey) ?: return
+    val id = extras.getString(key)?.toLongOrNull()?.takeIf { it > 0 } ?: return
+    openTitle(id, isShow = key != EXTRA_MOVIE_ID)
+    extras.clear()
+    action()
   }
 
-  @SuppressLint("RestrictedApi")
-  private fun handleShowMovieExtra(
-    extras: Bundle,
-    key: String,
-    action: () -> Unit,
+  protected fun openTitle(
+    tmdbId: Long,
+    isShow: Boolean,
+    season: DeepLinkSource.SeasonSource? = null,
   ) {
-    val itemId = extras.getString(key)?.toLong() ?: -1
+    val action = if (isShow) R.id.actionNavigateShowDetailsFragment else R.id.actionNavigateMovieDetailsFragment
+    val key = if (isShow) ARG_SHOW_ID else ARG_MOVIE_ID
     val bundle = Bundle().apply {
-      putLong(ARG_SHOW_ID, itemId)
-      putLong(ARG_MOVIE_ID, itemId)
+      putLong(key, tmdbId)
+      season?.let { putInt(ARG_SEASON_NUMBER, it.season) }
+      season?.episode?.let { putInt(ARG_EPISODE_NUMBER, it) }
     }
-
-    findNavHostFragment()?.findNavController()?.run {
-      try {
-        val isShow = key in arrayOf(EXTRA_SHOW_ID, FcmExtra.SHOW_ID.key)
-        if (isShow) {
-          navigate(R.id.actionNavigateShowDetailsFragment, bundle)
-        } else {
-          navigate(R.id.actionNavigateMovieDetailsFragment, bundle)
-        }
-        extras.clear()
-        action()
-      } catch (error: Throwable) {
-        Logger.record(error, "BaseActivity::handleShowMovieExtra()")
-      }
-    }
-  }
-
-  protected fun handleTraktAuthorization(authData: Uri?) {
-    findNavHostFragment()?.findNavController()?.currentDestination?.id?.let {
-      val navHost = supportFragmentManager.findFragmentById(R.id.navigationHost)
-      navHost?.childFragmentManager?.primaryNavigationFragment?.let {
-        if (authData.toString().startsWith("showly2://trakt")) {
-          (it as? OnTraktAuthorizeListener)?.onAuthorizationResult(authData)
-        }
-      }
+    try {
+      findNavHostFragment()?.findNavController()?.navigate(action, bundle)
+    } catch (error: IllegalArgumentException) {
+      Logger.record(error, "BaseActivity::openTitle()")
     }
   }
 }

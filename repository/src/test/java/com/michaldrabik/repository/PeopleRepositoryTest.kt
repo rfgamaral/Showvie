@@ -12,12 +12,10 @@ import com.michaldrabik.data_local.database.dao.ShowsDao
 import com.michaldrabik.data_local.database.model.Movie
 import com.michaldrabik.data_local.database.model.Show
 import com.michaldrabik.data_remote.tmdb.TmdbRemoteDataSource
-import com.michaldrabik.data_remote.trakt.TraktRemoteDataSource
-import com.michaldrabik.data_remote.trakt.model.PersonCredit
+import com.michaldrabik.data_remote.tmdb.model.TmdbTitle
 import com.michaldrabik.repository.common.BaseMockTest
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.IdTmdb
-import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Person
 import com.michaldrabik.ui_model.Person.Department
@@ -32,7 +30,6 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import com.michaldrabik.data_local.database.model.Person as PersonDb
-import com.michaldrabik.data_remote.trakt.model.Ids as IdsRemote
 
 class PeopleRepositoryTest : BaseMockTest() {
 
@@ -43,7 +40,6 @@ class PeopleRepositoryTest : BaseMockTest() {
   @RelaxedMockK lateinit var peopleCreditsDao: PeopleCreditsDao
   @RelaxedMockK lateinit var person: PersonDb
   @RelaxedMockK lateinit var tmdbApi: TmdbRemoteDataSource
-  @RelaxedMockK lateinit var traktApi: TraktRemoteDataSource
   @RelaxedMockK lateinit var settingsRepository: SettingsRepository
 
   private lateinit var SUT: PeopleRepository
@@ -58,7 +54,6 @@ class PeopleRepositoryTest : BaseMockTest() {
     coEvery { database.peopleCredits } returns peopleCreditsDao
     coEvery { database.peopleShowsMovies } returns peopleShowsMoviesDao
     coEvery { cloud.tmdb } returns tmdbApi
-    coEvery { cloud.trakt } returns traktApi
   }
 
   @After
@@ -72,7 +67,7 @@ class PeopleRepositoryTest : BaseMockTest() {
       coEvery { peopleShowsMoviesDao.getTimestampForShow(any()) } returns nowUtc().minusHours(10).toMillis()
       coEvery { peopleDao.getAllForShow(any()) } returns listOf(person)
 
-      SUT.loadAllForShow(Ids.EMPTY.copy(trakt = IdTrakt(11)))
+      SUT.loadAllForShow(Ids.EMPTY.copy(tmdb = IdTmdb(11)))
 
       coVerifyOrder {
         peopleShowsMoviesDao.getTimestampForShow(11)
@@ -87,12 +82,12 @@ class PeopleRepositoryTest : BaseMockTest() {
       coEvery { peopleShowsMoviesDao.getTimestampForShow(any()) } returns nowUtc().minusDays(10).toMillis()
       coEvery { peopleDao.getAllForShow(any()) } returns listOf(person)
 
-      SUT.loadAllForShow(Ids.EMPTY.copy(trakt = IdTrakt(11), tmdb = IdTmdb(12)))
+      SUT.loadAllForShow(Ids.EMPTY.copy(tmdb = IdTmdb(11)))
 
       coVerifyOrder {
         peopleShowsMoviesDao.getTimestampForShow(11)
         peopleDao.getAllForShow(11)
-        tmdbApi.fetchShowPeople(12)
+        tmdbApi.fetchShowPeople(11)
         peopleDao.upsert(any())
         peopleShowsMoviesDao.insertForShow(any(), 11)
       }
@@ -104,7 +99,7 @@ class PeopleRepositoryTest : BaseMockTest() {
       coEvery { peopleShowsMoviesDao.getTimestampForMovie(any()) } returns nowUtc().minusHours(10).toMillis()
       coEvery { peopleDao.getAllForMovie(any()) } returns listOf(person)
 
-      SUT.loadAllForMovie(Ids.EMPTY.copy(trakt = IdTrakt(11)))
+      SUT.loadAllForMovie(Ids.EMPTY.copy(tmdb = IdTmdb(11)))
 
       coVerifyOrder {
         peopleShowsMoviesDao.getTimestampForMovie(11)
@@ -119,12 +114,12 @@ class PeopleRepositoryTest : BaseMockTest() {
       coEvery { peopleShowsMoviesDao.getTimestampForMovie(any()) } returns nowUtc().minusDays(10).toMillis()
       coEvery { peopleDao.getAllForMovie(any()) } returns listOf(person)
 
-      SUT.loadAllForMovie(Ids.EMPTY.copy(trakt = IdTrakt(11), tmdb = IdTmdb(12)))
+      SUT.loadAllForMovie(Ids.EMPTY.copy(tmdb = IdTmdb(11)))
 
       coVerifyOrder {
         peopleShowsMoviesDao.getTimestampForMovie(11)
         peopleDao.getAllForMovie(11)
-        tmdbApi.fetchMoviePeople(12)
+        tmdbApi.fetchMoviePeople(11)
         peopleDao.upsert(any())
         peopleShowsMoviesDao.insertForMovie(any(), 11)
       }
@@ -149,7 +144,7 @@ class PeopleRepositoryTest : BaseMockTest() {
       }
       coEvery { peopleDao.getAllForShow(any()) } returns listOf(person1, person2, person3)
 
-      val result = SUT.loadAllForShow(Ids.EMPTY.copy(trakt = IdTrakt(11)))
+      val result = SUT.loadAllForShow(Ids.EMPTY.copy(tmdb = IdTmdb(11)))
       assertThat(result[Department.ACTING]!!.first().imagePath).isNotNull()
 
       coVerify { peopleDao.getAllForShow(any()) }
@@ -174,46 +169,18 @@ class PeopleRepositoryTest : BaseMockTest() {
       }
       coEvery { peopleDao.getAllForMovie(any()) } returns listOf(person1, person2, person3)
 
-      val result = SUT.loadAllForMovie(Ids.EMPTY.copy(trakt = IdTrakt(11)))
+      val result = SUT.loadAllForMovie(Ids.EMPTY.copy(tmdb = IdTmdb(11)))
       assertThat(result[Department.ACTING]!!.first().imagePath).isNotNull()
 
       coVerify { peopleDao.getAllForMovie(any()) }
     }
 
   @Test
-  fun `Should return empty credits if Trakt ID is not found for given TMDB ID`() =
+  fun `Should return locally cached credits if cache is valid`() =
     runBlocking {
       val person = mockk<Person>(relaxed = true)
-      val personDb = mockk<PersonDb>(relaxed = true) {
-        coEvery { idTrakt } returns null
-      }
-      val ids = mockk<IdsRemote>(relaxed = true) {
-        coEvery { trakt } returns null
-      }
-      coEvery { peopleDao.getById(any()) } returns personDb
-      coEvery { traktApi.fetchPersonIds(any(), any()) } returns ids
-
-      val result = SUT.loadCredits(person)
-
-      assertThat(result).isEmpty()
-      coVerify { peopleDao.getById(any()) }
-      coVerify(exactly = 0) { peopleDao.updateTraktId(any(), any()) }
-    }
-
-  @Test
-  fun `Should return locally cached credits if Trakt ID is found and cache is valid`() =
-    runBlocking {
-      val person = mockk<Person>(relaxed = true)
-      val personDb = mockk<PersonDb>(relaxed = true) {
-        coEvery { idTrakt } returns 1
-      }
-      val ids = mockk<IdsRemote>(relaxed = true) {
-        coEvery { trakt } returns 1
-      }
       val show = mockk<Show>(relaxed = true)
       val movie = mockk<Movie>(relaxed = true)
-      coEvery { peopleDao.getById(any()) } returns personDb
-      coEvery { traktApi.fetchPersonIds(any(), any()) } returns ids
       coEvery { peopleCreditsDao.getTimestampForPerson(any()) } returns nowUtcMillis() - 100
       coEvery { peopleCreditsDao.getAllShowsForPerson(any()) } returns listOf(show)
       coEvery { peopleCreditsDao.getAllMoviesForPerson(any()) } returns listOf(movie)
@@ -223,38 +190,24 @@ class PeopleRepositoryTest : BaseMockTest() {
       assertThat(result).hasSize(2)
       assertThat(result[0].show).isNotNull()
       assertThat(result[1].movie).isNotNull()
-      coVerify { peopleDao.getById(any()) }
-      coVerify(exactly = 0) { peopleDao.updateTraktId(any(), any()) }
-      coVerify(exactly = 0) { traktApi.fetchPersonShowsCredits(any(), any()) }
-      coVerify(exactly = 0) { traktApi.fetchPersonMoviesCredits(any(), any()) }
+      coVerify(exactly = 0) { tmdbApi.fetchPersonCredits(any(), any()) }
     }
 
   @Test
-  fun `Should return remote credits if Trakt ID is found and cache is invalid`() =
+  fun `Should return remote credits if cache is invalid`() =
     runBlocking {
       val person = mockk<Person>(relaxed = true)
-      val personDb = mockk<PersonDb>(relaxed = true) {
-        coEvery { idTrakt } returns 1
-      }
-      val ids = mockk<IdsRemote>(relaxed = true) {
-        coEvery { trakt } returns 1
-      }
-      val creditsShows = mockk<PersonCredit>(relaxed = true)
-      val creditsMovies = mockk<PersonCredit>(relaxed = true)
-      coEvery { peopleDao.getById(any()) } returns personDb
-      coEvery { traktApi.fetchPersonIds(any(), any()) } returns ids
-      coEvery { traktApi.fetchPersonShowsCredits(any(), any()) } returns listOf(creditsShows)
-      coEvery { traktApi.fetchPersonMoviesCredits(any(), any()) } returns listOf(creditsMovies)
+      val creditsShows = TmdbTitle(5, media_type = "tv")
+      val creditsMovies = TmdbTitle(5, media_type = "movie")
+      coEvery { tmdbApi.fetchPersonCredits(any(), any()) } returns listOf(creditsShows, creditsMovies)
 
       val result = SUT.loadCredits(person)
 
       assertThat(result).hasSize(2)
       assertThat(result[0].show).isNotNull()
       assertThat(result[1].movie).isNotNull()
-      coVerify { peopleDao.getById(any()) }
       coVerify(exactly = 1) { showsDao.upsert(any()) }
       coVerify(exactly = 1) { moviesDao.upsert(any()) }
       coVerify(exactly = 1) { peopleCreditsDao.insertSingle(any(), any()) }
-      coVerify(exactly = 0) { peopleDao.updateTraktId(any(), any()) }
     }
 }

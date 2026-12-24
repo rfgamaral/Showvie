@@ -71,5 +71,7 @@ dependencies {
   implementation libs.hilt.work
   ksp libs.hilt.work.compiler
 
+  testImplementation libs.bundles.testing
+
   coreLibraryDesugaring libs.android.desugar
 }

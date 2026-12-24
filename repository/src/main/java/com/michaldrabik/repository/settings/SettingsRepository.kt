@@ -33,7 +33,6 @@ class SettingsRepository @Inject constructor(
   val widgets: SettingsWidgetsRepository,
   val viewMode: SettingsViewModeRepository,
   val spoilers: SettingsSpoilersRepository,
-  val sync: SettingsSyncRepository,
   private val dispatchers: CoroutineDispatchers,
   private val localSource: LocalDataSource,
   private val transactions: TransactionsProvider,
@@ -68,7 +67,7 @@ class SettingsRepository @Inject constructor(
     val settingsDb = withContext(dispatchers.IO) {
       localSource.settings.getAll()
     }
-    return mappers.settings.fromDatabase(settingsDb)
+    return settingsDb?.let { mappers.settings.fromDatabase(it) } ?: Settings.createInitial()
   }
 
   suspend fun update(settings: Settings) {

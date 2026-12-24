@@ -3,9 +3,9 @@
 package com.michaldrabik.ui_show
 
 import androidx.annotation.IdRes
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.utilities.events.Event
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Person
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_people.details.PersonDetailsArgs
@@ -26,10 +26,10 @@ sealed class ShowDetailsEvent<T>(
     val department: Person.Department,
   ) : ShowDetailsEvent<Show>(show)
 
-  data class RemoveFromTrakt(
+  data class RemoveFromMdbList(
     @IdRes val actionId: Int,
-    val mode: RemoveTraktBottomSheet.Mode,
-    val traktIds: List<IdTrakt>,
+    val mode: RemoveMdbListBottomSheet.Mode,
+    val tmdbIds: List<IdTmdb>,
   ) : ShowDetailsEvent<Int>(actionId)
 
   data object RefreshSeasons : ShowDetailsEvent<Unit>(Unit)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStarted">Synkronointi aloitettu ja se jatkuu taustalla.</string>
+  <string name="textMdbListSyncStart">Synkronoi nyt</string>
+  <string name="textMdbListSyncLastTimestamp">Viimeisin synkronointi: %s</string>
+</resources>

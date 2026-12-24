@@ -7,8 +7,7 @@ data class BackupLists(
 )
 
 data class BackupList(
-  @Json(name = "id") val id: Long,
-  @Json(name = "tId") val traktId: Long?,
+  @Json(name = "mdbId") val mdbListId: Long?,
   @Json(name = "sId") val slugId: String,
   @Json(name = "n") val name: String,
   @Json(name = "d") val description: String?,
@@ -17,12 +16,16 @@ data class BackupList(
   @Json(name = "c") val createdAt: String,
   @Json(name = "u") val updatedAt: String,
   @Json(name = "it") val items: List<BackupListItem> = emptyList(),
-)
+) {
+  init {
+    require(mdbListId == null || mdbListId > 0)
+    require(itemCount == items.size.toLong())
+    require(items.all { it.tmdbId > 0 && (it.type == "movie" || it.type == "show") })
+    require(items.distinctBy { it.type to it.tmdbId }.size == items.size)
+  }
+}
 
 data class BackupListItem(
-  @Json(name = "id") val id: Long,
-  @Json(name = "lId") val listId: Long,
-  @Json(name = "tId") val traktId: Long,
   @Json(name = "tmId") val tmdbId: Long,
   @Json(name = "t") val type: String,
   @Json(name = "r") val rank: Long,

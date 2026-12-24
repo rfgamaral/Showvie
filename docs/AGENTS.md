@@ -14,9 +14,13 @@ The decisions behind Showvie and the direction it's taking, one document for eac
 - [website.md](website.md): the website for sign-in redirects, app links and the public icon.
 - [signing.md](signing.md): the release keystore, debug keys, and signing on CI.
 - [email.md](email.md): the test account's inbox, which lets end-to-end tests read MDBList sign-in codes.
+- [mdblist.md](mdblist.md) covers connecting an account and sharing its request budget.
 
 ### Versions and data
 
+- [catalog.md](catalog.md) explains the catalog and discovery feeds.
+- [sync.md](sync.md) explains how Showvie syncs user data.
+- [widgets.md](widgets.md) explains how the home screen shows progress and releases.
 - [app-version.md](app-version.md): the app's version numbers, and when they change.
 - [database.md](database.md): the database's version, and when schema changes need migrations.
 - [backups.md](backups.md): the backup format's version, and reading older files.

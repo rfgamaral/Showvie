@@ -4,7 +4,7 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_local.sources.EpisodesLocalDataSource
 import com.michaldrabik.repository.EpisodesManager
 import com.michaldrabik.repository.settings.SettingsSpoilersRepository
-import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncManager
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.EpisodeBundle
 import com.michaldrabik.ui_model.Show
@@ -27,11 +27,7 @@ class ProgressMainEpisodesCase @Inject constructor(
     customDate: ZonedDateTime?,
   ) {
     episodesManager.setEpisodeWatched(bundle, customDate)
-    quickSyncManager.scheduleEpisodes(
-      showId = bundle.show.traktId,
-      episodesIds = listOf(bundle.episode.ids.trakt.id),
-      customDate = customDate,
-    )
+    quickSyncManager.scheduleEpisodes(listOf(bundle.episode.ids.tmdb.id))
   }
 
   suspend fun isWatched(
@@ -49,7 +45,7 @@ class ProgressMainEpisodesCase @Inject constructor(
       ) {
         return@withContext false
       }
-      return@withContext localDataSource.isEpisodeWatched(show.traktId, episode.ids.trakt.id)
+      return@withContext localDataSource.isEpisodeWatched(show.tmdbId, episode.ids.tmdb.id)
     }
   }
 }

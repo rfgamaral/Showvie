@@ -4,14 +4,16 @@ import com.michaldrabik.data_local.database.model.MovieCollection
 
 interface MovieCollectionsLocalDataSource {
 
-  suspend fun getById(traktId: Long): MovieCollection?
+  suspend fun getById(tmdbId: Long): MovieCollection?
 
-  suspend fun getByMovieId(movieTraktId: Long): List<MovieCollection>
+  suspend fun getByMovieId(movieTmdbId: Long): List<MovieCollection>
 
   suspend fun replaceByMovieId(
-    movieTraktId: Long,
+    movieTmdbId: Long,
     entities: List<MovieCollection>,
   )
+
+  suspend fun clearCollections()
 
   suspend fun insertAll(items: List<MovieCollection>)
 }

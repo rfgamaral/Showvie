@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="textMdbListSyncStarted">Sincronizarea a început. Va continua să ruleze în fundal.</string>
+    <string name="textMdbListSyncStart">Sincronizează acum</string>
+    <string name="textMdbListSyncLastTimestamp">Ultima sincronizare: %s</string>
+</resources>

@@ -14,7 +14,7 @@ import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottom
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet.Companion.REQUEST_DATE_SELECTION
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet.Companion.RESULT_DATE_SELECTION
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet.Result
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.fadeIf
@@ -27,7 +27,9 @@ import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Season
-import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_TRAKT
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_EPISODE_NUMBER
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SEASON_NUMBER
+import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_MDBLIST
 import com.michaldrabik.ui_navigation.java.NavigationArgs.RESULT
 import com.michaldrabik.ui_show.R
 import com.michaldrabik.ui_show.ShowDetailsViewModel
@@ -38,7 +40,7 @@ import com.michaldrabik.ui_show.quicksetup.QuickSetupView
 import com.michaldrabik.ui_show.sections.seasons.ShowDetailsSeasonsEvent.OpenQuickProgressDateSelection
 import com.michaldrabik.ui_show.sections.seasons.ShowDetailsSeasonsEvent.OpenSeasonDateSelection
 import com.michaldrabik.ui_show.sections.seasons.ShowDetailsSeasonsEvent.OpenSeasonEpisodes
-import com.michaldrabik.ui_show.sections.seasons.ShowDetailsSeasonsEvent.RemoveFromTrakt
+import com.michaldrabik.ui_show.sections.seasons.ShowDetailsSeasonsEvent.RemoveFromMdbList
 import com.michaldrabik.ui_show.sections.seasons.ShowDetailsSeasonsEvent.RequestWidgetsUpdate
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonsAdapter
@@ -104,6 +106,13 @@ class ShowDetailsSeasonsFragment : BaseFragment<ShowDetailsSeasonsViewModel>(R.l
       seasons?.let {
         renderSeasons(it)
         renderRuntimeLeft(it)
+        val args = requireParentFragment().arguments ?: return
+        val number = args.getInt(ARG_SEASON_NUMBER, -1)
+        if (number >= 0) {
+          args.remove(ARG_SEASON_NUMBER)
+          val season = it.find { item -> item.season.number == number }
+          if (season != null) viewModel.openSeasonEpisodes(season) else args.remove(ARG_EPISODE_NUMBER)
+        }
       }
     }
   }
@@ -150,8 +159,8 @@ class ShowDetailsSeasonsFragment : BaseFragment<ShowDetailsSeasonsViewModel>(R.l
 
   private fun handleEvent(event: ShowDetailsSeasonsEvent<*>) {
     when (event) {
-      is RemoveFromTrakt -> {
-        openRemoveTraktSheet(event)
+      is RemoveFromMdbList -> {
+        openRemoveMdbListSheet(event)
       }
       is OpenSeasonDateSelection -> {
         openDateSelectionDialog(event.season)
@@ -161,6 +170,11 @@ class ShowDetailsSeasonsFragment : BaseFragment<ShowDetailsSeasonsViewModel>(R.l
       }
       is OpenSeasonEpisodes -> {
         val bundle = ShowDetailsEpisodesFragment.createBundle(event.showId, event.seasonId)
+        requireParentFragment().arguments?.let { args ->
+          val episode = args.getInt(ARG_EPISODE_NUMBER, 0)
+          if (episode > 0) bundle.putInt(ARG_EPISODE_NUMBER, episode)
+          args.remove(ARG_EPISODE_NUMBER)
+        }
         navigateToSafe(R.id.actionShowDetailsFragmentToEpisodes, bundle)
       }
       is RequestWidgetsUpdate -> {
@@ -182,18 +196,18 @@ class ShowDetailsSeasonsFragment : BaseFragment<ShowDetailsSeasonsViewModel>(R.l
       .show()
   }
 
-  private fun openRemoveTraktSheet(event: RemoveFromTrakt) {
-    requireParentFragment().setFragmentResultListener(REQUEST_REMOVE_TRAKT) { _, bundle ->
+  private fun openRemoveMdbListSheet(event: RemoveFromMdbList) {
+    requireParentFragment().setFragmentResultListener(REQUEST_REMOVE_MDBLIST) { _, bundle ->
       if (bundle.getBoolean(RESULT, false)) {
-        val text = resources.getString(R.string.textTraktSyncRemovedFromTrakt)
+        val text = resources.getString(R.string.textMdbListSyncComplete)
         (requireActivity() as SnackbarHost).provideSnackbarLayout().showInfoSnackbar(text)
 
-        if (event.actionId == R.id.actionShowDetailsFragmentToRemoveTraktProgress) {
+        if (event.actionId == R.id.actionShowDetailsFragmentToRemoveMdbListProgress) {
           viewModel.refreshSeasons()
         }
       }
     }
-    val args = RemoveTraktBottomSheet.createBundle(event.traktIds, event.mode)
+    val args = RemoveMdbListBottomSheet.createBundle(event.tmdbIds, event.mode)
     navigateToSafe(event.actionId, args)
   }
 

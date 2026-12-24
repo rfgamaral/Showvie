@@ -25,6 +25,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.Mode.MOVIES
 import com.michaldrabik.common.Mode.SHOWS
+import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.showly2.R
 import com.michaldrabik.showly2.databinding.ActivityMainBinding
@@ -32,15 +33,15 @@ import com.michaldrabik.showly2.ui.BaseActivity
 import com.michaldrabik.showly2.ui.main.delegates.MainTipsDelegate
 import com.michaldrabik.showly2.ui.main.delegates.TipsDelegate
 import com.michaldrabik.showly2.ui.views.WhatsNewView
-import com.michaldrabik.showly2.utilities.deeplink.DeepLinkResolver
-import com.michaldrabik.ui_base.Logger
+import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
 import com.michaldrabik.ui_base.common.OnShowsMoviesSyncedListener
 import com.michaldrabik.ui_base.common.OnTabReselectedListener
 import com.michaldrabik.ui_base.events.Event
 import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.MdbListQuickSyncSuccess
+import com.michaldrabik.ui_base.events.MdbListStatusLocal
+import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.ShowsMoviesSyncComplete
-import com.michaldrabik.ui_base.events.TraktQuickSyncSuccess
-import com.michaldrabik.ui_base.events.TraktSyncAuthError
 import com.michaldrabik.ui_base.network.NetworkStatusProvider
 import com.michaldrabik.ui_base.sync.ShowsMoviesSyncWorker
 import com.michaldrabik.ui_base.utilities.ModeHost
@@ -53,6 +54,7 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
+import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
 import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visible
@@ -89,7 +91,7 @@ class MainActivity :
 
   @Inject lateinit var workManager: WorkManager
   @Inject lateinit var eventsManager: EventsManager
-  @Inject lateinit var deepLinkResolver: DeepLinkResolver
+  @Inject lateinit var session: MdbListSession
   @Inject lateinit var settingsRepository: SettingsRepository
   @Inject lateinit var networkStatusProvider: NetworkStatusProvider
 
@@ -133,9 +135,16 @@ class MainActivity :
     intent: Intent?,
     handleShortcut: Boolean = true,
   ) {
-    if (handleShortcut) handleAppShortcut(intent)
-    handleNotification(intent?.extras) { hideNavigation(false) }
-    handleTraktAuthorization(intent?.data)
+    val url = intent?.dataString
+    if (url != null && MdbListSession.isCallback(url)) {
+      intent.data = null
+      viewModel.connectMdbList(url)
+      return
+    }
+    if (handleShortcut) {
+      handleAppShortcut(intent)
+      handleNotification(intent?.extras) { hideNavigation(false) }
+    }
     handleDeepLink(intent)
   }
 
@@ -152,7 +161,7 @@ class MainActivity :
       }
     }
     viewModel.initialize()
-    viewModel.refreshTraktSyncSchedule()
+    viewModel.refreshMdbListSyncSchedule()
     viewModel.refreshBackupExportSchedule()
   }
 
@@ -256,7 +265,7 @@ class MainActivity :
       bottomNavigationWrapper
         .animate()
         .alpha(0F)
-        .translationYBy(navigationHeight.toFloat() / 2)
+        .translationY(navigationHeight.toFloat() / 2)
         .setDuration(if (animate) NAVIGATION_TRANSITION_DURATION_MS else 0)
         .setInterpolator(decelerateInterpolator)
         .withEndAction { bottomMenuView.gone() }
@@ -331,15 +340,19 @@ class MainActivity :
             showWelcomeDialog(it)
           }
         }
+        connection?.consume()?.let { connected ->
+          if (connected) {
+            provideSnackbarLayout().showInfoSnackbar(getString(R.string.textMdbListLoginSuccess))
+          } else {
+            provideSnackbarLayout().showErrorSnackbar(getString(R.string.errorMdbListAuthorization))
+          }
+        }
         openLink?.let { event ->
           event.consume()?.let { bundle ->
-            findNavHostFragment()?.findNavController()?.let { nav ->
-              bundle.show?.let {
-                deepLinkResolver.resolveDestination(nav, bottomMenuView.binding.bottomNavigationView, it)
-              }
-              bundle.movie?.let {
-                deepLinkResolver.resolveDestination(nav, bottomMenuView.binding.bottomNavigationView, it)
-              }
+            when {
+              bundle.show != null -> openTitle(bundle.show.tmdbId, isShow = true, season = bundle.season)
+              bundle.movie != null -> openTitle(bundle.movie.tmdbId, isShow = false)
+              else -> provideSnackbarLayout().showErrorSnackbar(getString(R.string.errorGeneral))
             }
           }
         }
@@ -412,12 +425,15 @@ class MainActivity :
         }
         viewModel.refreshAnnouncements()
       }
-      is TraktQuickSyncSuccess -> {
-        val message = resources.getQuantityString(R.plurals.textTraktQuickSyncComplete, event.count, event.count)
+      is MdbListStatusLocal -> {
+        provideSnackbarLayout().showInfoSnackbar(getString(R.string.textMdbListStatusLocal))
+      }
+      is MdbListQuickSyncSuccess -> {
+        val message = resources.getQuantityString(R.plurals.textMdbListQuickSyncComplete, event.count, event.count)
         provideSnackbarLayout().showInfoSnackbar(message)
       }
-      is TraktSyncAuthError -> {
-        provideSnackbarLayout().showErrorSnackbar(getString(R.string.errorTraktAuthorization))
+      is MdbListSyncAuthError -> {
+        provideSnackbarLayout().showErrorSnackbar(getString(R.string.errorMdbListAuthorization))
       }
       else -> {
         Timber.d("Event ignored. Noop.")
@@ -444,28 +460,7 @@ class MainActivity :
       }
 
       intent.extras?.containsKey("extraShortcutSearch") == true -> {
-        handleSearchWidgetClick(null)
-      }
-    }
-  }
-
-  override fun handleSearchWidgetClick(bundle: Bundle?) {
-    findNavHostFragment()?.findNavController()?.run {
-      try {
-        when (currentDestination?.id) {
-          R.id.searchFragment -> return@run
-          R.id.showDetailsFragment, R.id.movieDetailsFragment -> navigateUp()
-        }
-        if (currentDestination?.id != R.id.discoverFragment) {
-          binding.bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuDiscover
-        }
-        when (currentDestination?.id) {
-          R.id.discoverFragment -> navigate(R.id.actionDiscoverFragmentToSearchFragment)
-          R.id.discoverMoviesFragment -> navigate(R.id.actionDiscoverMoviesFragmentToSearchFragment)
-        }
-        bundle?.clear()
-      } catch (error: Throwable) {
-        Logger.record(error, "BaseActivity::handleSearchWidgetClick()")
+        openSearch()
       }
     }
   }
@@ -500,8 +495,14 @@ class MainActivity :
     }
 
   private fun handleDeepLink(intent: Intent?) {
-    deepLinkResolver.findSource(intent)?.let {
-      viewModel.openDeepLink(it)
+    val uri = intent?.data ?: return
+    if (uri.scheme != "https" || uri.userInfo != null || uri.port !in setOf(-1, 443)) return
+    val source = DeepLinkSource.parse(uri.host, uri.pathSegments) ?: return
+    intent.data = null
+    if (source.requiresAccount && !session.isAuthorized()) {
+      openWebUrl(uri.toString()) ?: provideSnackbarLayout().showErrorSnackbar(getString(R.string.errorCouldNotFindApp))
+    } else {
+      viewModel.openDeepLink(source)
     }
   }
 

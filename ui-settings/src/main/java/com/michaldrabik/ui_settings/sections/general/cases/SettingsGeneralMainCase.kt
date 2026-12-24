@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import com.michaldrabik.common.Config
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
+import com.michaldrabik.data_local.sources.MovieCollectionsLocalDataSource
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.common.WidgetsProvider
@@ -24,6 +25,7 @@ import javax.inject.Inject
 class SettingsGeneralMainCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val settingsRepository: SettingsRepository,
+  private val collections: MovieCollectionsLocalDataSource,
   private val announcementManager: AnnouncementManager,
 ) {
 
@@ -92,6 +94,7 @@ class SettingsGeneralMainCase @Inject constructor(
         .filter { it.code != Config.DEFAULT_LANGUAGE && it != language }
         .map { it.code }
       clearUnusedTranslations(unused)
+      collections.clearCollections()
       clearLanguageLogs()
     }
   }

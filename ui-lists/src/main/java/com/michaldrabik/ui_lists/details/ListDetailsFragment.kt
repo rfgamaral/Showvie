@@ -250,8 +250,8 @@ class ListDetailsFragment :
       .setTitle(R.string.textConfirmDeleteListTitle)
       .setMessage(R.string.textConfirmDeleteListSubtitle)
       .setPositiveButton(R.string.textYes) { _, _ ->
-        val removeFromTrakt = view.binding.viewListDeleteConfirmCheckbox?.isChecked
-        viewModel.deleteList(list.id, removeFromTrakt == true)
+        val removeFromMdbList = view.binding.viewListDeleteConfirmCheckbox?.isChecked
+        viewModel.deleteList(list.id, removeFromMdbList == true)
       }.setNegativeButton(R.string.textNo) { _, _ -> }
       .show()
   }
@@ -269,8 +269,8 @@ class ListDetailsFragment :
     binding.fragmentListDetailsRoot
       .fadeOut(150) {
         val bundle = bundleOf(
-          ARG_SHOW_ID to listItem.show?.traktId,
-          ARG_MOVIE_ID to listItem.movie?.traktId,
+          ARG_SHOW_ID to listItem.show?.tmdbId,
+          ARG_MOVIE_ID to listItem.movie?.tmdbId,
         )
         val destination =
           when {

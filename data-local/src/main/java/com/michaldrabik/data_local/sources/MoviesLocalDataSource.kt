@@ -11,19 +11,13 @@ interface MoviesLocalDataSource {
 
   suspend fun getAll(ids: List<Long>): List<Movie>
 
-  suspend fun getAllTmdbIds(traktIds: List<Long>): Map<Long, Long>
-
   suspend fun getAllChunked(ids: List<Long>): List<Movie>
 
-  suspend fun getById(traktId: Long): Movie?
-
-  suspend fun getByTmdbId(tmdbId: Long): Movie?
-
-  suspend fun getBySlug(slug: String): Movie?
+  suspend fun getById(tmdbId: Long): Movie?
 
   suspend fun getById(imdbId: String): Movie?
 
-  suspend fun deleteById(traktId: Long)
+  suspend fun deleteById(tmdbId: Long)
 
   suspend fun upsert(movies: List<Movie>)
 }

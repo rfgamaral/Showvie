@@ -6,11 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.errors.ErrorHelper
 import com.michaldrabik.common.errors.ShowlyError.CoroutineCancellation
 import com.michaldrabik.common.errors.ShowlyError.ResourceNotFoundError
-import com.michaldrabik.repository.UserTraktManager
+import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.Logger
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
@@ -18,16 +18,16 @@ import com.michaldrabik.ui_base.utilities.extensions.launchDelayed
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageType.FANART
 import com.michaldrabik.ui_model.RatingState
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SpoilersSettings
-import com.michaldrabik.ui_model.TraktRating
 import com.michaldrabik.ui_model.Translation
+import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_show.ShowDetailsEvent.Finish
-import com.michaldrabik.ui_show.ShowDetailsEvent.RemoveFromTrakt
+import com.michaldrabik.ui_show.ShowDetailsEvent.RemoveFromMdbList
 import com.michaldrabik.ui_show.ShowDetailsUiState.FollowedState
 import com.michaldrabik.ui_show.cases.ShowDetailsHiddenCase
 import com.michaldrabik.ui_show.cases.ShowDetailsListsCase
@@ -61,7 +61,7 @@ class ShowDetailsViewModel @Inject constructor(
   private val myShowsCase: ShowDetailsMyShowsCase,
   private val listsCase: ShowDetailsListsCase,
   private val settingsRepository: SettingsRepository,
-  private val userManager: UserTraktManager,
+  private val userManager: MdbListSession,
   private val seasonsCache: SeasonsCache,
   private val imagesProvider: ShowImagesProvider,
 ) : ViewModel(),
@@ -85,7 +85,7 @@ class ShowDetailsViewModel @Inject constructor(
   val parentShowState = showState.asStateFlow()
   val parentFollowedState = followedState.asStateFlow()
 
-  fun loadDetails(id: IdTrakt) {
+  fun loadDetails(id: IdTmdb) {
     viewModelScope.launch {
       val progressJob = launchDelayed(700) {
         showLoadingState.value = true
@@ -127,7 +127,7 @@ class ShowDetailsViewModel @Inject constructor(
             rethrowCancellation(error)
           }
           is ResourceNotFoundError -> {
-            // Malformed Trakt data or duplicate show.
+            // Malformed MdbList data or duplicate show.
             messageChannel.send(MessageEvent.Info(R.string.errorMalformedShow))
             Logger.record(error, "ShowDetailsViewModel::loadDetails(${id.id})")
           }
@@ -177,7 +177,7 @@ class ShowDetailsViewModel @Inject constructor(
         ratingState.value = RatingState(rateLoading = true)
         val rating = ratingsCase.loadRating(show)
         ratingState.value =
-          RatingState(rateLoading = false, userRating = rating ?: TraktRating.EMPTY)
+          RatingState(rateLoading = false, userRating = rating ?: UserRating.EMPTY)
       } catch (error: Throwable) {
         ratingState.value = RatingState(rateLoading = false)
         rethrowCancellation(error)
@@ -189,7 +189,7 @@ class ShowDetailsViewModel @Inject constructor(
     viewModelScope.launch {
       if (!checkSeasonsLoaded()) return@launch
 
-      val seasonItems = seasonsCache.loadSeasons(show.ids.trakt) ?: emptyList()
+      val seasonItems = seasonsCache.loadSeasons(show.ids.tmdb) ?: emptyList()
       val seasons = seasonItems.map { it.season }
       val episodes = seasonItems.flatMap { it.episodes.map { e -> e.episode } }
 
@@ -211,7 +211,7 @@ class ShowDetailsViewModel @Inject constructor(
     viewModelScope.launch {
       if (!checkSeasonsLoaded()) return@launch
 
-      val areSeasonsLocal = seasonsCache.areSeasonsLocal(show.ids.trakt)
+      val areSeasonsLocal = seasonsCache.areSeasonsLocal(show.ids.tmdb)
       hiddenCase.addToHidden(show, removeLocalData = !areSeasonsLocal)
       followedState.value = FollowedState.inHidden()
     }
@@ -224,7 +224,7 @@ class ShowDetailsViewModel @Inject constructor(
       val isMyShows = myShowsCase.isMyShows(show)
       val isWatchlist = watchlistCase.isWatchlist(show)
       val isArchived = hiddenCase.isHidden(show)
-      val areSeasonsLocal = seasonsCache.areSeasonsLocal(show.ids.trakt)
+      val areSeasonsLocal = seasonsCache.areSeasonsLocal(show.ids.tmdb)
 
       when {
         isMyShows -> myShowsCase.removeFromMyShows(show, removeLocalData = !areSeasonsLocal)
@@ -232,29 +232,29 @@ class ShowDetailsViewModel @Inject constructor(
         isArchived -> hiddenCase.removeFromHidden(show)
       }
 
-      val traktQuickRemoveEnabled = settingsRepository.load().traktQuickRemoveEnabled
-      val showRemoveTrakt = userManager.isAuthorized() && traktQuickRemoveEnabled && !areSeasonsLocal
+      val mdbListQuickRemoveEnabled = settingsRepository.load().mdbListQuickRemoveEnabled
+      val showRemoveMdbList = userManager.isAuthorized() && mdbListQuickRemoveEnabled
 
       val state = FollowedState.idle()
-      val ids = listOf(show.ids.trakt)
-      val mode = RemoveTraktBottomSheet.Mode.SHOW
+      val ids = listOf(show.ids.tmdb)
+      val mode = RemoveMdbListBottomSheet.Mode.SHOW
       when {
         isMyShows -> {
           followedState.value = state
-          if (showRemoveTrakt) {
-            eventChannel.send(RemoveFromTrakt(R.id.actionShowDetailsFragmentToRemoveTraktProgress, mode, ids))
+          if (showRemoveMdbList) {
+            eventChannel.send(RemoveFromMdbList(R.id.actionShowDetailsFragmentToRemoveMdbListProgress, mode, ids))
           }
         }
         isWatchlist -> {
           followedState.value = state
-          if (showRemoveTrakt) {
-            eventChannel.send(RemoveFromTrakt(R.id.actionShowDetailsFragmentToRemoveTraktWatchlist, mode, ids))
+          if (showRemoveMdbList) {
+            eventChannel.send(RemoveFromMdbList(R.id.actionShowDetailsFragmentToRemoveMdbListWatchlist, mode, ids))
           }
         }
         isArchived -> {
           followedState.value = state
-          if (showRemoveTrakt) {
-            eventChannel.send(RemoveFromTrakt(R.id.actionShowDetailsFragmentToRemoveTraktHidden, mode, ids))
+          if (showRemoveMdbList) {
+            eventChannel.send(RemoveFromMdbList(R.id.actionShowDetailsFragmentToRemoveMdbListHidden, mode, ids))
           }
         }
         else -> {
@@ -264,7 +264,7 @@ class ShowDetailsViewModel @Inject constructor(
     }
   }
 
-  fun removeMalformedShow(id: IdTrakt) {
+  fun removeMalformedShow(id: IdTmdb) {
     viewModelScope.launch {
       try {
         mainCase.removeMalformedShow(id)
@@ -284,7 +284,7 @@ class ShowDetailsViewModel @Inject constructor(
   }
 
   private suspend fun checkSeasonsLoaded(): Boolean {
-    if (!seasonsCache.hasSeasons(show.ids.trakt)) {
+    if (!seasonsCache.hasSeasons(show.ids.tmdb)) {
       messageChannel.send(MessageEvent.Info(R.string.errorSeasonsNotLoaded))
       return false
     }
@@ -293,7 +293,7 @@ class ShowDetailsViewModel @Inject constructor(
 
   override fun onCleared() {
     if (this::show.isInitialized) {
-      seasonsCache.clear(show.ids.trakt)
+      seasonsCache.clear(show.ids.tmdb)
     }
     super.onCleared()
   }

@@ -24,7 +24,7 @@ sealed class CollectionListItem(
     val dateFormat: DateTimeFormatter,
     val fullDateFormat: DateTimeFormatter,
     val translation: Translation? = null,
-    val userRating: Int? = null,
+    val userRating: Float? = null,
     val sortOrder: SortOrder? = null,
     val spoilers: Spoilers,
   ) : CollectionListItem(

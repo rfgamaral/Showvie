@@ -16,11 +16,13 @@ import android.widget.RemoteViews
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Provider
 
 @AndroidEntryPoint
 class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
@@ -50,16 +52,9 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun onUpdate(
-    context: Context,
-    appWidgetManager: AppWidgetManager,
-    appWidgetIds: IntArray?,
-  ) {
-    super.onUpdate(context, appWidgetManager, appWidgetIds)
-    appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
-  }
+  @Inject lateinit var factory: Provider<ProgressMoviesWidgetViewsFactory>
 
-  private fun updateWidget(
+  override fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
     widgetId: Int,
@@ -70,7 +65,6 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     }
 
     val remoteViews = RemoteViews(context.packageName, getLayoutResId()).apply {
-      setRemoteAdapter(R.id.progressWidgetMoviesList, intent)
       setEmptyView(R.id.progressWidgetMoviesList, R.id.progressWidgetMoviesEmptyView)
 
       val spaceTiny = context.dimenToPx(R.dimen.spaceTiny)
@@ -99,8 +93,7 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     val listIntent = PendingIntent.getBroadcast(context, 0, listClickIntent, FLAG_MUTABLE or FLAG_UPDATE_CURRENT)
     remoteViews.setPendingIntentTemplate(R.id.progressWidgetMoviesList, listIntent)
 
-    appWidgetManager.updateAppWidget(widgetId, remoteViews)
-    appWidgetManager.notifyAppWidgetViewDataChanged(widgetId, R.id.progressWidgetMoviesList)
+    appWidgetManager.updateCollection(widgetId, remoteViews, R.id.progressWidgetMoviesList, intent) { factory.get() }
   }
 
   override fun onReceive(
@@ -124,7 +117,7 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
           val movieId = intent.getLongExtra(EXTRA_CHECK_MOVIE_ID, -1L)
           ProgressMoviesWidgetCheckService.initialize(
             context.applicationContext,
-            IdTrakt(movieId),
+            IdTmdb(movieId),
           )
         }
       }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStarted">同步已开始。将继续在后台运行。</string>
+  <string name="textMdbListSyncStart">立即同步</string>
+  <string name="textMdbListSyncLastTimestamp">上次同步：%s</string>
+</resources>

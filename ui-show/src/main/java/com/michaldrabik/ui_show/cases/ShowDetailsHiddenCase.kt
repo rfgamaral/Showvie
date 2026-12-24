@@ -1,15 +1,14 @@
 package com.michaldrabik.ui_show.cases
 
-import com.michaldrabik.common.Mode
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.Season
-import com.michaldrabik.data_local.database.model.TraktSyncQueue
 import com.michaldrabik.data_local.utilities.TransactionsProvider
+import com.michaldrabik.repository.OnHoldItemsRepository
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.shows.ShowsRepository
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
-import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.withContext
@@ -17,6 +16,7 @@ import javax.inject.Inject
 
 @ViewModelScoped
 class ShowDetailsHiddenCase @Inject constructor(
+  private val onHold: OnHoldItemsRepository,
   private val dispatchers: CoroutineDispatchers,
   private val localSource: LocalDataSource,
   private val transactions: TransactionsProvider,
@@ -28,7 +28,7 @@ class ShowDetailsHiddenCase @Inject constructor(
 
   suspend fun isHidden(show: Show) =
     withContext(dispatchers.IO) {
-      showsRepository.hiddenShows.exists(show.ids.trakt)
+      showsRepository.hiddenShows.exists(show.ids.tmdb)
     }
 
   suspend fun addToHidden(
@@ -36,15 +36,18 @@ class ShowDetailsHiddenCase @Inject constructor(
     removeLocalData: Boolean,
   ) = withContext(dispatchers.IO) {
     transactions.withTransaction {
-      showsRepository.hiddenShows.insert(show.ids.trakt)
+      showsRepository.hiddenShows.insert(show.ids.tmdb)
+      if (onHold.isOnHold(show)) {
+        onHold.removeItem(show)
+      }
 
       if (removeLocalData) {
-        localSource.episodes.deleteAllUnwatchedForShow(show.traktId)
-        val seasons = localSource.seasons.getAllByShowId(show.traktId)
-        val episodes = localSource.episodes.getAllByShowId(show.traktId)
+        localSource.episodes.deleteAllUnwatchedForShow(show.tmdbId)
+        val seasons = localSource.seasons.getAllByShowId(show.tmdbId)
+        val episodes = localSource.episodes.getAllByShowId(show.tmdbId)
         val toDelete = mutableListOf<Season>()
         seasons.forEach { season ->
-          if (episodes.none { it.idSeason == season.idTrakt }) {
+          if (episodes.none { it.idSeason == season.idTmdb }) {
             toDelete.add(season)
           }
         }
@@ -53,14 +56,14 @@ class ShowDetailsHiddenCase @Inject constructor(
     }
     pinnedItemsRepository.removePinnedItem(show)
     announcementManager.refreshShowsAnnouncements()
-    quickSyncManager.scheduleHidden(show.traktId, Mode.SHOWS, TraktSyncQueue.Operation.ADD)
+    quickSyncManager.scheduleStatus(show.tmdbId, onHold = false)
   }
 
   suspend fun removeFromHidden(show: Show) =
     withContext(dispatchers.IO) {
-      showsRepository.hiddenShows.delete(show.ids.trakt)
+      showsRepository.hiddenShows.delete(show.ids.tmdb)
       pinnedItemsRepository.removePinnedItem(show)
       announcementManager.refreshShowsAnnouncements()
-      quickSyncManager.clearHiddenShows(listOf(show.traktId))
+      quickSyncManager.clearHiddenShows(listOf(show.tmdbId))
     }
 }

@@ -13,9 +13,9 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SpoilersSettings
-import com.michaldrabik.ui_model.TraktRating
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_model.UpcomingFilter
+import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem
 import com.michaldrabik.ui_my_shows.hidden.helpers.HiddenItemSorter
 import dagger.hilt.android.scopes.ViewModelScoped
@@ -64,8 +64,8 @@ class HiddenLoadShowsCase @Inject constructor(
         .map {
           toListItemAsync(
             show = it,
-            translation = translations[it.traktId],
-            userRating = ratings[it.ids.trakt],
+            translation = translations[it.tmdbId],
+            userRating = ratings[it.ids.tmdb],
             dateFormat = dateFormat,
             sortOrder = sortOrder,
             spoilers = spoilers,
@@ -118,7 +118,7 @@ class HiddenLoadShowsCase @Inject constructor(
   private fun CoroutineScope.toListItemAsync(
     show: Show,
     translation: Translation?,
-    userRating: TraktRating?,
+    userRating: UserRating?,
     dateFormat: DateTimeFormatter,
     sortOrder: SortOrder,
     spoilers: SpoilersSettings,

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStarted">Sync started. It will continue to run in the background.</string>
+  <string name="textMdbListSyncStart">Sync Now</string>
+  <string name="textMdbListSyncDescription">Connect to sync your watch history, Watchlist, ratings, dropped and on-hold shows, and custom lists.</string>
+  <string name="textMdbListCurrent">No pending uploads.</string>
+  <string name="textMdbListWaiting">Waiting for the first sync.</string>
+  <string name="textMdbListSyncLastTimestamp">Last synced %s</string>
+</resources>

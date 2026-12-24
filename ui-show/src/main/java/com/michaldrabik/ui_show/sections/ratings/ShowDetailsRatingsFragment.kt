@@ -41,22 +41,17 @@ class ShowDetailsRatingsFragment : BaseFragment<ShowDetailsRatingsViewModel>(R.l
     with(uiState) {
       with(binding) {
         ratings?.let {
-          if (showDetailsRatings.isBound() && !isRefreshingRatings) {
-            return
-          }
-          showDetailsRatings.bind(ratings)
           show?.let {
-            showDetailsRatings.onTraktClick = { openLink(ShowLink.TRAKT, show.traktId.toString()) }
+            showDetailsRatings.onTmdbClick = { openLink(ShowLink.TMDB, show.tmdbId.toString()) }
             showDetailsRatings.onImdbClick = { openLink(ShowLink.IMDB, show.ids.imdb.id) }
             showDetailsRatings.onMetaClick = { openLink(ShowLink.METACRITIC, show.title) }
             showDetailsRatings.onRottenClick = {
-              val url = it.rottenTomatoesUrl
-              if (!url.isNullOrBlank()) {
-                openWebUrl(url) ?: openLink(ShowLink.ROTTEN, "${show.title} ${show.year}")
-              } else {
-                openLink(ShowLink.ROTTEN, "${show.title} ${show.year}")
-              }
+              openLink(ShowLink.ROTTEN, "${show.title} ${show.year}")
             }
+            showDetailsRatings.onMdbListClick = { values ->
+              values.mdbListId?.let { id -> openLink(ShowLink.MDBLIST, id) }
+            }
+            showDetailsRatings.bind(ratings)
           }
         }
       }

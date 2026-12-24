@@ -11,5 +11,6 @@ data class MainUiState(
   val showWhatsNew: Event<Boolean>? = null,
   val initialLanguage: Event<AppLanguage>? = null,
   val showMask: Boolean = false,
+  val connection: Event<Boolean>? = null,
   val openLink: Event<DeepLinkBundle>? = null,
 )

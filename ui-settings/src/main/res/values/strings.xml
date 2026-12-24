@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textTraktLoginSuccess">You\'ve been successfully authorized.</string>
-  <string name="textTraktLogoutSuccess">You\'ve been signed out.</string>
+  <string name="textMdbListLogoutSuccess">Signed out of MDBList.</string>
   <string name="textImagesCacheCleared">Images cache has been cleared.</string>
   <string name="textTurnOff">Turn Off</string>
 
   <string name="textSettings">Settings</string>
-  <string name="textSettingsTrakt">Trakt.tv</string>
-  <string name="textSettingsTraktAuthorizeTitle">Trakt.tv Authorization</string>
-  <string name="textSettingsTraktAuthorizeSummarySignIn">Click to sign in into your Trakt.tv account.</string>
-  <string name="textSettingsTraktAuthorizeSummarySignOut">Signed in. Click to sign out.</string>
-  <string name="textSettingsTraktAuthorizeSummarySignOutUser">Signed in as %1$s. Click to sign out.</string>
-  <string name="textSettingsTraktSyncTitle">Trakt.tv Sync</string>
-  <string name="textSettingsTraktSyncSummary">Sync data between Trakt.tv and Showvie.</string>
-  <string name="textSettingsTraktQuickSyncTitle">Trakt.tv Instant Upload</string>
-  <string name="textSettingsTraktQuickSyncSummary">Instantly upload data to Trakt.tv after you add it in the app.</string>
-  <string name="textSettingsTraktQuickRemoveTitle">Trakt.tv Data Remove</string>
-  <string name="textSettingsTraktQuickRemoveSummary">Offer to remove data from your Trakt.tv account after you remove it in the app.</string>
+  <string name="textSettingsMdbListAccount">MDBList Account</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignIn">Tap to sign in to MDBList for automatic sync, combined ratings, and discussions.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOut">Signed in. Tap to sign out.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Signed in as %1$s. Tap to sign out.</string>
+  <string name="textSettingsMdbListSyncTitle">@string/textMdbListSync</string>
+  <string name="textSettingsMdbListSyncSummary">Sync your library between MDBList and Showvie.</string>
+  <string name="textSettingsMdbListQuickSyncTitle">Instant Upload</string>
+  <string name="textSettingsMdbListQuickSyncSummary">Automatically upload changes to MDBList as you make them in Showvie.</string>
+  <string name="textSettingsMdbListQuickRemoveTitle">Sync Removals</string>
+  <string name="textSettingsMdbListQuickRemoveSummary">Offer to remove items from MDBList too. With Instant Upload, removals from custom lists and Quick Progress sync automatically.</string>
   <string name="textSettingsGeneral">General &amp; UX</string>
   <string name="textSettingsRecentShowsTitle">Recently Added Amount</string>
   <string name="textSettingsRecentShowsSummary">Number of recent items to display in \'Collection\'.</string>
@@ -36,10 +34,8 @@
   <string name="textSettingsMisc">Misc</string>
   <string name="textSettingsDeleteCacheTitle">Clear Images Cache</string>
   <string name="textSettingsDeleteCacheSummary">Click to clear local images cache. This may help if shows images are not being loaded correctly.</string>
-  <string name="textSettingsQuickSyncConfirmationTitle">Disable Automatic Sync</string>
-  <string name="textSettingsQuickSyncConfirmationMessage">\nIt seems like Automatic Sync is already turned on.\n\nWould you like to turn it off before enabling instant sync (advised)?\n</string>
-  <string name="textSettingsLogoutTitle">Trakt.tv Sign Out</string>
-  <string name="textSettingsLogoutMessage">\nAre you sure you want to sign out?\n</string>
+  <string name="textSettingsLogoutTitle">Sign out of MDBList?</string>
+  <string name="textSettingsLogoutMessage">Your collection will stay on this device. Pending uploads will be canceled.</string>
   <string name="textSettingsMoviesEnabledTitle">Movies</string>
   <string name="textSettingsMoviesEnabledSummary">Enable/disable movies support. App will restart.</string>
   <string name="textSettingsWidgets">Widgets</string>
@@ -124,4 +120,5 @@
   <string name="textLanguageRussian" translatable="false">Pусский</string>
   <string name="textLanguageFinnish" translatable="false">Suomi</string>
 
+  <string name="errorMdbListRevoke">Signed out locally. Could not confirm revocation. Check connected apps on MDBList.</string>
 </resources>

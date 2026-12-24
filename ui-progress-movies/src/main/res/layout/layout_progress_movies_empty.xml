@@ -43,12 +43,12 @@
     />
 
   <com.google.android.material.button.MaterialButton
-    android:id="@+id/progressMoviesEmptyTraktButton"
+    android:id="@+id/progressMoviesEmptyMdbListButton"
     style="@style/RoundTextButton"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_gravity="center"
-    android:text="@string/textMoviesTraktSynchronize"
+    android:text="@string/textMoviesMdbListSynchronize"
     android:textColor="?android:attr/textColorPrimary"
     app:rippleColor="?android:attr/textColorPrimary"
     />

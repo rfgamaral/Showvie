@@ -13,12 +13,12 @@ import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.sheets.context_menu.ContextMenuBottomSheet
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.FinishUiEvent
-import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveTraktUiEvent
+import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.SelectDateUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.movie.helpers.MovieContextItem
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet.Result
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet.Mode
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet.Mode
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
@@ -26,6 +26,7 @@ import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.Movie
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.ZoneOffset.UTC
@@ -103,7 +104,7 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
 
       contextMenuRatingStar.visibleIf(item.movie.rating > 0)
 
-      contextMenuUserRating.text = String.format(Locale.ENGLISH, "%d", item.userRating)
+      contextMenuUserRating.text = item.userRating.ratingText()
       contextMenuUserRating.visibleIf(item.userRating != null)
       contextMenuUserRatingStar.visibleIf(item.userRating != null)
 
@@ -195,16 +196,15 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private fun handleEvent(event: Event<*>) {
     when (val result = event.peek()) {
-      is RemoveTraktUiEvent -> when {
-        result.removeProgress -> openRemoveTraktSheet(
-          R.id.actionMovieItemContextDialogToRemoveTraktProgress,
+      is RemoveMdbListUiEvent -> when {
+        result.removeProgress -> openRemoveMdbListSheet(
+          R.id.actionMovieItemContextDialogToRemoveMdbListProgress,
           Mode.MOVIE,
         )
-        result.removeWatchlist -> openRemoveTraktSheet(
-          R.id.actionMovieItemContextDialogToRemoveTraktWatchlist,
+        result.removeWatchlist -> openRemoveMdbListSheet(
+          R.id.actionMovieItemContextDialogToRemoveMdbListWatchlist,
           Mode.MOVIE,
         )
-        result.removeHidden -> openRemoveTraktSheet(R.id.actionMovieItemContextDialogToRemoveTraktHidden, Mode.MOVIE)
         else -> close()
       }
       is SelectDateUiEvent -> openDateSelection(result.movie)

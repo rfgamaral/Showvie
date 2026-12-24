@@ -3,15 +3,13 @@ package com.michaldrabik.ui_base.common.sheets.context_menu.movie.cases
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.movies.MoviesRepository
-import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveTraktUiEvent
+import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
-import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncManager
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Movie
 import dagger.hilt.android.scopes.ViewModelScoped
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -24,31 +22,27 @@ class MovieContextMenuWatchlistCase @Inject constructor(
   private val quickSyncManager: QuickSyncManager,
 ) {
 
-  suspend fun moveToWatchlist(traktId: IdTrakt) =
+  suspend fun moveToWatchlist(tmdbId: IdTmdb) =
     withContext(dispatchers.IO) {
-      val movie = Movie.EMPTY.copy(ids = Ids.EMPTY.copy(traktId))
+      val movie = Movie.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
 
-      val (isMyMovie, isHidden) = awaitAll(
-        async { moviesRepository.myMovies.exists(traktId) },
-        async { moviesRepository.hiddenMovies.exists(traktId) },
-      )
+      val isMyMovie = moviesRepository.myMovies.exists(tmdbId)
 
-      moviesRepository.watchlistMovies.insert(movie.ids.trakt)
+      moviesRepository.watchlistMovies.insert(movie.ids.tmdb)
       pinnedItemsRepository.removePinnedItem(movie)
       announcementManager.refreshMoviesAnnouncements()
 
       with(quickSyncManager) {
-        clearMovies(listOf(traktId.id))
-        clearHiddenMovies(listOf(traktId.id))
-        scheduleMoviesWatchlist(listOf(traktId.id))
+        clearMovies(listOf(tmdbId.id))
+        scheduleMoviesWatchlist(listOf(tmdbId.id))
       }
 
-      RemoveTraktUiEvent(removeProgress = isMyMovie, removeHidden = isHidden)
+      RemoveMdbListUiEvent(removeProgress = isMyMovie)
     }
 
-  suspend fun removeFromWatchlist(traktId: IdTrakt) =
+  suspend fun removeFromWatchlist(tmdbId: IdTmdb) =
     withContext(dispatchers.IO) {
-      moviesRepository.watchlistMovies.delete(traktId)
-      quickSyncManager.clearWatchlistMovies(listOf(traktId.id))
+      moviesRepository.watchlistMovies.delete(tmdbId)
+      quickSyncManager.clearWatchlistMovies(listOf(tmdbId.id))
     }
 }

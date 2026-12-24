@@ -1,26 +1,26 @@
 package com.michaldrabik.repository.mappers
 
 import com.michaldrabik.common.extensions.nowUtc
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.data_remote.tmdb.model.TmdbCollection
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.MovieCollection
 import java.time.ZonedDateTime
 import javax.inject.Inject
 import com.michaldrabik.data_local.database.model.MovieCollection as MovieCollectionEntity
-import com.michaldrabik.data_remote.trakt.model.MovieCollection as MovieCollectionNetwork
 
 class CollectionMapper @Inject constructor() {
 
-  fun fromNetwork(input: MovieCollectionNetwork): MovieCollection =
+  fun fromNetwork(input: TmdbCollection): MovieCollection =
     MovieCollection(
-      id = IdTrakt(input.ids.trakt!!),
+      id = IdTmdb(input.id),
       name = input.name,
-      description = input.description,
-      itemCount = input.item_count,
+      description = input.overview.orEmpty(),
+      itemCount = input.parts.orEmpty().size,
     )
 
   fun fromEntity(input: MovieCollectionEntity): MovieCollection =
     MovieCollection(
-      id = IdTrakt(input.idTrakt),
+      id = IdTmdb(input.idTmdb),
       name = input.name,
       description = input.description,
       itemCount = input.itemCount,
@@ -33,8 +33,8 @@ class CollectionMapper @Inject constructor() {
     createdAt: ZonedDateTime = nowUtc(),
   ): MovieCollectionEntity =
     MovieCollectionEntity(
-      idTrakt = input.id.id,
-      idTraktMovie = movieId,
+      idTmdb = input.id.id,
+      idTmdbMovie = movieId,
       name = input.name,
       description = input.description,
       itemCount = input.itemCount,

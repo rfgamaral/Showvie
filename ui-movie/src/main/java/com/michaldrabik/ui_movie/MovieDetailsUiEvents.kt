@@ -34,7 +34,7 @@ sealed class MovieDetailsEvent<T>(
     val movie: Movie,
   ) : MovieDetailsEvent<Movie>(movie)
 
-  data class RemoveFromTrakt(
+  data class RemoveFromMdbList(
     @IdRes val navigationId: Int,
   ) : MovieDetailsEvent<Int>(navigationId)
 

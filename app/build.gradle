@@ -35,6 +35,14 @@ android {
     versionCode versions.versionCode
     versionName versions.versionName
 
+    def redirect = rootProject.mdblistRedirectUri
+    manifestPlaceholders = [
+        mdblistScheme: redirect.scheme,
+        mdblistHost  : redirect.host,
+        mdblistPath  : redirect.path,
+        mdblistVerify: !rootProject.mdblistLoopback
+    ]
+
     resourceConfigurations += ['en', 'ar', 'de', 'da', 'es', 'fi', 'fr', 'it', 'pl', 'pt', 'ro', 'ru', 'tr', 'zh', 'uk']
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -98,7 +106,21 @@ android {
 }
 
 androidComponents {
+  onVariants(selector().all()) { variant ->
+    def port = rootProject.mdblistRedirectUri.port
+    def redirect = port == -1 ? 'mdblist' : 'mdblistWithPort'
+    if (port != -1) variant.manifestPlaceholders.put('mdblistPort', port.toString())
+    variant.sources.manifests.addStaticManifestFile("src/${redirect}/AndroidManifest.xml")
+  }
+
   onVariants(selector().withBuildType('release')) { variant ->
+    if (rootProject.mdblistLoopback) {
+      variant.lifecycleTasks.registerPreBuild(tasks.register('checkReleaseMdbListRedirect') {
+        doLast {
+          throw new GradleException('Loopback redirects are for debug builds only. Set mdblistRedirectUri to your registered HTTPS URL in local.properties.')
+        }
+      })
+    }
     if (!android.signingConfigs.release.isSigningReady()) {
       variant.lifecycleTasks.registerPreBuild(tasks.register('checkReleaseSigning') {
         doLast { throw new GradleException('Set storePassword, keyAlias and keyPassword in app/keystore.properties to sign a release.') }
@@ -116,7 +138,7 @@ dependencies {
   implementation project(':ui-backup')
   implementation project(':ui-model')
   implementation project(':ui-navigation')
-  implementation project(':ui-trakt-sync')
+  implementation project(':ui-mdblist-sync')
   implementation project(':ui-discover')
   implementation project(':ui-discover-movies')
   implementation project(':ui-episodes')

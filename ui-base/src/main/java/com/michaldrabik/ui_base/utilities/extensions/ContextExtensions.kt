@@ -12,6 +12,7 @@ import androidx.annotation.DimenRes
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.michaldrabik.ui_base.R
+import com.michaldrabik.ui_model.Genre
 import java.util.Locale
 
 fun Context.isTablet() = resources.getBoolean(R.bool.isTablet)
@@ -56,4 +57,20 @@ fun Context.copyToClipboard(text: String) {
     .apply {
       this?.setPrimaryClip(clip)
     }
+}
+
+fun Context.titleDetails(
+  premiere: String,
+  country: String,
+  runtime: Int,
+  genres: List<String>,
+): String {
+  val origin = country.takeIf { it.isNotBlank() }?.let { "(${it.uppercase(Locale.ROOT)})" }
+  val date = listOfNotNull(premiere.takeIf { it.isNotBlank() }, origin).joinToString(" ")
+  val duration = runtime.takeIf { it > 0 }?.let { "⏲ $it ${getString(R.string.textMinutesShort)}" }
+  val categories = genres
+    .take(5)
+    .mapNotNull { Genre.fromSlug(it) }
+    .joinToString(", ") { getString(it.displayName) }
+  return listOfNotNull(date, duration, categories).filter { it.isNotBlank() }.joinToString(" | ")
 }

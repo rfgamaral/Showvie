@@ -3,8 +3,8 @@ package com.michaldrabik.ui_movie.cases
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.movies.MoviesRepository
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
-import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.Movie
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.withContext
@@ -21,23 +21,23 @@ class MovieDetailsWatchlistCase @Inject constructor(
 
   suspend fun isWatchlist(movie: Movie) =
     withContext(dispatchers.IO) {
-      moviesRepository.watchlistMovies.load(movie.ids.trakt) != null
+      moviesRepository.watchlistMovies.load(movie.ids.tmdb) != null
     }
 
   suspend fun addToWatchlist(movie: Movie) {
     withContext(dispatchers.IO) {
-      moviesRepository.watchlistMovies.insert(movie.ids.trakt)
+      moviesRepository.watchlistMovies.insert(movie.ids.tmdb)
       pinnedItemsRepository.removePinnedItem(movie)
-      quickSyncManager.scheduleMoviesWatchlist(listOf(movie.traktId))
+      quickSyncManager.scheduleMoviesWatchlist(listOf(movie.tmdbId))
       announcementManager.refreshMoviesAnnouncements()
     }
   }
 
   suspend fun removeFromWatchlist(movie: Movie) {
     withContext(dispatchers.IO) {
-      moviesRepository.watchlistMovies.delete(movie.ids.trakt)
+      moviesRepository.watchlistMovies.delete(movie.ids.tmdb)
       pinnedItemsRepository.removePinnedItem(movie)
-      quickSyncManager.clearWatchlistMovies(listOf(movie.traktId))
+      quickSyncManager.clearWatchlistMovies(listOf(movie.tmdbId))
     }
   }
 }

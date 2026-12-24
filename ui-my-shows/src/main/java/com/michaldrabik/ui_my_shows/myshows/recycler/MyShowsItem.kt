@@ -20,7 +20,7 @@ data class MyShowsItem(
   override val isLoading: Boolean,
   val spoilers: Spoilers,
   val translation: Translation? = null,
-  val userRating: Int? = null,
+  val userRating: Float? = null,
   val sortOrder: SortOrder? = null,
 ) : ListItem {
 

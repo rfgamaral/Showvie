@@ -4,11 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkManager
 import com.michaldrabik.common.Config
+import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.TranslationsRepository
-import com.michaldrabik.repository.UserTraktManager
 import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
-import com.michaldrabik.ui_base.trakt.TraktSyncWorker
+import com.michaldrabik.ui_base.mdblist.MdbListSyncWorker
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.findReplace
@@ -42,7 +42,7 @@ class ProgressMoviesViewModel @Inject constructor(
   private val sortCase: ProgressMoviesSortCase,
   private val pinnedCase: ProgressMoviesPinnedCase,
   private val imagesProvider: MovieImagesProvider,
-  private val userTraktManager: UserTraktManager,
+  private val session: MdbListSession,
   private val workManager: WorkManager,
   private val settingsRepository: SettingsRepository,
   private val translationsRepository: TranslationsRepository,
@@ -89,7 +89,7 @@ class ProgressMoviesViewModel @Inject constructor(
       val items = itemsCase.loadItems(searchQuery ?: "")
       itemsState.value = items
       scrollState.value = Event(resetScroll)
-      overscrollState.value = userTraktManager.isAuthorized() && items.isNotEmpty()
+      overscrollState.value = session.isAuthorized() && items.isNotEmpty()
       eventChannel.send(RequestWidgetsUpdate)
     }
   }
@@ -142,13 +142,8 @@ class ProgressMoviesViewModel @Inject constructor(
     loadItems(resetScroll = item.isPinned)
   }
 
-  fun startTraktSync() {
-    TraktSyncWorker.scheduleOneOff(
-      workManager,
-      isImport = true,
-      isExport = true,
-      isSilent = false,
-    )
+  fun startMdbListSync() {
+    MdbListSyncWorker.scheduleOneOff(workManager)
   }
 
   private fun updateItem(newItem: ProgressMovieListItem.MovieItem) {

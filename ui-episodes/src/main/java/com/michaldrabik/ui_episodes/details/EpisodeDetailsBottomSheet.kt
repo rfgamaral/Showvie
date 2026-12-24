@@ -19,7 +19,6 @@ import com.michaldrabik.common.Config
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
-import com.michaldrabik.common.extensions.dateFromMillis
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.BaseBottomSheetFragment
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
@@ -44,6 +43,8 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.extensions.withFailListener
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_comments.CommentView
+import com.michaldrabik.ui_comments.fragment.CommentsUiState
+import com.michaldrabik.ui_comments.fragment.CommentsViewModel
 import com.michaldrabik.ui_episodes.R
 import com.michaldrabik.ui_episodes.databinding.ViewEpisodeDetailsBinding
 import com.michaldrabik.ui_episodes.details.links.EpisodeLinksBottomSheet
@@ -53,15 +54,14 @@ import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.SpoilersSettings
 import com.michaldrabik.ui_model.Translation
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ACTION_EPISODE_TAB_SELECTED
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ACTION_NEW_COMMENT
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COMMENT
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COMMENT_ACTION
-import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COMMENT_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_EPISODE_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_OPTIONS
-import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_REPLY_USER
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_COMMENT
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_EPISODE_DETAILS
 import dagger.hilt.android.AndroidEntryPoint
@@ -93,6 +93,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
     }
   }
 
+  private val discussion by viewModels<CommentsViewModel>()
   private val viewModel by viewModels<EpisodeDetailsViewModel>()
   private val binding by viewBinding(ViewEpisodeDetailsBinding::bind)
 
@@ -115,13 +116,15 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
     with(viewModel) {
       launchAndRepeatStarted(
         { uiState.collect { render(it) } },
+        { discussion.uiState.collect { renderDiscussion(it) } },
+        { discussion.messageFlow.collect { renderSnackbar(it) } },
         { messageFlow.collect { renderSnackbar(it) } },
         doAfterLaunch = {
           val (ids, episode, seasonEpisodes) = options
-          loadLastWatchedAt(ids.trakt, episode)
-          loadSeason(ids.trakt, episode, seasonEpisodes?.toIntArray())
+          loadLastWatchedAt(ids.tmdb, episode)
+          loadSeason(ids.tmdb, episode, seasonEpisodes?.toIntArray())
           loadImage(ids.tmdb, episode)
-          loadTranslation(ids.trakt, episode)
+          loadTranslation(ids.tmdb, episode)
           loadRatings(episode)
         },
       )
@@ -130,7 +133,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
 
   private fun setupView() {
     binding.run {
-      val (showIds, episode, _, isWatched, showTabs) = options
+      val (_, episode, _, isWatched, showTabs) = options
       episodeDetailsTitle.text = when (episode.title) {
         "Episode ${episode.number}" -> String.format(
           ENGLISH,
@@ -144,14 +147,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       episodeDetailsWatchedAt.visibleIf(episode.lastWatchedAt != null || isWatched)
       if (!showTabs) episodeDetailsTabs.gone()
       episodeDetailsRating.text = String.format(ENGLISH, getString(R.string.textVotes), episode.rating, episode.votes)
-      episodeDetailsCommentsButton.text = String.format(
-        ENGLISH,
-        getString(R.string.textLoadCommentsCount),
-        episode.commentCount,
-      )
-      episodeDetailsCommentsButton.onClick {
-        viewModel.loadComments(showIds.trakt, episode.season, episode.number)
-      }
+      episodeDetailsCommentsButton.onClick { discussion.loadComments("episode", episode.ids.tmdb) }
       episodeDetailsPostCommentButton.onClick { openPostCommentSheet() }
       episodeDetailsLinksButton.onClick { openLinksSheet() }
     }
@@ -163,12 +159,10 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       with(binding) {
         val episode = options.episode
         dateFormat?.let {
-          val millis = episode.firstAired?.toInstant()?.toEpochMilli() ?: -1
-          val date = if (millis == -1L) {
-            getString(R.string.textTba)
-          } else {
-            it.format(dateFromMillis(millis).toLocalZone()).capitalizeWords()
-          }
+          val date = episode.firstAired
+            ?.toLocalZone()
+            ?.format(it)
+            ?.capitalizeWords() ?: getString(R.string.textTba)
           val name = String.format(
             ENGLISH,
             getString(R.string.textSeasonEpisodeDate),
@@ -182,55 +176,45 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
         isImageLoading.let { episodeDetailsProgress.visibleIf(it) }
         image?.let { renderImage(it, spoilers) }
         episodes?.let { renderEpisodes(it) }
-        comments?.let { comments ->
-          episodeDetailsComments.removeAllViews()
-          comments.forEach {
-            val view = CommentView(requireContext()).apply {
-              bind(it, commentsDateFormat)
-              if (it.replies > 0) {
-                onRepliesClickListener = { comment -> viewModel.loadCommentReplies(comment) }
-              }
-              if (it.isSignedIn) {
-                onReplyClickListener = { comment -> openPostCommentSheet(comment) }
-              }
-              if (it.replies == 0L && it.isMe && it.isSignedIn) {
-                onDeleteClickListener = { comment -> openDeleteCommentDialog(comment) }
-              }
-            }
-            episodeDetailsComments.addView(view)
-          }
-          episodeDetailsComments.fadeIf(comments.isNotEmpty())
-          episodeDetailsCommentsEmpty.fadeIf(comments.isEmpty())
-          episodeDetailsPostCommentButton.fadeIf(isSignedIn)
-          episodeDetailsCommentsButton.isEnabled = false
-          episodeDetailsCommentsButton.text = String.format(
-            ENGLISH,
-            getString(R.string.textLoadCommentsCount),
-            comments.size,
-          )
-        }
         rating?.let { state ->
           episodeDetailsRateProgress.visibleIf(state.rateLoading == true)
           episodeDetailsRateButton.visibleIf(state.rateLoading == false, gone = false)
           episodeDetailsRateButton.isEnabled = state.rateLoading == false
           episodeDetailsRateButton.onClick { openRateDialog() }
           if (state.hasRating()) {
-            episodeDetailsRateButton.text = "${state.userRating?.rating} / 10"
+            episodeDetailsRateButton.text = "${state.userRating?.rating.ratingText()} / 10"
           } else {
             episodeDetailsRateButton.setText(R.string.textRate)
           }
         }
         spoilers?.let { renderRating(it) }
-        isCommentsLoading.let {
-          episodeDetailsCommentsProgress.visibleIf(it)
-          episodeDetailsCommentsButton.visibleIf(!it, gone = false)
-          episodeDetailsCommentsButton.isEnabled = !it
-          episodeDetailsRateButton.isEnabled = !it
-        }
         renderTitle(translation, spoilers)
         renderDescription(translation, spoilers)
-        renderWatchedAt(lastWatchedAt, dateFormat)
+        renderWatchedAt(lastWatchedAt, watchedAtFormat)
       }
+    }
+  }
+
+  private fun renderDiscussion(state: CommentsUiState) {
+    with(binding) {
+      episodeDetailsCommentsProgress.visibleIf(state.isLoading)
+      episodeDetailsCommentsButton.visibleIf(state.isSignedIn && !state.isLoading)
+      episodeDetailsCommentsButton.isEnabled = state.comments == null
+      val comments = state.comments ?: return
+      episodeDetailsComments.removeAllViews()
+      comments.forEach { item ->
+        val view = CommentView(requireContext()).apply {
+          bind(item, state.dateFormat)
+          onRepliesClickListener = discussion::loadCommentReplies
+          onReplyClickListener = { openPostCommentSheet(it) }
+          onDeleteClickListener = { openDeleteCommentDialog(it) }
+        }
+        episodeDetailsComments.addView(view)
+      }
+      episodeDetailsComments.fadeIf(comments.isNotEmpty())
+      episodeDetailsCommentsEmpty.fadeIf(comments.isEmpty())
+      episodeDetailsPostCommentButton.fadeIf(state.isSignedIn)
+      episodeDetailsCommentsButton.text = getString(R.string.textLoadCommentsCount, comments.size)
     }
   }
 
@@ -416,7 +400,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
       .setTitle(R.string.textCommentConfirmDeleteTitle)
       .setMessage(R.string.textCommentConfirmDelete)
-      .setPositiveButton(R.string.textYes) { _, _ -> viewModel.deleteComment(comment) }
+      .setPositiveButton(R.string.textYes) { _, _ -> discussion.deleteComment(comment) }
       .setNegativeButton(R.string.textNo) { _, _ -> }
       .show()
   }
@@ -432,8 +416,9 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       setFragmentResult(REQUEST_EPISODE_DETAILS, bundleOf(NavigationArgs.ACTION_RATING_CHANGED to true))
     }
     val bundle = RatingsBottomSheet.createBundle(
-      id = options.episode.ids.trakt,
+      id = options.episode.ids.tmdb,
       type = Type.EPISODE,
+      showId = options.showIds.tmdb,
       seasonNumber = options.episode.season,
       episodeNumber = options.episode.number,
     )
@@ -446,16 +431,15 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       when (bundle.getString(ARG_COMMENT_ACTION)) {
         ACTION_NEW_COMMENT -> {
           val newComment = bundle.getParcelable<Comment>(ARG_COMMENT)!!
-          viewModel.addNewComment(newComment)
+          discussion.addNewComment(newComment)
         }
       }
     }
     val bundle = when {
       comment != null -> bundleOf(
-        ARG_COMMENT_ID to comment.getReplyId(),
-        ARG_REPLY_USER to comment.user.username,
+        ARG_COMMENT to comment,
       )
-      else -> bundleOf(ARG_EPISODE_ID to options.episode.ids.trakt.id)
+      else -> bundleOf(ARG_EPISODE_ID to options.episode.ids.tmdb.id)
     }
     navigateTo(R.id.actionEpisodeDetailsDialogToPostComment, bundle)
   }

@@ -6,10 +6,8 @@
   <string name="textMovieActorsEmpty">Atores não estão disponíveis</string>
   <string name="textMovieTrailer">Trailer</string>
   <string name="textMovieRate">Avaliar</string>
-  <string name="textMovieComments2">Comentários</string>
   <string name="textMovieYouMayAlsoLike">Você também pode gostar</string>
   <string name="textMovieCollections">Coleções</string>
   <string name="textMovieManageLists">Gerenciar Listas</string>
   <string name="textMovieManageListsCount">Gerenciar Listas (%d)</string>
-  <string name="textTraktSyncMovieRemovedFromTrakt">Trakt.tv sincronizado com sucesso.</string>
 </resources>

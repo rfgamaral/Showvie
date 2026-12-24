@@ -14,6 +14,7 @@ import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
 import com.michaldrabik.ui_base.utilities.extensions.findReplace
+import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_lists.R
@@ -142,8 +143,13 @@ class ListDetailsViewModel @Inject constructor(
     items: List<ListDetailsItem>,
   ) {
     viewModelScope.launch {
-      val updatedItems = mainCase.updateRanks(listId, items)
-      listItemsState.value = updatedItems
+      try {
+        listItemsState.value = mainCase.updateRanks(listId, items.toList())
+      } catch (error: Throwable) {
+        rethrowCancellation(error)
+        messageChannel.send(MessageEvent.Error(R.string.errorCouldNotUpdateList))
+        loadDetails(listId)
+      }
     }
   }
 
@@ -186,14 +192,14 @@ class ListDetailsViewModel @Inject constructor(
 
   fun deleteList(
     listId: Long,
-    removeFromTrakt: Boolean,
+    removeFromMdbList: Boolean,
   ) {
     viewModelScope.launch {
       try {
-        if (removeFromTrakt) {
+        if (removeFromMdbList) {
           loadingState.value = true
         }
-        mainCase.deleteList(listId, removeFromTrakt)
+        mainCase.deleteList(listId, removeFromMdbList)
         loadingState.value = false
         listDeleteState.value = Event(true)
       } catch (error: Throwable) {
@@ -214,7 +220,7 @@ class ListDetailsViewModel @Inject constructor(
           item.isMovie() -> MOVIES
           else -> throw IllegalStateException()
         }
-      itemsCase.deleteListItem(listId, item.getTraktId(), type)
+      itemsCase.deleteListItem(listId, item.getTmdbId(), type)
       loadDetails(listId)
     }
   }

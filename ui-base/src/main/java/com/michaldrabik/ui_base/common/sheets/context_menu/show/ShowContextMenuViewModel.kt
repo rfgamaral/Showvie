@@ -7,7 +7,7 @@ import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.FinishUiEvent
-import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveTraktUiEvent
+import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContextMenuHiddenCase
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContextMenuLoadItemCase
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContextMenuMyShowsCase
@@ -23,7 +23,7 @@ import com.michaldrabik.ui_base.utilities.extensions.launchDelayed
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.ImageType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,21 +50,21 @@ class ShowContextMenuViewModel @Inject constructor(
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
-  private var showId by notNull<IdTrakt>()
+  private var showId by notNull<IdTmdb>()
   private var isQuickRemoveEnabled by notNull<Boolean>()
 
   private val loadingState = MutableStateFlow(false)
   private val loadingSecondaryState = MutableStateFlow(false)
   private val itemState = MutableStateFlow<ShowContextItem?>(null)
 
-  fun loadShow(idTrakt: IdTrakt) {
+  fun loadShow(idTmdb: IdTmdb) {
     viewModelScope.launch {
-      showId = idTrakt
-      isQuickRemoveEnabled = settingsRepository.load().traktQuickRemoveEnabled
+      showId = idTmdb
+      isQuickRemoveEnabled = settingsRepository.load().mdbListQuickRemoveEnabled
 
       try {
         loadingState.value = true
-        val item = loadItemCase.loadItem(idTrakt)
+        val item = loadItemCase.loadItem(idTmdb)
         itemState.value = item
       } catch (error: Throwable) {
         messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
@@ -99,10 +99,10 @@ class ShowContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         myShowsCase.removeFromMyShows(
-          traktId = showId,
+          tmdbId = showId,
           removeLocalData = networkProvider.isOnline(),
         )
-        checkQuickRemove(RemoveTraktUiEvent(removeProgress = true))
+        checkQuickRemove(RemoveMdbListUiEvent(removeProgress = true))
       } catch (error: Throwable) {
         onError(error)
       }
@@ -113,7 +113,7 @@ class ShowContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         val result = watchlistCase.moveToWatchlist(
-          traktId = showId,
+          tmdbId = showId,
           removeLocalData = networkProvider.isOnline(),
         )
         checkQuickRemove(result)
@@ -127,7 +127,7 @@ class ShowContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         watchlistCase.removeFromWatchlist(showId)
-        checkQuickRemove(RemoveTraktUiEvent(removeWatchlist = true))
+        checkQuickRemove(RemoveMdbListUiEvent(removeWatchlist = true))
       } catch (error: Throwable) {
         onError(error)
       }
@@ -138,7 +138,7 @@ class ShowContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         val result = hiddenCase.moveToHidden(
-          traktId = showId,
+          tmdbId = showId,
           removeLocalData = networkProvider.isOnline(),
         )
         checkQuickRemove(result)
@@ -152,7 +152,7 @@ class ShowContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         hiddenCase.removeFromHidden(showId)
-        checkQuickRemove(RemoveTraktUiEvent(removeHidden = true))
+        checkQuickRemove(RemoveMdbListUiEvent(removeHidden = true))
       } catch (error: Throwable) {
         onError(error)
       }
@@ -199,7 +199,7 @@ class ShowContextMenuViewModel @Inject constructor(
     }
   }
 
-  private suspend fun checkQuickRemove(event: RemoveTraktUiEvent) {
+  private suspend fun checkQuickRemove(event: RemoveMdbListUiEvent) {
     if (isQuickRemoveEnabled) {
       loadingState.value = false
       loadingSecondaryState.value = false

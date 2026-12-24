@@ -4,4 +4,9 @@ interface WidgetsProvider {
   fun requestShowsWidgetsUpdate()
 
   fun requestMoviesWidgetsUpdate()
+
+  fun requestAllWidgetsUpdate() {
+    requestShowsWidgetsUpdate()
+    requestMoviesWidgetsUpdate()
+  }
 }

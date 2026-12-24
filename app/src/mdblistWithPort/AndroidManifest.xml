@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <activity
+      android:name=".ui.main.MainActivity"
+      android:exported="true"
+      >
+      <intent-filter android:autoVerify="${mdblistVerify}">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data
+          android:host="${mdblistHost}"
+          android:path="${mdblistPath}"
+          android:port="${mdblistPort}"
+          android:scheme="${mdblistScheme}"
+          />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

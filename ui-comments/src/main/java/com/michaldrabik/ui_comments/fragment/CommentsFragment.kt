@@ -25,7 +25,6 @@ import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.fadeIf
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
-import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.onClick
@@ -37,16 +36,14 @@ import com.michaldrabik.ui_comments.CommentsAdapter
 import com.michaldrabik.ui_comments.R
 import com.michaldrabik.ui_comments.databinding.FragmentCommentsBinding
 import com.michaldrabik.ui_model.Comment
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ACTION_NEW_COMMENT
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COMMENT
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COMMENT_ACTION
-import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COMMENT_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_OPTIONS
-import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_REPLY_USER
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_COMMENT
 import dagger.hilt.android.AndroidEntryPoint
@@ -59,9 +56,9 @@ class CommentsFragment : BaseFragment<CommentsViewModel>(R.layout.fragment_comme
   companion object {
     const val BACK_UP_BUTTON_THRESHOLD = 25
 
-    fun createBundle(movie: Movie): Bundle = bundleOf(ARG_OPTIONS to Options(movie.ids.trakt, Mode.MOVIES))
+    fun createBundle(movie: Movie): Bundle = bundleOf(ARG_OPTIONS to Options(movie.ids.tmdb, Mode.MOVIES))
 
-    fun createBundle(show: Show): Bundle = bundleOf(ARG_OPTIONS to Options(show.ids.trakt, Mode.SHOWS))
+    fun createBundle(show: Show): Bundle = bundleOf(ARG_OPTIONS to Options(show.ids.tmdb, Mode.SHOWS))
   }
 
   override val navigationId = R.id.commentsFragment
@@ -78,6 +75,8 @@ class CommentsFragment : BaseFragment<CommentsViewModel>(R.layout.fragment_comme
     setupView()
     setupRecycler()
     setupInsets()
+    val (id, mode) = requireParcelable<Options>(ARG_OPTIONS)
+    viewModel.loadComments(if (mode == Mode.SHOWS) "show" else "movie", id)
 
     launchAndRepeatStarted(
       { viewModel.uiState.collect { render(it) } },
@@ -151,8 +150,7 @@ class CommentsFragment : BaseFragment<CommentsViewModel>(R.layout.fragment_comme
     val bundle = when {
       comment != null -> {
         bundleOf(
-          ARG_COMMENT_ID to comment.getReplyId(),
-          ARG_REPLY_USER to comment.user.username,
+          ARG_COMMENT to comment,
         )
       }
       else -> {
@@ -187,10 +185,10 @@ class CommentsFragment : BaseFragment<CommentsViewModel>(R.layout.fragment_comme
 
   private fun render(uiState: CommentsUiState) {
     with(uiState) {
+      binding.commentsProgress.visibleIf(isLoading)
       comments?.let {
         commentsAdapter?.setItems(comments, dateFormat)
         with(binding) {
-          commentsProgress.gone()
           commentsEmpty.visibleIf(comments.isEmpty())
           commentsPostButton.fadeIf(isSignedIn, duration = 200, startDelay = 150)
         }
@@ -222,7 +220,7 @@ class CommentsFragment : BaseFragment<CommentsViewModel>(R.layout.fragment_comme
 
   @Parcelize
   data class Options(
-    val id: IdTrakt,
+    val id: IdTmdb,
     val mode: Mode,
   ) : Parcelable
 }

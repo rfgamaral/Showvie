@@ -23,12 +23,14 @@ import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
 import com.michaldrabik.ui_widgets.R
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider.Companion.EXTRA_EPISODE_ID
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider.Companion.EXTRA_SEASON_ID
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.runBlocking
 import java.util.Locale.ENGLISH
+import javax.inject.Inject
 import kotlin.math.roundToInt
 
-class ProgressWidgetViewsFactory(
-  private val context: Context,
+class ProgressWidgetViewsFactory @Inject constructor(
+  @ApplicationContext private val context: Context,
   private val itemsCase: ProgressItemsCase,
   private val settingsRepository: SettingsRepository,
 ) : RemoteViewsService.RemoteViewsFactory {
@@ -125,7 +127,7 @@ class ProgressWidgetViewsFactory(
       val fillIntent = Intent().apply {
         putExtras(
           Bundle().apply {
-            putExtra(EXTRA_SHOW_ID, item.show.traktId)
+            putExtra(EXTRA_SHOW_ID, item.show.tmdbId)
           },
         )
       }
@@ -138,17 +140,17 @@ class ProgressWidgetViewsFactory(
               EXTRA_EPISODE_ID,
               item.episode
                 ?.ids
-                ?.trakt
+                ?.tmdb
                 ?.id,
             )
             putExtra(
               EXTRA_SEASON_ID,
               item.season
                 ?.ids
-                ?.trakt
+                ?.tmdb
                 ?.id,
             )
-            putExtra(EXTRA_SHOW_ID, item.show.traktId)
+            putExtra(EXTRA_SHOW_ID, item.show.tmdbId)
           },
         )
       }
@@ -168,6 +170,7 @@ class ProgressWidgetViewsFactory(
       val bitmap = Glide
         .with(context)
         .asBitmap()
+        .onlyRetrieveFromCache(true)
         .load(imageUrl)
         .transform(CenterCrop(), RoundedCorners(imageCorner))
         .submit(imageWidth, imageHeight)
@@ -204,7 +207,12 @@ class ProgressWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.show?.traktId ?: position.toLong()
+  override fun getItemId(position: Int) =
+    when (val item = adapterItems.getOrNull(position)) {
+      is ProgressListItem.Episode -> item.show.tmdbId
+      is ProgressListItem.Header -> Long.MIN_VALUE + item.textResId
+      else -> position.toLong()
+    }
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 

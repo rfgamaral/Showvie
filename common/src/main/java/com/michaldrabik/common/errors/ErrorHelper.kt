@@ -1,9 +1,7 @@
 package com.michaldrabik.common.errors
 
 import com.michaldrabik.common.errors.ShowlyError.AccountLimitsError
-import com.michaldrabik.common.errors.ShowlyError.AccountLockedError
 import com.michaldrabik.common.errors.ShowlyError.CoroutineCancellation
-import com.michaldrabik.common.errors.ShowlyError.ResourceConflictError
 import com.michaldrabik.common.errors.ShowlyError.ResourceNotFoundError
 import com.michaldrabik.common.errors.ShowlyError.UnauthorizedError
 import com.michaldrabik.common.errors.ShowlyError.UnknownError
@@ -21,12 +19,10 @@ object ErrorHelper {
       }
       is HttpException -> {
         when (error.code()) {
-          in arrayOf(401, 403) -> UnauthorizedError(error.message)
+          401 -> UnauthorizedError(error.message)
           404 -> ResourceNotFoundError
-          409 -> ResourceConflictError
-          420 -> AccountLimitsError
-          422 -> ValidationError
-          423 -> AccountLockedError
+          429 -> AccountLimitsError
+          400 -> ValidationError
           else -> UnknownHttpError(error.message)
         }
       }

@@ -4,27 +4,31 @@ sealed class Event
 
 object ReloadData : Event()
 
-// Trakt Sync
+// MDBList Sync
 
-object TraktSyncStart : Event()
+object MdbListConnected : Event()
 
-object TraktSyncSuccess : Event()
+object MdbListStatusLocal : Event()
 
-object TraktSyncError : Event()
+object MdbListSyncStart : Event()
 
-object TraktSyncAuthError : Event()
+object MdbListSyncSuccess : Event()
 
-data class TraktSyncProgress(
+object MdbListSyncError : Event()
+
+object MdbListSyncAuthError : Event()
+
+data class MdbListSyncProgress(
   val status: String = "",
 ) : Event()
 
-// Trakt Instant Sync
+// MDBList Instant Sync
 
-data class TraktQuickSyncSuccess(
+data class MdbListQuickSyncSuccess(
   val count: Int,
 ) : Event()
 
-object TraktListQuickSyncSuccess : Event()
+object MdbListListQuickSyncSuccess : Event()
 
 // Shows, Movies Sync
 

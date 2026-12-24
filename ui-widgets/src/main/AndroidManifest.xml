@@ -37,7 +37,7 @@
 
     <receiver
       android:name="com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider"
-      android:exported="true"
+      android:exported="false"
       android:label="Shows Progress"
       >
       <intent-filter>
@@ -52,7 +52,7 @@
 
     <receiver
       android:name="com.michaldrabik.ui_widgets.progress_movies.ProgressMoviesWidgetProvider"
-      android:exported="true"
+      android:exported="false"
       android:label="Movies Progress"
       >
       <intent-filter>
@@ -67,7 +67,7 @@
 
     <receiver
       android:name="com.michaldrabik.ui_widgets.calendar.CalendarWidgetProvider"
-      android:exported="true"
+      android:exported="false"
       android:label="Shows Calendar"
       >
       <intent-filter>
@@ -82,7 +82,7 @@
 
     <receiver
       android:name="com.michaldrabik.ui_widgets.calendar_movies.CalendarMoviesWidgetProvider"
-      android:exported="true"
+      android:exported="false"
       android:label="Movies Calendar"
       >
       <intent-filter>
@@ -97,7 +97,7 @@
 
     <receiver
       android:name="com.michaldrabik.ui_widgets.search.SearchWidgetProvider"
-      android:exported="true"
+      android:exported="false"
       android:label="Search"
       >
       <intent-filter>

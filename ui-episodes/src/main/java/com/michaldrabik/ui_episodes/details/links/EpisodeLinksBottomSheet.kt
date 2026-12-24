@@ -7,10 +7,13 @@ import android.os.Parcelable
 import android.view.View
 import androidx.core.net.toUri
 import androidx.core.os.bundleOf
+import androidx.lifecycle.lifecycleScope
+import com.michaldrabik.data_remote.tmdb.TmdbRemoteDataSource
 import com.michaldrabik.ui_base.BaseBottomSheetFragment
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
+import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_episodes.R
 import com.michaldrabik.ui_episodes.databinding.ViewEpisodeLinksBinding
@@ -18,7 +21,10 @@ import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class EpisodeLinksBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_links) {
@@ -26,7 +32,7 @@ class EpisodeLinksBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_li
   @Parcelize
   data class Options(
     val showIds: Ids,
-    val ids: Ids,
+    val title: String,
     val season: Int,
     val episodeNumber: Int,
   ) : Parcelable
@@ -38,7 +44,7 @@ class EpisodeLinksBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_li
     ): Bundle {
       val options = Options(
         showIds = showIds,
-        ids = episode.ids,
+        title = episode.title,
         season = episode.season,
         episodeNumber = episode.number,
       )
@@ -46,11 +52,12 @@ class EpisodeLinksBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_li
     }
   }
 
+  @Inject lateinit var tmdb: TmdbRemoteDataSource
+
   private val binding by viewBinding(ViewEpisodeLinksBinding::bind)
 
   private val options by lazy { requireParcelable<Options>(NavigationArgs.ARG_OPTIONS) }
   private val showIds by lazy { options.showIds }
-  private val ids by lazy { options.ids }
   private val season by lazy { options.season }
   private val episodeNumber by lazy { options.episodeNumber }
 
@@ -66,7 +73,9 @@ class EpisodeLinksBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_li
 
   private fun setupView() {
     with(binding) {
-      val searchQuery = "${showIds.slug.id} season $season episode $episodeNumber"
+      val searchQuery = android.net.Uri.encode(
+        "${options.title} ${showIds.imdb.id} season $season episode $episodeNumber",
+      )
       viewEpisodeLinksGoogle.onClick {
         openWebUrl("https://www.google.com/search?q=$searchQuery")
       }
@@ -80,63 +89,45 @@ class EpisodeLinksBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_li
       }
     }
 
-    setTraktLink()
-    setTmdbLink()
-    setTvdbLink()
-    setImdbLink()
-  }
+    binding.viewEpisodeLinksMdbList.run {
+      visibleIf(showIds.imdb.id.isNotBlank())
+      onClick { openWebUrl("https://mdblist.com/show/${showIds.imdb.id}/season/$season/episode/$episodeNumber") }
+    }
+    binding.viewEpisodeLinksTmdb.onClick {
+      openWebUrl("https://www.themoviedb.org/tv/${showIds.tmdb.id}/season/$season/episode/$episodeNumber")
+    }
 
-  private fun setTraktLink() {
-    binding.viewEpisodeLinksTrakt.run {
-      if (ids.trakt.id == -1L) {
-        alpha = 0.5F
-        isEnabled = false
-      } else {
-        onClick { openWebUrl("https://trakt.tv/shows/${showIds.trakt.id}/seasons/$season/episodes/$episodeNumber") }
+    setExternalLinks(null, null)
+    viewLifecycleOwner.lifecycleScope.launch {
+      val ids = try {
+        tmdb.fetchEpisodeIds(showIds.tmdb.id, season, episodeNumber)
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        return@launch
       }
+      setExternalLinks(ids.imdb_id, ids.tvdb_id)
     }
   }
 
-  private fun setTmdbLink() {
-    binding.viewEpisodeLinksTmdb.run {
-      if (ids.tmdb.id == -1L) {
-        alpha = 0.5F
-        isEnabled = false
-      } else {
-        onClick {
-          openWebUrl("https://www.themoviedb.org/tv/${showIds.tmdb.id}/season/$season/episode/$episodeNumber")
-        }
-      }
-    }
-  }
-
-  private fun setTvdbLink() {
+  private fun setExternalLinks(
+    imdb: String?,
+    tvdb: Long?,
+  ) {
     binding.viewEpisodeLinksTvdb.run {
-      if (ids.tvdb.id == -1L) {
-        alpha = 0.5F
-        isEnabled = false
-      } else {
-        onClick {
-          openWebUrl("https://thetvdb.com/series/${showIds.tvdb.id}/episodes/${ids.tvdb.id}")
-        }
-      }
+      isEnabled = tvdb != null && tvdb > 0 && showIds.tvdb.id > 0
+      alpha = if (isEnabled) 1F else 0.5F
+      if (isEnabled) onClick { openWebUrl("https://thetvdb.com/series/${showIds.tvdb.id}/episodes/$tvdb") }
     }
-  }
-
-  private fun setImdbLink() {
     binding.viewEpisodeLinksImdb.run {
-      if (ids.imdb.id.isBlank()) {
-        alpha = 0.5F
-        isEnabled = false
-      } else {
+      isEnabled = !imdb.isNullOrBlank()
+      alpha = if (isEnabled) 1F else 0.5F
+      if (isEnabled) {
         onClick {
-          val i = Intent(Intent.ACTION_VIEW)
-          i.data = "imdb:///title/${ids.imdb.id}".toUri()
           try {
-            startActivity(i)
-          } catch (e: ActivityNotFoundException) {
-            // IMDb App not installed. Start in web browser
-            openWebUrl("https://www.imdb.com/title/${ids.imdb.id}")
+            startActivity(Intent(Intent.ACTION_VIEW, "imdb:///title/$imdb".toUri()))
+          } catch (_: ActivityNotFoundException) {
+            openWebUrl("https://www.imdb.com/title/$imdb")
           }
         }
       }

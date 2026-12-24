@@ -6,11 +6,7 @@ sealed class ShowlyError(
 
   object ValidationError : ShowlyError("ValidationError")
 
-  object ResourceConflictError : ShowlyError("ResourceConflictError")
-
   object ResourceNotFoundError : ShowlyError("ResourceNotFoundError")
-
-  object AccountLockedError : ShowlyError("AccountLockedError")
 
   object AccountLimitsError : ShowlyError("AccountLimitsError")
 

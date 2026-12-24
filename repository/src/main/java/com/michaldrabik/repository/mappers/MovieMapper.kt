@@ -1,56 +1,38 @@
 package com.michaldrabik.repository.mappers
 
 import com.michaldrabik.common.extensions.nowUtcMillis
+import com.michaldrabik.data_remote.tmdb.model.TmdbTitle
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.MovieStatus
 import java.time.LocalDate
 import javax.inject.Inject
 import com.michaldrabik.data_local.database.model.Movie as MovieDb
-import com.michaldrabik.data_remote.trakt.model.Movie as MovieNetwork
 
 class MovieMapper @Inject constructor(
   private val idsMapper: IdsMapper,
 ) {
 
-  fun fromNetwork(movie: MovieNetwork) =
-    Movie(
-      idsMapper.fromNetwork(movie.ids),
-      movie.title ?: "",
-      movie.year ?: -1,
-      movie.overview ?: "",
-      movie.released?.let { if (it.isNotBlank()) LocalDate.parse(it) else null },
-      movie.runtime ?: -1,
-      movie.country ?: "",
-      movie.trailer ?: "",
-      movie.homepage ?: "",
-      movie.language ?: "",
-      MovieStatus.fromKey(movie.status),
-      movie.rating ?: -1F,
-      movie.votes ?: -1,
-      movie.comment_count ?: -1,
-      movie.genres ?: emptyList(),
-      nowUtcMillis(),
-      nowUtcMillis(),
+  fun fromNetwork(movie: TmdbTitle): Movie {
+    val date = movie.release_date?.takeIf { it.isNotBlank() }?.let(LocalDate::parse)
+    return Movie(
+      ids = idsMapper.fromNetwork(movie),
+      title = movie.title.orEmpty(),
+      year = date?.year ?: -1,
+      overview = movie.overview.orEmpty(),
+      released = date,
+      runtime = movie.runtime ?: 0,
+      country = movie.origin_country?.firstOrNull().orEmpty(),
+      trailer = movie.trailer().orEmpty(),
+      homepage = movie.homepage.orEmpty(),
+      language = movie.original_language.orEmpty(),
+      status = MovieStatus.fromKey(movie.status?.lowercase()),
+      rating = movie.vote_average ?: 0F,
+      votes = movie.vote_count ?: 0,
+      genres = movie.genreSlugs(isShow = false),
+      updatedAt = if (movie.status == null) 0 else nowUtcMillis(),
+      createdAt = nowUtcMillis(),
     )
-
-  fun toNetwork(movie: Movie) =
-    MovieNetwork(
-      idsMapper.toNetwork(movie.ids),
-      movie.title,
-      movie.year,
-      movie.overview,
-      movie.released?.toString(),
-      movie.runtime,
-      movie.country,
-      movie.trailer,
-      movie.homepage,
-      movie.status.key,
-      movie.rating,
-      movie.votes,
-      movie.commentCount,
-      movie.genres,
-      movie.language,
-    )
+  }
 
   fun fromDatabase(movie: MovieDb) =
     Movie(
@@ -67,7 +49,6 @@ class MovieMapper @Inject constructor(
       MovieStatus.fromKey(movie.status),
       movie.rating,
       movie.votes,
-      movie.commentCount,
       movie.genres.split(","),
       movie.updatedAt,
       movie.createdAt,
@@ -75,10 +56,8 @@ class MovieMapper @Inject constructor(
 
   fun toDatabase(movie: Movie) =
     MovieDb(
-      movie.ids.trakt.id,
       movie.ids.tmdb.id,
       movie.ids.imdb.id,
-      movie.ids.slug.id,
       movie.title,
       movie.year,
       movie.overview,
@@ -91,9 +70,8 @@ class MovieMapper @Inject constructor(
       movie.status.key,
       movie.rating,
       movie.votes,
-      movie.commentCount,
       movie.genres.joinToString(","),
-      nowUtcMillis(),
+      movie.updatedAt,
       movie.createdAt,
     )
 }

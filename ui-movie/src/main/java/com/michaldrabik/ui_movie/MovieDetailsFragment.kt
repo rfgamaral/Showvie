@@ -35,7 +35,7 @@ import com.michaldrabik.ui_base.common.sheets.links.LinksBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
@@ -55,14 +55,14 @@ import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.screenHeight
 import com.michaldrabik.ui_base.utilities.extensions.screenWidth
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
+import com.michaldrabik.ui_base.utilities.extensions.titleDetails
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.extensions.withFailListener
 import com.michaldrabik.ui_base.utilities.extensions.withSuccessListener
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_comments.fragment.CommentsFragment
-import com.michaldrabik.ui_model.Genre
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageFamily.MOVIE
 import com.michaldrabik.ui_model.ImageStatus.UNAVAILABLE
@@ -71,9 +71,10 @@ import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.RatingState
 import com.michaldrabik.ui_model.SpoilersSettings
 import com.michaldrabik.ui_model.Translation
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_movie.MovieDetailsEvent.Finish
 import com.michaldrabik.ui_movie.MovieDetailsEvent.OpenDateSelectionSheet
-import com.michaldrabik.ui_movie.MovieDetailsEvent.RemoveFromTrakt
+import com.michaldrabik.ui_movie.MovieDetailsEvent.RemoveFromMdbList
 import com.michaldrabik.ui_movie.MovieDetailsEvent.RequestWidgetsUpdate
 import com.michaldrabik.ui_movie.databinding.FragmentMovieDetailsBinding
 import com.michaldrabik.ui_movie.helpers.MovieDetailsMeta
@@ -90,8 +91,6 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_MANAGE_LISTS
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import java.time.ZoneOffset.UTC
-import java.util.Locale.ENGLISH
-import java.util.Locale.ROOT
 
 @SuppressLint("SetTextI18n", "DefaultLocale", "SourceLockedOrientationActivity")
 @AndroidEntryPoint
@@ -102,7 +101,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
 
   override val viewModel by viewModels<MovieDetailsViewModel>()
 
-  private val movieId by lazy { IdTrakt(requireLong(ARG_MOVIE_ID)) }
+  private val movieId by lazy { IdTmdb(requireLong(ARG_MOVIE_ID)) }
 
   private val imageHeight by lazy {
     if (resources.configuration.orientation == ORIENTATION_PORTRAIT) {
@@ -202,16 +201,12 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
               navigateToSafe(R.id.actionMovieDetailsFragmentToLinks, args)
             }
           }
+          movieDetailsActions.commentsChip.visibleIf(meta?.isSignedIn == true)
           movieDetailsActions.commentsChip.onClick {
             val bundle = CommentsFragment.createBundle(movie)
             navigateToSafe(R.id.actionMovieDetailsFragmentToComments, bundle)
           }
-          movieDetailsActions.shareChip.run {
-            isEnabled = movie.ids.imdb.id
-              .isNotBlank()
-            alpha = if (isEnabled) 1.0F else 0.35F
-            onClick { openShareSheet(movie) }
-          }
+          movieDetailsActions.shareChip.onClick { openShareSheet(movie) }
           movieDetailsAddButton.isEnabled = true
         }
         movieLoading?.let {
@@ -297,35 +292,17 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
     movie: Movie,
     meta: MovieDetailsMeta?,
   ) {
-    val country = if (movie.country.isNotBlank()) String.format(ENGLISH, "(%s)", movie.country) else ""
-    val releaseDate = when {
-      movie.released != null -> String.format(
-        ENGLISH,
-        "%s",
-        meta?.dateFormat?.format(movie.released)?.capitalizeWords(),
-      )
-      movie.year > 0 -> movie.year.toString()
-      else -> ""
-    }
-    val genres = movie.genres
-      .take(5)
-      .mapNotNull { Genre.fromSlug(it) }
-      .joinToString(", ") { getString(it.displayName) }
-
-    var extraInfoText = getString(
-      R.string.textMovieExtraInfo,
-      releaseDate,
-      country.uppercase(ROOT),
-      "⏲ ${movie.runtime}",
-      getString(R.string.textMinutesShort),
-      genres,
+    val premiere = movie.released?.let { meta?.dateFormat?.format(it)?.capitalizeWords() }
+      ?: movie.year
+        .takeIf { it > 0 }
+        ?.toString()
+        .orEmpty()
+    binding.movieDetailsExtraInfo.text = requireContext().titleDetails(
+      premiere,
+      movie.country,
+      movie.runtime,
+      movie.genres,
     )
-
-    if (genres.isEmpty()) {
-      extraInfoText = extraInfoText.trim().removeSuffix("|")
-    }
-
-    binding.movieDetailsExtraInfo.text = extraInfoText
   }
 
   private fun renderRating(rating: RatingState) {
@@ -334,7 +311,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
       alpha = if (isEnabled) 1.0F else 0.35F
 
       text = if (rating.hasRating()) {
-        "${rating.userRating?.rating} / 10"
+        "${rating.userRating?.rating.ratingText()} / 10"
       } else {
         getString(R.string.textMovieRate)
       }
@@ -387,23 +364,23 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
 
   private fun handleEvent(event: Event<*>) {
     when (event) {
-      is RemoveFromTrakt -> openRemoveTraktSheet(event.navigationId)
+      is RemoveFromMdbList -> openRemoveMdbListSheet(event.navigationId)
       is OpenDateSelectionSheet -> openDateSelectionSheet(event.movie)
       is RequestWidgetsUpdate -> (requireAppContext() as WidgetsProvider).requestMoviesWidgetsUpdate()
       is Finish -> requireActivity().onBackPressed()
     }
   }
 
-  private fun openRemoveTraktSheet(
+  private fun openRemoveMdbListSheet(
     @IdRes action: Int,
   ) {
-    setFragmentResultListener(NavigationArgs.REQUEST_REMOVE_TRAKT) { _, bundle ->
+    setFragmentResultListener(NavigationArgs.REQUEST_REMOVE_MDBLIST) { _, bundle ->
       if (bundle.getBoolean(NavigationArgs.RESULT, false)) {
-        val text = resources.getString(R.string.textTraktSyncMovieRemovedFromTrakt)
+        val text = resources.getString(R.string.textMdbListSyncComplete)
         (requireActivity() as SnackbarHost).provideSnackbarLayout().showInfoSnackbar(text)
       }
     }
-    val args = RemoveTraktBottomSheet.createBundle(movieId, RemoveTraktBottomSheet.Mode.MOVIE)
+    val args = RemoveMdbListBottomSheet.createBundle(movieId, RemoveMdbListBottomSheet.Mode.MOVIE)
     navigateToSafe(action, args)
   }
 
@@ -421,11 +398,16 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
 
   private fun openShareSheet(movie: Movie) {
     val intent = Intent().apply {
-      val text = "${movie.title}:" +
-        "\n" +
-        "https://www.imdb.com/title/${movie.ids.imdb.id}" +
-        "\n" +
-        "https://trakt.tv/movies/${movie.ids.slug.id}"
+      val text = buildList {
+        add(movie.title)
+        add("https://www.themoviedb.org/movie/${movie.tmdbId}")
+        if (movie.ids.imdb.id
+            .isNotBlank()
+        ) {
+          add("https://www.imdb.com/title/${movie.ids.imdb.id}")
+          add("https://mdblist.com/movie/${movie.ids.imdb.id}")
+        }
+      }.joinToString("\n")
       action = Intent.ACTION_SEND
       putExtra(Intent.EXTRA_TEXT, text)
       type = "text/plain"

@@ -7,9 +7,11 @@ import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.CustomListItem
 import com.michaldrabik.data_local.utilities.TransactionsProvider
-import com.michaldrabik.data_remote.trakt.AuthorizedTraktRemoteDataSource
+import com.michaldrabik.data_remote.mdblist.MdbListApi
+import com.michaldrabik.data_remote.mdblist.MdbListSession
+import com.michaldrabik.data_remote.mdblist.model.RankedItem
+import com.michaldrabik.data_remote.mdblist.model.TmdbId
 import com.michaldrabik.repository.ListsRepository
-import com.michaldrabik.repository.UserTraktManager
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_lists.details.recycler.ListDetailsItem
 import com.michaldrabik.ui_model.CustomList
@@ -21,11 +23,11 @@ import javax.inject.Inject
 class ListDetailsMainCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val localSource: LocalDataSource,
-  private val remoteSource: AuthorizedTraktRemoteDataSource,
+  private val remoteSource: MdbListApi,
   private val transactions: TransactionsProvider,
   private val listsRepository: ListsRepository,
   private val settingsRepository: SettingsRepository,
-  private val userTraktManager: UserTraktManager,
+  private val session: MdbListSession,
 ) {
 
   suspend fun loadDetails(id: Long) =
@@ -48,6 +50,12 @@ class ListDetailsMainCase @Inject constructor(
         updateItems.add(updatedItem)
         updateItemsDb.add(dbItem)
       }
+      val list = listsRepository.loadById(listId)
+      if (session.isAuthorized() && settingsRepository.load().mdbListQuickSyncEnabled) {
+        list.idMdbList?.let { id ->
+          remoteSource.reorderList(id, updateItemsDb.map { RankedItem(it.type, TmdbId(it.idTmdb)) })
+        }
+      }
       transactions.withTransaction {
         localSource.customListsItems.update(updateItemsDb)
         localSource.customLists.updateTimestamp(listId, now)
@@ -57,20 +65,19 @@ class ListDetailsMainCase @Inject constructor(
 
   suspend fun deleteList(
     listId: Long,
-    removeFromTrakt: Boolean,
+    removeFromMdbList: Boolean,
   ) = withContext(dispatchers.IO) {
-    val isAuthorized = userTraktManager.isAuthorized()
-    val isQuickRemove = settingsRepository.load().traktQuickRemoveEnabled
+    val isAuthorized = session.isAuthorized()
+    val isQuickRemove = settingsRepository.load().mdbListQuickRemoveEnabled
     val list = listsRepository.loadById(listId)
-    val listIdTrakt = list.idTrakt
+    val listIdMdbList = list.idMdbList
 
-    if (isQuickRemove && isAuthorized && removeFromTrakt && listIdTrakt != null) {
-      userTraktManager.checkAuthorization()
+    if (isQuickRemove && isAuthorized && removeFromMdbList && listIdMdbList != null) {
       try {
-        remoteSource.deleteList(listIdTrakt)
+        remoteSource.deleteList(listIdMdbList)
       } catch (error: Throwable) {
         when (ErrorHelper.parse(error)) {
-          is ShowlyError.ResourceNotFoundError -> Unit // NOOP List does not exist in Trakt.
+          is ShowlyError.ResourceNotFoundError -> Unit
           else -> throw error
         }
       }
@@ -81,6 +88,6 @@ class ListDetailsMainCase @Inject constructor(
 
   suspend fun isQuickRemoveEnabled(list: CustomList) =
     withContext(dispatchers.IO) {
-      list.idTrakt != null && settingsRepository.load().traktQuickRemoveEnabled
+      session.isAuthorized() && list.idMdbList != null && settingsRepository.load().mdbListQuickRemoveEnabled
     }
 }

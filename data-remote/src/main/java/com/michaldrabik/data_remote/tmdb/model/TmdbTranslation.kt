@@ -10,5 +10,8 @@ data class TmdbTranslation(
 
   data class Data(
     val biography: String?,
+    val title: String? = null,
+    val name: String? = null,
+    val overview: String? = null,
   )
 }

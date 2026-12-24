@@ -1,182 +1,141 @@
 package com.michaldrabik.ui_comments.fragment
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.michaldrabik.common.Mode
-import com.michaldrabik.common.errors.ErrorHelper
-import com.michaldrabik.common.errors.ShowlyError
-import com.michaldrabik.repository.UserTraktManager
+import com.michaldrabik.data_remote.mdblist.MdbListSession
+import com.michaldrabik.repository.CommentsRepository
 import com.michaldrabik.ui_base.dates.DateFormatProvider
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
-import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import com.michaldrabik.ui_base.utilities.extensions.findReplace
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_comments.R
-import com.michaldrabik.ui_comments.fragment.CommentsFragment.Options
-import com.michaldrabik.ui_comments.fragment.cases.DeleteCommentCase
-import com.michaldrabik.ui_comments.fragment.cases.LoadCommentsCase
-import com.michaldrabik.ui_comments.fragment.cases.LoadRepliesCase
 import com.michaldrabik.ui_model.Comment
-import com.michaldrabik.ui_model.IdTrakt
-import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_OPTIONS
+import com.michaldrabik.ui_model.IdTmdb
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
-import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 @HiltViewModel
 class CommentsViewModel @Inject constructor(
-  savedStateHandle: SavedStateHandle,
-  private val commentsCase: LoadCommentsCase,
-  private val repliesCase: LoadRepliesCase,
-  private val deleteCase: DeleteCommentCase,
-  private val userManager: UserTraktManager,
-  private val dateFormatProvider: DateFormatProvider,
+  private val repository: CommentsRepository,
+  session: MdbListSession,
+  dateFormatProvider: DateFormatProvider,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
-  private val commentsState = MutableStateFlow<List<Comment>?>(null)
-  private val loadingState = MutableStateFlow(false)
-  private val signedInState = MutableStateFlow(false)
-  private val dateFormatState = MutableStateFlow<DateTimeFormatter?>(null)
+  private val state = MutableStateFlow(
+    CommentsUiState(
+      isSignedIn = session.isAuthorized(),
+      dateFormat = dateFormatProvider.loadFullHourFormat(),
+    ),
+  )
+  val uiState = state.asStateFlow()
 
-  init {
-    loadInitialState()
-    savedStateHandle.get<Options>(ARG_OPTIONS)?.let {
-      loadComments(it.id, it.mode)
-    }
-  }
-
-  private fun loadInitialState() {
-    viewModelScope.launch {
-      signedInState.update { userManager.isAuthorized() }
-      dateFormatState.update { dateFormatProvider.loadFullHourFormat() }
-    }
-  }
-
-  private fun loadComments(
-    id: IdTrakt,
-    mode: Mode,
+  fun loadComments(
+    type: String,
+    id: IdTmdb,
   ) {
+    if (!state.value.isSignedIn || state.value.isLoading || state.value.comments != null) return
+    state.update { it.copy(isLoading = true) }
     viewModelScope.launch {
       try {
-        val comments = commentsCase.loadComments(id, mode)
-        commentsState.update { comments }
+        val comments = repository.discussion(type, id).sortedByDescending { it.isMe }
+        state.update { it.copy(comments = comments) }
       } catch (error: Throwable) {
-        commentsState.update { emptyList() }
-        Timber.e(error)
+        rethrowCancellation(error)
+        messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
+      } finally {
+        state.update { it.copy(isLoading = false) }
       }
     }
   }
 
   fun loadCommentReplies(comment: Comment) {
-    var currentComments = uiState.value.comments?.toMutableList() ?: mutableListOf()
-    if (currentComments.any { it.parentId == comment.id }) {
-      return
-    }
+    if (comment.isLoading || comment.hasRepliesLoaded || comment.isReply()) return
+    updateComment(comment, loading = true)
     viewModelScope.launch {
       try {
-        val parent = currentComments.find { it.id == comment.id }
-        parent?.let { p ->
-          val copy = p.copy(isLoading = true)
-          currentComments.findReplace(copy) { it.id == p.id }
-          commentsState.value = currentComments
+        val replies = repository.loadReplies(comment.id)
+        updateComments { items ->
+          val index = items.indexOfFirst { it.matches(comment) }
+          if (index >= 0) {
+            items[index] = comment.copy(hasRepliesLoaded = true, replies = replies.size.toLong())
+            items.removeAll { it.parentId == comment.id }
+            items.addAll(index + 1, replies)
+          }
         }
-
-        val replies = repliesCase.loadReplies(comment)
-
-        currentComments = uiState.value.comments?.toMutableList() ?: mutableListOf()
-        val parentIndex = currentComments.indexOfFirst { it.id == comment.id }
-        if (parentIndex > -1) currentComments.addAll(parentIndex + 1, replies)
-        parent?.let {
-          currentComments.findReplace(parent.copy(isLoading = false, hasRepliesLoaded = true)) { it.id == comment.id }
-        }
-
-        commentsState.value = currentComments
-      } catch (t: Throwable) {
-        commentsState.value = currentComments
+      } catch (error: Throwable) {
+        rethrowCancellation(error)
+        updateComment(comment, loading = false)
         messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
       }
     }
   }
 
   fun addNewComment(comment: Comment) {
-    val currentComments = uiState.value.comments?.toMutableList() ?: mutableListOf()
-    if (!comment.isReply()) {
-      currentComments.add(0, comment)
-    } else {
-      val parentIndex = currentComments.indexOfLast { it.id == comment.parentId }
-      if (parentIndex > -1) {
-        val parent = currentComments[parentIndex]
-        currentComments.add(parentIndex + 1, comment)
-        val repliesCount = currentComments.count { it.parentId == parent.id }.toLong()
-        currentComments.findReplace(parent.copy(replies = repliesCount)) {
-          it.id == comment.parentId
-        }
+    updateComments { items ->
+      if (items.any { it.matches(comment) }) return@updateComments
+      if (!comment.isReply()) {
+        items.add(0, comment)
+      } else {
+        val index = items.indexOfFirst { !it.isReply() && it.id == comment.parentId }
+        if (index < 0) return@updateComments
+        val parent = items[index]
+        items[index] =
+          parent.copy(replies = parent.replies + 1, hasRepliesLoaded = parent.hasRepliesLoaded || parent.replies == 0L)
+        val last = items.indexOfLast { it.parentId == parent.id }
+        items.add(maxOf(index, last) + 1, comment)
       }
     }
-    commentsState.update { currentComments }
   }
 
   fun deleteComment(comment: Comment) {
-    var currentComments = uiState.value.comments?.toMutableList() ?: mutableListOf()
-    val target = currentComments.find { it.id == comment.id } ?: return
-
+    if (!comment.isMe || comment.isLoading) return
+    updateComment(comment, loading = true)
     viewModelScope.launch {
       try {
-        val copy = target.copy(isLoading = true)
-        currentComments.findReplace(copy) { it.id == target.id }
-        commentsState.value = currentComments
-
-        deleteCase.delete(target)
-
-        currentComments = uiState.value.comments?.toMutableList() ?: mutableListOf()
-        val targetIndex = currentComments.indexOfFirst { it.id == target.id }
-        if (targetIndex > -1) {
-          currentComments.removeAt(targetIndex)
-          if (target.isReply()) {
-            val parent = currentComments.first { it.id == target.parentId }
-            val repliesCount = currentComments.count { it.parentId == parent.id }.toLong()
-            currentComments.findReplace(parent.copy(replies = repliesCount)) { it.id == target.parentId }
+        repository.deleteComment(comment)
+        updateComments { items ->
+          items.removeAll { it.matches(comment) }
+          if (comment.isReply()) {
+            val index = items.indexOfFirst { !it.isReply() && it.id == comment.parentId }
+            if (index >= 0) {
+              val parent = items[index]
+              items[index] = parent.copy(replies = (parent.replies - 1).coerceAtLeast(0))
+            }
           }
         }
-
-        commentsState.value = currentComments
         messageChannel.send(MessageEvent.Info(R.string.textCommentDeleted))
-      } catch (t: Throwable) {
-        when (ErrorHelper.parse(t)) {
-          is ShowlyError.CoroutineCancellation -> rethrowCancellation(t)
-          is ShowlyError.ResourceConflictError -> messageChannel.send(MessageEvent.Error(R.string.errorCommentDelete))
-          else -> messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
-        }
+      } catch (error: Throwable) {
+        rethrowCancellation(error)
+        updateComment(comment, loading = false)
+        messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
       }
     }
   }
 
-  val uiState = combine(
-    commentsState,
-    loadingState,
-    signedInState,
-    dateFormatState,
-  ) { s1, s2, s3, s4 ->
-    CommentsUiState(
-      comments = s1,
-      isLoading = s2,
-      isSignedIn = s3,
-      dateFormat = s4,
-    )
-  }.stateIn(
-    scope = viewModelScope,
-    started = SharingStarted.WhileSubscribed(SUBSCRIBE_STOP_TIMEOUT),
-    initialValue = CommentsUiState(),
-  )
+  private fun updateComment(
+    comment: Comment,
+    loading: Boolean,
+  ) {
+    updateComments { items ->
+      val index = items.indexOfFirst { it.matches(comment) }
+      if (index >= 0) items[index] = items[index].copy(isLoading = loading)
+    }
+  }
+
+  private fun updateComments(change: (MutableList<Comment>) -> Unit) {
+    state.update {
+      it.copy(
+        comments = it.comments
+          .orEmpty()
+          .toMutableList()
+          .also(change),
+      )
+    }
+  }
 }

@@ -9,6 +9,12 @@
   >
 
   <action
+    android:id="@+id/actionNavigateSearchFragment"
+    app:destination="@id/searchFragment"
+    app:launchSingleTop="true"
+    />
+
+  <action
     android:id="@+id/actionNavigateShowDetailsFragment"
     app:destination="@id/showDetailsFragment"
     />
@@ -170,13 +176,6 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionProgressFragmentToMovieDetailsFragment"
-      app:destination="@id/movieDetailsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionProgressFragmentToSettingsFragment"
       app:destination="@id/settingsFragment"
       app:enterAnim="@anim/anim_fade_in"
@@ -184,8 +183,8 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionProgressFragmentToTraktSyncFragment"
-      app:destination="@id/traktSyncFragment"
+      android:id="@+id/actionProgressFragmentToMdbListSyncFragment"
+      app:destination="@id/mdbListSyncFragment"
       app:enterAnim="@anim/anim_fade_in"
       app:launchSingleTop="true"
       app:popExitAnim="@anim/anim_fade_out"
@@ -240,13 +239,6 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionProgressMoviesFragmentToShowDetailsFragment"
-      app:destination="@id/showDetailsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionProgressMoviesFragmentToSettingsFragment"
       app:destination="@id/settingsFragment"
       app:enterAnim="@anim/anim_fade_in"
@@ -254,8 +246,8 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionProgressMoviesFragmentToTraktSyncFragment"
-      app:destination="@id/traktSyncFragment"
+      android:id="@+id/actionProgressMoviesFragmentToMdbListSyncFragment"
+      app:destination="@id/mdbListSyncFragment"
       app:enterAnim="@anim/anim_fade_in"
       app:launchSingleTop="true"
       app:popExitAnim="@anim/anim_fade_out"
@@ -328,18 +320,18 @@
         app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionShowDetailsFragmentToRemoveTraktHidden"
-      app:destination="@id/removeTraktHiddenDialog"
+      android:id="@+id/actionShowDetailsFragmentToRemoveMdbListHidden"
+      app:destination="@id/removeMdbListHiddenDialog"
       app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionShowDetailsFragmentToRemoveTraktWatchlist"
-      app:destination="@id/removeTraktWatchlistDialog"
+      android:id="@+id/actionShowDetailsFragmentToRemoveMdbListWatchlist"
+      app:destination="@id/removeMdbListWatchlistDialog"
       app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionShowDetailsFragmentToRemoveTraktProgress"
-      app:destination="@id/removeTraktProgressDialog"
+      android:id="@+id/actionShowDetailsFragmentToRemoveMdbListProgress"
+      app:destination="@id/removeMdbListProgressDialog"
       app:launchSingleTop="true"
       />
     <action
@@ -398,8 +390,8 @@
     android:label="fragmentEpisodes"
     >
     <action
-      android:id="@+id/actionEpisodesFragmentToRemoveTraktProgress"
-      app:destination="@id/removeTraktProgressDialog"
+      android:id="@+id/actionEpisodesFragmentToRemoveMdbListProgress"
+      app:destination="@id/removeMdbListProgressDialog"
       app:launchSingleTop="true"
       />
     <action
@@ -450,18 +442,13 @@
       app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionMovieDetailsFragmentToRemoveTraktWatchlist"
-      app:destination="@id/removeTraktWatchlistDialog"
+      android:id="@+id/actionMovieDetailsFragmentToRemoveMdbListWatchlist"
+      app:destination="@id/removeMdbListWatchlistDialog"
       app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionMovieDetailsFragmentToRemoveTraktProgress"
-      app:destination="@id/removeTraktProgressDialog"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionMovieDetailsFragmentToRemoveTraktHidden"
-      app:destination="@id/removeTraktHiddenDialog"
+      android:id="@+id/actionMovieDetailsFragmentToRemoveMdbListProgress"
+      app:destination="@id/removeMdbListProgressDialog"
       app:launchSingleTop="true"
       />
     <action
@@ -737,8 +724,8 @@
     android:label="fragmentSettings"
     >
     <action
-      android:id="@+id/actionSettingsFragmentToTraktSync"
-      app:destination="@id/traktSyncFragment"
+      android:id="@+id/actionSettingsFragmentToMdbListSync"
+      app:destination="@id/mdbListSyncFragment"
       app:enterAnim="@anim/anim_fade_in"
       app:launchSingleTop="true"
       app:popExitAnim="@anim/anim_fade_out"
@@ -815,9 +802,9 @@
   </fragment>
 
   <fragment
-    android:id="@+id/traktSyncFragment"
-    android:name="com.michaldrabik.ui_trakt_sync.TraktSyncFragment"
-    android:label="fragmentTraktSync"
+    android:id="@+id/mdbListSyncFragment"
+    android:name="com.michaldrabik.ui_mdblist_sync.MdbListSyncFragment"
+    android:label="fragmentMdbListSync"
     />
 
   <fragment
@@ -924,21 +911,21 @@
   </dialog>
 
   <dialog
-    android:id="@+id/removeTraktHiddenDialog"
-    android:name="com.michaldrabik.ui_base.common.sheets.remove_trakt.remove_trakt_hidden.RemoveTraktHiddenBottomSheet"
-    android:label="dialogRemoveTraktHidden"
+    android:id="@+id/removeMdbListHiddenDialog"
+    android:name="com.michaldrabik.ui_base.common.sheets.remove_mdblist.remove_mdblist_hidden.RemoveMdbListHiddenBottomSheet"
+    android:label="dialogRemoveMdbListHidden"
     />
 
   <dialog
-    android:id="@+id/removeTraktWatchlistDialog"
-    android:name="com.michaldrabik.ui_base.common.sheets.remove_trakt.remove_trakt_watchlist.RemoveTraktWatchlistBottomSheet"
-    android:label="dialogRemoveTraktWatchlist"
+    android:id="@+id/removeMdbListWatchlistDialog"
+    android:name="com.michaldrabik.ui_base.common.sheets.remove_mdblist.remove_mdblist_watchlist.RemoveMdbListWatchlistBottomSheet"
+    android:label="dialogRemoveMdbListWatchlist"
     />
 
   <dialog
-    android:id="@+id/removeTraktProgressDialog"
-    android:name="com.michaldrabik.ui_base.common.sheets.remove_trakt.remove_trakt_progress.RemoveTraktProgressBottomSheet"
-    android:label="dialogRemoveTraktProgress"
+    android:id="@+id/removeMdbListProgressDialog"
+    android:name="com.michaldrabik.ui_base.common.sheets.remove_mdblist.remove_mdblist_progress.RemoveMdbListProgressBottomSheet"
+    android:label="dialogRemoveMdbListProgress"
     />
 
   <dialog
@@ -977,18 +964,18 @@
     android:label="dialogShowItemContext"
     >
     <action
-      android:id="@+id/actionShowItemContextDialogToRemoveTraktHidden"
-      app:destination="@id/removeTraktHiddenDialog"
+      android:id="@+id/actionShowItemContextDialogToRemoveMdbListHidden"
+      app:destination="@id/removeMdbListHiddenDialog"
       app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionShowItemContextDialogToRemoveTraktWatchlist"
-      app:destination="@id/removeTraktWatchlistDialog"
+      android:id="@+id/actionShowItemContextDialogToRemoveMdbListWatchlist"
+      app:destination="@id/removeMdbListWatchlistDialog"
       app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionShowItemContextDialogToRemoveTraktProgress"
-      app:destination="@id/removeTraktProgressDialog"
+      android:id="@+id/actionShowItemContextDialogToRemoveMdbListProgress"
+      app:destination="@id/removeMdbListProgressDialog"
       app:launchSingleTop="true"
       />
     <action
@@ -1004,18 +991,13 @@
     android:label="dialogMovieItemContext"
     >
     <action
-      android:id="@+id/actionMovieItemContextDialogToRemoveTraktHidden"
-      app:destination="@id/removeTraktHiddenDialog"
+      android:id="@+id/actionMovieItemContextDialogToRemoveMdbListWatchlist"
+      app:destination="@id/removeMdbListWatchlistDialog"
       app:launchSingleTop="true"
       />
     <action
-      android:id="@+id/actionMovieItemContextDialogToRemoveTraktWatchlist"
-      app:destination="@id/removeTraktWatchlistDialog"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionMovieItemContextDialogToRemoveTraktProgress"
-      app:destination="@id/removeTraktProgressDialog"
+      android:id="@+id/actionMovieItemContextDialogToRemoveMdbListProgress"
+      app:destination="@id/removeMdbListProgressDialog"
       app:launchSingleTop="true"
       />
     <action

@@ -19,7 +19,7 @@
     >
 
     <LinearLayout
-      android:id="@+id/viewRatingsStripTrakt"
+      android:id="@+id/viewRatingsStripTmdb"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_marginBottom="@dimen/spaceSmall"
@@ -35,7 +35,7 @@
         >
 
         <TextView
-          android:id="@+id/viewRatingsStripTraktValue"
+          android:id="@+id/viewRatingsStripTmdbValue"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:fontFamily="sans-serif-medium"
@@ -44,7 +44,7 @@
           />
 
         <ProgressBar
-          android:id="@+id/viewRatingsStripTraktProgress"
+          android:id="@+id/viewRatingsStripTmdbProgress"
           style="@style/ProgressBar.Dark"
           android:layout_width="16dp"
           android:layout_height="16dp"
@@ -53,7 +53,7 @@
 
 
         <ImageView
-          android:id="@+id/viewRatingsStripTraktLinkIcon"
+          android:id="@+id/viewRatingsStripTmdbLinkIcon"
           android:layout_width="20dp"
           android:layout_height="20dp"
           android:layout_gravity="center"
@@ -65,12 +65,72 @@
       </FrameLayout>
 
       <TextView
-        android:id="@+id/viewRatingsStripTraktLabel"
+        android:id="@+id/viewRatingsStripTmdbLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:lineSpacingExtra="2dp"
-        android:text="Trakt.tv"
+        android:text="TMDB"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="13sp"
+        tools:ignore="HardcodedText"
+        />
+
+    </LinearLayout>
+
+    <LinearLayout
+      android:id="@+id/viewRatingsStripMdbList"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="@dimen/spaceSmall"
+      android:background="?android:attr/selectableItemBackgroundBorderless"
+      android:gravity="center"
+      android:orientation="vertical"
+      >
+
+      <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spaceMicro"
+        >
+
+        <TextView
+          android:id="@+id/viewRatingsStripMdbListValue"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:fontFamily="sans-serif-medium"
+          android:textColor="?android:attr/textColorPrimary"
+          android:textSize="21sp"
+          />
+
+        <ProgressBar
+          android:id="@+id/viewRatingsStripMdbListProgress"
+          style="@style/ProgressBar.Dark"
+          android:layout_width="16dp"
+          android:layout_height="16dp"
+          android:layout_gravity="center"
+          />
+
+
+        <ImageView
+          android:id="@+id/viewRatingsStripMdbListLinkIcon"
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:layout_gravity="center"
+          android:visibility="gone"
+          app:srcCompat="@drawable/ic_link"
+          app:tint="?android:attr/textColorSecondary"
+          />
+
+      </FrameLayout>
+
+      <TextView
+        android:id="@+id/viewRatingsStripMdbListLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:lineSpacingExtra="2dp"
+        android:text="MDBList"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="13sp"
         tools:ignore="HardcodedText"

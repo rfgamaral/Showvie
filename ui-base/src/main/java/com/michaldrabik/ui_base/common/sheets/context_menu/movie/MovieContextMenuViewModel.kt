@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.FinishUiEvent
-import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveTraktUiEvent
+import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.SelectDateUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.movie.cases.MovieContextMenuHiddenCase
 import com.michaldrabik.ui_base.common.sheets.context_menu.movie.cases.MovieContextMenuLoadItemCase
@@ -20,7 +20,7 @@ import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.ProgressDateSelectionType.ALWAYS_ASK
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,20 +44,20 @@ class MovieContextMenuViewModel @Inject constructor(
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
-  private var movieId by notNull<IdTrakt>()
+  private var movieId by notNull<IdTmdb>()
   private var isQuickRemoveEnabled by notNull<Boolean>()
 
   private val loadingState = MutableStateFlow(false)
   private val itemState = MutableStateFlow<MovieContextItem?>(null)
 
-  fun loadMovie(idTrakt: IdTrakt) {
+  fun loadMovie(idTmdb: IdTmdb) {
     viewModelScope.launch {
-      movieId = idTrakt
-      isQuickRemoveEnabled = settingsRepository.load().traktQuickRemoveEnabled
+      movieId = idTmdb
+      isQuickRemoveEnabled = settingsRepository.load().mdbListQuickRemoveEnabled
 
       try {
         loadingState.value = true
-        val item = loadItemCase.loadItem(idTrakt)
+        val item = loadItemCase.loadItem(idTmdb)
         itemState.value = item
       } catch (error: Throwable) {
         messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
@@ -91,7 +91,7 @@ class MovieContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         myMoviesCase.removeFromMyMovies(movieId)
-        checkQuickRemove(RemoveTraktUiEvent(removeProgress = true))
+        checkQuickRemove(RemoveMdbListUiEvent(removeProgress = true))
       } catch (error: Throwable) {
         onError(error)
       }
@@ -113,7 +113,7 @@ class MovieContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         watchlistCase.removeFromWatchlist(movieId)
-        checkQuickRemove(RemoveTraktUiEvent(removeWatchlist = true))
+        checkQuickRemove(RemoveMdbListUiEvent(removeWatchlist = true))
       } catch (error: Throwable) {
         onError(error)
       }
@@ -135,7 +135,7 @@ class MovieContextMenuViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         hiddenCase.removeFromHidden(movieId)
-        checkQuickRemove(RemoveTraktUiEvent(removeHidden = true))
+        eventChannel.send(Event(FinishUiEvent(true)))
       } catch (error: Throwable) {
         onError(error)
       }
@@ -156,7 +156,7 @@ class MovieContextMenuViewModel @Inject constructor(
     }
   }
 
-  private suspend fun checkQuickRemove(event: RemoveTraktUiEvent) {
+  private suspend fun checkQuickRemove(event: RemoveMdbListUiEvent) {
     if (isQuickRemoveEnabled) {
       loadingState.value = false
       eventChannel.send(Event(event))

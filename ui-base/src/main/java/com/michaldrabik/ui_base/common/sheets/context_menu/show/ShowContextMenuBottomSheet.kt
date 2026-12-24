@@ -12,15 +12,16 @@ import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.sheets.context_menu.ContextMenuBottomSheet
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.FinishUiEvent
-import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveTraktUiEvent
+import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.helpers.ShowContextItem
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet.Mode
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet.Mode
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
@@ -106,7 +107,7 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
           String.format("%s", item.show.network)
         }
 
-      contextMenuUserRating.text = String.format(Locale.ENGLISH, "%d", item.userRating)
+      contextMenuUserRating.text = item.userRating.ratingText()
       contextMenuUserRating.visibleIf(item.userRating != null)
       contextMenuUserRatingStar.visibleIf(item.userRating != null)
 
@@ -200,13 +201,16 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private fun handleEvent(event: Event<*>) {
     when (val result = event.peek()) {
-      is RemoveTraktUiEvent -> when {
-        result.removeProgress -> openRemoveTraktSheet(R.id.actionShowItemContextDialogToRemoveTraktProgress, Mode.SHOW)
-        result.removeWatchlist -> openRemoveTraktSheet(
-          R.id.actionShowItemContextDialogToRemoveTraktWatchlist,
+      is RemoveMdbListUiEvent -> when {
+        result.removeProgress -> openRemoveMdbListSheet(
+          R.id.actionShowItemContextDialogToRemoveMdbListProgress,
           Mode.SHOW,
         )
-        result.removeHidden -> openRemoveTraktSheet(R.id.actionShowItemContextDialogToRemoveTraktHidden, Mode.SHOW)
+        result.removeWatchlist -> openRemoveMdbListSheet(
+          R.id.actionShowItemContextDialogToRemoveMdbListWatchlist,
+          Mode.SHOW,
+        )
+        result.removeHidden -> openRemoveMdbListSheet(R.id.actionShowItemContextDialogToRemoveMdbListHidden, Mode.SHOW)
         else -> close()
       }
       is FinishUiEvent -> if (result.isSuccess) close()

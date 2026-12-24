@@ -11,18 +11,18 @@ interface MyShowsLocalDataSource {
 
   suspend fun getAllRecent(limit: Int): List<Show>
 
-  suspend fun getAllTraktIds(): List<Long>
+  suspend fun getAllTmdbIds(): List<Long>
 
-  suspend fun getById(traktId: Long): Show?
+  suspend fun getById(tmdbId: Long): Show?
 
   suspend fun updateWatchedAt(
-    traktId: Long,
+    tmdbId: Long,
     watchedAt: Long,
   )
 
   suspend fun insert(shows: List<MyShow>)
 
-  suspend fun deleteById(traktId: Long)
+  suspend fun deleteById(tmdbId: Long)
 
-  suspend fun checkExists(traktId: Long): Boolean
+  suspend fun checkExists(tmdbId: Long): Boolean
 }

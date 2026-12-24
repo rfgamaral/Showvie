@@ -9,21 +9,20 @@ data class Comment(
   val id: Long,
   val parentId: Long,
   val comment: String,
-  val userRating: Int,
+  val userRating: Float,
   val spoiler: Boolean,
-  val review: Boolean,
-  val likes: Long,
   val replies: Long,
   val createdAt: ZonedDateTime?,
   val updatedAt: ZonedDateTime?,
   val user: User,
   val isMe: Boolean,
-  val isSignedIn: Boolean,
   val isLoading: Boolean,
   val hasRepliesLoaded: Boolean,
 ) : Parcelable {
 
   fun hasSpoilers() = spoiler || comment.contains("spoiler", true)
+
+  fun matches(other: Comment) = id == other.id && parentId == other.parentId
 
   fun isReply() = parentId > 0
 

@@ -20,11 +20,13 @@ import android.widget.RemoteViews
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import com.michaldrabik.common.Config.HOST_ACTIVITY_NAME
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Provider
 
 @AndroidEntryPoint
 class ProgressWidgetProvider : BaseWidgetProvider() {
@@ -54,16 +56,9 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun onUpdate(
-    context: Context,
-    appWidgetManager: AppWidgetManager,
-    appWidgetIds: IntArray?,
-  ) {
-    super.onUpdate(context, appWidgetManager, appWidgetIds)
-    appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
-  }
+  @Inject lateinit var factory: Provider<ProgressWidgetViewsFactory>
 
-  private fun updateWidget(
+  override fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
     widgetId: Int,
@@ -74,7 +69,6 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     }
 
     val remoteViews = RemoteViews(context.packageName, getLayoutResId()).apply {
-      setRemoteAdapter(R.id.progressWidgetList, intent)
       setEmptyView(R.id.progressWidgetList, R.id.progressWidgetEmptyView)
 
       val spaceTiny = context.dimenToPx(R.dimen.spaceTiny)
@@ -107,8 +101,7 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     )
     remoteViews.setPendingIntentTemplate(R.id.progressWidgetList, showDetailsPendingIntent)
 
-    appWidgetManager.updateAppWidget(widgetId, remoteViews)
-    appWidgetManager.notifyAppWidgetViewDataChanged(widgetId, R.id.progressWidgetList)
+    appWidgetManager.updateCollection(widgetId, remoteViews, R.id.progressWidgetList, intent) { factory.get() }
   }
 
   override fun onReceive(
@@ -126,7 +119,7 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
             context.applicationContext,
             episodeId,
             seasonId,
-            IdTrakt(showId),
+            IdTmdb(showId),
           )
         }
         intent.extras?.containsKey(EXTRA_SHOW_ID) == true -> {

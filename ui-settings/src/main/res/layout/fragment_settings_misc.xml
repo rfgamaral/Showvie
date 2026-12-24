@@ -45,28 +45,30 @@
       android:layout_width="wrap_content"
       android:layout_height="30dp"
       android:layout_marginStart="@dimen/spaceTiny"
-      android:layout_marginEnd="@dimen/spaceSmall"
+      android:layout_marginEnd="@dimen/spaceTiny"
       android:adjustViewBounds="true"
-      app:layout_constraintBottom_toTopOf="@id/settingsJustWatchDisclaimer"
+      app:layout_constraintBottom_toBottomOf="@id/settingsMdbListLink"
       app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toEndOf="@id/settingsTraktIcon"
-      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintStart_toEndOf="@id/settingsMdbListLink"
+      app:layout_constraintTop_toTopOf="@id/settingsMdbListLink"
       app:srcCompat="@drawable/ic_tmdb"
       />
 
-    <ImageView
-      android:id="@+id/settingsTraktIcon"
-      android:layout_width="60dp"
-      android:layout_height="40dp"
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/settingsMdbListLink"
+      android:layout_width="48dp"
+      android:layout_height="48dp"
       android:layout_marginTop="@dimen/spaceNormal"
       android:layout_marginEnd="@dimen/spaceTiny"
-      android:adjustViewBounds="true"
+      android:contentDescription="@string/textMdbListName"
+      android:padding="@dimen/spaceTiny"
       app:layout_constraintBottom_toTopOf="@id/settingsJustWatchDisclaimer"
       app:layout_constraintEnd_toStartOf="@id/settingsTmdbIcon"
       app:layout_constraintHorizontal_chainStyle="packed"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="parent"
-      app:srcCompat="@drawable/ic_trakt"
+      app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"
+      app:srcCompat="@drawable/ic_mdblist"
       />
 
     <TextView
@@ -80,7 +82,7 @@
       app:layout_constraintEnd_toStartOf="@id/settingsJustWatchIcon"
       app:layout_constraintHorizontal_chainStyle="packed"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsTraktIcon"
+      app:layout_constraintTop_toBottomOf="@id/settingsMdbListLink"
       />
 
     <ImageView

@@ -1,0 +1,54 @@
+package com.michaldrabik.ui_base.common.sheets.remove_mdblist
+
+import android.content.DialogInterface
+import android.os.Parcelable
+import androidx.annotation.LayoutRes
+import androidx.core.os.bundleOf
+import androidx.fragment.app.setFragmentResult
+import androidx.lifecycle.ViewModel
+import com.michaldrabik.ui_base.BaseBottomSheetFragment
+import com.michaldrabik.ui_base.R
+import com.michaldrabik.ui_base.utilities.extensions.requireLongArray
+import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
+import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_navigation.java.NavigationArgs
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ID
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_TYPE
+import kotlinx.parcelize.Parcelize
+
+abstract class RemoveMdbListBottomSheet<T : ViewModel>(
+  @LayoutRes layoutResId: Int,
+) : BaseBottomSheetFragment(layoutResId) {
+
+  companion object {
+    fun createBundle(
+      itemIds: List<IdTmdb>,
+      mode: Mode,
+    ) = bundleOf(
+      ARG_ID to itemIds.map { it.id }.toLongArray(),
+      ARG_TYPE to mode,
+    )
+
+    fun createBundle(
+      itemId: IdTmdb,
+      mode: Mode,
+    ) = createBundle(listOf(itemId), mode)
+  }
+
+  protected val itemIds: List<IdTmdb> by lazy { requireLongArray(ARG_ID).map { IdTmdb(it) } }
+  protected val itemType by lazy { requireParcelable<Mode>(ARG_TYPE) }
+
+  override fun getTheme(): Int = R.style.CustomBottomSheetDialog
+
+  override fun onCancel(dialog: DialogInterface) {
+    setFragmentResult(NavigationArgs.REQUEST_REMOVE_MDBLIST, bundleOf(NavigationArgs.RESULT to false))
+    super.onCancel(dialog)
+  }
+
+  @Parcelize
+  enum class Mode : Parcelable {
+    SHOW,
+    EPISODE,
+    MOVIE,
+  }
+}

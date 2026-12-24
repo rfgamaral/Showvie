@@ -265,7 +265,8 @@
             android:id="@+id/episodeDetailsCommentsButton"
             style="@style/ShowlyChip.Button"
             android:layout_marginStart="@dimen/spaceSmall"
-            android:text="@string/textLoadCommentsCount"
+            android:text="@string/textComments2"
+    android:visibility="gone"
             app:chipBackgroundColor="?colorSheetBackground"
             app:chipIcon="@drawable/ic_comment"
             />

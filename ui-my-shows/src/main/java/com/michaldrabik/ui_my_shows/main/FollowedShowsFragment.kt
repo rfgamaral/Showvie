@@ -227,7 +227,7 @@ class FollowedShowsFragment :
     hideNavigation()
     binding.followedShowsRoot
       .fadeOut(150) {
-        val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.traktId) }
+        val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.tmdbId) }
         navigateToSafe(R.id.actionFollowedShowsFragmentToShowDetailsFragment, bundle)
         exitSearch()
       }.add(animations)
@@ -240,7 +240,7 @@ class FollowedShowsFragment :
       }
       clearFragmentResultListener(REQUEST_ITEM_MENU)
     }
-    val bundle = ContextMenuBottomSheet.createBundle(show.ids.trakt)
+    val bundle = ContextMenuBottomSheet.createBundle(show.ids.tmdb)
     navigateToSafe(R.id.actionFollowedShowsFragmentToItemMenu, bundle)
   }
 
@@ -287,7 +287,7 @@ class FollowedShowsFragment :
 
   private fun render(uiState: FollowedShowsUiState) {
     uiState.isSyncing?.let {
-      binding.followedShowsSearchView.setTraktProgress(it)
+      binding.followedShowsSearchView.setMdbListProgress(it)
       binding.followedShowsSearchView.isEnabled = !it
     }
   }

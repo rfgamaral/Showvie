@@ -9,6 +9,8 @@ import com.michaldrabik.data_local.sources.DiscoverShowsLocalDataSource
 import com.michaldrabik.data_local.sources.EpisodeTranslationsLocalDataSource
 import com.michaldrabik.data_local.sources.EpisodesLocalDataSource
 import com.michaldrabik.data_local.sources.EpisodesSyncLogLocalDataSource
+import com.michaldrabik.data_local.sources.MdbListSyncLogLocalDataSource
+import com.michaldrabik.data_local.sources.MdbListSyncQueueLocalDataSource
 import com.michaldrabik.data_local.sources.MovieImagesLocalDataSource
 import com.michaldrabik.data_local.sources.MovieRatingsLocalDataSource
 import com.michaldrabik.data_local.sources.MovieStreamingsLocalDataSource
@@ -32,11 +34,8 @@ import com.michaldrabik.data_local.sources.ShowRatingsLocalDataSource
 import com.michaldrabik.data_local.sources.ShowStreamingsLocalDataSource
 import com.michaldrabik.data_local.sources.ShowTranslationsLocalDataSource
 import com.michaldrabik.data_local.sources.ShowsLocalDataSource
-import com.michaldrabik.data_local.sources.TraktSyncLogLocalDataSource
-import com.michaldrabik.data_local.sources.TraktSyncQueueLocalDataSource
 import com.michaldrabik.data_local.sources.TranslationsMoviesSyncLogLocalDataSource
 import com.michaldrabik.data_local.sources.TranslationsShowsSyncLogLocalDataSource
-import com.michaldrabik.data_local.sources.UserLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistMoviesLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistShowsLocalDataSource
 import javax.inject.Inject
@@ -80,11 +79,10 @@ interface LocalDataSource {
   val showStreamings: ShowStreamingsLocalDataSource
   val showTranslations: ShowTranslationsLocalDataSource
   val shows: ShowsLocalDataSource
-  val traktSyncLog: TraktSyncLogLocalDataSource
-  val traktSyncQueue: TraktSyncQueueLocalDataSource
+  val mdbListSyncLog: MdbListSyncLogLocalDataSource
+  val mdbListSyncQueue: MdbListSyncQueueLocalDataSource
   val translationsMoviesSyncLog: TranslationsMoviesSyncLogLocalDataSource
   val translationsShowsSyncLog: TranslationsShowsSyncLogLocalDataSource
-  val user: UserLocalDataSource
   val watchlistMovies: WatchlistMoviesLocalDataSource
   val watchlistShows: WatchlistShowsLocalDataSource
 }
@@ -123,11 +121,10 @@ internal class MainLocalDataSource @Inject constructor(
   override val showStreamings: ShowStreamingsLocalDataSource,
   override val showTranslations: ShowTranslationsLocalDataSource,
   override val shows: ShowsLocalDataSource,
-  override val traktSyncLog: TraktSyncLogLocalDataSource,
-  override val traktSyncQueue: TraktSyncQueueLocalDataSource,
+  override val mdbListSyncLog: MdbListSyncLogLocalDataSource,
+  override val mdbListSyncQueue: MdbListSyncQueueLocalDataSource,
   override val translationsMoviesSyncLog: TranslationsMoviesSyncLogLocalDataSource,
   override val translationsShowsSyncLog: TranslationsShowsSyncLogLocalDataSource,
-  override val user: UserLocalDataSource,
   override val watchlistMovies: WatchlistMoviesLocalDataSource,
   override val watchlistShows: WatchlistShowsLocalDataSource,
 ) : LocalDataSource

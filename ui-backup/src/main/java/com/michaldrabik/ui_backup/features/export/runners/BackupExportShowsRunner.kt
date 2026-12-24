@@ -9,7 +9,6 @@ import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.shows.ratings.ShowsRatingsRepository
 import com.michaldrabik.ui_backup.model.BackupEpisode
 import com.michaldrabik.ui_backup.model.BackupEpisodeRating
-import com.michaldrabik.ui_backup.model.BackupSeason
 import com.michaldrabik.ui_backup.model.BackupSeasonRating
 import com.michaldrabik.ui_backup.model.BackupShow
 import com.michaldrabik.ui_backup.model.BackupShowRating
@@ -49,7 +48,6 @@ internal class BackupExportShowsRunner @Inject constructor(
         collectionHistory = backupShowsCollection.collectionHistory,
         collectionWatchlist = backupShowsCollection.collectionWatchlist,
         collectionHidden = backupShowsCollection.collectionHidden,
-        progressSeasons = backupEpisodesProgress.progressSeasons,
         progressEpisodes = backupEpisodesProgress.progressEpisodes,
         progressPinned = backupShowsProgress.progressPinned,
         progressOnHold = backupShowsProgress.progressOnHold,
@@ -71,7 +69,6 @@ internal class BackupExportShowsRunner @Inject constructor(
 
       val collectionMyShows = myShows.map {
         BackupShow(
-          traktId = it.idTrakt,
           tmdbId = it.idTmdb,
           title = it.title,
           addedAt = dateIsoStringFromMillis(it.createdAt),
@@ -80,7 +77,6 @@ internal class BackupExportShowsRunner @Inject constructor(
       }
       val collectionWatchlist = watchlistShows.map {
         BackupShow(
-          traktId = it.idTrakt,
           tmdbId = it.idTmdb,
           title = it.title,
           addedAt = dateIsoStringFromMillis(it.createdAt),
@@ -89,7 +85,6 @@ internal class BackupExportShowsRunner @Inject constructor(
       }
       val collectionHidden = hiddenShows.map {
         BackupShow(
-          traktId = it.idTrakt,
           tmdbId = it.idTmdb,
           title = it.title,
           addedAt = dateIsoStringFromMillis(it.createdAt),
@@ -106,28 +101,10 @@ internal class BackupExportShowsRunner @Inject constructor(
 
   private suspend fun exportEpisodesProgress(): BackupShows =
     withContext(dispatchers.IO) {
-      val watchedEpisodesAsync = async { localSource.episodes.getAllWatched() }
-      val watchedSeasonsAsync = async { localSource.seasons.getAllWatched() }
-
-      val watchedEpisodes = watchedEpisodesAsync.await()
-      val watchedSeasons = watchedSeasonsAsync.await()
-
-      val seasonsIds = watchedSeasons.map { it.idShowTrakt }.distinct()
-      val shows = localSource.shows.getAllTmdbIds(traktIds = seasonsIds)
-
-      val progressSeasons = watchedSeasons.map { season ->
-        BackupSeason(
-          traktId = season.idTrakt,
-          showTraktId = season.idShowTrakt,
-          showTmdbId = shows.getOrDefault(season.idShowTrakt, -1),
-          seasonNumber = season.seasonNumber,
-        )
-      }
-
+      val watchedEpisodes = localSource.episodes.getAllWatched()
       val progressEpisodes = watchedEpisodes.map { episode ->
         BackupEpisode(
-          traktId = episode.idTrakt,
-          showTraktId = episode.idShowTrakt,
+          tmdbId = episode.idTmdb,
           showTmdbId = episode.idShowTmdb,
           episodeNumber = episode.episodeNumber,
           seasonNumber = episode.seasonNumber,
@@ -136,7 +113,6 @@ internal class BackupExportShowsRunner @Inject constructor(
       }
 
       BackupShows(
-        progressSeasons = progressSeasons,
         progressEpisodes = progressEpisodes,
       )
     }
@@ -157,13 +133,9 @@ internal class BackupExportShowsRunner @Inject constructor(
     withContext(dispatchers.IO) {
       val ratings = ratingsRepository.loadShowsRatings()
 
-      val showsIds = ratings.map { it.idTrakt.id }
-      val showsTmdbIds = localSource.shows.getAllTmdbIds(traktIds = showsIds)
-
       val showsRatings = ratings.map {
         BackupShowRating(
-          traktId = it.idTrakt.id,
-          tmdbId = showsTmdbIds.getOrDefault(it.idTrakt.id, -1),
+          tmdbId = it.idTmdb.id,
           rating = it.rating,
           ratedAt = dateIsoStringFromMillis(it.ratedAt.toMillis()),
         )
@@ -177,19 +149,14 @@ internal class BackupExportShowsRunner @Inject constructor(
   private suspend fun exportSeasonsRatings(): BackupShows =
     withContext(dispatchers.IO) {
       val ratings = ratingsRepository.loadSeasonsRatings()
-      val seasons = localSource.seasons.getAll(ratings.map { it.idTrakt })
-
-      val showsIds = seasons.map { it.idShowTrakt }.distinct()
-      val showsTmdbIds = localSource.shows.getAllTmdbIds(traktIds = showsIds)
+      val seasons = localSource.seasons.getAll(ratings.map { it.idTmdb })
 
       val seasonsRatings = ratings.map { rating ->
-        val season = seasons.find { it.idTrakt == rating.idTrakt }
-        val showTraktId = season?.idShowTrakt ?: -1
-        val showTmdbId = showsTmdbIds.getOrDefault(showTraktId, -1)
+        val season = seasons.find { it.idTmdb == rating.idTmdb }
+        val showTmdbId = rating.idShowTmdb ?: season?.idShowTmdb ?: -1
 
         BackupSeasonRating(
-          traktId = rating.idTrakt,
-          showTraktId = showTraktId,
+          tmdbId = rating.idTmdb,
           showTmdbId = showTmdbId,
           seasonNumber = rating.seasonNumber ?: -1,
           rating = rating.rating,
@@ -205,15 +172,14 @@ internal class BackupExportShowsRunner @Inject constructor(
   private suspend fun exportEpisodesRatings(): BackupShows =
     withContext(dispatchers.IO) {
       val ratings = ratingsRepository.loadEpisodesRatings()
-      val episodes = localSource.episodes.getAll(ratings.map { it.idTrakt })
+      val episodes = localSource.episodes.getAll(ratings.map { it.idTmdb })
 
       val episodesRatings = ratings.map { rating ->
-        val episode = episodes.find { it.idTrakt == rating.idTrakt }
+        val episode = episodes.find { it.idTmdb == rating.idTmdb }
 
         BackupEpisodeRating(
-          traktId = rating.idTrakt,
-          showTraktId = episode?.idShowTrakt ?: -1,
-          showTmdbId = episode?.idShowTmdb ?: -1,
+          tmdbId = rating.idTmdb,
+          showTmdbId = rating.idShowTmdb ?: episode?.idShowTmdb ?: -1,
           seasonNumber = rating.seasonNumber ?: -1,
           episodeNumber = rating.episodeNumber ?: -1,
           rating = rating.rating,

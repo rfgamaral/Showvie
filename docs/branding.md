@@ -2,7 +2,7 @@
 
 ## Context
 
-Showvie is an app of its own, with its own name, so it needs its own icon. It tracks, discovers and lists movies and TV shows, with MDBList as its backend, so its icon often sits next to MDBList's blue logo.
+Showvie is an app of its own, with its own name, so it needs its own icon. Showvie uses the TMDB catalog and offers optional MDBList sync.
 
 Android launchers crop an app's adaptive icon to their own shape, and stores apply their own corners, so one icon has to work in many shapes and sizes.
 
@@ -10,14 +10,14 @@ Android launchers crop an app's adaptive icon to their own shape, and stores app
 
 Showvie's icon is a capital S drawn as a folded bookmark ribbon: the S stands for Showvie, and the bookmark for watchlists and lists. The ribbon is blue, its middle turns over to show a white back, and it sits on a dark background.
 
-The files in `branding/` are the source of every icon asset:
+The source files for Showvie's icon live in `branding/`.
 
 - `icon-foreground.svg`, `icon-background.svg` and `icon-monochrome.svg`: the adaptive icon's layers, on its 108 by 108 canvas.
 - `icon.svg`: the full icon as a square, without corners.
 - `mark.svg`: the ribbon S alone, on a transparent background.
 - `png/`: exports for stores, the web and marketing.
 
-Every icon in the app and the repository is made from them:
+These files supply the icons used in the app and on the web.
 
 - The adaptive launcher icon, drawn as vector drawables, with a monochrome layer for themed icons.
 - Fixed launcher icons for Android versions without adaptive icons.
@@ -25,6 +25,10 @@ Every icon in the app and the repository is made from them:
 - The round logo on screens and widgets, and the notification icon.
 - The store icon that [distribution.md](distribution.md) describes.
 - The icon on the website that [website.md](website.md) describes.
+
+The sync screen, Settings and the links for shows, movies and episodes share the [MDBList logo](https://mdblist.com/static/android-chrome-512x512.png) from `ui-base`. They use a circular mask to match Showvie's icon. The app bundles the original logo so it appears before sign-in and offline.
+
+In Progress, Shows and Movies use the same monochrome MDBList logo in the search bar and inside the ring that fills when you pull down to sync. The transparent M lets the logo match the tint of the search controls or the progress ring in either theme.
 
 The S stays inside the adaptive icon's safe zone, so no launcher shape cuts it. The store icon is a full square without rounded corners, since stores and launchers apply their own.
 

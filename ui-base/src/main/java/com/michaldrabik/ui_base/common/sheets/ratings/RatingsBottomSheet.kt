@@ -20,8 +20,9 @@ import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
-import com.michaldrabik.ui_model.IdTrakt
-import com.michaldrabik.ui_model.TraktRating
+import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.UserRating
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.parcelize.Parcelize
@@ -31,16 +32,17 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
 
   companion object {
     fun createBundle(
-      id: IdTrakt,
+      id: IdTmdb,
       type: Options.Type,
       seasonNumber: Int? = null,
       episodeNumber: Int? = null,
+      showId: IdTmdb? = null,
     ): Bundle {
-      val options = Options(id, type, seasonNumber, episodeNumber)
+      val options = Options(id, type, seasonNumber, episodeNumber, showId)
       return bundleOf(NavigationArgs.ARG_OPTIONS to options)
     }
 
-    private const val INITIAL_RATING = 5
+    private const val INITIAL_RATING = 5F
   }
 
   private val viewModel by viewModels<RatingsSheetViewModel>()
@@ -74,17 +76,14 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
 
   private fun setupView() {
     renderRating(INITIAL_RATING)
-    starsViews.forEach { star -> star.onClick { renderRating(it.tag.toString().toInt(), animate = true) } }
-    binding.viewRateSheetSaveButton.onClick {
-      viewModel.saveRating(
-        rating = selectedRating,
-        id = id,
-        type = type,
-        seasonNumber = options.seasonNumber,
-        episodeNumber = options.episodeNumber,
-      )
+    starsViews.forEachIndexed { index, star ->
+      star.setOnClickListener {
+        val value = index + 1F
+        renderRating(if (selectedRating == value && value > 1) value - 0.5F else value, animate = true)
+      }
     }
-    binding.viewRateSheetRemoveButton.onClick { viewModel.removeRating(id, type) }
+    binding.viewRateSheetSaveButton.onClick { viewModel.saveRating(options, selectedRating) }
+    binding.viewRateSheetRemoveButton.onClick { viewModel.saveRating(options, null) }
   }
 
   private fun render(uiState: RatingsUiState) {
@@ -99,10 +98,10 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
         rating?.let {
           viewRateSheetSaveButton.isEnabled = true
           if (isLoading != true) {
-            viewRateSheetRemoveButton.visibleIf(it != TraktRating.EMPTY)
+            viewRateSheetRemoveButton.visibleIf(it != UserRating.EMPTY)
           }
           viewRateSheetStarsLayout.visible()
-          if (it != TraktRating.EMPTY && isLoading != true) {
+          if (it != UserRating.EMPTY && isLoading != true) {
             renderRating(it.rating)
           }
         }
@@ -111,20 +110,25 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
   }
 
   private fun renderRating(
-    rate: Int,
+    rate: Float,
     animate: Boolean = false,
   ) {
     val currentRating = selectedRating
-    selectedRating = rate.coerceIn(1..10)
-    starsViews.forEach { it.setImageResource(R.drawable.ic_star_empty) }
-    (1..selectedRating).forEachIndexed { index, _ ->
-      starsViews[index].setImageResource(R.drawable.ic_star)
+    selectedRating = rate.coerceIn(1F..10F)
+    starsViews.forEachIndexed { index, view ->
+      view.setImageResource(
+        when {
+          selectedRating >= index + 1 -> R.drawable.ic_star
+          selectedRating > index -> R.drawable.ic_star_half
+          else -> R.drawable.ic_star_empty
+        },
+      )
     }
     if (animate && currentRating != selectedRating) {
       val direction = if (currentRating > selectedRating) Direction.RIGHT else Direction.LEFT
-      binding.viewRateSheetRating.setValueAnimated(selectedRating.toString(), direction)
+      binding.viewRateSheetRating.setValueAnimated(selectedRating.ratingText(), direction)
     } else {
-      binding.viewRateSheetRating.setValue(selectedRating.toString())
+      binding.viewRateSheetRating.setValue(selectedRating.ratingText())
     }
   }
 
@@ -149,10 +153,11 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
 
   @Parcelize
   data class Options(
-    val id: IdTrakt,
+    val id: IdTmdb,
     val type: Type,
     val seasonNumber: Int?,
     val episodeNumber: Int?,
+    val showId: IdTmdb?,
   ) : Parcelable {
 
     enum class Type {

@@ -6,7 +6,7 @@ import com.michaldrabik.data_local.database.model.CustomListItem
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.CustomList
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,23 +20,23 @@ class ListsRepository @Inject constructor(
   suspend fun createList(
     name: String,
     description: String?,
-    idTrakt: Long?,
+    idMdbList: Long?,
     idSlug: String?,
   ): CustomList {
     val list = CustomList.create().copy(
-      idTrakt = idTrakt,
+      idMdbList = idMdbList,
       idSlug = idSlug ?: "",
       name = name.trim(),
       description = description?.trim(),
     )
     val listDb = mappers.customList.toDatabase(list)
-    localSource.customLists.insert(listOf(listDb))
-    return list
+    val id = localSource.customLists.insert(listOf(listDb)).single()
+    return list.copy(id = id)
   }
 
   suspend fun updateList(
     id: Long,
-    idTrakt: Long?,
+    idMdbList: Long?,
     idSlug: String?,
     name: String,
     description: String?,
@@ -44,7 +44,7 @@ class ListsRepository @Inject constructor(
     val listDb = localSource.customLists.getById(id)!!
     val updated = listDb.copy(
       name = name,
-      idTrakt = idTrakt ?: listDb.idTrakt,
+      idMdbList = idMdbList ?: listDb.idMdbList,
       idSlug = idSlug ?: listDb.idSlug,
       description = description,
       updatedAt = nowUtcMillis(),
@@ -53,11 +53,15 @@ class ListsRepository @Inject constructor(
     return mappers.customList.fromDatabase(updated)
   }
 
-  suspend fun deleteList(listId: Long) = localSource.customLists.deleteById(listId)
+  suspend fun deleteList(listId: Long) =
+    transactions.withTransaction {
+      localSource.mdbListSyncQueue.deleteAllForList(listId)
+      localSource.customLists.deleteById(listId)
+    }
 
   suspend fun addToList(
     listId: Long,
-    itemTraktId: IdTrakt,
+    itemTmdbId: IdTmdb,
     itemType: String,
     listedAt: Long = nowUtcMillis(),
     createdAt: Long = nowUtcMillis(),
@@ -66,7 +70,7 @@ class ListsRepository @Inject constructor(
     val itemDb = CustomListItem(
       rank = 0,
       idList = listId,
-      idTrakt = itemTraktId.id,
+      idTmdb = itemTmdbId.id,
       type = itemType,
       listedAt = listedAt,
       createdAt = createdAt,
@@ -80,21 +84,19 @@ class ListsRepository @Inject constructor(
 
   suspend fun removeFromList(
     listId: Long,
-    itemTraktId: IdTrakt,
+    itemTmdbId: IdTmdb,
     itemType: String,
   ) {
     transactions.withTransaction {
-      localSource.customListsItems.deleteItem(listId, itemTraktId.id, itemType)
+      localSource.customListsItems.deleteItem(listId, itemTmdbId.id, itemType)
       localSource.customLists.updateTimestamp(listId, nowUtcMillis())
     }
   }
 
   suspend fun loadListIdsForItem(
-    itemTraktId: IdTrakt,
+    itemTmdbId: IdTmdb,
     itemType: String,
-  ) = localSource.customListsItems.getListsForItem(itemTraktId.id, itemType)
-
-  suspend fun loadListItemsForId(listId: Long) = localSource.customListsItems.getItemsById(listId)
+  ) = localSource.customListsItems.getListsForItem(itemTmdbId.id, itemType)
 
   suspend fun loadById(listId: Long): CustomList {
     val listDb = localSource.customLists.getById(listId)!!

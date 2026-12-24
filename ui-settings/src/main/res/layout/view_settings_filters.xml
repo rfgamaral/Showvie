@@ -25,10 +25,10 @@
       >
 
       <com.google.android.material.chip.Chip
-        android:id="@+id/traktChip"
+        android:id="@+id/mdbListChip"
         style="@style/ShowlyChip.Filter"
         android:checkable="true"
-        android:text="@string/textSettingsTrakt"
+        android:text="@string/textMdbListName"
         />
 
       <com.google.android.material.chip.Chip

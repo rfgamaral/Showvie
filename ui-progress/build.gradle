@@ -42,6 +42,7 @@ android {
 dependencies {
   implementation project(':common')
   implementation project(':data-local')
+  implementation project(':data-remote')
   implementation project(':ui-base')
   implementation project(':repository')
   implementation project(':ui-model')
@@ -50,6 +51,8 @@ dependencies {
 
   implementation libs.hilt.android
   ksp libs.hilt.compiler
+
+  testImplementation libs.bundles.testing
 
   coreLibraryDesugaring libs.android.desugar
 }

@@ -10,6 +10,8 @@ import com.michaldrabik.data_local.sources.DiscoverShowsLocalDataSource
 import com.michaldrabik.data_local.sources.EpisodeTranslationsLocalDataSource
 import com.michaldrabik.data_local.sources.EpisodesLocalDataSource
 import com.michaldrabik.data_local.sources.EpisodesSyncLogLocalDataSource
+import com.michaldrabik.data_local.sources.MdbListSyncLogLocalDataSource
+import com.michaldrabik.data_local.sources.MdbListSyncQueueLocalDataSource
 import com.michaldrabik.data_local.sources.MovieCollectionsItemsLocalDataSource
 import com.michaldrabik.data_local.sources.MovieCollectionsLocalDataSource
 import com.michaldrabik.data_local.sources.MovieImagesLocalDataSource
@@ -35,11 +37,8 @@ import com.michaldrabik.data_local.sources.ShowRatingsLocalDataSource
 import com.michaldrabik.data_local.sources.ShowStreamingsLocalDataSource
 import com.michaldrabik.data_local.sources.ShowTranslationsLocalDataSource
 import com.michaldrabik.data_local.sources.ShowsLocalDataSource
-import com.michaldrabik.data_local.sources.TraktSyncLogLocalDataSource
-import com.michaldrabik.data_local.sources.TraktSyncQueueLocalDataSource
 import com.michaldrabik.data_local.sources.TranslationsMoviesSyncLogLocalDataSource
 import com.michaldrabik.data_local.sources.TranslationsShowsSyncLogLocalDataSource
-import com.michaldrabik.data_local.sources.UserLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistMoviesLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistShowsLocalDataSource
 import dagger.Module
@@ -193,12 +192,13 @@ class SourcesModule {
 
   @Provides
   @Singleton
-  internal fun providesTraktSyncLog(database: AppDatabase): TraktSyncLogLocalDataSource = database.traktSyncLogDao()
+  internal fun providesMdbListSyncLog(database: AppDatabase): MdbListSyncLogLocalDataSource =
+    database.mdbListSyncLogDao()
 
   @Provides
   @Singleton
-  internal fun providesTraktSyncQueue(database: AppDatabase): TraktSyncQueueLocalDataSource =
-    database.traktSyncQueueDao()
+  internal fun providesMdbListSyncQueue(database: AppDatabase): MdbListSyncQueueLocalDataSource =
+    database.mdbListSyncQueueDao()
 
   @Provides
   @Singleton
@@ -209,10 +209,6 @@ class SourcesModule {
   @Singleton
   internal fun providesTranslationsShows(database: AppDatabase): TranslationsShowsSyncLogLocalDataSource =
     database.translationsSyncLogDao()
-
-  @Provides
-  @Singleton
-  internal fun providesUser(database: AppDatabase): UserLocalDataSource = database.userDao()
 
   @Provides
   @Singleton

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStarted">بدأت المزامنة، ستستمر المزامنة في الخلفية.</string>
+  <string name="textMdbListSyncStart">المزامنة الآن</string>
+  <string name="textMdbListSyncLastTimestamp">وقت آخر مزامنة: %s</string>
+</resources>

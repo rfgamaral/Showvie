@@ -27,16 +27,25 @@ import com.michaldrabik.ui_progress.calendar.recycler.CalendarListItem
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_MODE_CLICK
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
 import com.michaldrabik.ui_widgets.R
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.runBlocking
 import java.util.Locale
 
-class CalendarWidgetViewsFactory(
-  private val widgetId: Int,
-  private val context: Context,
+class CalendarWidgetViewsFactory @AssistedInject constructor(
+  @Assisted private val widgetId: Int,
+  @ApplicationContext private val context: Context,
   private val calendarFutureCase: CalendarFutureCase,
   private val calendarRecentsCase: CalendarRecentsCase,
   private val settingsRepository: SettingsRepository,
 ) : RemoteViewsService.RemoteViewsFactory {
+
+  @AssistedFactory
+  interface Factory {
+    fun create(widgetId: Int): CalendarWidgetViewsFactory
+  }
 
   private val imageCorner by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
   private val imageWidth by lazy { context.dimenToPx(R.dimen.widgetImageWidth) }
@@ -144,7 +153,7 @@ class CalendarWidgetViewsFactory(
       }
 
       val fillIntent = Intent().apply {
-        putExtras(bundleOf(EXTRA_SHOW_ID to item.show.traktId))
+        putExtras(bundleOf(EXTRA_SHOW_ID to item.show.tmdbId))
       }
       setOnClickFillInIntent(R.id.calendarWidgetItem, fillIntent)
 
@@ -164,6 +173,7 @@ class CalendarWidgetViewsFactory(
       val bitmap = Glide
         .with(context)
         .asBitmap()
+        .onlyRetrieveFromCache(true)
         .load(item.image.fullFileUrl)
         .transform(CenterCrop(), RoundedCorners(imageCorner))
         .submit(imageWidth, imageHeight)
@@ -195,7 +205,12 @@ class CalendarWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.show?.traktId ?: position.toLong()
+  override fun getItemId(position: Int) =
+    when (val item = adapterItems.getOrNull(position)) {
+      is CalendarListItem.Episode -> item.episode.ids.tmdb.id
+      is CalendarListItem.Header -> Long.MIN_VALUE + item.textResId
+      else -> position.toLong()
+    }
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 

@@ -11,13 +11,13 @@ import com.michaldrabik.showly2.ui.main.cases.MainAnnouncementsCase
 import com.michaldrabik.showly2.ui.main.cases.MainBackupCase
 import com.michaldrabik.showly2.ui.main.cases.MainClearingCase
 import com.michaldrabik.showly2.ui.main.cases.MainInitialsCase
+import com.michaldrabik.showly2.ui.main.cases.MainMdbListCase
 import com.michaldrabik.showly2.ui.main.cases.MainModesCase
 import com.michaldrabik.showly2.ui.main.cases.MainTipsCase
-import com.michaldrabik.showly2.ui.main.cases.MainTraktCase
 import com.michaldrabik.showly2.ui.main.cases.deeplink.MainDeepLinksCase
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkBundle
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
-import com.michaldrabik.ui_base.Logger
+import com.michaldrabik.ui_base.mdblist.MdbListAccount
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
@@ -38,7 +38,8 @@ import javax.inject.Inject
 class MainViewModel @Inject constructor(
   private val initCase: MainInitialsCase,
   private val tipsCase: MainTipsCase,
-  private val traktCase: MainTraktCase,
+  private val account: MdbListAccount,
+  private val mdbListCase: MainMdbListCase,
   private val backupCase: MainBackupCase,
   private val clearingCase: MainClearingCase,
   private val announcementsCase: MainAnnouncementsCase,
@@ -52,6 +53,7 @@ class MainViewModel @Inject constructor(
   private val initialRunEvent = MutableStateFlow<Event<Boolean>?>(null)
   private val initialLanguageEvent = MutableStateFlow<Event<AppLanguage>?>(null)
   private val whatsNewEvent = MutableStateFlow<Event<Boolean>?>(null)
+  private val connection = MutableStateFlow<Event<Boolean>?>(null)
   private val openLinkEvent = MutableStateFlow<Event<DeepLinkBundle>?>(null)
 
   fun initialize() {
@@ -104,11 +106,11 @@ class MainViewModel @Inject constructor(
     }
   }
 
-  fun refreshTraktSyncSchedule() {
+  fun refreshMdbListSyncSchedule() {
     viewModelScope.launch {
-      traktCase.run {
-        refreshTraktSyncSchedule()
-        refreshTraktQuickSync()
+      mdbListCase.run {
+        refreshMdbListSyncSchedule()
+        refreshMdbListQuickSync()
       }
     }
   }
@@ -133,6 +135,23 @@ class MainViewModel @Inject constructor(
     maskState.value = false
   }
 
+  fun connectMdbList(url: String) {
+    viewModelScope.launch {
+      try {
+        loadingState.value = true
+        maskState.value = true
+        account.connect(url)
+        connection.value = Event(true)
+      } catch (error: Throwable) {
+        rethrowCancellation(error)
+        connection.value = Event(false)
+      } finally {
+        loadingState.value = false
+        maskState.value = false
+      }
+    }
+  }
+
   fun openDeepLink(source: DeepLinkSource) {
     viewModelScope.launch {
       val progressJob = launchDelayed(750) {
@@ -140,19 +159,15 @@ class MainViewModel @Inject constructor(
         maskState.value = true
       }
       try {
-        val result = when (source) {
-          is DeepLinkSource.ImdbSource -> linksCase.findById(source.id)
-          is DeepLinkSource.TmdbSource -> linksCase.findById(source.id, source.type)
-          is DeepLinkSource.TraktSource -> linksCase.findById(source.id, source.type)
-        }
-        loadingState.value = false
-        maskState.value = false
+        val result = linksCase.resolve(source)
         openLinkEvent.value = Event(result)
       } catch (error: Throwable) {
-        Logger.record(error, "MainViewModel::openDeepLink:$source")
         rethrowCancellation(error)
+        openLinkEvent.value = Event(DeepLinkBundle.EMPTY)
       } finally {
         progressJob.cancelAndJoin()
+        loadingState.value = false
+        maskState.value = false
       }
     }
   }
@@ -169,7 +184,8 @@ class MainViewModel @Inject constructor(
     openLinkEvent,
     loadingState,
     maskState,
-  ) { s1, s2, s3, s4, s5, s6 ->
+    connection,
+  ) { s1, s2, s3, s4, s5, s6, s7 ->
     MainUiState(
       isInitialRun = s1,
       initialLanguage = s2,
@@ -177,6 +193,7 @@ class MainViewModel @Inject constructor(
       openLink = s4,
       isLoading = s5,
       showMask = s6,
+      connection = s7,
     )
   }.stateIn(
     scope = viewModelScope,

@@ -37,4 +37,10 @@
       />
 
   </cloud-backup>
+  <device-transfer>
+    <exclude
+      domain="sharedpref"
+      path="PREFERENCES_NETWORK.xml"
+      />
+  </device-transfer>
 </data-extraction-rules>

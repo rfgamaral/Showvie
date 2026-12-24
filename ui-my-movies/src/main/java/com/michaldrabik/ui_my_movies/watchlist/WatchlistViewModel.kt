@@ -7,10 +7,10 @@ import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.MdbListSyncAuthError
+import com.michaldrabik.ui_base.events.MdbListSyncError
+import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.ReloadData
-import com.michaldrabik.ui_base.events.TraktSyncAuthError
-import com.michaldrabik.ui_base.events.TraktSyncError
-import com.michaldrabik.ui_base.events.TraktSyncSuccess
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.findReplace
@@ -131,9 +131,9 @@ class WatchlistViewModel @Inject constructor(
 
   private fun onEvent(event: EventSync) =
     when (event) {
-      is TraktSyncSuccess -> loadMovies()
-      is TraktSyncError -> loadMovies()
-      is TraktSyncAuthError -> loadMovies()
+      is MdbListSyncSuccess -> loadMovies()
+      is MdbListSyncError -> loadMovies()
+      is MdbListSyncAuthError -> loadMovies()
       is ReloadData -> loadMovies()
       else -> Unit
     }

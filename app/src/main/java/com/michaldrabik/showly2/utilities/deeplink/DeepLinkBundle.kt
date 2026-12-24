@@ -6,6 +6,7 @@ import com.michaldrabik.ui_model.Show
 data class DeepLinkBundle(
   val show: Show? = null,
   val movie: Movie? = null,
+  val season: DeepLinkSource.SeasonSource? = null,
 ) {
 
   companion object {

@@ -1,9 +1,11 @@
 package com.michaldrabik.ui_model
 
 enum class Network(
+  val tmdbIds: String,
   vararg val channels: String,
 ) {
   ABC(
+    "2|18|75|279|601|1345|1410|2854|5069|7686|7687",
     "ABC",
     "ABC (AU)",
     "ABC (JA)",
@@ -19,24 +21,30 @@ enum class Network(
     "ABC TV Plus",
   ),
   AMC(
+    "174|4661",
     "AMC",
     "AMC+",
   ),
   APPLE(
+    "1932|2552",
     "Apple",
     "Apple TV+",
+    "Apple TV",
     "Apple Music",
   ),
   AMAZON(
+    "1024|5533|5865|5920|6550|7385",
     "Amazon",
     "Amazon (Japan)",
     "Amazon Freevee",
     "Amazon Kids+",
     "Amazon Prime Video",
+    "Prime Video",
     "Amazon Studios",
     "Amazon miniTV",
   ),
   BBC(
+    "3|4|100|126|317|332|375|414|428|493|1001|1051|1155|3278|3546|3590|4796|6852|8371",
     "BBC",
     "BBC America",
     "BBC Canada",
@@ -63,6 +71,7 @@ enum class Network(
     "BBC iPlayer",
   ),
   CBS(
+    "16|1709|2528|2621|9814",
     "CBS",
     "CBS All Access",
     "CBS News",
@@ -70,9 +79,10 @@ enum class Network(
     "CBS Reality (UK)",
     "CBS.com",
   ),
-  CRUNCHYROLL("Crunchyroll"),
-  CW("CW", "The CW"),
+  CRUNCHYROLL("1112", "Crunchyroll"),
+  CW("71", "CW", "The CW"),
   DISCOVERY(
+    "10|22|64|106|626|670|1079|1287|1302|2087|2630|2692|3045|3197|3591|3900|3953|4353|4440|4462|4741|4784|4883|4983|5192|5408|5431|5470|6026|6622|6903|6966|7903|8180|9428|9562|9743|9889",
     "Discovery",
     "Discovery (NL)",
     "Discovery (US)",
@@ -104,6 +114,7 @@ enum class Network(
     "Discovery+",
   ),
   DISNEY(
+    "44|54|281|515|539|730|835|1385|1996|2324|2325|2326|2327|2534|2739|2771|2897|3408|3874|3919|4006|4350|4426|5137|5526|5611|6005|6029|6074|6244|6463|6752|7293|7482|7616|8516|8734",
     "Disney",
     "Disney Channel",
     "Disney Channel (DE)",
@@ -121,6 +132,7 @@ enum class Network(
     "Disney+ Hotstar",
   ),
   HBO(
+    "49|505|1062|1074|1129|1303|1590|2593|3186|3308|3618|3877|4383|6783|7869|8102|8304|9671|9818",
     "HBO Max",
     "HBO Asia",
     "HBO Brasil",
@@ -137,6 +149,7 @@ enum class Network(
     "MAX",
   ),
   FOX(
+    "19|303|338|961|2145|6088|8003|9899",
     "FOX",
     "FOX (US)",
     "FOX España",
@@ -147,22 +160,27 @@ enum class Network(
     "FOX Türkiye (TR)",
     "FOX+",
   ),
-  HULU("Hulu", "Hulu Japan"),
+  HULU("453|1772", "Hulu", "Hulu Japan"),
   ITV(
+    "9|3187|5064|5871",
     "ITV",
+    "ITV1",
+    "ITVX",
     "ITV Encore",
     "ITV Granada",
     "ITV Wales",
   ),
   NBC(
+    "6|413|2462|8627|9603",
     "NBC",
     "NBC News Studios",
     "NBC Universo",
     "NBCSN",
     "NBCUniversal",
   ),
-  NETFLIX("Netflix"),
+  NETFLIX("213", "Netflix"),
   PARAMOUNT(
+    "2076|2604|4330|5506|5511|5567|6100|6101|6183|6318|6445|8757",
     "Paramount",
     "Paramount (GB)",
     "Paramount Network",
@@ -171,8 +189,9 @@ enum class Network(
     "Paramount+ (MX)",
   ),
   PEACOCK(
+    "3353",
     "Peacock",
   ),
-  RAKUTEN("Rakuten TV"),
-  SHOWTIME("Showtime"),
+  RAKUTEN("3747|7992|8374", "Rakuten TV"),
+  SHOWTIME("67", "Showtime"),
 }

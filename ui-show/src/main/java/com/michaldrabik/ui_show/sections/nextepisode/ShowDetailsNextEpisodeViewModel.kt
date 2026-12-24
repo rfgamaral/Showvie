@@ -40,8 +40,8 @@ class ShowDetailsNextEpisodeViewModel @Inject constructor(
     this.show = show
     viewModelScope.launch {
       try {
-        val dateFormat = dateFormatProvider.loadFullHourFormat()
-        val episode = nextEpisodeCase.loadNextEpisode(show.ids.trakt)
+        val dateFormat = dateFormatProvider.loadFullDayFormat()
+        val episode = nextEpisodeCase.loadNextEpisode(show.ids.tmdb)
         episode?.let {
           val isWatched = watchedCase.isWatched(show, it)
           val nextEpisode = NextEpisodeBundle(

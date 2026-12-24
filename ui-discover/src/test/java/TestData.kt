@@ -1,10 +1,6 @@
 import com.michaldrabik.ui_discover.recycler.DiscoverListItem
-import com.michaldrabik.ui_model.AirTime
 import com.michaldrabik.ui_model.IdImdb
-import com.michaldrabik.ui_model.IdSlug
 import com.michaldrabik.ui_model.IdTmdb
-import com.michaldrabik.ui_model.IdTrakt
-import com.michaldrabik.ui_model.IdTvRage
 import com.michaldrabik.ui_model.IdTvdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Image
@@ -20,19 +16,15 @@ object TestData {
   val DISCOVER_LIST_ITEM = DiscoverListItem(
     show = Show(
       ids = Ids(
-        trakt = IdTrakt(id = 0),
-        slug = IdSlug(id = ""),
         tvdb = IdTvdb(id = 0),
         imdb = IdImdb(id = ""),
         tmdb = IdTmdb(id = 0),
-        tvrage = IdTvRage(id = 0),
       ),
       title = "DISCOVER_LIST_ITEM",
       year = 0,
       overview = "",
       firstAired = "",
       runtime = 0,
-      airTime = AirTime(day = "", time = "", timezone = ""),
       certification = "",
       network = "",
       country = "",
@@ -41,7 +33,6 @@ object TestData {
       status = ShowStatus.UNKNOWN,
       rating = 0.0f,
       votes = 0,
-      commentCount = 0,
       genres = listOf(),
       airedEpisodes = 0,
       createdAt = 0,

@@ -1,6 +1,6 @@
 # Showvie
 
-An Android app for tracking TV shows and movies, forked from Showly to become an app of its own. It's written in Kotlin and builds with Gradle. Trakt support is being replaced by MDBList.
+An Android app for tracking TV shows and movies, forked from Showly to become an app of its own. It's written in Kotlin and builds with Gradle. TMDB supplies the catalog. Connecting MDBList adds account sync, combined ratings and discussions.
 
 ## Where to look
 
@@ -12,14 +12,14 @@ An Android app for tracking TV shows and movies, forked from Showly to become an
 - Test: `./gradlew testDebugUnitTest`
 - Lint: `./gradlew ktlint`
 
-A build needs `app/keystore.properties` and the API keys in `local.properties`, as the README describes.
+Debug builds need `tmdbApiKey` in `local.properties` and use the included `app/debug.keystore`. To test MDBList sign-in, set `mdblistClientId` and `mdblistRedirectUri` as described in the [README](README.md#building-from-source). Only release builds need `app/keystore.properties` and `app/release.keystore`.
 
 ## Modules
 
 - `app`: the activity, the app class, What's New and shortcuts.
 - `common` and `common-test`: shared configuration, extensions and test helpers.
 - `data-local`: the Room database.
-- `data-remote`: the Trakt, TMDB and AWS clients.
+- `data-remote`: the TMDB, MDBList and AWS clients.
 - `repository`: repositories, settings stored in preferences, and mappers between data and UI models.
 - `ui-base`: shared views, sheets, workers and resources.
 - `ui-model`: UI models shared across modules.

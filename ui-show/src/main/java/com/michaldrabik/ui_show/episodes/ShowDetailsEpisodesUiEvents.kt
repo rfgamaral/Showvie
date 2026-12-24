@@ -3,11 +3,11 @@
 package com.michaldrabik.ui_show.episodes
 
 import androidx.annotation.IdRes
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.EpisodeBundle
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
 
@@ -32,10 +32,10 @@ sealed class ShowDetailsEpisodesEvent<T>(
     val season: SeasonListItem,
   ) : ShowDetailsEpisodesEvent<SeasonListItem>(season)
 
-  data class RemoveFromTrakt(
+  data class RemoveFromMdbList(
     @IdRes val actionId: Int,
-    val mode: RemoveTraktBottomSheet.Mode,
-    val traktIds: List<IdTrakt>,
+    val mode: RemoveMdbListBottomSheet.Mode,
+    val tmdbIds: List<IdTmdb>,
   ) : ShowDetailsEpisodesEvent<Int>(actionId)
 
   object RequestWidgetsUpdate : ShowDetailsEpisodesEvent<Unit>(Unit)

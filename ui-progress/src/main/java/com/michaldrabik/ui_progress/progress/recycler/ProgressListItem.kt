@@ -38,7 +38,7 @@ sealed class ProgressListItem(
     val translations: TranslationsBundle? = null,
     val dateFormat: DateTimeFormatter? = null,
     val sortOrder: SortOrder? = null,
-    val userRating: Int? = null,
+    val userRating: Float? = null,
     val spoilers: SpoilersSettings? = null,
   ) : ProgressListItem(show, image, isLoading) {
 

@@ -146,11 +146,11 @@ class ProgressMainFragment :
       with(progressMainSearchView) {
         hint = getString(R.string.textSearchFor)
         settingsIconVisible = true
-        traktIconVisible = true
+        mdbListIconVisible = true
         isClickable = false
         onClick { openMainSearch() }
         onSettingsClickListener = { openSettings() }
-        onTraktClickListener = { openTraktSync() }
+        onMdbListClickListener = { openMdbListSync() }
       }
 
       with(progressMainSearchLocalView) {
@@ -235,10 +235,10 @@ class ProgressMainFragment :
     }
   }
 
-  fun openTraktSync() {
+  fun openMdbListSync() {
     hideNavigation()
     exitSearch()
-    navigateToSafe(R.id.actionProgressFragmentToTraktSyncFragment)
+    navigateToSafe(R.id.actionProgressFragmentToMdbListSyncFragment)
   }
 
   fun openShowDetails(show: Show) {
@@ -247,7 +247,7 @@ class ProgressMainFragment :
       progressMainRoot
         .fadeOut(150) {
           if (findNavControl()?.currentDestination?.id == R.id.progressMainFragment) {
-            val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.traktId) }
+            val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.tmdbId) }
             navigateToSafe(R.id.actionProgressFragmentToShowDetailsFragment, bundle)
             exitSearch()
           } else {
@@ -265,7 +265,7 @@ class ProgressMainFragment :
       }
       clearFragmentResultListener(REQUEST_ITEM_MENU)
     }
-    val bundle = ContextMenuBottomSheet.createBundle(show.ids.trakt, showPinButtons = true)
+    val bundle = ContextMenuBottomSheet.createBundle(show.ids.tmdb, showPinButtons = true)
     navigateToSafe(R.id.actionProgressFragmentToItemMenu, bundle)
   }
 
@@ -379,7 +379,7 @@ class ProgressMainFragment :
 
   private fun render(uiState: ProgressMainUiState) {
     with(binding) {
-      progressMainSearchView.setTraktProgress(uiState.isSyncing, withIcon = true)
+      progressMainSearchView.setMdbListProgress(uiState.isSyncing, withIcon = true)
       progressMainSearchView.isEnabled = !uiState.isSyncing
     }
   }

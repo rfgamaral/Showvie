@@ -25,15 +25,24 @@ import com.michaldrabik.ui_progress_movies.calendar.recycler.CalendarMovieListIt
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_MOVIE_ID
 import com.michaldrabik.ui_widgets.R
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.runBlocking
 
-class CalendarMoviesWidgetViewsFactory(
-  private val widgetId: Int,
-  private val context: Context,
+class CalendarMoviesWidgetViewsFactory @AssistedInject constructor(
+  @Assisted private val widgetId: Int,
+  @ApplicationContext private val context: Context,
   private val futureItemsCase: CalendarMoviesFutureCase,
   private val recentItemsCase: CalendarMoviesRecentsCase,
   private val settingsRepository: SettingsRepository,
 ) : RemoteViewsService.RemoteViewsFactory {
+
+  @AssistedFactory
+  interface Factory {
+    fun create(widgetId: Int): CalendarMoviesWidgetViewsFactory
+  }
 
   private val imageCorner by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
   private val imageWidth by lazy { context.dimenToPx(R.dimen.widgetImageWidth) }
@@ -119,7 +128,7 @@ class CalendarMoviesWidgetViewsFactory(
       setTextViewText(R.id.calendarMoviesWidgetItemDate, date)
 
       val fillIntent = Intent().apply {
-        putExtras(bundleOf(EXTRA_MOVIE_ID to item.movie.traktId))
+        putExtras(bundleOf(EXTRA_MOVIE_ID to item.movie.tmdbId))
       }
       setOnClickFillInIntent(R.id.calendarMoviesWidgetItem, fillIntent)
     }
@@ -137,6 +146,7 @@ class CalendarMoviesWidgetViewsFactory(
       val bitmap = Glide
         .with(context)
         .asBitmap()
+        .onlyRetrieveFromCache(true)
         .load(item.image.fullFileUrl)
         .transform(CenterCrop(), RoundedCorners(imageCorner))
         .submit(imageWidth, imageHeight)
@@ -168,7 +178,12 @@ class CalendarMoviesWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.movie?.traktId ?: position.toLong()
+  override fun getItemId(position: Int) =
+    when (val item = adapterItems.getOrNull(position)) {
+      is CalendarMovieListItem.MovieItem -> item.movie.tmdbId
+      is CalendarMovieListItem.Header -> Long.MIN_VALUE + item.textResId
+      else -> position.toLong()
+    }
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 

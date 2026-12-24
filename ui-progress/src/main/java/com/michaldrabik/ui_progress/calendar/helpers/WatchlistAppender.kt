@@ -13,71 +13,49 @@ class WatchlistAppender @Inject constructor() {
     seasons: MutableList<Season>,
     episodes: MutableList<Episode>,
   ) {
-    if (shows.isEmpty() || seasons.isEmpty() || episodes.isEmpty()) {
-      return
+    val premieres = episodes
+      .filter { it.seasonNumber == 1 && it.episodeNumber == 1 }
+      .map { it.idShowTmdb }
+      .toMutableSet()
+    for (show in shows) {
+      if (show.firstAired.isBlank() || !premieres.add(show.tmdbId)) continue
+      val season = seasons.firstOrNull { it.idShowTmdb == show.tmdbId && it.seasonNumber == 1 }
+        ?: createWatchlistSeason(show).also { seasons.add(it) }
+      episodes.add(createWatchlistEpisode(show, season))
     }
-
-    val seasonId = seasons.maxOf { it.idTrakt }
-    val episodeId = episodes.maxOf { it.idTrakt }
-
-    shows
-      .filter { it.firstAired.isNotBlank() }
-      .forEachIndexed { index, show ->
-        val season = createWatchlistSeason(
-          show = show,
-          seasonId = seasonId + index + 1,
-        )
-
-        val episode = createWatchlistEpisode(
-          show = show,
-          season = season,
-          episodeId = episodeId + index + 1,
-        )
-
-        seasons.add(season)
-        episodes.add(episode)
-      }
   }
 
-  private fun createWatchlistSeason(
-    show: Show,
-    seasonId: Long,
-  ) = Season(
-    idTrakt = seasonId,
-    idShowTrakt = show.traktId,
-    seasonNumber = 1,
-    seasonTitle = "",
-    seasonOverview = "",
-    seasonFirstAired = show.firstAired.toZonedDateTime(),
-    episodesCount = 1,
-    episodesAiredCount = 0,
-    rating = null,
-    isWatched = false,
-  )
+  private fun createWatchlistSeason(show: Show) =
+    Season(
+      idTmdb = -show.tmdbId,
+      idShowTmdb = show.tmdbId,
+      seasonNumber = 1,
+      seasonTitle = "",
+      seasonOverview = "",
+      seasonFirstAired = show.firstAired.toZonedDateTime(),
+      episodesCount = 1,
+      episodesAiredCount = 0,
+      rating = null,
+      isWatched = false,
+    )
 
   private fun createWatchlistEpisode(
     show: Show,
     season: Season,
-    episodeId: Long,
   ) = Episode(
-    idTrakt = episodeId,
-    idSeason = season.idTrakt,
-    idShowTrakt = show.traktId,
-    idShowTvdb = show.ids.tvdb.id,
-    idShowImdb = show.ids.imdb.id,
-    idShowTmdb = show.ids.tmdb.id,
+    idTmdb = -show.tmdbId,
+    idSeason = season.idTmdb,
+    idShowTmdb = show.tmdbId,
     seasonNumber = 1,
     episodeNumber = 1,
     episodeNumberAbs = null,
     episodeOverview = "",
     title = "",
     firstAired = show.firstAired.toZonedDateTime(),
-    commentsCount = 0,
     rating = 0.0f,
     runtime = 0,
     votesCount = 0,
     isWatched = false,
-    lastExportedAt = null,
     lastWatchedAt = null,
   )
 }

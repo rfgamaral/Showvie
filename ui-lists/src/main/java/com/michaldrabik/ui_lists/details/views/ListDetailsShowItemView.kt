@@ -26,6 +26,7 @@ import com.michaldrabik.ui_lists.R
 import com.michaldrabik.ui_lists.databinding.ViewListDetailsShowItemBinding
 import com.michaldrabik.ui_lists.details.recycler.ListDetailsItem
 import com.michaldrabik.ui_model.Show
+import com.michaldrabik.ui_model.ratingText
 import java.util.Locale.ENGLISH
 import kotlin.math.abs
 
@@ -114,7 +115,7 @@ class ListDetailsShowItemView : ListDetailsItemView {
           String.format("%s", show.network)
         }
 
-      listDetailsShowUserRating.text = String.format(ENGLISH, "%d", item.userRating)
+      listDetailsShowUserRating.text = item.userRating.ratingText()
 
       listDetailsShowRank.visibleIf(item.isRankDisplayed)
       listDetailsShowRank.text = String.format(ENGLISH, "%d", item.rankDisplay)

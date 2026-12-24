@@ -2,6 +2,7 @@ package com.michaldrabik.ui_backup.features.import_
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.michaldrabik.ui_backup.features.export.cases.CreateBackupSchemeFromJsonUseCase
 import com.michaldrabik.ui_backup.features.import_.model.BackupImportStatus.Idle
 import com.michaldrabik.ui_backup.features.import_.model.BackupImportStatus.Initializing
 import com.michaldrabik.ui_backup.features.import_.workers.BackupImportWorker
@@ -9,8 +10,6 @@ import com.michaldrabik.ui_backup.model.BackupScheme
 import com.michaldrabik.ui_base.Logger
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
-import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +25,7 @@ import kotlin.time.Duration.Companion.seconds
 @HiltViewModel
 class BackupImportViewModel @Inject constructor(
   private val backupImportWorker: BackupImportWorker,
+  private val parseBackup: CreateBackupSchemeFromJsonUseCase,
 ) : ViewModel() {
 
   private val initialState = BackupImportUiState()
@@ -63,14 +63,8 @@ class BackupImportViewModel @Inject constructor(
   }
 
   private fun createImportData(jsonInput: String): BackupScheme? {
-    val moshi = Moshi
-      .Builder()
-      .add(KotlinJsonAdapterFactory())
-      .build()
-
     try {
-      val jsonAdapter = moshi.adapter(BackupScheme::class.java)
-      return jsonAdapter.fromJson(jsonInput)
+      return parseBackup(jsonInput).getOrThrow()
     } catch (error: Throwable) {
       rethrowCancellation(error) {
         errorState.update { Error("Invalid Showvie backup file.\n${error.localizedMessage}") }

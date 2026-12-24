@@ -228,7 +228,7 @@ internal class DiscoverMoviesFragment :
       }
       clearFragmentResultListener(NavigationArgs.REQUEST_ITEM_MENU)
     }
-    val bundle = ContextMenuBottomSheet.createBundle(movie.ids.trakt)
+    val bundle = ContextMenuBottomSheet.createBundle(movie.ids.tmdb)
     navigateToSafe(R.id.actionDiscoverMoviesFragmentToItemMenu, bundle)
   }
 
@@ -258,7 +258,7 @@ internal class DiscoverMoviesFragment :
           startDelay = 350,
           endAction = {
             if (!isResumed) return@fadeOut
-            val bundle = Bundle().apply { putLong(NavigationArgs.ARG_MOVIE_ID, item.movie.traktId) }
+            val bundle = Bundle().apply { putLong(NavigationArgs.ARG_MOVIE_ID, item.movie.tmdbId) }
             navigateToSafe(R.id.actionDiscoverMoviesFragmentToMovieDetailsFragment, bundle)
           },
         ).add(animations)
@@ -282,7 +282,7 @@ internal class DiscoverMoviesFragment :
           discoverMoviesRecycler.fadeIn(200, withHardware = true)
         }
         isSyncing?.let {
-          discoverMoviesSearchView.setTraktProgress(it)
+          discoverMoviesSearchView.setMdbListProgress(it)
           discoverMoviesSearchView.isEnabled = !it
         }
         isLoading?.let {

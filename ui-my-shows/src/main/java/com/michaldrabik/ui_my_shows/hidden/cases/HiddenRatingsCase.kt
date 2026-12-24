@@ -2,8 +2,8 @@ package com.michaldrabik.ui_my_shows.hidden.cases
 
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.RatingsRepository
-import com.michaldrabik.ui_model.IdTrakt
-import com.michaldrabik.ui_model.TraktRating
+import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.UserRating
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -14,8 +14,8 @@ class HiddenRatingsCase @Inject constructor(
   private val ratingsRepository: RatingsRepository,
 ) {
 
-  suspend fun loadRatings(): Map<IdTrakt, TraktRating?> =
+  suspend fun loadRatings(): Map<IdTmdb, UserRating?> =
     withContext(dispatchers.IO) {
-      ratingsRepository.shows.loadShowsRatings().associateBy { it.idTrakt }
+      ratingsRepository.shows.loadShowsRatings().associateBy { it.idTmdb }
     }
 }

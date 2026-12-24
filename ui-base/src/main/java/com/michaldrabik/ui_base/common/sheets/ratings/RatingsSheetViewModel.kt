@@ -2,22 +2,20 @@ package com.michaldrabik.ui_base.common.sheets.ratings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.michaldrabik.common.errors.ErrorHelper
-import com.michaldrabik.common.errors.ShowlyError.CoroutineCancellation
-import com.michaldrabik.common.errors.ShowlyError.UnauthorizedError
+import androidx.work.WorkManager
+import com.michaldrabik.repository.RatingsRepository
 import com.michaldrabik.ui_base.R
+import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
-import com.michaldrabik.ui_base.common.sheets.ratings.cases.RatingsEpisodeCase
-import com.michaldrabik.ui_base.common.sheets.ratings.cases.RatingsMovieCase
-import com.michaldrabik.ui_base.common.sheets.ratings.cases.RatingsSeasonCase
-import com.michaldrabik.ui_base.common.sheets.ratings.cases.RatingsShowCase
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncWorker
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
+import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
-import com.michaldrabik.ui_model.IdTrakt
-import com.michaldrabik.ui_model.TraktRating
+import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.UserRating
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,29 +26,21 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RatingsSheetViewModel @Inject constructor(
-  private val showRatingsCase: RatingsShowCase,
-  private val movieRatingsCase: RatingsMovieCase,
-  private val episodeRatingsCase: RatingsEpisodeCase,
-  private val seasonRatingsCase: RatingsSeasonCase,
+  private val ratings: RatingsRepository,
+  private val workManager: WorkManager,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
   private val loadingState = MutableStateFlow(false)
-  private val ratingState = MutableStateFlow<TraktRating?>(null)
+  private val ratingState = MutableStateFlow<UserRating?>(null)
 
   fun loadRating(
-    idTrakt: IdTrakt,
+    idTmdb: IdTmdb,
     type: Type,
   ) {
     viewModelScope.launch {
       try {
-        val rating = when (type) {
-          Type.SHOW -> showRatingsCase.loadRating(idTrakt)
-          Type.MOVIE -> movieRatingsCase.loadRating(idTrakt)
-          Type.EPISODE -> episodeRatingsCase.loadRating(idTrakt)
-          Type.SEASON -> seasonRatingsCase.loadRating(idTrakt)
-        }
-        ratingState.value = rating
+        ratingState.value = ratings.load(idTmdb, type.name.lowercase())
       } catch (error: Throwable) {
         handleError(error)
       }
@@ -58,43 +48,18 @@ class RatingsSheetViewModel @Inject constructor(
   }
 
   fun saveRating(
-    rating: Int,
-    id: IdTrakt,
-    type: Type,
-    seasonNumber: Int?,
-    episodeNumber: Int?,
+    options: Options,
+    rating: Float?,
   ) {
     viewModelScope.launch {
+      if (loadingState.value) return@launch
       try {
         loadingState.value = true
-        when (type) {
-          Type.SHOW -> showRatingsCase.saveRating(id, rating)
-          Type.MOVIE -> movieRatingsCase.saveRating(id, rating)
-          Type.EPISODE -> episodeRatingsCase.saveRating(id, rating, seasonNumber ?: -1, episodeNumber ?: -1)
-          Type.SEASON -> seasonRatingsCase.saveRating(id, rating, seasonNumber ?: -1)
+        val queued = with(options) {
+          ratings.setRating(id, type.name.lowercase(), rating, showId, seasonNumber, episodeNumber)
         }
-        eventChannel.send(FinishUiEvent(operation = Operation.SAVE))
-      } catch (error: Throwable) {
-        loadingState.value = false
-        handleError(error)
-      }
-    }
-  }
-
-  fun removeRating(
-    id: IdTrakt,
-    type: Type,
-  ) {
-    viewModelScope.launch {
-      try {
-        loadingState.value = true
-        when (type) {
-          Type.SHOW -> showRatingsCase.deleteRating(id)
-          Type.MOVIE -> movieRatingsCase.deleteRating(id)
-          Type.EPISODE -> episodeRatingsCase.deleteRating(id)
-          Type.SEASON -> seasonRatingsCase.deleteRating(id)
-        }
-        eventChannel.send(FinishUiEvent(operation = Operation.REMOVE))
+        if (queued) QuickSyncWorker.schedule(workManager)
+        eventChannel.send(FinishUiEvent(operation = if (rating == null) Operation.REMOVE else Operation.SAVE))
       } catch (error: Throwable) {
         loadingState.value = false
         handleError(error)
@@ -103,11 +68,8 @@ class RatingsSheetViewModel @Inject constructor(
   }
 
   private suspend fun handleError(error: Throwable) {
-    when (ErrorHelper.parse(error)) {
-      is CoroutineCancellation -> throw error
-      is UnauthorizedError -> messageChannel.send(MessageEvent.Error(R.string.errorTraktAuthorization))
-      else -> messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
-    }
+    rethrowCancellation(error)
+    messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
   }
 
   val uiState = combine(

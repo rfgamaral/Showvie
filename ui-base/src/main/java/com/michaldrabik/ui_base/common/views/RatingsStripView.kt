@@ -24,7 +24,8 @@ class RatingsStripView : LinearLayout {
 
   private val binding = ViewRatingsStripBinding.inflate(LayoutInflater.from(context), this)
 
-  var onTraktClick: ((Ratings) -> Unit)? = null
+  var onTmdbClick: ((Ratings) -> Unit)? = null
+  var onMdbListClick: ((Ratings) -> Unit)? = null
   var onImdbClick: ((Ratings) -> Unit)? = null
   var onMetaClick: ((Ratings) -> Unit)? = null
   var onRottenClick: ((Ratings) -> Unit)? = null
@@ -44,14 +45,24 @@ class RatingsStripView : LinearLayout {
     this.ratings = ratings
     with(binding) {
       bindValue(
-        ratingsValue = ratings.trakt,
-        layoutView = viewRatingsStripTrakt,
-        valueView = viewRatingsStripTraktValue,
-        progressView = viewRatingsStripTraktProgress,
-        linkView = viewRatingsStripTraktLinkIcon,
+        ratingsValue = ratings.tmdb,
+        layoutView = viewRatingsStripTmdb,
+        valueView = viewRatingsStripTmdbValue,
+        progressView = viewRatingsStripTmdbProgress,
+        linkView = viewRatingsStripTmdbLinkIcon,
         isHidden = ratings.isHidden,
         isTapToReveal = ratings.isTapToReveal,
-        callback = onTraktClick,
+        callback = onTmdbClick,
+      )
+      bindValue(
+        ratingsValue = ratings.score,
+        layoutView = viewRatingsStripMdbList,
+        valueView = viewRatingsStripMdbListValue,
+        progressView = viewRatingsStripMdbListProgress,
+        linkView = viewRatingsStripMdbListLinkIcon,
+        isHidden = ratings.isHidden,
+        isTapToReveal = ratings.isTapToReveal,
+        callback = onMdbListClick,
       )
       bindValue(
         ratingsValue = ratings.imdb,
@@ -96,6 +107,7 @@ class RatingsStripView : LinearLayout {
     isTapToReveal: Boolean,
     callback: ((Ratings) -> Unit)?,
   ) {
+    layoutView.visibleIf(ratingsValue?.value != null || ratingsValue?.isLoading == true)
     val rating = ratingsValue?.value
     val isLoading = ratingsValue?.isLoading == true
     with(valueView) {
@@ -131,6 +143,4 @@ class RatingsStripView : LinearLayout {
     progressView.visibleIf(isLoading)
     linkView.visibleIf(!isLoading && rating.isNullOrBlank())
   }
-
-  fun isBound() = this::ratings.isInitialized && !this.ratings.isAnyLoading()
 }

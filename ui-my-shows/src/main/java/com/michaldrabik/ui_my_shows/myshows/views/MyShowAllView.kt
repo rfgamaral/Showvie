@@ -19,6 +19,7 @@ import com.michaldrabik.ui_base.utilities.extensions.onLongClick
 import com.michaldrabik.ui_base.utilities.extensions.setOutboundRipple
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
+import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_my_shows.R
 import com.michaldrabik.ui_my_shows.databinding.ViewCollectionShowBinding
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem
@@ -84,7 +85,7 @@ class MyShowAllView : ShowView<MyShowsItem> {
       item.userRating?.let {
         collectionShowUserStarIcon.visible()
         collectionShowUserRating.visible()
-        collectionShowUserRating.text = String.format(ENGLISH, "%d", it)
+        collectionShowUserRating.text = it.ratingText()
       }
     }
     loadImage(item)

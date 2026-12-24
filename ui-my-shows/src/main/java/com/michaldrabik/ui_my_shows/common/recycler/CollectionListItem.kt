@@ -28,7 +28,7 @@ sealed class CollectionListItem(
     override val isLoading: Boolean = false,
     val dateFormat: DateTimeFormatter,
     val translation: Translation? = null,
-    val userRating: Int? = null,
+    val userRating: Float? = null,
     val sortOrder: SortOrder? = null,
     val spoilers: Spoilers,
   ) : CollectionListItem(

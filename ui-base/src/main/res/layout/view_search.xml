@@ -83,14 +83,15 @@
         />
 
       <ImageView
-        android:id="@+id/searchTraktIcon"
+        android:id="@+id/searchMdbListIcon"
         android:layout_width="40dp"
         android:layout_height="match_parent"
         android:layout_gravity="end"
         android:layout_marginEnd="40dp"
+        android:contentDescription="@string/textMdbListSync"
         android:padding="11dp"
         android:visibility="gone"
-        app:srcCompat="@drawable/ic_trakt_mono"
+        app:srcCompat="@drawable/ic_mdblist_mono"
         app:tint="?attr/colorSearchViewControl"
         tools:visibility="visible"
         />
@@ -110,7 +111,7 @@
   </LinearLayout>
 
   <LinearLayout
-    android:id="@+id/searchViewTraktSync"
+    android:id="@+id/searchViewMdbListSync"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginStart="@dimen/spaceMedium"
@@ -130,7 +131,7 @@
     <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:text="@string/textTraktSync"
+      android:text="@string/textMdbListSync"
       android:textColor="?attr/colorAccent"
       />
 

@@ -125,11 +125,11 @@ class ProgressMoviesMainFragment :
       with(progressMoviesSearchView) {
         hint = getString(R.string.textSearchFor)
         settingsIconVisible = true
-        traktIconVisible = true
+        mdbListIconVisible = true
         isClickable = false
         onClick { openMainSearch() }
         onSettingsClickListener = { openSettings() }
-        onTraktClickListener = { navigateTo(R.id.actionProgressMoviesFragmentToTraktSyncFragment) }
+        onMdbListClickListener = { navigateTo(R.id.actionProgressMoviesFragmentToMdbListSyncFragment) }
       }
 
       with(progressMoviesModeTabs) {
@@ -195,7 +195,7 @@ class ProgressMoviesMainFragment :
     hideNavigation()
     binding.progressMoviesRoot
       .fadeOut(150) {
-        val bundle = Bundle().apply { putLong(ARG_MOVIE_ID, movie.ids.trakt.id) }
+        val bundle = Bundle().apply { putLong(ARG_MOVIE_ID, movie.ids.tmdb.id) }
         navigateTo(R.id.actionProgressMoviesFragmentToMovieDetailsFragment, bundle)
         exitSearch()
       }.add(animations)
@@ -211,7 +211,7 @@ class ProgressMoviesMainFragment :
       }
       clearFragmentResultListener(NavigationArgs.REQUEST_ITEM_MENU)
     }
-    val bundle = ContextMenuBottomSheet.createBundle(movie.ids.trakt, showPinButtons)
+    val bundle = ContextMenuBottomSheet.createBundle(movie.ids.tmdb, showPinButtons)
     navigateToSafe(R.id.actionProgressMoviesFragmentToItemMenu, bundle)
   }
 
@@ -241,10 +241,10 @@ class ProgressMoviesMainFragment :
     navigateToSafe(R.id.actionProgressMoviesFragmentToSettingsFragment)
   }
 
-  fun openTraktSync() {
+  fun openMdbListSync() {
     hideNavigation()
     exitSearch()
-    navigateToSafe(R.id.actionProgressMoviesFragmentToTraktSyncFragment)
+    navigateToSafe(R.id.actionProgressMoviesFragmentToMdbListSyncFragment)
   }
 
   private fun openMainSearch() {
@@ -329,7 +329,7 @@ class ProgressMoviesMainFragment :
 
   private fun render(uiState: ProgressMoviesMainUiState) {
     with(binding) {
-      progressMoviesSearchView.setTraktProgress(uiState.isSyncing, withIcon = true)
+      progressMoviesSearchView.setMdbListProgress(uiState.isSyncing, withIcon = true)
       progressMoviesSearchView.isEnabled = !uiState.isSyncing
     }
   }

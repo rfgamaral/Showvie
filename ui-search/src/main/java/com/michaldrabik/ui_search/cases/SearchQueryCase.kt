@@ -45,29 +45,29 @@ class SearchQueryCase @Inject constructor(
       val watchlistMoviesIds = moviesRepository.watchlistMovies.loadAllIds()
       val spoilers = settingsRepository.spoilers.getAll()
 
-      remoteSource.trakt
+      remoteSource.tmdb
         .fetchSearch(query, withMovies)
         .mapIndexed { index, item ->
           val order = index + 1
           async {
             val result = SearchResult(
               order = order,
-              show = item.show?.let { s -> mappers.show.fromNetwork(s) } ?: Show.EMPTY,
-              movie = item.movie?.let { m -> mappers.movie.fromNetwork(m) } ?: Movie.EMPTY,
+              show = if (item.media_type != "movie") mappers.show.fromNetwork(item) else Show.EMPTY,
+              movie = if (item.media_type == "movie") mappers.movie.fromNetwork(item) else Movie.EMPTY,
             )
 
             val isFollowed =
               if (result.isShow) {
-                result.traktId in myShowsIds
+                result.tmdbId in myShowsIds
               } else {
-                result.traktId in myMoviesIds
+                result.tmdbId in myMoviesIds
               }
 
             val isWatchlist =
               if (result.isShow) {
-                result.traktId in watchlistShowsIds
+                result.tmdbId in watchlistShowsIds
               } else {
-                result.traktId in watchlistMoviesIds
+                result.tmdbId in watchlistMoviesIds
               }
 
             val image = loadImage(result)

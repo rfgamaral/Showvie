@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStarted">Eşitleme başladı. Arka planda çalışmaya devam edecek.</string>
+  <string name="textMdbListSyncStart">Şimdi Eşitle</string>
+  <string name="textMdbListSyncLastTimestamp">Son Eşitleme: %s</string>
+</resources>

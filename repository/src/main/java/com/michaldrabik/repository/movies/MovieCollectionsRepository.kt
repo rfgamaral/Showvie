@@ -9,10 +9,11 @@ import com.michaldrabik.data_local.sources.MovieCollectionsItemsLocalDataSource
 import com.michaldrabik.data_local.sources.MovieCollectionsLocalDataSource
 import com.michaldrabik.data_local.sources.MoviesLocalDataSource
 import com.michaldrabik.data_local.utilities.TransactionsProvider
-import com.michaldrabik.data_remote.trakt.TraktRemoteDataSource
+import com.michaldrabik.data_remote.tmdb.TmdbRemoteDataSource
 import com.michaldrabik.repository.mappers.CollectionMapper
 import com.michaldrabik.repository.mappers.MovieMapper
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.repository.settings.SettingsRepository
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.MovieCollection
 import kotlinx.coroutines.withContext
@@ -23,7 +24,8 @@ import javax.inject.Singleton
 @Singleton
 class MovieCollectionsRepository @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
-  private val remoteSource: TraktRemoteDataSource,
+  private val settings: SettingsRepository,
+  private val remoteSource: TmdbRemoteDataSource,
   private val moviesLocalSource: MoviesLocalDataSource,
   private val movieCollectionsLocalSource: MovieCollectionsLocalDataSource,
   private val movieCollectionsItemsLocalSource: MovieCollectionsItemsLocalDataSource,
@@ -32,12 +34,12 @@ class MovieCollectionsRepository @Inject constructor(
   private val transactions: TransactionsProvider,
 ) {
 
-  suspend fun loadCollection(collectionId: IdTrakt) =
+  suspend fun loadCollection(collectionId: IdTmdb) =
     withContext(dispatchers.IO) {
       movieCollectionsLocalSource.getById(collectionId.id)
     }
 
-  suspend fun loadCollections(movieId: IdTrakt): Pair<List<MovieCollection>, Source> =
+  suspend fun loadCollections(movieId: IdTmdb): Pair<List<MovieCollection>, Source> =
     withContext(dispatchers.IO) {
       val now = nowUtc()
       val localCollections = movieCollectionsLocalSource.getByMovieId(movieId.id)
@@ -52,7 +54,7 @@ class MovieCollectionsRepository @Inject constructor(
         }
       }
 
-      val remoteCollections = remoteSource.fetchMovieCollections(movieId.id)
+      val remoteCollections = listOfNotNull(remoteSource.fetchMovieCollection(movieId.id, settings.language))
       val collections = remoteCollections.map { collectionMapper.fromNetwork(it) }
 
       updateLocalCollections(collections, movieId, now)
@@ -63,7 +65,7 @@ class MovieCollectionsRepository @Inject constructor(
       )
     }
 
-  suspend fun loadCollectionItems(collectionId: IdTrakt): List<Movie> =
+  suspend fun loadCollectionItems(collectionId: IdTmdb): List<Movie> =
     withContext(dispatchers.IO) {
       val now = nowUtc()
       val localItems = movieCollectionsItemsLocalSource.getById(collectionId.id)
@@ -82,8 +84,8 @@ class MovieCollectionsRepository @Inject constructor(
         val entities = items.mapIndexed { index, movie ->
           MovieCollectionItem(
             rank = index,
-            idTrakt = movie.traktId,
-            idTraktCollection = collectionId.id,
+            idTmdb = movie.tmdbId,
+            idTmdbCollection = collectionId.id,
             createdAt = now,
             updatedAt = now,
           )
@@ -95,8 +97,8 @@ class MovieCollectionsRepository @Inject constructor(
         val collection = movieCollectionsLocalSource.getById(collectionId.id)
         collection?.let { coll ->
           val insertEntities = entities
-            .filter { it.idTrakt != coll.idTraktMovie }
-            .map { coll.copy(id = 0, idTraktMovie = it.idTrakt) }
+            .filter { it.idTmdb != coll.idTmdbMovie }
+            .map { coll.copy(id = 0, idTmdbMovie = it.idTmdb) }
           movieCollectionsLocalSource.insertAll(insertEntities)
         }
       }
@@ -106,7 +108,7 @@ class MovieCollectionsRepository @Inject constructor(
 
   private suspend fun updateLocalCollections(
     collections: List<MovieCollection>,
-    movieId: IdTrakt,
+    movieId: IdTmdb,
     now: ZonedDateTime,
   ) {
     var entities = collections.map {

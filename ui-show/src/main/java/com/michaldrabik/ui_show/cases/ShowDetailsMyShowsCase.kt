@@ -4,9 +4,11 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.utilities.TransactionsProvider
+import com.michaldrabik.repository.OnHoldItemsRepository
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.repository.shows.ShowsRepository
+import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.Season
@@ -21,6 +23,8 @@ import com.michaldrabik.data_local.database.model.Season as SeasonDb
 
 @ViewModelScoped
 class ShowDetailsMyShowsCase @Inject constructor(
+  private val quickSyncManager: QuickSyncManager,
+  private val onHold: OnHoldItemsRepository,
   private val dispatchers: CoroutineDispatchers,
   private val localSource: LocalDataSource,
   private val mappers: Mappers,
@@ -41,7 +45,7 @@ class ShowDetailsMyShowsCase @Inject constructor(
 
   suspend fun isMyShows(show: Show) =
     withContext(dispatchers.IO) {
-      showsRepository.myShows.exists(show.ids.trakt)
+      showsRepository.myShows.exists(show.ids.tmdb)
     }
 
   suspend fun addToMyShows(
@@ -50,24 +54,24 @@ class ShowDetailsMyShowsCase @Inject constructor(
     episodes: List<Episode>,
   ) = withContext(dispatchers.IO) {
     transactions.withTransaction {
-      val localSeasons = localSource.seasons.getAllByShowId(show.traktId)
-      val localEpisodes = localSource.episodes.getAllByShowId(show.traktId)
-      val lastWatchedAt = localEpisodes.maxByOrNull { it.lastWatchedAt != null }?.lastWatchedAt?.toMillis() ?: 0L
+      val localSeasons = localSource.seasons.getAllByShowId(show.tmdbId)
+      val localEpisodes = localSource.episodes.getAllByShowId(show.tmdbId)
+      val lastWatchedAt = localEpisodes.maxOfOrNull { it.lastWatchedAt?.toMillis() ?: 0L } ?: 0L
 
-      showsRepository.myShows.insert(show.ids.trakt, lastWatchedAt)
+      showsRepository.myShows.insert(show.ids.tmdb, lastWatchedAt)
 
       val seasonsToAdd = mutableListOf<SeasonDb>()
       val episodesToAdd = mutableListOf<EpisodeDb>()
 
       seasons.forEach { season ->
-        if (localSeasons.none { it.idTrakt == season.ids.trakt.id }) {
-          seasonsToAdd.add(mappers.season.toDatabase(season, show.ids.trakt, false))
+        if (localSeasons.none { it.idTmdb == season.ids.tmdb.id }) {
+          seasonsToAdd.add(mappers.season.toDatabase(season, show.ids.tmdb, false))
         }
       }
       episodes.forEach { episode ->
-        if (localEpisodes.none { it.idTrakt == episode.ids.trakt.id }) {
+        if (localEpisodes.none { it.idTmdb == episode.ids.tmdb.id }) {
           val season = seasons.find { it.number == episode.season }!!
-          episodesToAdd.add(mappers.episode.toDatabase(episode, season, show.ids.trakt, false, null, null))
+          episodesToAdd.add(mappers.episode.toDatabase(episode, season, show.ids.tmdb, false, null))
         }
       }
 
@@ -84,15 +88,19 @@ class ShowDetailsMyShowsCase @Inject constructor(
     removeLocalData: Boolean,
   ) = withContext(dispatchers.IO) {
     transactions.withTransaction {
-      showsRepository.myShows.delete(show.ids.trakt)
+      showsRepository.myShows.delete(show.ids.tmdb)
+      if (onHold.isOnHold(show)) {
+        onHold.removeItem(show)
+        quickSyncManager.scheduleStatus(show.tmdbId, onHold = false, remove = true)
+      }
 
       if (removeLocalData) {
-        localSource.episodes.deleteAllUnwatchedForShow(show.traktId)
-        val seasons = localSource.seasons.getAllByShowId(show.traktId)
-        val episodes = localSource.episodes.getAllByShowId(show.traktId)
+        localSource.episodes.deleteAllUnwatchedForShow(show.tmdbId)
+        val seasons = localSource.seasons.getAllByShowId(show.tmdbId)
+        val episodes = localSource.episodes.getAllByShowId(show.tmdbId)
         val toDelete = mutableListOf<SeasonDb>()
         seasons.forEach { season ->
-          if (episodes.none { it.idSeason == season.idTrakt }) {
+          if (episodes.none { it.idSeason == season.idTmdb }) {
             toDelete.add(season)
           }
         }

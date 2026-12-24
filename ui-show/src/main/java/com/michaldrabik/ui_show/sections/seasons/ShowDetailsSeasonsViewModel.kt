@@ -3,7 +3,7 @@ package com.michaldrabik.ui_show.sections.seasons
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.repository.settings.SettingsRepository
-import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet.Mode
+import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet.Mode
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
@@ -14,12 +14,12 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_show.R
 import com.michaldrabik.ui_show.ShowDetailsEvent
 import com.michaldrabik.ui_show.episodes.cases.EpisodesMarkWatchedCase
+import com.michaldrabik.ui_show.episodes.cases.EpisodesSetSeasonWatchedCase
+import com.michaldrabik.ui_show.episodes.cases.EpisodesSetSeasonWatchedCase.Result
 import com.michaldrabik.ui_show.quicksetup.QuickSetupListItem
 import com.michaldrabik.ui_show.sections.seasons.ShowDetailsSeasonsEvent.RequestWidgetsUpdate
 import com.michaldrabik.ui_show.sections.seasons.cases.ShowDetailsLoadSeasonsCase
 import com.michaldrabik.ui_show.sections.seasons.cases.ShowDetailsQuickProgressCase
-import com.michaldrabik.ui_show.sections.seasons.cases.ShowDetailsWatchedSeasonCase
-import com.michaldrabik.ui_show.sections.seasons.cases.ShowDetailsWatchedSeasonCase.Result
 import com.michaldrabik.ui_show.sections.seasons.helpers.SeasonsCache
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -35,7 +35,7 @@ import javax.inject.Inject
 class ShowDetailsSeasonsViewModel @Inject constructor(
   private val loadSeasonsCase: ShowDetailsLoadSeasonsCase,
   private val quickProgressCase: ShowDetailsQuickProgressCase,
-  private val watchedSeasonCase: ShowDetailsWatchedSeasonCase,
+  private val watchedSeasonCase: EpisodesSetSeasonWatchedCase,
   private val markWatchedCase: EpisodesMarkWatchedCase,
   private val seasonsCache: SeasonsCache,
   private val settingsRepository: SettingsRepository,
@@ -99,13 +99,12 @@ class ShowDetailsSeasonsViewModel @Inject constructor(
         show = show,
         season = season,
         isChecked = isChecked,
-        isLocal = areSeasonsLocal,
         customDate = customDate,
       )
-      if (result == Result.REMOVE_FROM_TRAKT) {
-        val ids = season.episodes.map { it.ids.trakt }
-        val event = ShowDetailsSeasonsEvent.RemoveFromTrakt(
-          R.id.actionShowDetailsFragmentToRemoveTraktProgress,
+      if (result == Result.REMOVE_FROM_MDBLIST) {
+        val ids = season.episodes.map { it.ids.tmdb }
+        val event = ShowDetailsSeasonsEvent.RemoveFromMdbList(
+          R.id.actionShowDetailsFragmentToRemoveMdbListProgress,
           Mode.EPISODE,
           ids,
         )
@@ -150,8 +149,8 @@ class ShowDetailsSeasonsViewModel @Inject constructor(
 
   fun openSeasonEpisodes(season: SeasonListItem) {
     viewModelScope.launch {
-      seasonsCache.setSeasons(show.ids.trakt, seasonsState.value ?: emptyList(), areSeasonsLocal)
-      val event = ShowDetailsSeasonsEvent.OpenSeasonEpisodes(show.ids.trakt, season.season.ids.trakt)
+      seasonsCache.setSeasons(show.ids.tmdb, seasonsState.value ?: emptyList(), areSeasonsLocal)
+      val event = ShowDetailsSeasonsEvent.OpenSeasonEpisodes(show.ids.tmdb, season.season.ids.tmdb)
       eventChannel.send(event)
     }
   }
@@ -177,7 +176,7 @@ class ShowDetailsSeasonsViewModel @Inject constructor(
 
   private suspend fun updateSeasons(seasons: List<SeasonListItem>) {
     seasonsState.value = seasons
-    seasonsCache.setSeasons(show.ids.trakt, seasons, areSeasonsLocal)
+    seasonsCache.setSeasons(show.ids.tmdb, seasons, areSeasonsLocal)
     eventChannel.send(RequestWidgetsUpdate)
   }
 

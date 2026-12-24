@@ -25,7 +25,7 @@ sealed class ProgressMovieListItem(
     val translation: Translation? = null,
     val dateFormat: DateTimeFormatter? = null,
     val sortOrder: SortOrder? = null,
-    val userRating: Int? = null,
+    val userRating: Float? = null,
     val spoilers: SpoilersSettings,
   ) : ProgressMovieListItem(movie, image, isLoading)
 

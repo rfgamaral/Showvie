@@ -29,14 +29,14 @@ class SearchView :
 
   var onSettingsClickListener: (() -> Unit)? = null
   var onStatsClickListener: (() -> Unit)? = null
-  var onTraktClickListener: (() -> Unit)? = null
+  var onMdbListClickListener: (() -> Unit)? = null
 
   init {
     with(binding) {
       searchSettingsIcon.expandTouch()
       searchSettingsIcon.onClick { onSettingsClickListener?.invoke() }
       searchStatsIcon.onClick { onStatsClickListener?.invoke() }
-      searchTraktIcon.onClick { onTraktClickListener?.invoke() }
+      searchMdbListIcon.onClick { onMdbListClickListener?.invoke() }
     }
   }
 
@@ -61,10 +61,10 @@ class SearchView :
       binding.searchStatsIcon.visibleIf(value)
     }
 
-  var traktIconVisible
-    get() = binding.searchTraktIcon.isVisible
+  var mdbListIconVisible
+    get() = binding.searchMdbListIcon.isVisible
     set(value) {
-      binding.searchTraktIcon.visibleIf(value)
+      binding.searchMdbListIcon.visibleIf(value)
     }
 
   var isSearching = false
@@ -90,15 +90,15 @@ class SearchView :
     super.setEnabled(enabled)
   }
 
-  fun setTraktProgress(
+  fun setMdbListProgress(
     isProgress: Boolean,
     withIcon: Boolean = false,
   ) {
     with(binding) {
       searchViewIcon.visibleIf(!isProgress)
       searchViewText.visibleIf(!isProgress)
-      searchTraktIcon.visibleIf(!isProgress && withIcon)
-      searchViewTraktSync.visibleIf(isProgress)
+      searchMdbListIcon.visibleIf(!isProgress && withIcon)
+      searchViewMdbListSync.visibleIf(isProgress)
     }
   }
 }

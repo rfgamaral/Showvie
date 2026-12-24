@@ -15,6 +15,7 @@ import com.michaldrabik.ui_base.databinding.ViewLinksBinding
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
+import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Movie
@@ -98,7 +99,7 @@ class LinksBottomSheet : BaseBottomSheetFragment(R.layout.view_links) {
       viewLinksButtonClose.onClick { closeSheet() }
     }
     setWebLink()
-    setTraktLink()
+    setMdbListLink()
     setTvdbLink()
     setTmdbLink()
     setImdbLink()
@@ -115,14 +116,10 @@ class LinksBottomSheet : BaseBottomSheetFragment(R.layout.view_links) {
     }
   }
 
-  private fun setTraktLink() {
-    binding.viewLinksTrakt.run {
-      if (ids.trakt.id == -1L) {
-        alpha = 0.5F
-        isEnabled = false
-      } else {
-        onClick { openWebUrl("https://trakt.tv/search/trakt/${ids.trakt.id}?id_type=${type.type}") }
-      }
+  private fun setMdbListLink() {
+    binding.viewLinksMdbList.run {
+      visibleIf(ids.imdb.id.isNotBlank())
+      onClick { openWebUrl("https://mdblist.com/${type.type}/${ids.imdb.id}") }
     }
   }
 

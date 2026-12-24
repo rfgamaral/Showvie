@@ -1,50 +1,39 @@
 package com.michaldrabik.repository.mappers
 
+import com.michaldrabik.common.extensions.nowUtc
 import com.michaldrabik.data_local.database.model.Episode
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.data_remote.tmdb.model.TmdbSeason
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Season
-import java.time.ZonedDateTime
 import javax.inject.Inject
 import com.michaldrabik.data_local.database.model.Season as SeasonDb
-import com.michaldrabik.data_remote.trakt.model.Season as SeasonNetwork
 
 class SeasonMapper @Inject constructor(
-  private val idsMapper: IdsMapper,
   private val episodeMapper: EpisodeMapper,
 ) {
 
-  fun fromNetwork(season: SeasonNetwork) =
-    Season(
-      idsMapper.fromNetwork(season.ids),
-      season.number ?: -1,
-      season.episode_count ?: -1,
-      season.aired_episodes ?: -1,
-      season.title ?: "",
-      if (season.first_aired.isNullOrBlank()) null else ZonedDateTime.parse(season.first_aired),
-      season.overview ?: "",
-      season.rating ?: -1F,
-      season.episodes?.map { episodeMapper.fromNetwork(it) } ?: emptyList(),
+  fun fromNetwork(season: TmdbSeason): Season {
+    val episodes = season.episodes.orEmpty().map(episodeMapper::fromNetwork)
+    val now = nowUtc()
+    return Season(
+      ids = Ids.EMPTY.copy(tmdb = IdTmdb(season.id)),
+      number = season.season_number,
+      episodeCount = episodes.size,
+      airedEpisodes = episodes.count { it.firstAired?.isBefore(now) == true },
+      title = season.name.orEmpty(),
+      firstAired = season.air_date.toAirDate(),
+      overview = season.overview.orEmpty(),
+      rating = season.vote_average ?: 0F,
+      episodes = episodes,
     )
-
-  fun toNetwork(season: Season) =
-    SeasonNetwork(
-      ids = idsMapper.toNetwork(season.ids),
-      number = season.number,
-      episode_count = season.episodeCount,
-      aired_episodes = season.airedEpisodes,
-      title = season.title,
-      first_aired = season.firstAired.toString(),
-      overview = season.overview,
-      rating = season.rating,
-      episodes = season.episodes.map { episodeMapper.toNetwork(it) },
-    )
+  }
 
   fun fromDatabase(
     seasonDb: SeasonDb,
     episodes: List<Episode> = emptyList(),
   ) = Season(
-    Ids.EMPTY.copy(trakt = IdTrakt(seasonDb.idTrakt)),
+    Ids.EMPTY.copy(tmdb = IdTmdb(seasonDb.idTmdb)),
     seasonDb.seasonNumber,
     seasonDb.episodesCount,
     seasonDb.episodesAiredCount,
@@ -57,11 +46,11 @@ class SeasonMapper @Inject constructor(
 
   fun toDatabase(
     season: Season,
-    showId: IdTrakt,
+    showId: IdTmdb,
     isWatched: Boolean,
   ): SeasonDb =
     SeasonDb(
-      season.ids.trakt.id,
+      season.ids.tmdb.id,
       showId.id,
       season.number,
       season.title,

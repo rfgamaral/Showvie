@@ -1,23 +1,17 @@
 package com.michaldrabik.repository.movies
 
 import com.michaldrabik.common.Config
+import com.michaldrabik.common.Mode
 import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.DiscoverMovie
 import com.michaldrabik.data_local.utilities.TransactionsProvider
-import com.michaldrabik.data_remote.Config.TRAKT_ANTICIPATED_LIMIT
-import com.michaldrabik.data_remote.Config.TRAKT_DISCOVER_LIMIT
 import com.michaldrabik.data_remote.RemoteDataSource
 import com.michaldrabik.repository.mappers.Mappers
+import com.michaldrabik.repository.tmdbFilters
 import com.michaldrabik.ui_model.DiscoverFeed
-import com.michaldrabik.ui_model.DiscoverFeed.ANTICIPATED
-import com.michaldrabik.ui_model.DiscoverFeed.POPULAR
-import com.michaldrabik.ui_model.DiscoverFeed.RECENT
-import com.michaldrabik.ui_model.DiscoverFeed.TRENDING
 import com.michaldrabik.ui_model.Genre
 import com.michaldrabik.ui_model.Movie
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import javax.inject.Inject
 
 class DiscoverMoviesRepository @Inject constructor(
@@ -33,11 +27,11 @@ class DiscoverMoviesRepository @Inject constructor(
   }
 
   suspend fun loadAllCached(): List<Movie> {
-    val cachedMovies = localSource.discoverMovies.getAll().map { it.idTrakt }
+    val cachedMovies = localSource.discoverMovies.getAll().map { it.idTmdb }
     val movies = localSource.movies.getAll(cachedMovies)
 
     return cachedMovies
-      .map { id -> movies.first { it.idTrakt == id } }
+      .map { id -> movies.first { it.idTmdb == id } }
       .map { mappers.movie.fromDatabase(it) }
   }
 
@@ -46,68 +40,10 @@ class DiscoverMoviesRepository @Inject constructor(
     showCollection: Boolean,
     collectionSize: Int,
     genres: List<Genre>,
-  ): List<Movie> =
-    when (order) {
-      TRENDING, RECENT -> loadRemoteTrending(genres, showCollection, collectionSize)
-      POPULAR -> loadRemotePopular(genres)
-      ANTICIPATED -> loadRemoteAnticipated(genres)
-    }
-
-  private suspend fun loadRemoteTrending(
-    genres: List<Genre>,
-    showCollection: Boolean,
-    collectionSize: Int,
   ): List<Movie> {
-    return coroutineScope {
-      val resultMovies = mutableListOf<Movie>()
-      val genresQuery = genres.joinToString(",") { it.slug }
-
-      val limit =
-        if (showCollection) {
-          TRAKT_DISCOVER_LIMIT
-        } else {
-          TRAKT_DISCOVER_LIMIT + (collectionSize / 2)
-        }
-
-      val trendingMoviesAsync = async {
-        remoteSource.trakt
-          .fetchTrendingMovies(genresQuery, limit)
-          .map { mappers.movie.fromNetwork(it) }
-      }
-
-      val anticipatedMoviesAsync = async {
-        remoteSource.trakt
-          .fetchAnticipatedMovies(genresQuery, TRAKT_ANTICIPATED_LIMIT)
-          .map { mappers.movie.fromNetwork(it) }
-      }
-
-      val trendingMovies = trendingMoviesAsync.await()
-      val anticipatedMovies = anticipatedMoviesAsync.await().toMutableList()
-
-      trendingMovies.forEachIndexed { index, trendingMovie ->
-        addIfMissing(resultMovies, trendingMovie)
-        if (index != 0 && index % 6 == 0 && anticipatedMovies.isNotEmpty()) {
-          val anticipatedMovie = anticipatedMovies.removeAt(0)
-          addIfMissing(resultMovies, anticipatedMovie)
-        }
-      }
-
-      return@coroutineScope resultMovies
-    }
-  }
-
-  private suspend fun loadRemotePopular(genres: List<Genre>): List<Movie> {
-    val genresQuery = genres.joinToString(",") { it.slug }
-    return remoteSource.trakt
-      .fetchPopularMovies(genresQuery, TRAKT_DISCOVER_LIMIT)
-      .map { mappers.movie.fromNetwork(it) }
-  }
-
-  private suspend fun loadRemoteAnticipated(genres: List<Genre>): List<Movie> {
-    val genresQuery = genres.joinToString(",") { it.slug }
-    return remoteSource.trakt
-      .fetchAnticipatedMovies(genresQuery, TRAKT_DISCOVER_LIMIT)
-      .map { mappers.movie.fromNetwork(it) }
+    val filters = order.tmdbFilters(Mode.MOVIES, genres)
+    val limit = if (showCollection) 280 else 280 + (collectionSize / 2).coerceAtMost(120)
+    return remoteSource.tmdb.fetchDiscover("movie", filters, limit).map(mappers.movie::fromNetwork)
   }
 
   suspend fun cacheDiscoverMovies(movies: List<Movie>) {
@@ -117,22 +53,12 @@ class DiscoverMoviesRepository @Inject constructor(
       localSource.discoverMovies.replace(
         movies.map {
           DiscoverMovie(
-            idTrakt = it.ids.trakt.id,
+            idTmdb = it.ids.tmdb.id,
             createdAt = timestamp,
             updatedAt = timestamp,
           )
         },
       )
     }
-  }
-
-  private fun addIfMissing(
-    movies: MutableList<Movie>,
-    movie: Movie,
-  ) {
-    if (movies.any { it.ids.trakt == movie.ids.trakt }) {
-      return
-    }
-    movies.add(movie)
   }
 }

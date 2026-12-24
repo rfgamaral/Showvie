@@ -1,11 +1,13 @@
 package com.michaldrabik.ui_base.common.sheets.links.views
 
 import android.content.Context
+import android.graphics.drawable.BitmapDrawable
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
+import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.databinding.ViewLinksItemBinding
 
@@ -25,7 +27,14 @@ class LinkItemView : FrameLayout {
       try {
         with(binding) {
           viewLinkItemName.text = getString(R.styleable.LinkItem_text)
-          viewLinkItemImage.setImageResource(getResourceId(R.styleable.LinkItem_icon, -1))
+          val icon = getResourceId(R.styleable.LinkItem_icon, -1)
+          viewLinkItemImage.setImageResource(icon)
+          val drawable = viewLinkItemImage.drawable
+          if (icon == R.drawable.ic_mdblist && drawable is BitmapDrawable) {
+            val logo = RoundedBitmapDrawableFactory.create(resources, drawable.bitmap)
+            logo.isCircular = true
+            viewLinkItemImage.setImageDrawable(logo)
+          }
         }
       } finally {
         recycle()

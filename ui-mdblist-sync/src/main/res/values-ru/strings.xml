@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStarted">Синхронизация запущена. Она продолжит работать в фоновом режиме.</string>
+  <string name="textMdbListSyncStart">Синхронизировать</string>
+  <string name="textMdbListSyncLastTimestamp">Последняя синхронизация: %s</string>
+</resources>

@@ -23,6 +23,7 @@ import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class CalendarWidgetProvider : BaseWidgetProvider() {
@@ -51,16 +52,9 @@ class CalendarWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun onUpdate(
-    context: Context,
-    appWidgetManager: AppWidgetManager,
-    appWidgetIds: IntArray?,
-  ) {
-    super.onUpdate(context, appWidgetManager, appWidgetIds)
-    appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
-  }
+  @Inject lateinit var factory: CalendarWidgetViewsFactory.Factory
 
-  private fun updateWidget(
+  override fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
     widgetId: Int,
@@ -71,7 +65,6 @@ class CalendarWidgetProvider : BaseWidgetProvider() {
     }
 
     val remoteViews = RemoteViews(context.packageName, getLayoutResId()).apply {
-      setRemoteAdapter(R.id.calendarWidgetList, intent)
       setEmptyView(R.id.calendarWidgetList, R.id.calendarWidgetEmptyView)
 
       val spaceTiny = context.dimenToPx(R.dimen.spaceTiny)
@@ -107,13 +100,13 @@ class CalendarWidgetProvider : BaseWidgetProvider() {
 
     val modeClickIntent = PendingIntent.getBroadcast(
       context,
-      1,
+      widgetId,
       Intent(ACTION_CLICK).apply {
         setClass(context, this@CalendarWidgetProvider.javaClass)
         putExtra(EXTRA_MODE_CLICK, true)
         putExtra(EXTRA_APPWIDGET_ID, widgetId)
       },
-      FLAG_MUTABLE or FLAG_UPDATE_CURRENT,
+      FLAG_IMMUTABLE or FLAG_UPDATE_CURRENT,
     )
     remoteViews.setOnClickPendingIntent(R.id.calendarWidgetEmptyViewIcon, modeClickIntent)
 
@@ -125,8 +118,12 @@ class CalendarWidgetProvider : BaseWidgetProvider() {
     val listIntent = PendingIntent.getBroadcast(context, 0, listClickIntent, FLAG_MUTABLE or FLAG_UPDATE_CURRENT)
     remoteViews.setPendingIntentTemplate(R.id.calendarWidgetList, listIntent)
 
-    appWidgetManager.updateAppWidget(widgetId, remoteViews)
-    appWidgetManager.notifyAppWidgetViewDataChanged(widgetId, R.id.calendarWidgetList)
+    appWidgetManager.updateCollection(
+      widgetId,
+      remoteViews,
+      R.id.calendarWidgetList,
+      intent,
+    ) { factory.create(widgetId) }
   }
 
   private fun toggleCalendarMode(widgetId: Int) {

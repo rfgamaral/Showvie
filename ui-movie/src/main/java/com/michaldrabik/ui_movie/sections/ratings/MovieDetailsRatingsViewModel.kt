@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
@@ -27,7 +26,6 @@ class MovieDetailsRatingsViewModel @Inject constructor(
 
   private val movieState = MutableStateFlow<Movie?>(null)
   private val ratingsState = MutableStateFlow<Ratings?>(null)
-  private val isRefreshingRatingsState = MutableStateFlow(false)
 
   fun loadRatings(movie: Movie) {
     if (this::movie.isInitialized) return
@@ -36,19 +34,13 @@ class MovieDetailsRatingsViewModel @Inject constructor(
     viewModelScope.launch {
       movieState.value = movie
 
-      val traktRatings = Ratings(
-        trakt = Ratings.Value(String.format(Locale.ENGLISH, "%.1f", movie.rating), false),
-        imdb = Ratings.Value(null, true),
-        metascore = Ratings.Value(null, true),
-        rottenTomatoes = Ratings.Value(null, true),
-      )
+      val tmdbRatings = Ratings.fromTmdb(movie.rating, movie.votes)
 
       try {
-        ratingsState.value = ratingsSpoilersCase.hideSpoilerRatings(movie, traktRatings)
-        val ratings = ratingsCase.loadExternalRatings(movie)
+        ratingsState.value = ratingsSpoilersCase.hideSpoilerRatings(movie, tmdbRatings)
+        val ratings = ratingsCase.loadExternalRatings(movie).copy(tmdb = tmdbRatings.tmdb)
         ratingsState.value = ratingsSpoilersCase.hideSpoilerRatings(movie, ratings)
       } catch (error: Throwable) {
-        ratingsState.value = ratingsSpoilersCase.hideSpoilerRatings(movie, traktRatings)
         rethrowCancellation(error)
       }
     }
@@ -59,7 +51,6 @@ class MovieDetailsRatingsViewModel @Inject constructor(
     val ratings = ratingsState.value
     viewModelScope.launch {
       if (movie != null && ratings != null) {
-        isRefreshingRatingsState.value = true
         ratingsState.value = ratingsSpoilersCase.hideSpoilerRatings(movie, ratings)
       }
     }
@@ -68,12 +59,10 @@ class MovieDetailsRatingsViewModel @Inject constructor(
   val uiState = combine(
     ratingsState,
     movieState,
-    isRefreshingRatingsState,
-  ) { s1, s2, s3 ->
+  ) { s1, s2 ->
     MovieDetailsRatingsUiState(
       ratings = s1,
       movie = s2,
-      isRefreshingRatings = s3,
     )
   }.stateIn(
     scope = viewModelScope,

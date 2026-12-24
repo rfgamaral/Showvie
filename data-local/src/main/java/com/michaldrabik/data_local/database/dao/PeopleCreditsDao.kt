@@ -16,20 +16,14 @@ interface PeopleCreditsDao : BaseDao<PersonCredits>, PeopleCreditsLocalDataSourc
   @Query(
     """
     SELECT
-    shows.id_trakt,
-    shows.id_tvdb,
     shows.id_tmdb,
+    shows.id_tvdb,
     shows.id_imdb,
-    shows.id_slug,
-    shows.id_tvrage,
     shows.title,
     shows.year,
     shows.overview,
     shows.first_aired,
     shows.runtime,
-    shows.airtime_day,
-    shows.airtime_time,
-    shows.airtime_timezone,
     shows.certification,
     shows.network,
     shows.country,
@@ -38,25 +32,22 @@ interface PeopleCreditsDao : BaseDao<PersonCredits>, PeopleCreditsLocalDataSourc
     shows.status,
     shows.rating,
     shows.votes,
-    shows.comment_count,
     shows.genres,
     shows.aired_episodes,
     people_credits.created_at AS created_at,
     people_credits.updated_at AS updated_at
     FROM shows
-    INNER JOIN people_credits ON people_credits.id_trakt_show = shows.id_trakt
-    WHERE people_credits.id_trakt_person = :personTraktId
+    INNER JOIN people_credits ON people_credits.id_tmdb_show = shows.id_tmdb
+    WHERE people_credits.id_tmdb_person = :personTmdbId
     """
   )
-  override suspend fun getAllShowsForPerson(personTraktId: Long): List<Show>
+  override suspend fun getAllShowsForPerson(personTmdbId: Long): List<Show>
 
   @Query(
     """
     SELECT
-    movies.id_trakt,
     movies.id_tmdb,
     movies.id_imdb,
-    movies.id_slug,
     movies.title,
     movies.year,
     movies.overview,
@@ -69,29 +60,28 @@ interface PeopleCreditsDao : BaseDao<PersonCredits>, PeopleCreditsLocalDataSourc
     movies.status,
     movies.rating,
     movies.votes,
-    movies.comment_count,
     movies.genres,
     people_credits.updated_at AS updated_at,
     people_credits.created_at AS created_at
     FROM movies
-    INNER JOIN people_credits ON people_credits.id_trakt_movie = movies.id_trakt
-    WHERE people_credits.id_trakt_person = :personTraktId
+    INNER JOIN people_credits ON people_credits.id_tmdb_movie = movies.id_tmdb
+    WHERE people_credits.id_tmdb_person = :personTmdbId
     """
   )
-  override suspend fun getAllMoviesForPerson(personTraktId: Long): List<Movie>
+  override suspend fun getAllMoviesForPerson(personTmdbId: Long): List<Movie>
 
-  @Query("SELECT updated_at FROM people_credits WHERE id_trakt_person = :personTraktId LIMIT 1")
-  override suspend fun getTimestampForPerson(personTraktId: Long): Long?
+  @Query("SELECT updated_at FROM people_credits WHERE id_tmdb_person = :personTmdbId LIMIT 1")
+  override suspend fun getTimestampForPerson(personTmdbId: Long): Long?
 
-  @Query("DELETE FROM people_credits WHERE id_trakt_person == :personTraktId")
-  override suspend fun deleteAllForPerson(personTraktId: Long)
+  @Query("DELETE FROM people_credits WHERE id_tmdb_person == :personTmdbId")
+  override suspend fun deleteAllForPerson(personTmdbId: Long)
 
   @Transaction
   override suspend fun insertSingle(
-    personTraktId: Long,
+    personTmdbId: Long,
     credits: List<PersonCredits>
   ) {
-    deleteAllForPerson(personTraktId)
+    deleteAllForPerson(personTmdbId)
     insert(credits)
   }
 }

@@ -1,17 +1,31 @@
 package com.michaldrabik.ui_model
 
+import java.util.Locale
+
 data class Ratings(
-  val trakt: Value? = null,
+  val tmdb: Value? = null,
+  val score: Value? = null,
   val imdb: Value? = null,
   val metascore: Value? = null,
   val rottenTomatoes: Value? = null,
-  val rottenTomatoesUrl: String? = null,
+  val mdbListId: String? = null,
   val isHidden: Boolean = false,
   val isTapToReveal: Boolean = false,
 ) {
 
+  companion object {
+    fun fromTmdb(
+      average: Float,
+      votes: Long,
+    ): Ratings {
+      if (votes <= 0) return Ratings()
+      return Ratings(tmdb = Value(String.format(Locale.ENGLISH, "%.1f", average), false))
+    }
+  }
+
   fun isAnyLoading() =
-    trakt?.isLoading == true ||
+    score?.isLoading == true ||
+      tmdb?.isLoading == true ||
       imdb?.isLoading == true ||
       metascore?.isLoading == true ||
       rottenTomatoes?.isLoading == true

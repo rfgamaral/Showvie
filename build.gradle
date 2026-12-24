@@ -19,6 +19,32 @@ plugins {
   alias libs.plugins.devtools.ksp apply false
 }
 
+def localProperties = new Properties()
+def propertiesFile = file('local.properties')
+if (propertiesFile.isFile()) {
+  propertiesFile.withInputStream { localProperties.load(it) }
+}
+ext.localProperty = { String key -> localProperties.getProperty(key) }
+
+if (!(localProperty('tmdbApiKey')?.trim() ==~ /"[^"\s]+"/)) {
+  throw new GradleException('Set tmdbApiKey="your TMDB API Read Access Token (v4)" in local.properties at the project root.')
+}
+
+def redirectUrl = localProperty('mdblistRedirectUri') ?: 'https://showvie.ricardoamaral.dev/mdblist/'
+def redirect = new URI(redirectUrl.replaceAll(/^"|"$/, ''))
+def host = redirect.host
+def localHttp = redirect.scheme == 'http' && host == '127.0.0.1'
+if ((!localHttp && redirect.scheme != 'https') || !host || !redirect.path ||
+    redirect.userInfo != null || redirect.query != null || redirect.fragment != null) {
+  throw new GradleException('mdblistRedirectUri must be an HTTPS or http://127.0.0.1 URL with a path and no credentials, query or fragment.')
+}
+def ipLiteral = host.startsWith('[') || host ==~ /[0-9.]+/
+ext.mdblistLoopback = host.equalsIgnoreCase('localhost') || (ipLiteral && InetAddress.getByName(host).isLoopbackAddress())
+if ((mdblistLoopback || redirect.port != -1) && !(redirect.port in 1..65535)) {
+  throw new GradleException('Use a port between 1 and 65535 in mdblistRedirectUri. Local testing requires an explicit port.')
+}
+ext.mdblistRedirectUri = redirect
+
 allprojects {
   apply plugin: "com.google.devtools.ksp"
 

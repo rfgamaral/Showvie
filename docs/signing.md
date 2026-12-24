@@ -15,5 +15,6 @@ The SHA-256 fingerprints of the release key and of the debug key are listed in `
 ## Consequences
 
 - Every release, from any machine, has to be signed with this same keystore.
-- Debug builds get App Links on every machine and on CI.
+- Showvie's domain recognizes both the debug and release certificates. [Local MDBList testing](../README.md#building-from-source) uses the browser fallback without domain verification.
+- The workflow templates run the debug unit tests for all modules so the API, sync and backup checks stay included as the module list changes.
 - CI doesn't build Showvie yet. The workflows in `.github/` run on pushes to `master` and decrypt secrets Showvie doesn't have. Building releases on CI needs the release keystore, alias and password as GitHub Secrets, written back to `app/release.keystore` and `app/keystore.properties` before the build. The alternative is encrypting those files into the repository with only the passphrase as a secret, which leaves their safety to the passphrase once the repository is public.

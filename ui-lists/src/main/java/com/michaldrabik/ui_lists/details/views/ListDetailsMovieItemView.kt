@@ -26,6 +26,7 @@ import com.michaldrabik.ui_lists.R
 import com.michaldrabik.ui_lists.databinding.ViewListDetailsMovieItemBinding
 import com.michaldrabik.ui_lists.details.recycler.ListDetailsItem
 import com.michaldrabik.ui_model.Movie
+import com.michaldrabik.ui_model.ratingText
 import java.util.Locale.ENGLISH
 import kotlin.math.abs
 
@@ -107,7 +108,7 @@ class ListDetailsMovieItemView : ListDetailsItemView {
       bindRating(item, movie)
 
       listDetailsMovieHeader.text = String.format(ENGLISH, "%d", movie.year)
-      listDetailsMovieUserRating.text = String.format(ENGLISH, "%d", item.userRating)
+      listDetailsMovieUserRating.text = item.userRating.ratingText()
 
       listDetailsMovieRank.visibleIf(item.isRankDisplayed)
       listDetailsMovieRank.text = String.format(ENGLISH, "%d", item.rankDisplay)

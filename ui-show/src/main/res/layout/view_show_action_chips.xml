@@ -31,6 +31,7 @@
       android:id="@+id/commentsChip"
       style="@style/ShowlyChip.Button"
       android:text="@string/textComments2"
+    android:visibility="gone"
       app:chipIcon="@drawable/ic_comment"
       />
 

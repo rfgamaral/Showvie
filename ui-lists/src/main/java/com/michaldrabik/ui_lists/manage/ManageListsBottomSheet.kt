@@ -17,7 +17,7 @@ import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_base.BaseBottomSheetFragment
 import com.michaldrabik.ui_base.events.Event
 import com.michaldrabik.ui_base.events.EventsManager
-import com.michaldrabik.ui_base.events.TraktQuickSyncSuccess
+import com.michaldrabik.ui_base.events.MdbListQuickSyncSuccess
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireLong
@@ -29,7 +29,7 @@ import com.michaldrabik.ui_lists.R
 import com.michaldrabik.ui_lists.databinding.ViewManageListsBinding
 import com.michaldrabik.ui_lists.manage.helpers.ManageListsDividerDecoration
 import com.michaldrabik.ui_lists.manage.recycler.ManageListsAdapter
-import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_TYPE
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_CREATE_LIST
@@ -44,7 +44,7 @@ class ManageListsBottomSheet : BaseBottomSheetFragment(R.layout.view_manage_list
   private val viewModel by viewModels<ManageListsViewModel>()
   private val binding by viewBinding(ViewManageListsBinding::bind)
 
-  private val itemId by lazy { IdTrakt(requireLong(ARG_ID)) }
+  private val itemId by lazy { IdTmdb(requireLong(ARG_ID)) }
   private val itemType by lazy { requireString(ARG_TYPE) }
 
   private var adapter: ManageListsAdapter? = null
@@ -116,8 +116,8 @@ class ManageListsBottomSheet : BaseBottomSheetFragment(R.layout.view_manage_list
   }
 
   private fun handleEvent(event: Event) {
-    if (event is TraktQuickSyncSuccess) {
-      val text = resources.getQuantityString(R.plurals.textTraktQuickSyncComplete, event.count, event.count)
+    if (event is MdbListQuickSyncSuccess) {
+      val text = resources.getQuantityString(R.plurals.textMdbListQuickSyncComplete, event.count, event.count)
       binding.viewManageListsSnackHost.showInfoSnackbar(text)
     }
   }
