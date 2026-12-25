@@ -7,6 +7,11 @@
   <string name="textCancel">Cancel</string>
   <string name="textClose">Close</string>
   <string name="textShare">Share</string>
+  <string name="layoutDetailedList">Detailed list</string>
+  <string name="layoutCompactList">Compact list</string>
+  <string name="layoutTitledGrid">Posters with titles</string>
+  <string name="layoutPosterGrid">Posters only</string>
+  <string name="layoutSwitch">%1$s. Switch to %2$s</string>
   <string name="textNow">Now</string>
   <string name="textNotNow">Not Now</string>
   <string name="textReleaseDay">Release Day</string>

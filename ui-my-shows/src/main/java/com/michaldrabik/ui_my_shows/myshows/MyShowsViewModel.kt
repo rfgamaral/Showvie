@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Config
 import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
-import com.michaldrabik.ui_base.common.ListViewMode
+import com.michaldrabik.ui_base.common.CollectionLayout
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.MdbListSyncError
@@ -63,7 +63,7 @@ class MyShowsViewModel @Inject constructor(
 
   private val itemsState = MutableStateFlow<List<MyShowsItem>?>(null)
   private val itemsUpdateState = MutableStateFlow<Event<List<Type>?>?>(null)
-  private val viewModeState = MutableStateFlow(ListViewMode.LIST_NORMAL)
+  val layout = CollectionLayout(settingsRepository.viewMode::myShowsViewMode)
   private val showEmptyViewState = MutableStateFlow(false)
 
   private var searchQuery: String? = null
@@ -239,7 +239,7 @@ class MyShowsViewModel @Inject constructor(
   val uiState = combine(
     itemsState,
     itemsUpdateState,
-    viewModeState,
+    layout.mode,
     showEmptyViewState,
   ) { s1, s2, s3, s4 ->
     MyShowsUiState(

@@ -12,6 +12,7 @@ import com.michaldrabik.common.Config
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.common.views.ShowView
+import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
@@ -57,6 +58,16 @@ class MyShowAllView : ShowView<MyShowsItem> {
 
   private lateinit var item: MyShowsItem
 
+  private var compact = false
+
+  fun useCompactLayout() {
+    compact = true
+    with(binding) {
+      compactCollectionRow(collectionShowImage, collectionShowPlaceholder, collectionShowNetwork, collectionShowTitle)
+      collectionShowDescription.gone()
+    }
+  }
+
   override fun bind(item: MyShowsItem) {
     clear()
     this.item = item
@@ -70,7 +81,7 @@ class MyShowAllView : ShowView<MyShowsItem> {
           item.translation?.title
         }
 
-      bindDescription(item)
+      if (!compact) bindDescription(item)
       bindRating(item)
 
       collectionShowNetwork.text =

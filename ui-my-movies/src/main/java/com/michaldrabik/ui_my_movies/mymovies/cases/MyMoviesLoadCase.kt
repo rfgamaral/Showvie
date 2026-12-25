@@ -87,6 +87,8 @@ class MyMoviesLoadCase @Inject constructor(
 
   fun loadDateFormat() = dateFormatProvider.loadShortDayFormat()
 
+  fun loadWatchFormat() = dateFormatProvider.loadFullHourFormat()
+
   suspend fun findCachedImage(
     movie: Movie,
     type: ImageType,

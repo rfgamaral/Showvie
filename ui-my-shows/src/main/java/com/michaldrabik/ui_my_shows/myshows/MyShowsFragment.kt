@@ -7,14 +7,11 @@ import androidx.core.view.postDelayed
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView.Adapter.StateRestorationPolicy
-import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
-import com.michaldrabik.common.Config.LISTS_GRID_SPAN
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
-import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.CollectionLayoutManager
 import com.michaldrabik.ui_base.common.OnScrollResetListener
 import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
@@ -23,7 +20,6 @@ import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.fadeIf
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
-import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.MyShowsSection
 import com.michaldrabik.ui_model.Show
@@ -47,11 +43,7 @@ import com.michaldrabik.ui_my_shows.main.FollowedShowsFragment
 import com.michaldrabik.ui_my_shows.main.FollowedShowsViewModel
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsAdapter
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem
-import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem.Type.ALL_SHOWS_HEADER
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem.Type.ALL_SHOWS_ITEM
-import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem.Type.RECENT_SHOWS
-import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsLayoutManagerProvider
-import com.michaldrabik.ui_my_shows.utilities.MyShowsListItemDecoration
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -71,7 +63,7 @@ class MyShowsFragment :
   override val viewModel by viewModels<MyShowsViewModel>()
 
   private var adapter: MyShowsAdapter? = null
-  private var layoutManager: LayoutManager? = null
+  private var layoutManager: CollectionLayoutManager? = null
   private var isSearching = false
   private val tabletGridSpanSize by lazy { settings.tabletGridSpanSize }
 
@@ -91,8 +83,11 @@ class MyShowsFragment :
   }
 
   private fun setupRecycler() {
-    layoutManager = MyShowsLayoutManagerProvider.provideLayoutManger(requireContext(), LIST_NORMAL, tabletGridSpanSize)
+    layoutManager = CollectionLayoutManager(requireContext(), tabletGridSpanSize) { position ->
+      adapter?.getItems()?.getOrNull(position)?.type != ALL_SHOWS_ITEM
+    }
     adapter = MyShowsAdapter(
+      changeLayout = viewModel.layout::cycle,
       itemClickListener = { openShowDetails(it.show) },
       itemLongClickListener = { item -> openShowMenu(item.show) },
       onSortOrderClickListener = { section, order, type -> openSortOrderDialog(section, order, type) },
@@ -113,7 +108,7 @@ class MyShowsFragment :
       layoutManager = this@MyShowsFragment.layoutManager
       (itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
       setHasFixedSize(true)
-      addItemDecoration(MyShowsListItemDecoration(requireContext(), R.dimen.spaceSmall))
+      addItemDecoration(requireNotNull(this@MyShowsFragment.layoutManager).decoration)
     }
   }
 
@@ -134,37 +129,13 @@ class MyShowsFragment :
   private fun render(uiState: MyShowsUiState) {
     uiState.run {
       with(binding) {
-        viewMode.let {
-          if (adapter?.listViewMode != it) {
-            val state = myShowsRecycler.layoutManager?.onSaveInstanceState()
-            layoutManager = MyShowsLayoutManagerProvider.provideLayoutManger(requireContext(), it, tabletGridSpanSize)
-            adapter?.listViewMode = it
-            myShowsRecycler.let { recycler ->
-              recycler.layoutManager = layoutManager
-              recycler.adapter = adapter
-              recycler.layoutManager?.onRestoreInstanceState(state)
-            }
-          }
+        if (adapter?.listViewMode != viewMode) {
+          layoutManager?.mode = viewMode
+          adapter?.listViewMode = viewMode
         }
         items?.let { items ->
           val notifyChangeList = resetScrollMap?.consume()
           adapter?.setItems(items, notifyChangeList)
-          (layoutManager as? GridLayoutManager)?.withSpanSizeLookup { pos ->
-            val item = adapter?.getItems()?.get(pos)
-            when (item?.type) {
-              RECENT_SHOWS, ALL_SHOWS_HEADER -> {
-                when (viewMode) {
-                  LIST_NORMAL -> if (isTablet) tabletGridSpanSize else LISTS_GRID_SPAN
-                }
-              }
-              ALL_SHOWS_ITEM -> {
-                1
-              }
-              null -> {
-                throw Error("Unsupported span size!")
-              }
-            }
-          }
           myShowsEmptyView.root.fadeIf(showEmptyView && !isSearching)
         }
       }

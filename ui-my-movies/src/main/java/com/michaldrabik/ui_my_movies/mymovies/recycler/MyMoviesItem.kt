@@ -21,6 +21,7 @@ data class MyMoviesItem(
   val spoilers: Spoilers,
   val translation: Translation? = null,
   val userRating: Float? = null,
+  val watchFormat: DateTimeFormatter? = null,
   val dateFormat: DateTimeFormatter? = null,
   val sortOrder: SortOrder? = null,
 ) : MovieListItem {

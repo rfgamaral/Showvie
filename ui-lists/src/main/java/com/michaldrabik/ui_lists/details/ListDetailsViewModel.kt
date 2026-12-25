@@ -8,7 +8,8 @@ import com.michaldrabik.common.Mode.MOVIES
 import com.michaldrabik.common.Mode.SHOWS
 import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.images.ShowImagesProvider
-import com.michaldrabik.ui_base.common.ListViewMode
+import com.michaldrabik.repository.settings.SettingsViewModeRepository
+import com.michaldrabik.ui_base.common.CollectionLayout
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
@@ -40,6 +41,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ListDetailsViewModel @Inject constructor(
+  settings: SettingsViewModeRepository,
   private val mainCase: ListDetailsMainCase,
   private val itemsCase: ListDetailsItemsCase,
   private val translationsCase: ListDetailsTranslationsCase,
@@ -58,7 +60,7 @@ class ListDetailsViewModel @Inject constructor(
   private val scrollState = MutableStateFlow<Event<Boolean>?>(null)
   private val loadingState = MutableStateFlow(false)
   private val filtersVisibleState = MutableStateFlow(false)
-  private val viewModeState = MutableStateFlow(ListViewMode.LIST_NORMAL)
+  val layout = CollectionLayout(settings::customListsViewMode)
 
   fun loadDetails(id: Long) {
     viewModelScope.launch {
@@ -242,7 +244,7 @@ class ListDetailsViewModel @Inject constructor(
     listDeleteState,
     scrollState,
     filtersVisibleState,
-    viewModeState,
+    layout.mode,
   ) { s1, s2, s3, s4, s5, s6, s7, s8, s9 ->
     ListDetailsUiState(
       listDetails = s1,

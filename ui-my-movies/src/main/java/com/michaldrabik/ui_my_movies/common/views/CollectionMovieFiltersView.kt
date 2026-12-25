@@ -7,6 +7,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.core.content.ContextCompat
+import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.SortOrder
@@ -42,7 +43,12 @@ class CollectionMovieFiltersView : FrameLayout {
       binding.followedMoviesUpcomingChip.visibleIf(value)
     }
 
-  fun bind(item: CollectionListItem.FiltersItem) {
+  fun bind(
+    item: CollectionListItem.FiltersItem,
+    mode: ListViewMode,
+    changeLayout: () -> Unit,
+  ) {
+    mode.bind(binding.collectionLayoutChip, changeLayout)
     with(binding) {
       val sortIcon = when (item.sortType) {
         ASCENDING -> R.drawable.ic_arrow_alt_up

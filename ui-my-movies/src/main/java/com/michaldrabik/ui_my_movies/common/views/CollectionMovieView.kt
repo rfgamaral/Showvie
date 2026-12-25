@@ -13,6 +13,7 @@ import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.extensions.nowUtcDay
 import com.michaldrabik.ui_base.common.views.MovieView
+import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
@@ -61,6 +62,16 @@ class CollectionMovieView : MovieView<CollectionListItem.MovieItem> {
   private var nowUtc = nowUtcDay()
   private lateinit var item: CollectionListItem.MovieItem
 
+  private var compact = false
+
+  fun useCompactLayout() {
+    compact = true
+    with(binding) {
+      compactCollectionRow(collectionMovieImage, collectionMoviePlaceholder, collectionMovieYear, collectionMovieTitle)
+      collectionMovieDescription.gone()
+    }
+  }
+
   override fun bind(item: CollectionListItem.MovieItem) {
     clear()
     this.item = item
@@ -74,7 +85,7 @@ class CollectionMovieView : MovieView<CollectionListItem.MovieItem> {
           item.translation?.title
         }
 
-      bindDescription(item)
+      if (!compact) bindDescription(item)
       bindRating(item)
 
       val releaseDate = item.movie.released
@@ -82,7 +93,7 @@ class CollectionMovieView : MovieView<CollectionListItem.MovieItem> {
 
       with(collectionMovieYear) {
         when {
-          isUpcoming -> {
+          isUpcoming && !compact -> {
             gone()
           }
           releaseDate != null -> {
@@ -97,7 +108,7 @@ class CollectionMovieView : MovieView<CollectionListItem.MovieItem> {
       }
 
       with(collectionMovieReleaseDate) {
-        visibleIf(isUpcoming)
+        visibleIf(isUpcoming && !compact)
         releaseDate?.let {
           text = item.fullDateFormat.format(it)?.capitalizeWords()
         }

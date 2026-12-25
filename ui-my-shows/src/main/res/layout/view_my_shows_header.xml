@@ -21,7 +21,7 @@
       android:id="@+id/myShowsHeaderLabel"
       style="@style/MyShows.Label"
       android:layout_marginTop="@dimen/spaceNormal"
-      app:layout_constraintBottom_toTopOf="@id/myShowsFilterChipsScroll"
+      app:layout_constraintBottom_toTopOf="@id/myShowsFilterRow"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="parent"
@@ -29,64 +29,83 @@
       tools:text="Section Label"
       />
 
-    <HorizontalScrollView
-      android:id="@+id/myShowsFilterChipsScroll"
-      android:layout_width="match_parent"
+    <LinearLayout
+      android:id="@+id/myShowsFilterRow"
+      android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_marginTop="14dp"
       android:layout_marginBottom="@dimen/spaceSmall"
-      android:clipToPadding="false"
-      android:overScrollMode="never"
-      android:scrollbars="none"
+      app:layout_constrainedWidth="true"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintHorizontal_bias="0"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@id/myShowsHeaderLabel"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
       >
 
-      <com.google.android.material.chip.ChipGroup
-        android:id="@+id/myShowsFilterChips"
-        android:layout_width="0dp"
+      <HorizontalScrollView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:singleLine="true"
+        android:layout_weight="1"
+        android:fadingEdgeLength="@dimen/spaceNormal"
+        android:overScrollMode="never"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none"
         >
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/myShowsTypeChip"
-          style="@style/ShowlyChip.Filter"
-          android:checkable="false"
-          android:text="@string/textHeaderAll"
-          />
+        <com.google.android.material.chip.ChipGroup
+          android:id="@+id/myShowsFilterChips"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          app:singleLine="true"
+          >
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/myShowsSortChip"
-          style="@style/ShowlyChip.Sort"
-          android:text="@string/textSortName"
-          android:visibility="gone"
-          tools:visibility="visible"
-          />
+          <com.google.android.material.chip.Chip
+            android:id="@+id/myShowsTypeChip"
+            style="@style/ShowlyChip.Filter"
+            android:checkable="false"
+            android:text="@string/textHeaderAll"
+            />
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/myShowsNetworksChip"
-          style="@style/ShowlyChip.Filter"
-          android:checkable="false"
-          android:text="@string/textNetworks"
-          android:visibility="gone"
-          tools:visibility="visible"
-          />
+          <com.google.android.material.chip.Chip
+            android:id="@+id/myShowsSortChip"
+            style="@style/ShowlyChip.Sort"
+            android:text="@string/textSortName"
+            android:visibility="gone"
+            tools:visibility="visible"
+            />
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/myShowsGenresChip"
-          style="@style/ShowlyChip.Filter"
-          android:checkable="false"
-          android:text="@string/textGenres"
-          android:visibility="gone"
-          tools:visibility="visible"
-          />
+          <com.google.android.material.chip.Chip
+            android:id="@+id/myShowsNetworksChip"
+            style="@style/ShowlyChip.Filter"
+            android:checkable="false"
+            android:text="@string/textNetworks"
+            android:visibility="gone"
+            tools:visibility="visible"
+            />
 
-      </com.google.android.material.chip.ChipGroup>
+          <com.google.android.material.chip.Chip
+            android:id="@+id/myShowsGenresChip"
+            style="@style/ShowlyChip.Filter"
+            android:checkable="false"
+            android:text="@string/textGenres"
+            android:visibility="gone"
+            tools:visibility="visible"
+            />
 
-    </HorizontalScrollView>
+        </com.google.android.material.chip.ChipGroup>
+
+      </HorizontalScrollView>
+
+      <com.google.android.material.chip.Chip
+        android:id="@+id/collectionLayoutChip"
+        style="@style/ShowlyChip.Filter.Layout"
+        android:layout_marginStart="@dimen/spaceSmall"
+        />
+
+    </LinearLayout>
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 

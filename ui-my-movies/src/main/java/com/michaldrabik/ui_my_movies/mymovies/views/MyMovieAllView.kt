@@ -11,7 +11,10 @@ import com.bumptech.glide.Glide
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.common.extensions.dateFromMillis
+import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.common.views.MovieView
+import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
@@ -43,6 +46,7 @@ class MyMovieAllView : MovieView<MyMoviesItem> {
     clipToPadding = false
 
     with(binding) {
+      collectionMovieReleaseDate.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_small_2x, 0, 0, 0)
       collectionMovieRoot.onClick { itemClickListener?.invoke(item) }
       collectionMovieRoot.onLongClick { itemLongClickListener?.invoke(item) }
       collectionMovieRoot.setOutboundRipple(
@@ -59,6 +63,16 @@ class MyMovieAllView : MovieView<MyMoviesItem> {
 
   private lateinit var item: MyMoviesItem
 
+  private var compact = false
+
+  fun useCompactLayout() {
+    compact = true
+    with(binding) {
+      compactCollectionRow(collectionMovieImage, collectionMoviePlaceholder, collectionMovieYear, collectionMovieTitle)
+      collectionMovieDescription.gone()
+    }
+  }
+
   override fun bind(item: MyMoviesItem) {
     clear()
     this.item = item
@@ -72,7 +86,12 @@ class MyMovieAllView : MovieView<MyMoviesItem> {
           item.translation?.title
         }
 
-      bindDescription(item)
+      if (!compact) bindDescription(item)
+      val showWatchDate = !compact && item.movie.updatedAt > 0 && item.watchFormat != null
+      collectionMovieReleaseDate.visibleIf(showWatchDate)
+      if (showWatchDate) {
+        collectionMovieReleaseDate.text = item.watchFormat?.format(dateFromMillis(item.movie.updatedAt).toLocalZone())
+      }
       bindRating(item)
 
       collectionMovieYear.visibleIf(item.movie.released != null || item.movie.year > 0)

@@ -28,6 +28,8 @@ class MyMoviesItemDiffCallback : DiffUtil.ItemCallback<MyMoviesItem>() {
         oldItem.translation == newItem.translation &&
         oldItem.spoilers == newItem.spoilers &&
         oldItem.userRating == newItem.userRating &&
+        oldItem.movie.updatedAt == newItem.movie.updatedAt &&
+        oldItem.watchFormat.toString() == newItem.watchFormat.toString() &&
         oldItem.sortOrder == newItem.sortOrder &&
         oldItem.dateFormat.toString() == newItem.dateFormat.toString()
     }

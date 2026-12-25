@@ -35,7 +35,7 @@ class ReorderListCallback(
     adapter.onItemCleared()
   }
 
-  override fun isItemViewSwipeEnabled() = false
+  override fun isItemViewSwipeEnabled() = adapter.isPosterGrid
 
   override fun isLongPressDragEnabled() = false
 }

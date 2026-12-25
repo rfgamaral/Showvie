@@ -16,9 +16,11 @@ import com.bumptech.glide.Glide
 import com.michaldrabik.common.Config
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.expandTouch
+import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.setOutboundRipple
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
@@ -88,6 +90,21 @@ class ListDetailsMovieItemView : ListDetailsItemView {
   override val imageView: ImageView = binding.listDetailsMovieImage
   override val placeholderView: ImageView = binding.listDetailsMoviePlaceholder
 
+  private var compact = false
+
+  fun useCompactLayout() {
+    compact = true
+    with(binding) {
+      compactCollectionRow(
+        listDetailsMovieImage,
+        listDetailsMoviePlaceholder,
+        listDetailsMovieHeader,
+        listDetailsMovieTitle,
+      )
+      listDetailsMovieDescription.gone()
+    }
+  }
+
   override fun bind(item: ListDetailsItem) {
     super.bind(item)
 
@@ -104,7 +121,7 @@ class ListDetailsMovieItemView : ListDetailsItemView {
           item.translation?.title
         }
 
-      bindDescription(item, movie)
+      if (!compact) bindDescription(item, movie)
       bindRating(item, movie)
 
       listDetailsMovieHeader.text = String.format(ENGLISH, "%d", movie.year)

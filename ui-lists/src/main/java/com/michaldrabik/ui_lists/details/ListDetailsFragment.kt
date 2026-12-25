@@ -13,16 +13,15 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.Adapter.StateRestorationPolicy
-import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.michaldrabik.common.Mode
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.common.CollectionLayoutManager
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
 import com.michaldrabik.ui_base.utilities.extensions.add
@@ -36,7 +35,6 @@ import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
-import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_lists.R
 import com.michaldrabik.ui_lists.databinding.FragmentListDetailsBinding
@@ -46,8 +44,6 @@ import com.michaldrabik.ui_lists.details.helpers.ReorderListCallback
 import com.michaldrabik.ui_lists.details.helpers.ReorderListCallbackAdapter
 import com.michaldrabik.ui_lists.details.recycler.ListDetailsAdapter
 import com.michaldrabik.ui_lists.details.recycler.ListDetailsItem
-import com.michaldrabik.ui_lists.details.recycler.helpers.ListDetailsLayoutManagerProvider
-import com.michaldrabik.ui_lists.details.recycler.helpers.ListDetailsListItemDecoration
 import com.michaldrabik.ui_lists.details.views.ListDetailsDeleteConfirmView
 import com.michaldrabik.ui_model.CustomList
 import com.michaldrabik.ui_model.SortOrder
@@ -94,7 +90,7 @@ class ListDetailsFragment :
 
   private var adapter: ListDetailsAdapter? = null
   private var touchHelper: ItemTouchHelper? = null
-  private var layoutManager: LayoutManager? = null
+  private var layoutManager: CollectionLayoutManager? = null
 
   private var headerTranslation = 0F
   private var isReorderMode = false
@@ -174,8 +170,7 @@ class ListDetailsFragment :
   }
 
   private fun setupRecycler() {
-    layoutManager = ListDetailsLayoutManagerProvider
-      .provideLayoutManger(requireContext(), LIST_NORMAL, tabletGridSpanSize)
+    layoutManager = CollectionLayoutManager(requireContext(), tabletGridSpanSize)
     adapter = ListDetailsAdapter(
       itemClickListener = { openItemDetails(it) },
       missingImageListener = { item: ListDetailsItem, force: Boolean ->
@@ -206,7 +201,7 @@ class ListDetailsFragment :
       layoutManager = this@ListDetailsFragment.layoutManager
       (itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
       setHasFixedSize(true)
-      addItemDecoration(ListDetailsListItemDecoration(requireContext(), R.dimen.spaceSmall))
+      addItemDecoration(requireNotNull(this@ListDetailsFragment.layoutManager).decoration)
     }
 
     val touchCallback = ReorderListCallback(adapter as ReorderListCallbackAdapter)
@@ -316,16 +311,16 @@ class ListDetailsFragment :
     uiState.run {
       renderTitle(listDetails?.name, listItems?.size)
       with(binding) {
-        viewMode.let {
-          if (adapter?.listViewMode != it) {
-            layoutManager = ListDetailsLayoutManagerProvider
-              .provideLayoutManger(requireContext(), it, tabletGridSpanSize)
-            adapter?.listViewMode = it
-            fragmentListDetailsRecycler?.let { recycler ->
-              recycler.layoutManager = layoutManager
-              recycler.adapter = adapter
-            }
-          }
+        val mode = if (isManageMode) LIST_NORMAL else viewMode
+        with(fragmentListDetailsViewModeButton) {
+          visibleIf(!isManageMode && !listItems.isNullOrEmpty())
+          setImageResource(mode.icon)
+          contentDescription = mode.description(context)
+          onClick(safe = false) { viewModel.layout.cycle() }
+        }
+        if (adapter?.listViewMode != mode) {
+          this@ListDetailsFragment.layoutManager?.mode = mode
+          adapter?.listViewMode = mode
         }
         listDetails?.let { details ->
           val isQuickRemoveEnabled = isQuickRemoveEnabled
@@ -342,14 +337,6 @@ class ListDetailsFragment :
           view?.post {
             adapter?.setItems(it, scrollTop)
           }
-          (layoutManager as? GridLayoutManager)?.withSpanSizeLookup { pos ->
-            adapter
-              ?.items
-              ?.get(pos)
-              ?.image
-              ?.type
-              ?.getSpan(isTablet)!!
-          }
         }
         isManageMode.let { isManageMode ->
           if (listItems?.isEmpty() == true && listDetails?.filterTypeLocal?.containsAll(Mode.getAll()) == true) {
@@ -365,7 +352,7 @@ class ListDetailsFragment :
             fragmentListDetailsRecycler.doOnApplyWindowInsets { view, insets, _, _ ->
               val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
               view.updatePadding(
-                top = if (layoutManager is GridLayoutManager) dimenToPx(R.dimen.spaceTiny) else 0,
+                top = if (isTablet || mode.isGrid) dimenToPx(R.dimen.spaceTiny) else 0,
                 bottom = inset.bottom + recyclerPaddingBottom,
               )
             }
@@ -375,7 +362,7 @@ class ListDetailsFragment :
             fragmentListDetailsRecycler.doOnApplyWindowInsets { view, insets, _, _ ->
               val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
               view.updatePadding(
-                top = if (layoutManager is GridLayoutManager) recyclerPaddingGridTop else recyclerPaddingTop,
+                top = if (isTablet || mode.isGrid) recyclerPaddingGridTop else recyclerPaddingTop,
                 bottom = inset.bottom + recyclerPaddingBottom,
               )
             }

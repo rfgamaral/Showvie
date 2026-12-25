@@ -9,82 +9,98 @@
   tools:theme="@style/AppTheme"
   >
 
-  <HorizontalScrollView
-    android:id="@+id/followedShowsScroll"
-    android:layout_width="match_parent"
+  <LinearLayout
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:clipToPadding="false"
-    android:overScrollMode="never"
-    android:scrollbars="none"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
     >
 
-    <LinearLayout
+    <HorizontalScrollView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:fadingEdgeLength="@dimen/spaceNormal"
+      android:overScrollMode="never"
+      android:requiresFadingEdge="horizontal"
+      android:scrollbars="none"
       >
 
-      <ImageView
-        android:id="@+id/followedShowsCountIcon"
-        android:layout_width="14dp"
-        android:layout_height="match_parent"
-        app:srcCompat="@drawable/ic_folder"
-        app:tint="?android:textColorPrimary"
-        />
-
-      <TextView
-        android:id="@+id/followedShowsCountText"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_marginStart="@dimen/spaceMicro"
-        android:layout_marginEnd="10dp"
-        android:fontFamily="sans-serif-medium"
-        android:gravity="center"
-        android:textColor="?android:textColorPrimary"
-        android:textSize="13sp"
-        tools:text="212"
-        />
-
-      <com.google.android.material.chip.ChipGroup
-        android:id="@+id/followedShowsChips"
+      <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingTop="@dimen/spaceSmall"
-        android:paddingBottom="@dimen/spaceSmall"
-        app:singleLine="true"
         >
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/followedShowsSortingChip"
-          style="@style/ShowlyChip.Sort"
-          android:text="@string/textSortName"
+        <ImageView
+          android:id="@+id/followedShowsCountIcon"
+          android:layout_width="14dp"
+          android:layout_height="match_parent"
+          app:srcCompat="@drawable/ic_folder"
+          app:tint="?android:textColorPrimary"
           />
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/followedShowsNetworksChip"
-          style="@style/ShowlyChip.Filter"
-          android:checkable="false"
-          android:text="@string/textNetworks"
+        <TextView
+          android:id="@+id/followedShowsCountText"
+          android:layout_width="wrap_content"
+          android:layout_height="match_parent"
+          android:layout_marginStart="@dimen/spaceMicro"
+          android:layout_marginEnd="10dp"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center"
+          android:textColor="?android:textColorPrimary"
+          android:textSize="13sp"
+          tools:text="212"
           />
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/followedShowsGenresChip"
-          style="@style/ShowlyChip.Filter"
-          android:checkable="false"
-          android:text="@string/textGenres"
-          />
+        <com.google.android.material.chip.ChipGroup
+          android:id="@+id/followedShowsChips"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:paddingTop="@dimen/spaceSmall"
+          android:paddingBottom="@dimen/spaceSmall"
+          app:singleLine="true"
+          >
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/followedShowsUpcomingChip"
-          style="@style/ShowlyChip.Filter"
-          android:text="@string/textWatchlistIncoming"
-          android:visibility="gone"
-          tools:visibility="visible"
-          />
+          <com.google.android.material.chip.Chip
+            android:id="@+id/followedShowsSortingChip"
+            style="@style/ShowlyChip.Sort"
+            android:text="@string/textSortName"
+            />
 
-      </com.google.android.material.chip.ChipGroup>
+          <com.google.android.material.chip.Chip
+            android:id="@+id/followedShowsNetworksChip"
+            style="@style/ShowlyChip.Filter"
+            android:checkable="false"
+            android:text="@string/textNetworks"
+            />
 
-    </LinearLayout>
+          <com.google.android.material.chip.Chip
+            android:id="@+id/followedShowsGenresChip"
+            style="@style/ShowlyChip.Filter"
+            android:checkable="false"
+            android:text="@string/textGenres"
+            />
 
-  </HorizontalScrollView>
+          <com.google.android.material.chip.Chip
+            android:id="@+id/followedShowsUpcomingChip"
+            style="@style/ShowlyChip.Filter"
+            android:text="@string/textWatchlistIncoming"
+            android:visibility="gone"
+            tools:visibility="visible"
+            />
+
+        </com.google.android.material.chip.ChipGroup>
+
+      </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <com.google.android.material.chip.Chip
+      android:id="@+id/collectionLayoutChip"
+      style="@style/ShowlyChip.Filter.Layout"
+      android:layout_marginStart="@dimen/spaceSmall"
+      />
+
+  </LinearLayout>
 
 </merge>

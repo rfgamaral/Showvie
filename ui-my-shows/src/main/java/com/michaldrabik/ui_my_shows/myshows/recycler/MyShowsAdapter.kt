@@ -7,6 +7,7 @@ import com.michaldrabik.ui_base.BaseAdapter
 import com.michaldrabik.ui_base.common.ListItem
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.views.CollectionPoster
 import com.michaldrabik.ui_model.MyShowsSection
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
@@ -16,6 +17,7 @@ import com.michaldrabik.ui_my_shows.myshows.views.MyShowHeaderView
 import com.michaldrabik.ui_my_shows.myshows.views.MyShowsRecentsView
 
 class MyShowsAdapter(
+  private val changeLayout: () -> Unit,
   private val itemClickListener: (ListItem) -> Unit,
   private val itemLongClickListener: (ListItem) -> Unit,
   private val onSortOrderClickListener: (MyShowsSection, SortOrder, SortType) -> Unit,
@@ -30,6 +32,8 @@ class MyShowsAdapter(
   ) {
 
   companion object {
+    private const val VIEW_TYPE_POSTER = 4
+    private const val VIEW_TYPE_COMPACT = 5
     private const val VIEW_TYPE_HEADER = 1
     private const val VIEW_TYPE_SHOW_ITEM = 2
     private const val VIEW_TYPE_RECENTS_SECTION = 3
@@ -55,12 +59,12 @@ class MyShowsAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
+    VIEW_TYPE_POSTER -> CollectionPoster(parent)
     VIEW_TYPE_HEADER -> BaseViewHolder(MyShowHeaderView(parent.context))
     VIEW_TYPE_RECENTS_SECTION -> BaseViewHolder(MyShowsRecentsView(parent.context))
-    VIEW_TYPE_SHOW_ITEM -> BaseViewHolder(
-      when (listViewMode) {
-        LIST_NORMAL -> MyShowAllView(parent.context)
-      }.apply {
+    VIEW_TYPE_SHOW_ITEM, VIEW_TYPE_COMPACT -> BaseViewHolder(
+      MyShowAllView(parent.context).apply {
+        if (viewType == VIEW_TYPE_COMPACT) useCompactLayout()
         itemClickListener = this@MyShowsAdapter.itemClickListener
         itemLongClickListener = this@MyShowsAdapter.itemLongClickListener
         missingImageListener = this@MyShowsAdapter.missingImageListener
@@ -83,6 +87,8 @@ class MyShowsAdapter(
           sortClickListener = onSortOrderClickListener,
           networksClickListener = onNetworksClickListener,
           genresClickListener = onGenresClickListener,
+          mode = listViewMode,
+          changeLayout = changeLayout,
         )
       }
       VIEW_TYPE_RECENTS_SECTION -> {
@@ -92,18 +98,28 @@ class MyShowsAdapter(
           itemLongClickListener,
         )
       }
-      VIEW_TYPE_SHOW_ITEM -> {
-        when (listViewMode) {
-          LIST_NORMAL -> (holder.itemView as MyShowAllView).bind(item)
-        }
-      }
+      VIEW_TYPE_POSTER -> (holder as CollectionPoster).bind(
+        title = item.translation?.title?.takeIf { it.isNotBlank() } ?: item.show.title,
+        showTitle = listViewMode == ListViewMode.GRID_TITLES,
+        image = item.image,
+        isLoading = item.isLoading,
+        onClick = { itemClickListener(item) },
+        onLongClick = { itemLongClickListener(item) },
+        loadImage = { missingImageListener(item, true) },
+        loadTranslation = { if (item.translation == null) missingTranslationListener(item) },
+      )
+      VIEW_TYPE_SHOW_ITEM, VIEW_TYPE_COMPACT -> (holder.itemView as MyShowAllView).bind(item)
     }
   }
 
   override fun getItemViewType(position: Int) =
     when (asyncDiffer.currentList[position].type) {
       Type.ALL_SHOWS_HEADER -> VIEW_TYPE_HEADER
-      Type.ALL_SHOWS_ITEM -> VIEW_TYPE_SHOW_ITEM
+      Type.ALL_SHOWS_ITEM -> when (listViewMode) {
+        LIST_NORMAL -> VIEW_TYPE_SHOW_ITEM
+        ListViewMode.LIST_COMPACT -> VIEW_TYPE_COMPACT
+        ListViewMode.GRID_TITLES, ListViewMode.GRID_POSTERS -> VIEW_TYPE_POSTER
+      }
       Type.RECENT_SHOWS -> VIEW_TYPE_RECENTS_SECTION
     }
 }

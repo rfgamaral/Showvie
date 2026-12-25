@@ -13,6 +13,7 @@ import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.extensions.nowUtc
 import com.michaldrabik.ui_base.common.views.ShowView
+import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
@@ -61,6 +62,16 @@ class CollectionShowView : ShowView<CollectionListItem.ShowItem> {
 
   private lateinit var item: CollectionListItem.ShowItem
 
+  private var compact = false
+
+  fun useCompactLayout() {
+    compact = true
+    with(binding) {
+      compactCollectionRow(collectionShowImage, collectionShowPlaceholder, collectionShowNetwork, collectionShowTitle)
+      collectionShowDescription.gone()
+    }
+  }
+
   override fun bind(item: CollectionListItem.ShowItem) {
     clear()
     this.item = item
@@ -73,7 +84,7 @@ class CollectionShowView : ShowView<CollectionListItem.ShowItem> {
           item.translation?.title
         }
 
-      bindDescription(item)
+      if (!compact) bindDescription(item)
       bindRating(item)
 
       collectionShowNetwork.text =
@@ -88,7 +99,7 @@ class CollectionShowView : ShowView<CollectionListItem.ShowItem> {
       with(collectionShowReleaseDate) {
         val releaseDate = item.getReleaseDate()
         if (releaseDate != null) {
-          visibleIf(releaseDate.isAfter(nowUtc))
+          visibleIf(!compact && releaseDate.isAfter(nowUtc))
           text = item.dateFormat.format(releaseDate).capitalizeWords()
         } else {
           gone()

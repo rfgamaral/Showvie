@@ -4,7 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Config
 import com.michaldrabik.repository.images.ShowImagesProvider
-import com.michaldrabik.ui_base.common.ListViewMode
+import com.michaldrabik.repository.settings.SettingsViewModeRepository
+import com.michaldrabik.ui_base.common.CollectionLayout
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.MdbListSyncError
@@ -37,6 +38,7 @@ import com.michaldrabik.ui_base.events.Event as EventSync
 
 @HiltViewModel
 class HiddenViewModel @Inject constructor(
+  settings: SettingsViewModeRepository,
   private val sortOrderCase: HiddenSortOrderCase,
   private val loadShowsCase: HiddenLoadShowsCase,
   private val translationsCase: HiddenTranslationsCase,
@@ -50,7 +52,7 @@ class HiddenViewModel @Inject constructor(
   private val itemsState = MutableStateFlow<List<CollectionListItem>>(emptyList())
   private val sortOrderState = MutableStateFlow<Event<Pair<SortOrder, SortType>>?>(null)
   private val scrollState = MutableStateFlow<Event<Boolean>?>(null)
-  private val viewModeState = MutableStateFlow(ListViewMode.LIST_NORMAL)
+  val layout = CollectionLayout(settings::hiddenShowsViewMode)
 
   private var searchQuery: String? = null
 
@@ -133,7 +135,7 @@ class HiddenViewModel @Inject constructor(
     itemsState,
     sortOrderState,
     scrollState,
-    viewModeState,
+    layout.mode,
   ) { s1, s2, s3, s4 ->
     HiddenUiState(
       items = s1,

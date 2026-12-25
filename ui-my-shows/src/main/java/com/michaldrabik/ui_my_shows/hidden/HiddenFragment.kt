@@ -7,14 +7,11 @@ import androidx.core.view.postDelayed
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView.Adapter.StateRestorationPolicy
-import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
-import com.michaldrabik.common.Config.LISTS_GRID_SPAN
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
-import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.CollectionLayoutManager
 import com.michaldrabik.ui_base.common.OnScrollResetListener
 import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
@@ -23,7 +20,6 @@ import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.fadeIf
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
-import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SortOrder
@@ -39,11 +35,8 @@ import com.michaldrabik.ui_my_shows.common.filters.genre.CollectionFiltersGenreB
 import com.michaldrabik.ui_my_shows.common.filters.genre.CollectionFiltersGenreBottomSheet.Companion.REQUEST_COLLECTION_FILTERS_GENRE
 import com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkBottomSheet
 import com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkBottomSheet.Companion.REQUEST_COLLECTION_FILTERS_NETWORK
-import com.michaldrabik.ui_my_shows.common.layout.CollectionShowLayoutManagerProvider
-import com.michaldrabik.ui_my_shows.common.layout.CollectionShowListItemDecoration
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionAdapter
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem.FiltersItem
-import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem.ShowItem
 import com.michaldrabik.ui_my_shows.databinding.FragmentHiddenBinding
 import com.michaldrabik.ui_my_shows.main.FollowedShowsFragment
 import com.michaldrabik.ui_my_shows.main.FollowedShowsViewModel
@@ -68,7 +61,7 @@ class HiddenFragment :
   override val viewModel by viewModels<HiddenViewModel>()
 
   private var adapter: CollectionAdapter? = null
-  private var layoutManager: LayoutManager? = null
+  private var layoutManager: CollectionLayoutManager? = null
   private var isSearching = false
   private val tabletGridSpanSize by lazy { settings.tabletGridSpanSize }
 
@@ -88,9 +81,11 @@ class HiddenFragment :
   }
 
   private fun setupRecycler() {
-    layoutManager = CollectionShowLayoutManagerProvider
-      .provideLayoutManger(requireContext(), LIST_NORMAL, tabletGridSpanSize)
+    layoutManager = CollectionLayoutManager(requireContext(), tabletGridSpanSize) { position ->
+      adapter?.getItems()?.getOrNull(position) is FiltersItem
+    }
     adapter = CollectionAdapter(
+      changeLayout = viewModel.layout::cycle,
       itemClickListener = { openShowDetails(it.show) },
       itemLongClickListener = { item -> openShowMenu(item.show) },
       sortChipClickListener = ::openSortOrderDialog,
@@ -112,7 +107,7 @@ class HiddenFragment :
       adapter = this@HiddenFragment.adapter
       layoutManager = this@HiddenFragment.layoutManager
       (itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
-      addItemDecoration(CollectionShowListItemDecoration(requireContext(), R.dimen.spaceSmall))
+      addItemDecoration(requireNotNull(this@HiddenFragment.layoutManager).decoration)
     }
   }
 
@@ -133,35 +128,13 @@ class HiddenFragment :
   private fun render(uiState: HiddenUiState) {
     uiState.run {
       with(binding) {
-        viewMode.let {
-          if (adapter?.listViewMode != it) {
-            layoutManager = CollectionShowLayoutManagerProvider
-              .provideLayoutManger(requireContext(), it, tabletGridSpanSize)
-            adapter?.listViewMode = it
-            hiddenRecycler.let { recycler ->
-              recycler.layoutManager = layoutManager
-              recycler.adapter = adapter
-            }
-          }
+        if (adapter?.listViewMode != viewMode) {
+          layoutManager?.mode = viewMode
+          adapter?.listViewMode = viewMode
         }
         items.let {
           val notifyChange = resetScroll?.consume() == true
           adapter?.setItems(it, notifyChange = notifyChange)
-          (layoutManager as? GridLayoutManager)?.withSpanSizeLookup { pos ->
-            when (adapter?.getItems()?.get(pos)) {
-              is FiltersItem -> {
-                when (viewMode) {
-                  LIST_NORMAL -> if (isTablet) tabletGridSpanSize else LISTS_GRID_SPAN
-                }
-              }
-              is ShowItem -> {
-                1
-              }
-              else -> {
-                throw Error("Unsupported span size!")
-              }
-            }
-          }
           hiddenEmptyView.root.fadeIf(it.isEmpty() && !isSearching)
         }
       }

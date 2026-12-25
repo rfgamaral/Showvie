@@ -7,6 +7,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.core.content.ContextCompat
+import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.MyShowsSection
@@ -39,10 +40,13 @@ class MyShowHeaderView : FrameLayout {
     sortClickListener: ((MyShowsSection, SortOrder, SortType) -> Unit)?,
     networksClickListener: (() -> Unit)?,
     genresClickListener: (() -> Unit)?,
+    mode: ListViewMode,
+    changeLayout: () -> Unit,
   ) {
+    mode.bind(binding.collectionLayoutChip, changeLayout)
     bindLabel(item)
     with(binding) {
-      myShowsFilterChipsScroll.visibleIf(item.section != RECENTS)
+      myShowsFilterRow.visibleIf(item.section != RECENTS)
       myShowsSortChip.visibleIf(item.sortOrder != null)
       myShowsNetworksChip.visibleIf(item.networks != null)
       myShowsGenresChip.visibleIf(item.genres != null)

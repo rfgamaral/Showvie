@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Config.DEFAULT_LANGUAGE
 import com.michaldrabik.repository.settings.SettingsRepository
-import com.michaldrabik.ui_base.common.ListViewMode
+import com.michaldrabik.ui_base.common.CollectionLayout
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.MdbListSyncError
@@ -62,7 +62,7 @@ class MyMoviesViewModel @Inject constructor(
 
   private val itemsState = MutableStateFlow<List<MyMoviesItem>?>(null)
   private val itemsUpdateState = MutableStateFlow<Event<Boolean>?>(null)
-  private val viewModeState = MutableStateFlow(ListViewMode.LIST_NORMAL)
+  val layout = CollectionLayout(settingsRepository.viewMode::myMoviesViewMode)
   private val showEmptyViewState = MutableStateFlow(false)
 
   private var searchQuery: String? = null
@@ -85,6 +85,7 @@ class MyMoviesViewModel @Inject constructor(
     loadItemsJob = viewModelScope.launch {
       val settings = loadMoviesCase.loadSettings()
       val dateFormat = loadMoviesCase.loadDateFormat()
+      val watchFormat = loadMoviesCase.loadWatchFormat()
       val ratings = ratingsCase.loadRatings()
       val sortOrder = sortingCase.loadSortOrder()
       val genresFilter = settingsRepository.filters.myMoviesGenres
@@ -96,6 +97,7 @@ class MyMoviesViewModel @Inject constructor(
           toListItemAsync(
             itemType = ALL_MOVIES_ITEM,
             movie = it,
+            watchFormat = watchFormat,
             dateFormat = dateFormat,
             type = POSTER,
             userRating = ratings[it.ids.tmdb],
@@ -206,6 +208,7 @@ class MyMoviesViewModel @Inject constructor(
     userRating: UserRating?,
     sortOrder: SortOrder?,
     spoilers: SpoilersSettings,
+    watchFormat: DateTimeFormatter? = null,
   ) = async {
     val image = loadMoviesCase.findCachedImage(movie, type)
     val translation = loadMoviesCase.loadTranslation(movie, true)
@@ -218,6 +221,7 @@ class MyMoviesViewModel @Inject constructor(
       isLoading = false,
       translation = translation,
       userRating = userRating?.rating,
+      watchFormat = watchFormat,
       dateFormat = dateFormat,
       sortOrder = sortOrder,
       spoilers = MyMoviesItem.Spoilers(
@@ -240,7 +244,7 @@ class MyMoviesViewModel @Inject constructor(
   val uiState = combine(
     itemsState,
     itemsUpdateState,
-    viewModeState,
+    layout.mode,
     showEmptyViewState,
   ) { s1, s2, s3, s4 ->
     MyMoviesUiState(

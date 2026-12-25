@@ -7,13 +7,10 @@ import androidx.core.view.postDelayed
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
-import com.michaldrabik.common.Config.LISTS_GRID_SPAN
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
-import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.CollectionLayoutManager
 import com.michaldrabik.ui_base.common.OnScrollResetListener
 import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
@@ -22,7 +19,6 @@ import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.fadeIf
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
-import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.SortOrder
@@ -35,11 +31,8 @@ import com.michaldrabik.ui_model.SortOrder.RUNTIME
 import com.michaldrabik.ui_model.SortOrder.USER_RATING
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_my_movies.R
-import com.michaldrabik.ui_my_movies.common.layout.CollectionMovieLayoutManagerProvider
-import com.michaldrabik.ui_my_movies.common.layout.CollectionMovieListItemDecoration
 import com.michaldrabik.ui_my_movies.common.recycler.CollectionAdapter
 import com.michaldrabik.ui_my_movies.common.recycler.CollectionListItem.FiltersItem
-import com.michaldrabik.ui_my_movies.common.recycler.CollectionListItem.MovieItem
 import com.michaldrabik.ui_my_movies.databinding.FragmentWatchlistMoviesBinding
 import com.michaldrabik.ui_my_movies.filters.CollectionFiltersOrigin.WATCHLIST_MOVIES
 import com.michaldrabik.ui_my_movies.filters.genre.CollectionFiltersGenreBottomSheet
@@ -65,7 +58,7 @@ class WatchlistFragment :
   override val viewModel by viewModels<WatchlistViewModel>()
 
   private var adapter: CollectionAdapter? = null
-  private var layoutManager: LayoutManager? = null
+  private var layoutManager: CollectionLayoutManager? = null
   private var isSearching = false
   private val tabletGridSpanSize by lazy { settings.tabletGridSpanSize }
 
@@ -85,12 +78,11 @@ class WatchlistFragment :
   }
 
   private fun setupRecycler() {
-    layoutManager = CollectionMovieLayoutManagerProvider.provideLayoutManger(
-      context = requireContext(),
-      viewMode = LIST_NORMAL,
-      gridSpanSize = settings.tabletGridSpanSize,
-    )
+    layoutManager = CollectionLayoutManager(requireContext(), tabletGridSpanSize) { position ->
+      adapter?.getItems()?.getOrNull(position) is FiltersItem
+    }
     adapter = CollectionAdapter(
+      changeLayout = viewModel.layout::cycle,
       itemClickListener = { openMovieDetails(it.movie) },
       itemLongClickListener = { openMovieMenu(it.movie) },
       sortChipClickListener = ::openSortOrderDialog,
@@ -108,7 +100,7 @@ class WatchlistFragment :
       adapter = this@WatchlistFragment.adapter
       layoutManager = this@WatchlistFragment.layoutManager
       (itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
-      addItemDecoration(CollectionMovieListItemDecoration(requireContext(), R.dimen.spaceSmall))
+      addItemDecoration(requireNotNull(this@WatchlistFragment.layoutManager).decoration)
     }
   }
 
@@ -128,38 +120,13 @@ class WatchlistFragment :
 
   private fun render(uiState: WatchlistUiState) {
     uiState.run {
-      viewMode.let {
-        if (adapter?.listViewMode != it) {
-          layoutManager = CollectionMovieLayoutManagerProvider.provideLayoutManger(
-            context = requireContext(),
-            viewMode = it,
-            gridSpanSize = tabletGridSpanSize,
-          )
-          adapter?.listViewMode = it
-          binding.watchlistMoviesRecycler.let { recycler ->
-            recycler.layoutManager = layoutManager
-            recycler.adapter = adapter
-          }
-        }
+      if (adapter?.listViewMode != viewMode) {
+        layoutManager?.mode = viewMode
+        adapter?.listViewMode = viewMode
       }
       items.let {
         val notifyChange = resetScroll?.consume() == true
         adapter?.setItems(it, notifyChange = notifyChange)
-        (layoutManager as? GridLayoutManager)?.withSpanSizeLookup { pos ->
-          when (adapter?.getItems()?.get(pos)) {
-            is FiltersItem -> {
-              when (viewMode) {
-                LIST_NORMAL -> if (isTablet) tabletGridSpanSize else LISTS_GRID_SPAN
-              }
-            }
-            is MovieItem -> {
-              1
-            }
-            else -> {
-              throw Error("Unsupported span size!")
-            }
-          }
-        }
         binding.watchlistMoviesEmptyView.root.fadeIf(it.isEmpty() && !isSearching)
       }
       sortOrder?.let { event ->

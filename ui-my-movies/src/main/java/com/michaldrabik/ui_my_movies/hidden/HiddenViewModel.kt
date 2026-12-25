@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Config
 import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
-import com.michaldrabik.ui_base.common.ListViewMode
+import com.michaldrabik.ui_base.common.CollectionLayout
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.MdbListSyncError
@@ -47,7 +47,7 @@ class HiddenViewModel @Inject constructor(
   private var loadItemsJob: Job? = null
 
   private val itemsState = MutableStateFlow<List<CollectionListItem>>(emptyList())
-  private val viewModeState = MutableStateFlow(ListViewMode.LIST_NORMAL)
+  val layout = CollectionLayout(settingsRepository.viewMode::hiddenMoviesViewMode)
   private val sortOrderState = MutableStateFlow<Event<Pair<SortOrder, SortType>>?>(null)
   private val scrollState = MutableStateFlow<Event<Boolean>?>(null)
 
@@ -134,7 +134,7 @@ class HiddenViewModel @Inject constructor(
     itemsState,
     sortOrderState,
     scrollState,
-    viewModeState,
+    layout.mode,
   ) { s1, s2, s3, s4 ->
     HiddenUiState(
       items = s1,

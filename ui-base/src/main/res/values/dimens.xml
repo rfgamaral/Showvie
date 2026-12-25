@@ -2,6 +2,8 @@
   <dimen name="spaceNano">1dp</dimen>
   <dimen name="spaceMicro">2dp</dimen>
   <dimen name="spaceTiny">4dp</dimen>
+  <dimen name="collectionCompactWidth">43dp</dimen>
+  <dimen name="collectionCompactHeight">64dp</dimen>
   <dimen name="spaceSmall">8dp</dimen>
   <dimen name="spaceMedium">12dp</dimen>
   <dimen name="spaceNormal">16dp</dimen>

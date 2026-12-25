@@ -7,6 +7,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.core.content.ContextCompat
+import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.MyMoviesSection.ALL
@@ -36,10 +37,13 @@ class MyMovieHeaderView : FrameLayout {
     item: MyMoviesItem.Header,
     sortClickListener: (SortOrder, SortType) -> Unit,
     genresClickListener: () -> Unit,
+    mode: ListViewMode,
+    changeLayout: () -> Unit,
   ) {
+    mode.bind(binding.collectionLayoutChip, changeLayout)
     bindLabel(item)
     with(binding) {
-      myMoviesFilterChipsScroll.visibleIf(item.section == ALL)
+      myMoviesFilterRow.visibleIf(item.section == ALL)
       myMoviesSortChip.visibleIf(item.sortOrder != null)
       myMoviesGenresChip.visibleIf(item.genres != null)
 

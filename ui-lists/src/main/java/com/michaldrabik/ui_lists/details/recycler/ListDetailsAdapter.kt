@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.views.CollectionPoster
 import com.michaldrabik.ui_lists.details.helpers.ListItemDragListener
 import com.michaldrabik.ui_lists.details.helpers.ListItemSwipeListener
 import com.michaldrabik.ui_lists.details.helpers.ReorderListCallbackAdapter
@@ -27,6 +28,9 @@ class ListDetailsAdapter(
   ReorderListCallbackAdapter {
 
   companion object {
+    private const val VIEW_TYPE_POSTER = 4
+    private const val VIEW_TYPE_COMPACT = 5
+    private const val VIEW_TYPE_COMPACT_MOVIE = 6
     private const val VIEW_TYPE_SHOW = 1
     private const val VIEW_TYPE_MOVIE = 2
   }
@@ -55,8 +59,9 @@ class ListDetailsAdapter(
   override fun getItemViewType(position: Int): Int {
     val item = items[position]
     return when {
-      item.isShow() -> VIEW_TYPE_SHOW
-      item.isMovie() -> VIEW_TYPE_MOVIE
+      listViewMode.isGrid -> VIEW_TYPE_POSTER
+      item.isShow() -> if (listViewMode == ListViewMode.LIST_COMPACT) VIEW_TYPE_COMPACT else VIEW_TYPE_SHOW
+      item.isMovie() -> if (listViewMode == ListViewMode.LIST_COMPACT) VIEW_TYPE_COMPACT_MOVIE else VIEW_TYPE_MOVIE
       else -> throw IllegalStateException()
     }
   }
@@ -65,10 +70,10 @@ class ListDetailsAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_SHOW -> {
-      val view = when (listViewMode) {
-        LIST_NORMAL -> ListDetailsShowItemView(parent.context)
-      }.apply {
+    VIEW_TYPE_POSTER -> CollectionPoster(parent)
+    VIEW_TYPE_SHOW, VIEW_TYPE_COMPACT -> {
+      val view = ListDetailsShowItemView(parent.context).apply {
+        if (viewType == VIEW_TYPE_COMPACT) useCompactLayout()
         itemClickListener = { item -> this@ListDetailsAdapter.itemClickListener(item) }
         missingImageListener = { item, force -> this@ListDetailsAdapter.missingImageListener(item, force) }
         missingTranslationListener = { item -> this@ListDetailsAdapter.missingTranslationListener(item) }
@@ -79,10 +84,9 @@ class ListDetailsAdapter(
         itemSwipeStartListener,
       )
     }
-    VIEW_TYPE_MOVIE -> {
-      val view = when (listViewMode) {
-        LIST_NORMAL -> ListDetailsMovieItemView(parent.context)
-      }.apply {
+    VIEW_TYPE_MOVIE, VIEW_TYPE_COMPACT_MOVIE -> {
+      val view = ListDetailsMovieItemView(parent.context).apply {
+        if (viewType == VIEW_TYPE_COMPACT_MOVIE) useCompactLayout()
         itemClickListener = { item -> this@ListDetailsAdapter.itemClickListener(item) }
         missingImageListener = { item, force -> this@ListDetailsAdapter.missingImageListener(item, force) }
         missingTranslationListener = { item -> this@ListDetailsAdapter.missingTranslationListener(item) }
@@ -104,12 +108,18 @@ class ListDetailsAdapter(
   ) {
     val item = items[position]
     when (holder.itemViewType) {
-      VIEW_TYPE_SHOW -> when (listViewMode) {
-        LIST_NORMAL -> (holder.itemView as ListDetailsShowItemView).bind(item)
-      }
-      VIEW_TYPE_MOVIE -> when (listViewMode) {
-        LIST_NORMAL -> (holder.itemView as ListDetailsMovieItemView).bind(item)
-      }
+      VIEW_TYPE_POSTER -> (holder as CollectionPoster).bind(
+        title = item.translation?.title?.takeIf { it.isNotBlank() } ?: item.show?.title ?: item.requireMovie().title,
+        showTitle = listViewMode == ListViewMode.GRID_TITLES,
+        image = item.image,
+        isLoading = item.isLoading,
+        onClick = { itemClickListener(item) },
+        onLongClick = null,
+        loadImage = { missingImageListener(item, true) },
+        loadTranslation = { if (item.translation == null) missingTranslationListener(item) },
+      )
+      VIEW_TYPE_SHOW, VIEW_TYPE_COMPACT -> (holder.itemView as ListDetailsShowItemView).bind(item)
+      VIEW_TYPE_MOVIE, VIEW_TYPE_COMPACT_MOVIE -> (holder.itemView as ListDetailsMovieItemView).bind(item)
       else -> throw IllegalStateException()
     }
   }
@@ -135,9 +145,10 @@ class ListDetailsAdapter(
 
   override fun onItemCleared() = itemsClearedListener(items)
 
+  override val isPosterGrid get() = listViewMode.isGrid
+
   override fun onItemSwiped(viewHolder: RecyclerView.ViewHolder) {
-    val item = ((viewHolder as ListDetailsItemViewHolder).itemView as ListDetailsItemView).item
-    itemsSwipedListener(item)
+    items.getOrNull(viewHolder.bindingAdapterPosition)?.let(itemsSwipedListener)
   }
 
   @SuppressLint("ClickableViewAccessibility")

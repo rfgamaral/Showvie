@@ -16,9 +16,11 @@ import com.bumptech.glide.Glide
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.expandTouch
+import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.setOutboundRipple
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
@@ -88,6 +90,21 @@ class ListDetailsShowItemView : ListDetailsItemView {
   override val imageView: ImageView = binding.listDetailsShowImage
   override val placeholderView: ImageView = binding.listDetailsShowPlaceholder
 
+  private var compact = false
+
+  fun useCompactLayout() {
+    compact = true
+    with(binding) {
+      compactCollectionRow(
+        listDetailsShowImage,
+        listDetailsShowPlaceholder,
+        listDetailsShowHeader,
+        listDetailsShowTitle,
+      )
+      listDetailsShowDescription.gone()
+    }
+  }
+
   override fun bind(item: ListDetailsItem) {
     super.bind(item)
 
@@ -105,7 +122,7 @@ class ListDetailsShowItemView : ListDetailsItemView {
           item.translation?.title
         }
 
-      bindDescription(item, show)
+      if (!compact) bindDescription(item, show)
       bindRating(item, show)
 
       listDetailsShowHeader.text =

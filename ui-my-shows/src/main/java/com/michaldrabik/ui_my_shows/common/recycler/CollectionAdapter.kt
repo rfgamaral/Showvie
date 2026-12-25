@@ -7,6 +7,7 @@ import com.michaldrabik.ui_base.BaseAdapter
 import com.michaldrabik.ui_base.BaseMovieAdapter
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.views.CollectionPoster
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem.FiltersItem
@@ -15,6 +16,7 @@ import com.michaldrabik.ui_my_shows.common.views.CollectionShowFiltersView
 import com.michaldrabik.ui_my_shows.common.views.CollectionShowView
 
 class CollectionAdapter(
+  private val changeLayout: () -> Unit,
   listChangeListener: () -> Unit,
   private val itemClickListener: (CollectionListItem) -> Unit,
   private val itemLongClickListener: (CollectionListItem) -> Unit,
@@ -30,6 +32,8 @@ class CollectionAdapter(
   ) {
 
   companion object {
+    private const val VIEW_TYPE_POSTER = 4
+    private const val VIEW_TYPE_COMPACT = 5
     private const val VIEW_TYPE_SHOW = 1
     private const val VIEW_TYPE_FILTERS = 2
   }
@@ -46,10 +50,10 @@ class CollectionAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_SHOW -> BaseMovieAdapter.BaseViewHolder(
-      when (listViewMode) {
-        LIST_NORMAL -> CollectionShowView(parent.context)
-      }.apply {
+    VIEW_TYPE_POSTER -> CollectionPoster(parent)
+    VIEW_TYPE_SHOW, VIEW_TYPE_COMPACT -> BaseMovieAdapter.BaseViewHolder(
+      CollectionShowView(parent.context).apply {
+        if (viewType == VIEW_TYPE_COMPACT) useCompactLayout()
         itemClickListener = this@CollectionAdapter.itemClickListener
         itemLongClickListener = this@CollectionAdapter.itemLongClickListener
         missingImageListener = this@CollectionAdapter.missingImageListener
@@ -74,11 +78,22 @@ class CollectionAdapter(
   ) {
     when (val item = asyncDiffer.currentList[position]) {
       is FiltersItem -> {
-        (holder.itemView as CollectionShowFiltersView).bind(item)
+        (holder.itemView as CollectionShowFiltersView).bind(item, listViewMode, changeLayout)
       }
       is ShowItem -> {
-        when (listViewMode) {
-          LIST_NORMAL -> (holder.itemView as CollectionShowView).bind(item)
+        if (holder is CollectionPoster) {
+          holder.bind(
+            title = item.translation?.title?.takeIf { it.isNotBlank() } ?: item.show.title,
+            showTitle = listViewMode == ListViewMode.GRID_TITLES,
+            image = item.image,
+            isLoading = item.isLoading,
+            onClick = { itemClickListener(item) },
+            onLongClick = { itemLongClickListener(item) },
+            loadImage = { missingImageListener(item, true) },
+            loadTranslation = { if (item.translation == null) missingTranslationListener(item) },
+          )
+        } else {
+          (holder.itemView as CollectionShowView).bind(item)
         }
       }
     }
@@ -86,7 +101,11 @@ class CollectionAdapter(
 
   override fun getItemViewType(position: Int) =
     when (asyncDiffer.currentList[position]) {
-      is ShowItem -> VIEW_TYPE_SHOW
+      is ShowItem -> when (listViewMode) {
+        LIST_NORMAL -> VIEW_TYPE_SHOW
+        ListViewMode.LIST_COMPACT -> VIEW_TYPE_COMPACT
+        ListViewMode.GRID_TITLES, ListViewMode.GRID_POSTERS -> VIEW_TYPE_POSTER
+      }
       is FiltersItem -> VIEW_TYPE_FILTERS
       else -> throw IllegalStateException()
     }

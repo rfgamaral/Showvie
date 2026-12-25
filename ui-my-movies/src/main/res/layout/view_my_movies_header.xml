@@ -21,7 +21,7 @@
       android:id="@+id/myMoviesHeaderLabel"
       style="@style/MyMovies.Label"
       android:layout_marginTop="@dimen/spaceNormal"
-      app:layout_constraintBottom_toTopOf="@id/myMoviesFilterChipsScroll"
+      app:layout_constraintBottom_toTopOf="@id/myMoviesFilterRow"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="parent"
@@ -29,45 +29,65 @@
       tools:text="Section Label"
       />
 
-    <HorizontalScrollView
-      android:id="@+id/myMoviesFilterChipsScroll"
-      android:layout_width="match_parent"
+    <LinearLayout
+      android:id="@+id/myMoviesFilterRow"
+      android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_marginTop="14dp"
       android:layout_marginBottom="@dimen/spaceSmall"
-      android:clipToPadding="false"
-      android:overScrollMode="never"
+      app:layout_constrainedWidth="true"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintHorizontal_bias="0"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@id/myMoviesHeaderLabel"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
       >
 
-      <com.google.android.material.chip.ChipGroup
-        android:id="@+id/myMoviesFilterChips"
-        android:layout_width="0dp"
+      <HorizontalScrollView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:singleLine="true"
+        android:layout_weight="1"
+        android:fadingEdgeLength="@dimen/spaceNormal"
+        android:overScrollMode="never"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none"
         >
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/myMoviesSortChip"
-          style="@style/ShowlyChip.Sort"
-          android:text="@string/textSortName"
-          android:visibility="gone"
-          tools:visibility="visible"
-          />
+        <com.google.android.material.chip.ChipGroup
+          android:id="@+id/myMoviesFilterChips"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          app:singleLine="true"
+          >
 
-        <com.google.android.material.chip.Chip
-          android:id="@+id/myMoviesGenresChip"
-          style="@style/ShowlyChip.Filter"
-          android:checkable="false"
-          android:text="@string/textGenres"
-          />
+          <com.google.android.material.chip.Chip
+            android:id="@+id/myMoviesSortChip"
+            style="@style/ShowlyChip.Sort"
+            android:text="@string/textSortName"
+            android:visibility="gone"
+            tools:visibility="visible"
+            />
 
-      </com.google.android.material.chip.ChipGroup>
+          <com.google.android.material.chip.Chip
+            android:id="@+id/myMoviesGenresChip"
+            style="@style/ShowlyChip.Filter"
+            android:checkable="false"
+            android:text="@string/textGenres"
+            />
 
-    </HorizontalScrollView>
+        </com.google.android.material.chip.ChipGroup>
+
+      </HorizontalScrollView>
+
+      <com.google.android.material.chip.Chip
+        android:id="@+id/collectionLayoutChip"
+        style="@style/ShowlyChip.Filter.Layout"
+        android:layout_marginStart="@dimen/spaceSmall"
+        />
+
+    </LinearLayout>
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
