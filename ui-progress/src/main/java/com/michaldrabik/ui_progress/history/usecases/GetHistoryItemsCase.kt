@@ -63,7 +63,7 @@ internal class GetHistoryItemsCase @Inject constructor(
         val async2 = async { showsRepository.watchlistShows.loadAll() }
         awaitAll(async1, async2).flatten()
       }
-      val showsIds = shows.map { it.tmdbId }.chunked(250)
+      val showsIds = shows.map { it.tmdbId }.distinct().chunked(250)
 
       val periodFilter = settingsRepository.filters.historyShowsPeriod
       val periodRange = getPeriodRange(periodFilter)

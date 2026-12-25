@@ -64,8 +64,10 @@ class AnnouncementManager @Inject constructor(
       .getAll()
       .distinctBy { it.idTmdb }
 
+    val tracked = myShows.mapTo(mutableSetOf()) { it.idTmdb }
     val watchlistShows = localSource.watchlistShows
       .getAll()
+      .filterNot { it.idTmdb in tracked }
       .distinctBy { it.idTmdb }
 
     if (myShows.isEmpty() && watchlistShows.isEmpty()) {

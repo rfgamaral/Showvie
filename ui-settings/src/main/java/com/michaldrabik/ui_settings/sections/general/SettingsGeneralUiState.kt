@@ -6,6 +6,7 @@ import com.michaldrabik.ui_base.dates.AppDateFormat
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
+import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 
 data class SettingsGeneralUiState(
@@ -18,6 +19,7 @@ data class SettingsGeneralUiState(
   val streamingsEnabled: Boolean = true,
   val restartApp: Boolean = false,
   val progressNextType: ProgressNextEpisodeType? = null,
+  val watchlistAddition: WatchlistAddition = WatchlistAddition.NO,
   val progressDateSelectionType: ProgressDateSelectionType? = null,
   val progressUpcomingDays: Long? = null,
   val tabletColumns: Int = Config.DEFAULT_LISTS_GRID_SPAN,

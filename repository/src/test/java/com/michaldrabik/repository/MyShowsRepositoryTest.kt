@@ -4,7 +4,6 @@ import com.google.common.truth.Truth.assertThat
 import com.michaldrabik.data_local.database.model.MyShow
 import com.michaldrabik.data_local.sources.ArchiveShowsLocalDataSource
 import com.michaldrabik.data_local.sources.MyShowsLocalDataSource
-import com.michaldrabik.data_local.sources.WatchlistShowsLocalDataSource
 import com.michaldrabik.repository.common.BaseMockTest
 import com.michaldrabik.repository.shows.MyShowsRepository
 import com.michaldrabik.ui_model.IdTmdb
@@ -24,7 +23,6 @@ import com.michaldrabik.data_local.database.model.Show as ShowDb
 class MyShowsRepositoryTest : BaseMockTest() {
 
   @RelaxedMockK lateinit var myShowsLocalSource: MyShowsLocalDataSource
-  @RelaxedMockK lateinit var watchlistShowsLocalSource: WatchlistShowsLocalDataSource
   @RelaxedMockK lateinit var hiddenShowsLocalDataSource: ArchiveShowsLocalDataSource
   @RelaxedMockK lateinit var showDb: ShowDb
 
@@ -35,20 +33,17 @@ class MyShowsRepositoryTest : BaseMockTest() {
     super.setUp()
     SUT = MyShowsRepository(
       myShowsLocalSource,
-      watchlistShowsLocalSource,
       hiddenShowsLocalDataSource,
       transactions,
       mappers,
     )
     coEvery { database.myShows } returns myShowsLocalSource
-    coEvery { database.watchlistShows } returns watchlistShowsLocalSource
     coEvery { database.archiveShows } returns hiddenShowsLocalDataSource
   }
 
   @After
   fun confirmSutVerified() {
     confirmVerified(myShowsLocalSource)
-    confirmVerified(watchlistShowsLocalSource)
     confirmVerified(hiddenShowsLocalDataSource)
   }
 
@@ -122,7 +117,7 @@ class MyShowsRepositoryTest : BaseMockTest() {
   }
 
   @Test
-  fun `Should insert show into database using TMDB ID`() {
+  fun `Should add to My Shows and clear Hidden without touching the Watchlist`() {
     runBlocking {
       val slot = slot<List<MyShow>>()
       coJustRun { myShowsLocalSource.insert(capture(slot)) }
@@ -137,7 +132,6 @@ class MyShowsRepositoryTest : BaseMockTest() {
         assertThat(lastWatchedAt).isEqualTo(666)
       }
       coVerify(exactly = 1) { myShowsLocalSource.insert(any()) }
-      coVerify(exactly = 1) { watchlistShowsLocalSource.deleteById(any()) }
       coVerify(exactly = 1) { hiddenShowsLocalDataSource.deleteById(any()) }
     }
   }

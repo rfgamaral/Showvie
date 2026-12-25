@@ -20,6 +20,7 @@ import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType.LAST_WATCHED
 import com.michaldrabik.ui_model.ProgressType
 import com.michaldrabik.ui_model.Settings
+import com.michaldrabik.ui_model.WatchlistAddition
 import kotlinx.coroutines.withContext
 import java.util.UUID
 import javax.inject.Inject
@@ -54,6 +55,7 @@ class SettingsRepository @Inject constructor(
     private const val PROGRESS_UPCOMING_DAYS = "PROGRESS_UPCOMING_DAYS"
     private const val PROGRESS_ON_HOLD_COLLAPSED = "PROGRESS_ON_HOLD_COLLAPSED"
     private const val PROGRESS_NEXT_EPISODE_TYPE = "PROGRESS_NEXT_EPISODE_TYPE"
+    private const val WATCHLIST_ADDITION = "WATCHLIST_ADDITION"
     private const val PROGRESS_DATE_SELECTION_TYPE = "PROGRESS_DATE_SELECTION_TYPE"
     private const val LOCALE_INITIALISED = "LOCALE_INITIALISED"
   }
@@ -95,6 +97,13 @@ class SettingsRepository @Inject constructor(
     LAST_WATCHED,
     ProgressNextEpisodeType::class.java,
   )
+  var watchlistAddition by EnumPreference(
+    preferences,
+    WATCHLIST_ADDITION,
+    WatchlistAddition.NO,
+    WatchlistAddition::class.java,
+  )
+
   var progressDateSelectionType by EnumPreference(
     preferences,
     PROGRESS_DATE_SELECTION_TYPE,

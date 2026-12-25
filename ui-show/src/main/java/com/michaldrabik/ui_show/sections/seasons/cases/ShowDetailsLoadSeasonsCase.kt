@@ -53,7 +53,8 @@ class ShowDetailsLoadSeasonsCase @Inject constructor(
           .map { mappers.season.fromNetwork(it) }
           .filter { it.episodes.isNotEmpty() }
 
-        val isFollowed = showsRepository.myShows.load(show.ids.tmdb) != null
+        val isFollowed = showsRepository.myShows.exists(show.ids.tmdb) ||
+          showsRepository.watchlistShows.exists(show.ids.tmdb)
         if (isFollowed) {
           episodesManager.invalidateSeasons(show, remoteSeasons)
         }

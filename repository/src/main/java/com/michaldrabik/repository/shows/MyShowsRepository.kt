@@ -4,7 +4,6 @@ import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.data_local.database.model.MyShow
 import com.michaldrabik.data_local.sources.ArchiveShowsLocalDataSource
 import com.michaldrabik.data_local.sources.MyShowsLocalDataSource
-import com.michaldrabik.data_local.sources.WatchlistShowsLocalDataSource
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.IdTmdb
@@ -12,7 +11,6 @@ import javax.inject.Inject
 
 class MyShowsRepository @Inject constructor(
   private val myShowsLocalSource: MyShowsLocalDataSource,
-  private val watchlistShowsLocalSource: WatchlistShowsLocalDataSource,
   private val hiddenShowsLocalDataSource: ArchiveShowsLocalDataSource,
   private val transactions: TransactionsProvider,
   private val mappers: Mappers,
@@ -53,7 +51,6 @@ class MyShowsRepository @Inject constructor(
     )
     transactions.withTransaction {
       myShowsLocalSource.insert(listOf(dbShow))
-      watchlistShowsLocalSource.deleteById(id.id)
       hiddenShowsLocalDataSource.deleteById(id.id)
     }
   }

@@ -56,6 +56,7 @@ class ShowDetailsHiddenCase @Inject constructor(
     }
     pinnedItemsRepository.removePinnedItem(show)
     announcementManager.refreshShowsAnnouncements()
+    quickSyncManager.clearWatchlistShows(listOf(show.tmdbId))
     quickSyncManager.scheduleStatus(show.tmdbId, onHold = false)
   }
 

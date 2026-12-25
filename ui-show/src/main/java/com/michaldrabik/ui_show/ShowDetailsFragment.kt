@@ -33,6 +33,7 @@ import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation.SAVE
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
 import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
+import com.michaldrabik.ui_base.common.shows.requestAddToMyShows
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
@@ -78,7 +79,6 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_MDBLIST
 import com.michaldrabik.ui_show.ShowDetailsEvent.Finish
 import com.michaldrabik.ui_show.ShowDetailsEvent.RemoveFromMdbList
 import com.michaldrabik.ui_show.databinding.FragmentShowDetailsBinding
-import com.michaldrabik.ui_show.views.AddToShowsButton
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 
@@ -142,12 +142,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
         it.gone()
         showTip(SHOW_DETAILS_GALLERY)
       }
-      showDetailsAddButton.run {
-        isEnabled = false
-        onAddMyShowsClickListener = { viewModel.addFollowedShow() }
-        onAddWatchlistClickListener = { viewModel.addWatchlistShow() }
-        onRemoveClickListener = { viewModel.removeFromFollowed() }
-      }
+      showDetailsAddButton.isEnabled = false
       showDetailsManageListsLabel.onClick { openListsDialog() }
       showDetailsHideLabel.onClick { viewModel.addHiddenShow() }
       showDetailsTitle.onClick {
@@ -216,11 +211,19 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
           showDetailsMainProgress.visibleIf(it)
         }
         followedState?.let {
-          when {
-            it.isMyShows -> showDetailsAddButton.setState(AddToShowsButton.State.IN_MY_SHOWS, it.withAnimation)
-            it.isWatchlist -> showDetailsAddButton.setState(AddToShowsButton.State.IN_WATCHLIST, it.withAnimation)
-            it.isHidden -> showDetailsAddButton.setState(AddToShowsButton.State.IN_HIDDEN, it.withAnimation)
-            else -> showDetailsAddButton.setState(AddToShowsButton.State.ADD, it.withAnimation)
+          showDetailsAddButton.run {
+            setState(it)
+            onMyShowsClickListener = {
+              if (it.isMyShows) {
+                viewModel.removeFromMyShows()
+              } else {
+                requestAddToMyShows(viewModel::watchlistAddition, viewModel::addFollowedShow)
+              }
+            }
+            onWatchlistClickListener = {
+              if (it.isWatchlist) viewModel.removeFromWatchlist() else viewModel.addWatchlistShow()
+            }
+            onHiddenClickListener = viewModel::removeFromHidden
           }
           showDetailsHideLabel.visibleIf(!it.isHidden)
         }

@@ -178,6 +178,7 @@ class ShowDetailsSeasonsFragment : BaseFragment<ShowDetailsSeasonsViewModel>(R.l
         navigateToSafe(R.id.actionShowDetailsFragmentToEpisodes, bundle)
       }
       is RequestWidgetsUpdate -> {
+        parentViewModel.refreshMembership()
         (requireAppContext() as WidgetsProvider).requestShowsWidgetsUpdate()
       }
     }

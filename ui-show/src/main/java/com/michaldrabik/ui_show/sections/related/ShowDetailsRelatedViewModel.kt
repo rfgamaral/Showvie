@@ -3,6 +3,7 @@ package com.michaldrabik.ui_show.sections.related
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.repository.images.ShowImagesProvider
+import com.michaldrabik.ui_base.common.shows.ShowMembershipCase
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.findReplace
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
@@ -11,7 +12,6 @@ import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_model.Show
-import com.michaldrabik.ui_show.cases.ShowDetailsMyShowsCase
 import com.michaldrabik.ui_show.sections.related.cases.ShowDetailsRelatedCase
 import com.michaldrabik.ui_show.sections.related.recycler.RelatedListItem
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -26,7 +26,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ShowDetailsRelatedViewModel @Inject constructor(
   private val relatedCase: ShowDetailsRelatedCase,
-  private val myShowsCase: ShowDetailsMyShowsCase,
+  private val membership: ShowMembershipCase,
   private val imagesProvider: ShowImagesProvider,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
@@ -46,7 +46,7 @@ class ShowDetailsRelatedViewModel @Inject constructor(
     if (!this::show.isInitialized) return
     viewModelScope.launch {
       try {
-        val (myShows, watchlistShows) = myShowsCase.getAllIds()
+        val (myShows, watchlistShows) = membership.getAllIds()
         val related = relatedCase.loadRelatedShows(show).map {
           val image = imagesProvider.findCachedImage(it, ImageType.POSTER)
           RelatedListItem(

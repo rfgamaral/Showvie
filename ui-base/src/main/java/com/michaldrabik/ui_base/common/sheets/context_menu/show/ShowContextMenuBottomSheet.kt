@@ -15,6 +15,7 @@ import com.michaldrabik.ui_base.common.sheets.context_menu.events.FinishUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.helpers.ShowContextItem
 import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet.Mode
+import com.michaldrabik.ui_base.common.shows.requestAddToMyShows
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
@@ -52,9 +53,11 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
       contextMenuItemMoveToMyButton.text = getString(R.string.textMoveToMyShows)
       contextMenuItemRemoveFromMyButton.text = getString(R.string.textRemoveFromMyShows)
 
-      contextMenuItemMoveToMyButton.onClick { viewModel.moveToMyShows() }
+      contextMenuItemMoveToMyButton.onClick {
+        requestAddToMyShows(viewModel::watchlistAddition, viewModel::addToMyShows)
+      }
       contextMenuItemRemoveFromMyButton.onClick { viewModel.removeFromMyShows() }
-      contextMenuItemMoveToWatchlistButton.onClick { viewModel.moveToWatchlist() }
+      contextMenuItemMoveToWatchlistButton.onClick { viewModel.addToWatchlist() }
       contextMenuItemRemoveFromWatchlistButton.onClick { viewModel.removeFromWatchlist() }
       contextMenuItemMoveToHiddenButton.onClick { viewModel.moveToHidden() }
       contextMenuItemRemoveFromHiddenButton.onClick { viewModel.removeFromHidden() }
@@ -131,9 +134,11 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
       val color = if (item.isMyShow) colorAccent else colorGray
       ImageViewCompat.setImageTintList(contextMenuItemBadge, ColorStateList.valueOf(color))
 
-      if (!item.isInCollection()) {
+      if (!item.isHidden) {
         contextMenuItemMoveToMyButton.text = getString(R.string.textAddToMyShows)
         contextMenuItemMoveToWatchlistButton.text = getString(R.string.textAddToWatchlist)
+      }
+      if (!item.isInCollection()) {
         contextMenuItemMoveToHiddenButton.text = getString(R.string.textHide)
       }
     }

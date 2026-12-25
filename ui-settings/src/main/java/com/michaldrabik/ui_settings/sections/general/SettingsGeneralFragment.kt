@@ -24,6 +24,7 @@ import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType.LAST_WATCHED
 import com.michaldrabik.ui_model.ProgressNextEpisodeType.OLDEST
 import com.michaldrabik.ui_model.Settings
+import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.databinding.FragmentSettingsGeneralBinding
 import com.michaldrabik.ui_settings.helpers.AppLanguage
@@ -76,6 +77,7 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         renderCountry(country)
         renderProgressType(progressNextType)
         renderDateSelection(progressDateSelectionType)
+        renderWatchlistAddition(watchlistAddition)
         renderProgressUpcoming(progressUpcomingDays)
         renderDateFormat(dateFormat, language)
         renderTabletColumns(tabletColumns)
@@ -138,6 +140,25 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         OLDEST -> getString(R.string.textNextEpisodeOldest)
       }
       settingsProgressNext.onClick { showProgressTypeDialog(type) }
+    }
+  }
+
+  private fun renderWatchlistAddition(value: WatchlistAddition) {
+    val labels = WatchlistAddition.entries.map {
+      when (it) {
+        WatchlistAddition.ALWAYS -> getString(R.string.textAlways)
+        WatchlistAddition.ASK -> getString(R.string.textAsk)
+        WatchlistAddition.NO -> getString(R.string.textNo)
+      }
+    }
+    binding.settingsWatchlistAdditionValue.text = labels[value.ordinal]
+    binding.settingsWatchlistAddition.onClick {
+      MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
+        .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
+        .setSingleChoiceItems(labels.toTypedArray(), value.ordinal) { dialog, index ->
+          viewModel.setWatchlistAddition(WatchlistAddition.entries[index])
+          dialog.dismiss()
+        }.show()
     }
   }
 

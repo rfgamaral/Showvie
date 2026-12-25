@@ -4,13 +4,14 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.FrameLayout
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
+import com.google.android.material.button.MaterialButton
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.colorStateListFromAttr
-import com.michaldrabik.ui_base.utilities.extensions.fadeIn
-import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_show.R
+import com.michaldrabik.ui_show.ShowDetailsUiState.FollowedState
 import com.michaldrabik.ui_show.databinding.ViewAddToShowsButtonBinding
 
 class AddToShowsButton : FrameLayout {
@@ -21,114 +22,49 @@ class AddToShowsButton : FrameLayout {
 
   private val binding = ViewAddToShowsButtonBinding.inflate(LayoutInflater.from(context), this)
 
-  var onAddMyShowsClickListener: (() -> Unit)? = null
-  var onAddWatchlistClickListener: (() -> Unit)? = null
-  var onRemoveClickListener: (() -> Unit)? = null
-
-  private var state: State = State.ADD
-  private var isAnimating = false
+  var onMyShowsClickListener: (() -> Unit)? = null
+  var onWatchlistClickListener: (() -> Unit)? = null
+  var onHiddenClickListener: (() -> Unit)? = null
 
   init {
     with(binding) {
-      addToMyShowsButton.onClick {
-        if (!isAnimating) onAddMyShowsClickListener?.invoke()
-      }
-      watchlistButton.onClick {
-        if (!isAnimating) onAddWatchlistClickListener?.invoke()
-      }
-      addedToButton.onClick {
-        if (!isAnimating) onRemoveClickListener?.invoke()
-      }
+      addToMyShowsButton.onClick { onMyShowsClickListener?.invoke() }
+      watchlistButton.onClick { onWatchlistClickListener?.invoke() }
+      addedToButton.onClick { onHiddenClickListener?.invoke() }
     }
   }
 
-  fun setState(
-    state: State,
-    animate: Boolean = false,
-  ) {
-    if (state == this.state) return
-    this.state = state
-
-    val duration = if (animate) 175L else 0
-    val startDelay = if (animate) 200L else 0
-    if (animate) isAnimating = true
-
+  fun setState(state: FollowedState) {
     with(binding) {
-      when (state) {
-        State.ADD -> {
-          addedToButton.fadeOut(duration, withHardware = true)
-          addToMyShowsButton.fadeIn(duration, startDelay = startDelay, withHardware = true)
-          watchlistButton.fadeIn(duration, startDelay = startDelay, withHardware = true) { isAnimating = false }
-        }
-        State.IN_MY_SHOWS -> {
-          val color = context.colorFromAttr(R.attr.colorAccent)
-          val colorState = context.colorStateListFromAttr(R.attr.colorAccent)
-
-          addToMyShowsButton.fadeOut(duration, withHardware = true)
-          watchlistButton.fadeOut(duration, withHardware = true)
-          addedToButton.run {
-            setIconResource(R.drawable.ic_bookmark_full)
-            setText(R.string.textInMyShows)
-            setTextColor(color)
-            iconTint = colorState
-            strokeColor = colorState
-            rippleColor = colorState
-            fadeIn(duration, startDelay = startDelay, withHardware = true) { isAnimating = false }
-          }
-        }
-        State.IN_WATCHLIST -> {
-          val color = context.colorFromAttr(android.R.attr.textColorSecondary)
-          val colorState = context.colorStateListFromAttr(android.R.attr.textColorSecondary)
-
-          addToMyShowsButton.fadeOut(duration, withHardware = true)
-          watchlistButton.fadeOut(duration, withHardware = true)
-          addedToButton.run {
-            setIconResource(R.drawable.ic_bookmark_full)
-            setText(R.string.textInWatchlist)
-            setTextColor(color)
-            iconTint = colorState
-            strokeColor = colorState
-            rippleColor = colorState
-            fadeIn(duration, startDelay = startDelay, withHardware = true) { isAnimating = false }
-          }
-        }
-        State.IN_HIDDEN -> {
-          val delay = if (addToMyShowsButton.isVisible) startDelay else 0
-          addToMyShowsButton.fadeOut(duration, withHardware = true)
-          watchlistButton.fadeOut(duration, withHardware = true)
-          with(addedToButton) {
-            fadeOut(duration, withHardware = true) {
-              val color = context.colorFromAttr(android.R.attr.textColorSecondary)
-              val colorState = context.colorStateListFromAttr(android.R.attr.textColorSecondary)
-              setIconResource(R.drawable.ic_eye_no)
-              setText(R.string.textInHidden)
-              setTextColor(color)
-              iconTint = colorState
-              strokeColor = colorState
-              rippleColor = colorState
-              fadeIn(duration, startDelay = delay, withHardware = true) { isAnimating = false }
-            }
-          }
-        }
-      }
+      addToMyShowsButton.isVisible = !state.isHidden
+      watchlistButton.isVisible = !state.isHidden
+      addedToButton.isVisible = state.isHidden
+      addToMyShowsButton.setText(if (state.isMyShows) R.string.textMyShows else R.string.textAddToMyShows)
+      addToMyShowsButton.render(state.isMyShows, R.string.textInMyShows)
+      watchlistButton.render(state.isWatchlist, R.string.textInWatchlist)
     }
+  }
+
+  private fun MaterialButton.render(
+    selected: Boolean,
+    description: Int,
+  ) {
+    val color = if (selected) R.attr.colorAccent else android.R.attr.textColorPrimary
+    val tint = context.colorStateListFromAttr(color)
+    setTextColor(context.colorFromAttr(color))
+    setIconResource(if (selected) R.drawable.ic_check_small else 0)
+    iconTint = tint
+    strokeColor = tint
+    rippleColor = tint
+    ViewCompat.setStateDescription(this, if (selected) context.getString(description) else null)
   }
 
   override fun setEnabled(enabled: Boolean) {
+    super.setEnabled(enabled)
     with(binding) {
       addToMyShowsButton.isEnabled = enabled
-      addToMyShowsButton.isClickable = enabled
       watchlistButton.isEnabled = enabled
-      watchlistButton.isClickable = enabled
       addedToButton.isEnabled = enabled
-      addedToButton.isClickable = enabled
     }
-  }
-
-  enum class State {
-    ADD,
-    IN_MY_SHOWS,
-    IN_WATCHLIST,
-    IN_HIDDEN,
   }
 }

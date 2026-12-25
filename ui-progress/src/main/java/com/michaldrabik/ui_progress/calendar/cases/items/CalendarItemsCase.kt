@@ -63,12 +63,14 @@ abstract class CalendarItemsCase(
       val spoilers = spoilersRepository.getAll()
       val premieresOnly = filtersRepository.calendarPremieresOnly
 
-      val (myShows, watchlistShows) = coroutineScope {
+      val (myShows, watchlist) = coroutineScope {
         val async1 = async { showsRepository.myShows.loadAll() }
         val async2 = async { showsRepository.watchlistShows.loadAll() }
         awaitAll(async1, async2)
       }
 
+      val tracked = myShows.mapTo(mutableSetOf()) { it.tmdbId }
+      val watchlistShows = watchlist.filterNot { it.tmdbId in tracked }
       val shows = myShows + watchlistShows
 
       val showsIds = shows.map { it.tmdbId }.chunked(250)

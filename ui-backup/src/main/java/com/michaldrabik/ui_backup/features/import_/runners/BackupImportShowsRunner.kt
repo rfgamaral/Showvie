@@ -63,13 +63,13 @@ internal class BackupImportShowsRunner @Inject constructor(
 
   private suspend fun importShowsCollection(backup: BackupShows) {
     withContext(dispatchers.IO) {
-      val localCollection = showsRepository
-        .loadCollection()
-        .map { it.tmdbId }
+      val tracked = showsRepository.myShows.loadAllIds()
+      val watchlist = showsRepository.watchlistShows.loadAllIds()
+      val hidden = showsRepository.hiddenShows.loadAllIds()
 
-      importMyShows(backup, localCollection)
-      importWatchlistShows(backup, localCollection)
-      importHiddenShows(backup, localCollection)
+      importMyShows(backup, tracked + hidden)
+      importWatchlistShows(backup, watchlist + hidden)
+      importHiddenShows(backup, tracked + watchlist + hidden)
     }
   }
 

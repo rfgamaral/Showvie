@@ -43,7 +43,7 @@ class MdbListCollection @Inject constructor(
         val confirmed = mutableMapOf<Long, Long>()
         for ((_, id, version) in local.mdbListSyncLog.get(key)) {
           if (id in ids || current[id] != version) continue
-          if (isShow) local.watchlistShows.deleteById(id) else local.watchlistMovies.deleteById(id)
+          if (isShow) shows.watchlistShows.delete(IdTmdb(id)) else local.watchlistMovies.deleteById(id)
         }
         for ((tmdb, item) in incoming) {
           if (tmdb in unavailable) continue
@@ -53,7 +53,7 @@ class MdbListCollection @Inject constructor(
           val id = IdTmdb(tmdb)
           when (mode) {
             Mode.SHOWS -> if (!shows.hiddenShows.exists(id) &&
-              !shows.myShows.exists(id)
+              local.episodes.getWatchedCount(tmdb) == 0
             ) {
               shows.watchlistShows.insert(id, date)
             }

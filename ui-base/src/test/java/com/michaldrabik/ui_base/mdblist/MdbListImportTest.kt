@@ -55,7 +55,7 @@ class MdbListImportTest {
       val date = "2026-03-07T04:05:06Z"
       val time = Instant.parse(date).toEpochMilli()
       val movies = mockk<MoviesRepository>(relaxed = true)
-      val history = MdbListHistory(local, remote, mockk(relaxed = true), mockk(), movies, mockk(), transactions)
+      val history = MdbListHistory(local, remote, mockk(relaxed = true), mockk(), movies, transactions)
       val ratings = MdbListRatings(local, remote, UserRatingsMapper(), transactions)
       val savedRatings = local.ratings
       val rating = RatingItem(5F, null, date, movie = RatingItem.Title(TmdbId(42)))
@@ -173,6 +173,37 @@ class MdbListImportTest {
     }
 
   @Test
+  fun `watchlist import includes tracked shows but skips started and hidden shows`() =
+    runBlocking {
+      val shows = mockk<ShowsRepository>(relaxed = true)
+      val watchlist = shows.watchlistShows
+      val tracked = shows.myShows
+      val collection = MdbListCollection(
+        local,
+        remote,
+        mockk(relaxed = true),
+        mockk(relaxed = true),
+        shows,
+        mockk(),
+        mockk(),
+        transactions,
+        mockk(),
+      )
+      val items = (1L..3L).map { ListItem(it, TmdbId(it), "show") }
+      coEvery { remote.fetchWatchlist() } returns Snapshot(shows = items)
+      coEvery { tracked.exists(IdTmdb(1)) } returns true
+      coEvery { local.episodes.getWatchedCount(2L) } returns 1
+      coEvery { shows.hiddenShows.exists(IdTmdb(3)) } returns true
+
+      collection.watchlist()
+
+      coVerify(exactly = 1) { watchlist.insert(IdTmdb(1), any()) }
+      coVerify(exactly = 0) { watchlist.insert(IdTmdb(2), any()) }
+      coVerify(exactly = 0) { watchlist.insert(IdTmdb(3), any()) }
+      coVerify(exactly = 0) { tracked.delete(any()) }
+    }
+
+  @Test
   fun `a local rename survives import and needs approval before changing the account name`() =
     runBlocking {
       val dao = local.customLists
@@ -239,7 +270,7 @@ class MdbListImportTest {
       val movies = mockk<MovieDetailsRepository>()
       val catalog = SyncCatalog(local, mockk(), mockk(), mockk(), mockk(), movies)
       val library = mockk<MoviesRepository>(relaxed = true)
-      val history = MdbListHistory(local, remote, catalog, mockk(), library, mockk(), transactions)
+      val history = MdbListHistory(local, remote, catalog, mockk(), library, transactions)
       val date = "2026-03-07T04:05:06Z"
       coEvery { remote.fetchWatched() } returns Snapshot(movies = listOf(WatchedItem(374771, date, null)))
       coEvery { local.movies.getById(374771L) } returns null
@@ -272,7 +303,7 @@ class MdbListImportTest {
     val log = local.mdbListSyncLog
     val movies = mockk<MovieDetailsRepository>()
     val catalog = SyncCatalog(local, mockk(), mockk(), mockk(), mockk(), movies)
-    val history = MdbListHistory(local, remote, catalog, mockk(), mockk(), mockk(), transactions)
+    val history = MdbListHistory(local, remote, catalog, mockk(), mockk(), transactions)
     coEvery { remote.fetchWatched() } returns Snapshot(movies = listOf(WatchedItem(155, "2026-03-07T04:05:06Z", null)))
     coEvery { local.movies.getById(155L) } returns null
     coEvery { movies.load(IdTmdb(155)) } throws HttpException(Response.error<Unit>(503, "".toResponseBody()))

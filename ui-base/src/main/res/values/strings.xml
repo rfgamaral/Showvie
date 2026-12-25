@@ -120,6 +120,9 @@
   <string name="textRemoveFromMdbListWatchlist">Remove this title from your MDBList watchlist?</string>
   <string name="textRemoveFromMdbListProgress">Remove this watch history from MDBList?</string>
 
+  <string name="textAlsoAddToWatchlist">Also add this show to your Watchlist?</string>
+  <string name="textAddToBoth">Add to both</string>
+  <string name="textMyShowsOnly">My Shows only</string>
   <string name="textAddToMyShows">Add to My Shows</string>
   <string name="textAddToMyMovies">Add to History</string>
   <string name="textAddToWatchlist">Add to Watchlist</string>

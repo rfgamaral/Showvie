@@ -16,6 +16,7 @@ import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
+import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.withContext
@@ -110,6 +111,12 @@ class SettingsGeneralMainCase @Inject constructor(
   fun setProgressType(type: ProgressNextEpisodeType) {
     settingsRepository.progressNextEpisodeType = type
   }
+
+  var watchlistAddition: WatchlistAddition
+    get() = settingsRepository.watchlistAddition
+    set(value) {
+      settingsRepository.watchlistAddition = value
+    }
 
   fun getDateSelectionType() = settingsRepository.progressDateSelectionType
 

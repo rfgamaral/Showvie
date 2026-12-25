@@ -13,8 +13,8 @@ import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContex
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContextMenuMyShowsCase
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContextMenuOnHoldCase
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContextMenuPinnedCase
-import com.michaldrabik.ui_base.common.sheets.context_menu.show.cases.ShowContextMenuWatchlistCase
 import com.michaldrabik.ui_base.common.sheets.context_menu.show.helpers.ShowContextItem
+import com.michaldrabik.ui_base.common.shows.ShowMembershipCase
 import com.michaldrabik.ui_base.network.NetworkStatusProvider
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
@@ -26,6 +26,7 @@ import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.ImageType
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlin.properties.Delegates.notNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -33,14 +34,13 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
-import kotlin.properties.Delegates.notNull
 
 @SuppressLint("StaticFieldLeak")
 @HiltViewModel
 class ShowContextMenuViewModel @Inject constructor(
   private val loadItemCase: ShowContextMenuLoadItemCase,
   private val myShowsCase: ShowContextMenuMyShowsCase,
-  private val watchlistCase: ShowContextMenuWatchlistCase,
+  private val membership: ShowMembershipCase,
   private val hiddenCase: ShowContextMenuHiddenCase,
   private val pinnedCase: ShowContextMenuPinnedCase,
   private val onHoldCase: ShowContextMenuOnHoldCase,
@@ -74,7 +74,9 @@ class ShowContextMenuViewModel @Inject constructor(
     }
   }
 
-  fun moveToMyShows() {
+  suspend fun watchlistAddition() = membership.watchlistAddition(checkNotNull(itemState.value).show)
+
+  fun addToMyShows(includeWatchlist: Boolean) {
     viewModelScope.launch {
       if (!networkProvider.isOnline()) {
         messageChannel.send(MessageEvent.Error(R.string.errorNoInternetConnection))
@@ -84,9 +86,11 @@ class ShowContextMenuViewModel @Inject constructor(
         loadingSecondaryState.value = true
       }
       try {
-        val result = myShowsCase.moveToMyShows(showId)
+        val item = checkNotNull(itemState.value)
+        val seasons = myShowsCase.loadSeasons(showId)
+        membership.addToMyShows(item.show, seasons, includeWatchlist)
         preloadImage()
-        checkQuickRemove(result)
+        checkQuickRemove(RemoveMdbListUiEvent(removeHidden = item.isHidden))
       } catch (error: Throwable) {
         onError(error)
       } finally {
@@ -98,25 +102,24 @@ class ShowContextMenuViewModel @Inject constructor(
   fun removeFromMyShows() {
     viewModelScope.launch {
       try {
-        myShowsCase.removeFromMyShows(
-          tmdbId = showId,
+        val show = checkNotNull(itemState.value).show
+        membership.removeFromMyShows(
+          show = show,
           removeLocalData = networkProvider.isOnline(),
         )
-        checkQuickRemove(RemoveMdbListUiEvent(removeProgress = true))
+        checkQuickRemove(RemoveMdbListUiEvent(removeProgress = membership.hasHistory(show)))
       } catch (error: Throwable) {
         onError(error)
       }
     }
   }
 
-  fun moveToWatchlist() {
+  fun addToWatchlist() {
     viewModelScope.launch {
       try {
-        val result = watchlistCase.moveToWatchlist(
-          tmdbId = showId,
-          removeLocalData = networkProvider.isOnline(),
-        )
-        checkQuickRemove(result)
+        val item = checkNotNull(itemState.value)
+        membership.addToWatchlist(item.show)
+        checkQuickRemove(RemoveMdbListUiEvent(removeHidden = item.isHidden))
       } catch (error: Throwable) {
         onError(error)
       }
@@ -126,7 +129,7 @@ class ShowContextMenuViewModel @Inject constructor(
   fun removeFromWatchlist() {
     viewModelScope.launch {
       try {
-        watchlistCase.removeFromWatchlist(showId)
+        membership.removeFromWatchlist(checkNotNull(itemState.value).show)
         checkQuickRemove(RemoveMdbListUiEvent(removeWatchlist = true))
       } catch (error: Throwable) {
         onError(error)

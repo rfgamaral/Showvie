@@ -69,7 +69,10 @@ class ShowContextMenuHiddenCase @Inject constructor(
       scheduleStatus(tmdbId.id, onHold = false)
     }
 
-    RemoveMdbListUiEvent(removeProgress = isMyShow, removeWatchlist = isWatchlist)
+    RemoveMdbListUiEvent(
+      removeProgress = isMyShow && !isWatchlist && localSource.episodes.getWatchedCount(tmdbId.id) > 0,
+      removeWatchlist = isWatchlist,
+    )
   }
 
   suspend fun removeFromHidden(tmdbId: IdTmdb) =

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textNextEpisode">Next Episode:</string>
+  <string name="textMyShows">My Shows</string>
   <string name="textInMyShows">Added to my shows</string>
   <string name="textInWatchlist">Added to watchlist</string>
   <string name="textInHidden">Hidden</string>

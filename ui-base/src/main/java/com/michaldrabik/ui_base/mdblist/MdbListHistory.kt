@@ -10,7 +10,6 @@ import com.michaldrabik.data_remote.mdblist.model.WatchedItem
 import com.michaldrabik.repository.EpisodesManager
 import com.michaldrabik.repository.SyncCatalog
 import com.michaldrabik.repository.movies.MoviesRepository
-import com.michaldrabik.repository.shows.ShowsRepository
 import com.michaldrabik.ui_model.IdTmdb
 import java.time.ZonedDateTime
 import javax.inject.Inject
@@ -21,7 +20,6 @@ class MdbListHistory @Inject constructor(
   private val catalog: SyncCatalog,
   private val episodesManager: EpisodesManager,
   private val movies: MoviesRepository,
-  private val shows: ShowsRepository,
   private val transactions: TransactionsProvider,
 ) {
   suspend fun sync() {
@@ -77,11 +75,7 @@ class MdbListHistory @Inject constructor(
         for (id in watched.keys) previous[id]?.let { confirmed[id] = it }
         continue
       }
-      val last = episodesManager.mergeWatchedEpisodes(showId, watched, previous)
-      val id = IdTmdb(showId)
-      if (last != null && !shows.myShows.exists(id) && !shows.hiddenShows.exists(id)) {
-        shows.myShows.insert(id, last)
-      }
+      episodesManager.mergeWatchedEpisodes(showId, watched, previous)
       watched.mapValuesTo(confirmed) { it.value.toMillis() }
     }
     local.mdbListSyncLog.replace(key, confirmed)

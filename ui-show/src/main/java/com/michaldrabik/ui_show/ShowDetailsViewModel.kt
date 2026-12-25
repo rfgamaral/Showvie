@@ -11,6 +11,7 @@ import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.Logger
 import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
+import com.michaldrabik.ui_base.common.shows.ShowMembershipCase
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
@@ -32,14 +33,11 @@ import com.michaldrabik.ui_show.ShowDetailsUiState.FollowedState
 import com.michaldrabik.ui_show.cases.ShowDetailsHiddenCase
 import com.michaldrabik.ui_show.cases.ShowDetailsListsCase
 import com.michaldrabik.ui_show.cases.ShowDetailsMainCase
-import com.michaldrabik.ui_show.cases.ShowDetailsMyShowsCase
 import com.michaldrabik.ui_show.cases.ShowDetailsTranslationCase
-import com.michaldrabik.ui_show.cases.ShowDetailsWatchlistCase
 import com.michaldrabik.ui_show.helpers.ShowDetailsMeta
 import com.michaldrabik.ui_show.sections.ratings.cases.ShowDetailsRatingCase
 import com.michaldrabik.ui_show.sections.seasons.helpers.SeasonsCache
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -56,9 +54,8 @@ class ShowDetailsViewModel @Inject constructor(
   private val mainCase: ShowDetailsMainCase,
   private val translationCase: ShowDetailsTranslationCase,
   private val ratingsCase: ShowDetailsRatingCase,
-  private val watchlistCase: ShowDetailsWatchlistCase,
   private val hiddenCase: ShowDetailsHiddenCase,
-  private val myShowsCase: ShowDetailsMyShowsCase,
+  private val membership: ShowMembershipCase,
   private val listsCase: ShowDetailsListsCase,
   private val settingsRepository: SettingsRepository,
   private val userManager: MdbListSession,
@@ -94,21 +91,12 @@ class ShowDetailsViewModel @Inject constructor(
         show = mainCase.loadDetails(id)
 
         val isSignedIn = userManager.isAuthorized()
-        val isMyShow = async { myShowsCase.isMyShows(show) }
-        val isWatchLater = async { watchlistCase.isWatchlist(show) }
-        val isArchived = async { hiddenCase.isHidden(show) }
-        val isFollowed = FollowedState(
-          isMyShows = isMyShow.await(),
-          isWatchlist = isWatchLater.await(),
-          isHidden = isArchived.await(),
-          withAnimation = false,
-        )
+        loadMembership()
 
         progressJob.cancel()
 
         showState.value = show
         showLoadingState.value = false
-        followedState.value = isFollowed
         ratingState.value = RatingState(rateLoading = false)
         spoilersState.value = settingsRepository.spoilers.getAll()
         metaState.value = ShowDetailsMeta(
@@ -185,81 +173,70 @@ class ShowDetailsViewModel @Inject constructor(
     }
   }
 
-  fun addFollowedShow() {
-    viewModelScope.launch {
-      if (!checkSeasonsLoaded()) return@launch
-
-      val seasonItems = seasonsCache.loadSeasons(show.ids.tmdb) ?: emptyList()
-      val seasons = seasonItems.map { it.season }
-      val episodes = seasonItems.flatMap { it.episodes.map { e -> e.episode } }
-
-      myShowsCase.addToMyShows(show, seasons, episodes)
-      followedState.value = FollowedState.inMyShows()
-    }
+  private suspend fun loadMembership() {
+    followedState.value = FollowedState(
+      isMyShows = membership.isMyShows(show),
+      isWatchlist = membership.isWatchlist(show),
+      isHidden = hiddenCase.isHidden(show),
+    )
   }
 
-  fun addWatchlistShow() {
-    viewModelScope.launch {
-      if (!checkSeasonsLoaded()) return@launch
-
-      watchlistCase.addToWatchlist(show)
-      followedState.value = FollowedState.inWatchlist()
-    }
+  fun refreshMembership() {
+    viewModelScope.launch { loadMembership() }
   }
+
+  suspend fun watchlistAddition() = membership.watchlistAddition(show)
+
+  private fun seasons() = seasonsCache.loadSeasons(show.ids.tmdb).orEmpty().map { it.season }
+
+  fun addFollowedShow(includeWatchlist: Boolean) =
+    changeMembership {
+      membership.addToMyShows(show, seasons(), includeWatchlist)
+    }
+
+  fun addWatchlistShow() =
+    changeMembership {
+      membership.addToWatchlist(show, seasons())
+    }
 
   fun addHiddenShow() {
-    viewModelScope.launch {
-      if (!checkSeasonsLoaded()) return@launch
-
-      val areSeasonsLocal = seasonsCache.areSeasonsLocal(show.ids.tmdb)
-      hiddenCase.addToHidden(show, removeLocalData = !areSeasonsLocal)
-      followedState.value = FollowedState.inHidden()
+    val action = if (followedState.value?.isWatchlist == true) {
+      R.id.actionShowDetailsFragmentToRemoveMdbListWatchlist
+    } else {
+      null
+    }
+    changeMembership(action) {
+      hiddenCase.addToHidden(show, removeLocalData = !seasonsCache.areSeasonsLocal(show.ids.tmdb))
     }
   }
 
-  fun removeFromFollowed() {
+  fun removeFromMyShows() =
+    changeMembership(R.id.actionShowDetailsFragmentToRemoveMdbListProgress) {
+      membership.removeFromMyShows(show, removeLocalData = !seasonsCache.areSeasonsLocal(show.ids.tmdb))
+    }
+
+  fun removeFromWatchlist() =
+    changeMembership(R.id.actionShowDetailsFragmentToRemoveMdbListWatchlist) {
+      membership.removeFromWatchlist(show)
+    }
+
+  fun removeFromHidden() =
+    changeMembership(R.id.actionShowDetailsFragmentToRemoveMdbListHidden) {
+      hiddenCase.removeFromHidden(show)
+    }
+
+  private fun changeMembership(
+    removalAction: Int? = null,
+    change: suspend () -> Unit,
+  ) {
     viewModelScope.launch {
       if (!checkSeasonsLoaded()) return@launch
-
-      val isMyShows = myShowsCase.isMyShows(show)
-      val isWatchlist = watchlistCase.isWatchlist(show)
-      val isArchived = hiddenCase.isHidden(show)
-      val areSeasonsLocal = seasonsCache.areSeasonsLocal(show.ids.tmdb)
-
-      when {
-        isMyShows -> myShowsCase.removeFromMyShows(show, removeLocalData = !areSeasonsLocal)
-        isWatchlist -> watchlistCase.removeFromWatchlist(show)
-        isArchived -> hiddenCase.removeFromHidden(show)
-      }
-
-      val mdbListQuickRemoveEnabled = settingsRepository.load().mdbListQuickRemoveEnabled
-      val showRemoveMdbList = userManager.isAuthorized() && mdbListQuickRemoveEnabled
-
-      val state = FollowedState.idle()
-      val ids = listOf(show.ids.tmdb)
-      val mode = RemoveMdbListBottomSheet.Mode.SHOW
-      when {
-        isMyShows -> {
-          followedState.value = state
-          if (showRemoveMdbList) {
-            eventChannel.send(RemoveFromMdbList(R.id.actionShowDetailsFragmentToRemoveMdbListProgress, mode, ids))
-          }
-        }
-        isWatchlist -> {
-          followedState.value = state
-          if (showRemoveMdbList) {
-            eventChannel.send(RemoveFromMdbList(R.id.actionShowDetailsFragmentToRemoveMdbListWatchlist, mode, ids))
-          }
-        }
-        isArchived -> {
-          followedState.value = state
-          if (showRemoveMdbList) {
-            eventChannel.send(RemoveFromMdbList(R.id.actionShowDetailsFragmentToRemoveMdbListHidden, mode, ids))
-          }
-        }
-        else -> {
-          error("Unexpected show state.")
-        }
+      change()
+      loadMembership()
+      val removeProgress = removalAction == R.id.actionShowDetailsFragmentToRemoveMdbListProgress
+      if (removeProgress && !membership.hasHistory(show)) return@launch
+      if (removalAction != null && userManager.isAuthorized() && settingsRepository.load().mdbListQuickRemoveEnabled) {
+        eventChannel.send(RemoveFromMdbList(removalAction, RemoveMdbListBottomSheet.Mode.SHOW, listOf(show.ids.tmdb)))
       }
     }
   }

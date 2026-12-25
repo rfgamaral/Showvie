@@ -36,7 +36,8 @@ class ShowsSyncRunner @Inject constructor(
     Timber.i("Shows sync initialized.")
 
     val myShows = showsRepository.myShows.loadAll()
-    val watchlistShows = showsRepository.watchlistShows.loadAll()
+    val tracked = myShows.mapTo(mutableSetOf()) { it.tmdbId }
+    val watchlistShows = showsRepository.watchlistShows.loadAll().filterNot { it.tmdbId in tracked }
     val watchlistShowsIds = watchlistShows.map { it.tmdbId }
 
     val showsToSync = (myShows + watchlistShows)

@@ -4,7 +4,9 @@ import com.google.common.truth.Truth.assertThat
 import com.michaldrabik.data_local.database.dao.ArchiveShowsDao
 import com.michaldrabik.data_local.database.dao.MyShowsDao
 import com.michaldrabik.data_local.database.dao.WatchlistShowsDao
+import com.michaldrabik.data_local.database.model.MdbListSyncQueue.Type.SHOW_WATCHLIST
 import com.michaldrabik.data_local.database.model.WatchlistShow
+import com.michaldrabik.data_local.sources.MdbListSyncQueueLocalDataSource
 import com.michaldrabik.repository.common.BaseMockTest
 import com.michaldrabik.repository.shows.WatchlistShowsRepository
 import com.michaldrabik.ui_model.IdTmdb
@@ -25,6 +27,7 @@ import com.michaldrabik.data_local.database.model.Show as ShowDb
 class WatchlistShowsRepositoryTest : BaseMockTest() {
 
   @MockK lateinit var seeLaterShowsDao: WatchlistShowsDao
+  @MockK lateinit var queue: MdbListSyncQueueLocalDataSource
   @MockK lateinit var myShowsDao: MyShowsDao
   @MockK lateinit var archivedShowsDao: ArchiveShowsDao
 
@@ -39,6 +42,7 @@ class WatchlistShowsRepositoryTest : BaseMockTest() {
 
     coEvery { database.watchlistShows } returns seeLaterShowsDao
     coEvery { database.myShows } returns myShowsDao
+    coEvery { database.mdbListSyncQueue } returns queue
     coEvery { database.archiveShows } returns archivedShowsDao
   }
 
@@ -79,7 +83,6 @@ class WatchlistShowsRepositoryTest : BaseMockTest() {
   @Test
   fun `Should insert show into database using TMDB ID`() {
     runBlocking {
-      coJustRun { myShowsDao.deleteById(any()) }
       coJustRun { archivedShowsDao.deleteById(any()) }
 
       val slot = slot<WatchlistShow>()
@@ -95,9 +98,8 @@ class WatchlistShowsRepositoryTest : BaseMockTest() {
   }
 
   @Test
-  fun `Should delete show from archived and my shows when inserting into see later`() {
+  fun `Adding to the Watchlist clears Hidden and keeps My Shows`() {
     runBlocking {
-      coJustRun { myShowsDao.deleteById(any()) }
       coJustRun { archivedShowsDao.deleteById(any()) }
 
       val slot = slot<WatchlistShow>()
@@ -109,7 +111,7 @@ class WatchlistShowsRepositoryTest : BaseMockTest() {
       assertThat(slot.captured.idTmdb).isEqualTo(1)
 
       coVerify(exactly = 1) { seeLaterShowsDao.insert(any()) }
-      coVerify(exactly = 1) { myShowsDao.deleteById(1L) }
+      coVerify(exactly = 0) { myShowsDao.deleteById(any()) }
       coVerify(exactly = 1) { archivedShowsDao.deleteById(1L) }
     }
   }
@@ -120,10 +122,13 @@ class WatchlistShowsRepositoryTest : BaseMockTest() {
       val slot = slot<Long>()
       coJustRun { seeLaterShowsDao.deleteById(capture(slot)) }
 
+      coJustRun { queue.deleteAll(any(), SHOW_WATCHLIST) }
       SUT.delete(IdTmdb(10L))
 
       assertThat(slot.captured).isEqualTo(10L)
       coVerify(exactly = 1) { seeLaterShowsDao.deleteById(10L) }
+      coVerify { queue.deleteAll(listOf(10L), SHOW_WATCHLIST) }
+      coVerify(exactly = 0) { myShowsDao.deleteById(any()) }
     }
   }
 

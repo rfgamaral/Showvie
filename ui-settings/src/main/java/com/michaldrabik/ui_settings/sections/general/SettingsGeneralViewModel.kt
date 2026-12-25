@@ -13,6 +13,7 @@ import com.michaldrabik.ui_base.utilities.extensions.combine
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
+import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralMainCase
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralStreamingsCase
@@ -38,6 +39,7 @@ class SettingsGeneralViewModel @Inject constructor(
   private val streamingsEnabledState = MutableStateFlow(true)
   private val restartAppState = MutableStateFlow(false)
   private val progressTypeState = MutableStateFlow<ProgressNextEpisodeType?>(null)
+  private val watchlistAdditionState = MutableStateFlow(mainCase.watchlistAddition)
   private val progressDateSelectionState = MutableStateFlow<ProgressDateSelectionType?>(null)
   private val progressUpcomingDaysState = MutableStateFlow<Long?>(null)
   private val tabletsColumnsState = MutableStateFlow(Config.DEFAULT_LISTS_GRID_SPAN)
@@ -121,6 +123,11 @@ class SettingsGeneralViewModel @Inject constructor(
     }
   }
 
+  fun setWatchlistAddition(value: WatchlistAddition) {
+    mainCase.watchlistAddition = value
+    watchlistAdditionState.value = value
+  }
+
   fun setDateSelectionType(type: ProgressDateSelectionType) {
     viewModelScope.launch {
       mainCase.setDateSelectionType(type)
@@ -157,7 +164,8 @@ class SettingsGeneralViewModel @Inject constructor(
     progressUpcomingDaysState,
     tabletsColumnsState,
     progressDateSelectionState,
-  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11 ->
+    watchlistAdditionState,
+  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12 ->
     SettingsGeneralUiState(
       settings = s1,
       language = s2,
@@ -170,6 +178,7 @@ class SettingsGeneralViewModel @Inject constructor(
       progressUpcomingDays = s9,
       tabletColumns = s10,
       progressDateSelectionType = s11,
+      watchlistAddition = s12,
     )
   }.stateIn(
     scope = viewModelScope,

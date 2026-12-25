@@ -60,6 +60,10 @@
   <string name="textSettingsStreamingServicesMessage">Display streaming services data.</string>
   <string name="textSettingsProgressNextEpisodeTitle">Next Episode</string>
   <string name="textSettingsProgressNextEpisodeMessage">Calculate next episode using:</string>
+  <string name="textWatchlistAdditionTitle">Also add to Watchlist</string>
+  <string name="textSettingsWatchlistAdditionMessage">When you add an unwatched show to My Shows.</string>
+  <string name="textAlways">Always</string>
+  <string name="textAsk">Ask</string>
   <string name="textSettingsDateSelectionTitle">Date Selection</string>
   <string name="textSettingsDateSelectionMessage">Select default date selection option.</string>
   <string name="textSettingsTabletColumnsTitle">Lists Columns Number</string>
