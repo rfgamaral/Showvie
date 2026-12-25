@@ -12,6 +12,7 @@ import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncWorker
 import com.michaldrabik.ui_model.MdbListSyncSchedule
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
@@ -57,6 +58,11 @@ class MdbListAccount @Inject constructor(
     syncLock.withLock {
       check(!session.isAuthorized())
       session.authorize(url)
+      preferences
+        .edit()
+        .putString(MdbListUploads.CONNECTION, UUID.randomUUID().toString())
+        .putBoolean(MdbListUploads.INITIAL_REVIEW, true)
+        .apply()
       resetSync(connected = true)
       events.sendEvent(MdbListConnected)
       MdbListSyncWorker.scheduleCheck(workManager)

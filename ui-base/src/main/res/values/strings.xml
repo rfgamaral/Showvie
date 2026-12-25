@@ -110,6 +110,18 @@
 
   <string name="textMdbListName" translatable="false">MDBList</string>
   <string name="textMdbListSync">MDBList Sync</string>
+  <string name="textMdbListUploadTitle">Upload existing data to MDBList?</string>
+  <string name="textMdbListUploadMessage">Showvie found data on this device to upload.\n\n%1$s\n\nYou can also do this later from MDBList Sync.</string>
+  <string name="textMdbListUploadMovies">Watched movies · %1$d</string>
+  <string name="textMdbListUploadEpisodes">Watched episodes · %1$d</string>
+  <string name="textMdbListUploadWatchlist">Watchlist entries · %1$d</string>
+  <string name="textMdbListUploadRatings">Ratings · %1$d</string>
+  <string name="textMdbListUploadStatuses">Dropped and on-hold shows · %1$d</string>
+  <string name="textMdbListUploadLists">Custom lists · %1$d</string>
+  <string name="textMdbListUploadItems">List items · %1$d</string>
+  <string name="textMdbListUpload">Upload</string>
+  <string name="textMdbListUploading">Uploading existing data…</string>
+  <string name="textMdbListUploadChanged">Your data changed. Review it again before uploading.</string>
   <string name="textMdbListSyncComplete">Sync completed successfully.</string>
   <string name="textMdbListSyncRunning">Running…</string>
   <string name="textMdbListSyncError">MDBList sync failed.</string>

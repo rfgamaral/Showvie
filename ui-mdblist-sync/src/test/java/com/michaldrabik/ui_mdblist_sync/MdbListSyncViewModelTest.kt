@@ -14,13 +14,18 @@ import com.michaldrabik.ui_base.events.MdbListSyncError
 import com.michaldrabik.ui_base.events.MdbListSyncProgress
 import com.michaldrabik.ui_base.events.MdbListSyncStart
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
+import com.michaldrabik.ui_base.mdblist.MdbListUploads
+import com.michaldrabik.ui_base.mdblist.UploadReview
+import com.michaldrabik.ui_base.network.NetworkStatusProvider
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import io.mockk.coEvery
 import io.mockk.impl.annotations.MockK
 import io.mockk.impl.annotations.RelaxedMockK
+import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -36,6 +41,8 @@ class MdbListSyncViewModelTest : BaseMockTest() {
 
   @RelaxedMockK lateinit var workManager: WorkManager
   @MockK lateinit var networkPreferences: SharedPreferences
+  @MockK lateinit var uploads: MdbListUploads
+  @MockK lateinit var network: NetworkStatusProvider
   @MockK lateinit var session: MdbListSession
   @MockK lateinit var eventsManager: EventsManager
   @MockK lateinit var dateFormatProvider: DateFormatProvider
@@ -52,12 +59,20 @@ class MdbListSyncViewModelTest : BaseMockTest() {
     coEvery { workManager.getWorkInfosByTagFlow(any()) } returns kotlinx.coroutines.flow.emptyFlow()
     coEvery { eventsManager.events } returns MutableSharedFlow()
 
+    coEvery { network.status } returns MutableStateFlow(true)
+    coEvery { networkPreferences.getString(any(), null) } returns null
+    coEvery { networkPreferences.getLong(any(), 0) } returns 0
+    coEvery { uploads.hasPendingUploads() } returns false
+    coEvery { uploads.review() } returns null
+
     SUT = MdbListSyncViewModel(
       networkPreferences,
       session,
       workManager,
       dateFormatProvider,
       eventsManager,
+      uploads,
+      network,
     )
   }
 
@@ -76,7 +91,6 @@ class MdbListSyncViewModelTest : BaseMockTest() {
 
       coEvery { session.isAuthorized() } returns true
       coEvery { dateFormatProvider.loadFullHourFormat() } returns DateTimeFormatter.ISO_DATE
-      coEvery { networkPreferences.getLong(any(), 0) } returns 0
 
       SUT.invalidate()
 
@@ -86,6 +100,24 @@ class MdbListSyncViewModelTest : BaseMockTest() {
 
       job.cancel()
       job2.cancel()
+    }
+
+  @Test
+  internal fun `Existing data is offered for review after queued changes finish syncing`() =
+    runTest {
+      val review = mockk<UploadReview>()
+      coEvery { session.isAuthorized() } returns true
+      coEvery { dateFormatProvider.loadFullHourFormat() } returns DateTimeFormatter.ISO_DATE
+      coEvery { uploads.hasPendingUploads() } returnsMany listOf(true, false)
+      coEvery { uploads.review() } returns review
+
+      SUT.invalidate()
+      assertThat(SUT.uiState.value.pending).isTrue()
+      assertThat(SUT.uiState.value.review).isNull()
+
+      SUT.handleEvent(MdbListSyncSuccess)
+      assertThat(SUT.uiState.value.pending).isFalse()
+      assertThat(SUT.uiState.value.review).isEqualTo(review)
     }
 
   @Test
@@ -125,7 +157,6 @@ class MdbListSyncViewModelTest : BaseMockTest() {
     runTest {
       val job = launch(UnconfinedTestDispatcher()) { SUT.uiState.toList(stateResult) }
       val job2 = launch(UnconfinedTestDispatcher()) { SUT.messageFlow.toList(messagesResult) }
-      coEvery { networkPreferences.getLong(any(), 0) } returns 0
 
       SUT.handleEvent(MdbListSyncSuccess)
 

@@ -5,5 +5,9 @@
   <string name="textMdbListSyncDescription">Connect to sync your watch history, Watchlist, ratings, dropped and on-hold shows, and custom lists.</string>
   <string name="textMdbListCurrent">No pending uploads.</string>
   <string name="textMdbListWaiting">Waiting for the first sync.</string>
+  <string name="textMdbListPending">Waiting to upload your changes.</string>
+  <string name="textMdbListOffline">You’re offline. Sync will resume when you reconnect.</string>
+  <string name="textMdbListLocal">Some activity is only on this device. Review it before uploading to MDBList.</string>
+  <string name="textMdbListUploadExisting">Upload Existing Data</string>
   <string name="textMdbListSyncLastTimestamp">Last synced %s</string>
 </resources>

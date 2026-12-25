@@ -51,28 +51,38 @@ class MdbListSyncWorker @AssistedInject constructor(
   private val lists: MdbListLists,
   private val ratings: MdbListRatings,
   private val quickSync: QuickSyncRunner,
+  private val uploads: MdbListUploads,
   @Named("networkPreferences") private val preferences: SharedPreferences,
 ) : MdbListNotificationWorker(context, workerParams) {
+  private class UploadChangedException : Exception()
+
   companion object {
     const val TAG_ID = "MDBLIST_SYNC_WORK_ID"
     const val KEY_LAST_SYNC_TIMESTAMP = "last_sync"
     internal const val LAST_OPEN_CHECK = "last_open_check"
+    const val LAST_FAILED = "sync_failed"
     internal const val LAST_FULL_IMPORT = "last_full_import"
     private const val PERIODIC = "MDBLIST_PERIODIC"
     private const val FOREGROUND = "MDBLIST_FOREGROUND"
     private const val MANUAL = "MDBLIST_MANUAL"
     private const val PROGRESS = 823
     private const val RESULT = 827
+    private const val CONFIRMATION = "upload_confirmation"
     private const val AUTOMATIC = "automatic"
     private val network get() = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
-    fun scheduleOneOff(workManager: WorkManager) {
+    fun scheduleOneOff(
+      workManager: WorkManager,
+      confirmation: ByteArray? = null,
+    ) {
       val request = OneTimeWorkRequestBuilder<MdbListSyncWorker>()
         .setConstraints(network)
         .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+        .setInputData(workDataOf(CONFIRMATION to confirmation))
         .addTag(TAG_ID)
         .build()
-      workManager.enqueueUniqueWork(MANUAL, ExistingWorkPolicy.KEEP, request)
+      val policy = if (confirmation == null) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.APPEND_OR_REPLACE
+      workManager.enqueueUniqueWork(MANUAL, policy, request)
     }
 
     internal fun scheduleCheck(workManager: WorkManager) {
@@ -109,6 +119,7 @@ class MdbListSyncWorker @AssistedInject constructor(
   override suspend fun doWork() =
     account.syncLock.withLock {
       val automatic = inputData.getBoolean(AUTOMATIC, false)
+      val confirmation = inputData.getByteArray(CONFIRMATION)
       if (!session.isAuthorized()) {
         if (!automatic) events.sendEvent(MdbListSyncAuthError)
         return@withLock Result.failure()
@@ -144,8 +155,13 @@ class MdbListSyncWorker @AssistedInject constructor(
         sync("ratings", R.string.textSyncRatings, ratings::sync)
         sync("lists", R.string.textSyncLists, lists::sync)
         if (pending.rejected.isNotEmpty()) throw RejectedItemsException()
+        if (confirmation != null) {
+          events.sendEvent(MdbListSyncProgress(context.getString(R.string.textMdbListUploading)))
+          if (!uploads.upload(confirmation)) throw UploadChangedException()
+        }
         val now = nowUtcMillis()
         val editor = preferences.edit().putLong(KEY_LAST_SYNC_TIMESTAMP, now)
+        editor.remove(LAST_FAILED)
         if (full) editor.putLong(LAST_FULL_IMPORT, now)
         editor.apply()
         events.sendEvent(MdbListSyncSuccess)
@@ -154,9 +170,14 @@ class MdbListSyncWorker @AssistedInject constructor(
       } catch (error: Throwable) {
         rethrowCancellation(error)
         val connected = session.isAuthorized()
+        if (connected) {
+          val reason = if (error is UploadChangedException) "changed" else "failed"
+          preferences.edit().putString(LAST_FAILED, reason).apply()
+        }
         events.sendEvent(if (connected) MdbListSyncError else MdbListSyncAuthError)
         if (!automatic) {
           val message = when {
+            error is UploadChangedException -> R.string.textMdbListUploadChanged
             !connected -> R.string.errorMdbListAuthorization
             session.isRateLimited -> R.string.errorMdbListRequestLimit
             else -> R.string.textMdbListSyncErrorFull

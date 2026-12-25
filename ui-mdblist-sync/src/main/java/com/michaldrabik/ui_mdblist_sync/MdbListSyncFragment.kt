@@ -10,6 +10,7 @@ import com.michaldrabik.common.extensions.dateFromMillis
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.mdblist.showUploadReview
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
@@ -72,6 +73,7 @@ class MdbListSyncFragment : BaseFragment<MdbListSyncViewModel>(R.layout.fragment
         isProgress.let {
           mdbListSyncButton.visibleIf(!it, false)
           mdbListSyncProgress.visibleIf(it)
+          mdbListSyncUpload.visibleIf(isAuthorized && review != null && !it)
           mdbListLastSyncTimestamp.visibleIf(isAuthorized && !it && lastMdbListSyncTimestamp > 0)
         }
         mdbListSyncStatus.text = progressStatus
@@ -79,6 +81,10 @@ class MdbListSyncFragment : BaseFragment<MdbListSyncViewModel>(R.layout.fragment
           when {
             !isAuthorized -> R.string.textMdbListSyncDescription
             isProgress -> R.string.textMdbListSyncRunning
+            !isOnline -> R.string.textMdbListOffline
+            error != null -> error
+            pending -> R.string.textMdbListPending
+            review != null -> R.string.textMdbListLocal
             lastMdbListSyncTimestamp == 0L -> R.string.textMdbListWaiting
             else -> R.string.textMdbListCurrent
           },
@@ -90,6 +96,7 @@ class MdbListSyncFragment : BaseFragment<MdbListSyncViewModel>(R.layout.fragment
         }
 
         if (isAuthorized) {
+          mdbListSyncUpload.onClick { review?.let { requireContext().showUploadReview(it) } }
           mdbListSyncButton.isEnabled = true
           mdbListSyncButton.text = getString(R.string.textMdbListSyncStart)
           mdbListSyncButton.onClick { viewModel.startSync() }

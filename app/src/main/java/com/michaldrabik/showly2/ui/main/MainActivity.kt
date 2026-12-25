@@ -41,7 +41,10 @@ import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListQuickSyncSuccess
 import com.michaldrabik.ui_base.events.MdbListStatusLocal
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
+import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.ShowsMoviesSyncComplete
+import com.michaldrabik.ui_base.mdblist.MdbListUploads
+import com.michaldrabik.ui_base.mdblist.showUploadReview
 import com.michaldrabik.ui_base.network.NetworkStatusProvider
 import com.michaldrabik.ui_base.sync.ShowsMoviesSyncWorker
 import com.michaldrabik.ui_base.utilities.ModeHost
@@ -92,6 +95,7 @@ class MainActivity :
   @Inject lateinit var workManager: WorkManager
   @Inject lateinit var eventsManager: EventsManager
   @Inject lateinit var session: MdbListSession
+  @Inject lateinit var uploads: MdbListUploads
   @Inject lateinit var settingsRepository: SettingsRepository
   @Inject lateinit var networkStatusProvider: NetworkStatusProvider
 
@@ -159,6 +163,7 @@ class MainActivity :
       repeatOnLifecycle(Lifecycle.State.STARTED) {
         launch { viewModel.uiState.collect { render(it) } }
         launch { eventsManager.events.collect { handleEvent(it) } }
+        launch { offerExistingData() }
       }
     }
     viewModel.initialize()
@@ -418,7 +423,11 @@ class MainActivity :
     }
   }
 
-  private fun handleEvent(event: Event) {
+  private suspend fun offerExistingData() {
+    uploads.firstReview()?.let { showUploadReview(it) }
+  }
+
+  private suspend fun handleEvent(event: Event) {
     when (event) {
       is ShowsMoviesSyncComplete -> {
         if (event.count > 0) {
@@ -426,10 +435,12 @@ class MainActivity :
         }
         viewModel.refreshAnnouncements()
       }
+      MdbListSyncSuccess -> offerExistingData()
       is MdbListStatusLocal -> {
         provideSnackbarLayout().showInfoSnackbar(getString(R.string.textMdbListStatusLocal))
       }
       is MdbListQuickSyncSuccess -> {
+        offerExistingData()
         val message = resources.getQuantityString(R.plurals.textMdbListQuickSyncComplete, event.count, event.count)
         provideSnackbarLayout().showInfoSnackbar(message)
       }

@@ -29,9 +29,17 @@ class QuickSyncRunner @Inject constructor(
     val rejected: Set<String>,
   )
 
+  private fun batches(items: List<MdbListSyncQueue>) =
+    items.groupBy { it.copy(id = 0, idTmdb = 0, watchedAt = null, rating = null) }
+
+  internal suspend fun uploadExisting(items: List<MdbListSyncQueue>) {
+    for ((key, group) in batches(items)) {
+      group.chunked(200).forEach { send(key, it) }
+    }
+  }
+
   suspend fun run(): Outcome {
-    val items = local.mdbListSyncQueue.getAll()
-    val batches = items.groupBy { it.copy(id = 0, idTmdb = 0, watchedAt = null, rating = null) }
+    val batches = batches(local.mdbListSyncQueue.getAll())
     var uploaded = 0
     val rejected = mutableSetOf<String>()
     for ((key, group) in batches) {
