@@ -23,6 +23,16 @@ class SyncPolicyTest {
   }
 
   @Test
+  fun `opening the app can refresh after five minutes while honoring the account budget`() {
+    assertTrue(SyncPolicy.shouldCheck(1, 0, 1000, 900, 600, 0, foreground = true))
+    assertFalse(SyncPolicy.shouldCheck(300999, 1000, 1000, 900, 600, 0, foreground = true))
+    assertTrue(SyncPolicy.shouldCheck(301000, 1000, 1000, 900, 600, 0, foreground = true))
+    assertFalse(SyncPolicy.shouldCheck(301000, 1000, 1000, 900, 600, 0))
+    assertFalse(SyncPolicy.shouldCheck(301000, 1000, 1000, 100, 600, 0, foreground = true))
+    assertFalse(SyncPolicy.shouldCheck(301000, 1000, 1000, 900, 600, 400, foreground = true))
+  }
+
+  @Test
   fun `a daily snapshot catches changes that did not advance an activity timestamp`() {
     assertTrue(SyncPolicy.refreshAll(1, 0))
     assertFalse(SyncPolicy.refreshAll(86400000, 1))

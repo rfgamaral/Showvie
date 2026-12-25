@@ -6,8 +6,6 @@
   <string name="textSettings">Asetukset</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">Kirjautuneena. Kirjaudu ulos napauttamalla.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Kirjautuneena tunnuksella %1$s. Kirjaudu ulos napauttamalla.</string>
-  <string name="textSettingsMdbListSyncTitle">MDBList-synkronointi</string>
-  <string name="textSettingsMdbListSyncSummary">Synkronoi tiedot MDBList:n ja Showvien välillä.</string>
   <string name="textSettingsMdbListQuickSyncTitle">MDBList-pikalähetys</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Poista tiedot MDBList-tililtä</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Tarjoa tietojen poistoa MDBList-tililtäsi, kun olet poistanut ne sovelluksesta.</string>

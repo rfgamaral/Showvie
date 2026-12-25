@@ -6,8 +6,6 @@
   <string name="textSettings">Configurações</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">Conectado. Clique para sair.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Conectado como %1$s. Clique para sair.</string>
-  <string name="textSettingsMdbListSyncTitle">Sincronizar MDBList</string>
-  <string name="textSettingsMdbListSyncSummary">Sincronizar dados entre MDBList e Showvie.</string>
   <string name="textSettingsMdbListQuickSyncTitle">Envio instantâneo de MDBList</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Remoção de Dados MDBList</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Ofereça-se para remover dados da sua conta MDBList após removê-los do aplicativo.</string>

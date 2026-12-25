@@ -6,8 +6,6 @@
   <string name="textSettings">Налаштування</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">Ви увійшли. Натисніть, щоб вийти.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Ви увійшли як %1$s. Натисніть, щоб вийти.</string>
-  <string name="textSettingsMdbListSyncTitle">Синхронізація MDBList</string>
-  <string name="textSettingsMdbListSyncSummary">Синхронізація даних між MDBList і Showvie.</string>
   <string name="textSettingsMdbListQuickSyncTitle">Миттєве вивантаження MDBList</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Видалення даних з MDBList</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Пропонувати видалити дані з вашого облікового запису MDBList після видалення їх у додатку.</string>

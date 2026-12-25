@@ -6,8 +6,6 @@
   <string name="textSettings">Ayarlar</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">Giriş yapıldı. Çıkış yapmak için tıklayın.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">%1$s olarak giriş yapıldı.\nÇıkış yapmak için tıklayın.</string>
-  <string name="textSettingsMdbListSyncTitle">MDBList Eşitlemesi</string>
-  <string name="textSettingsMdbListSyncSummary">MDBList ve Showvie arasında verileri eşitleyin.</string>
   <string name="textSettingsMdbListQuickSyncTitle">MDBList Anlık Karşıya Yükleme</string>
   <string name="textSettingsMdbListQuickRemoveTitle">MDBList Verisini Sil</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Verilerin ygulamadan silinince MDBList hesabınızdan da silinmesini önerir.</string>

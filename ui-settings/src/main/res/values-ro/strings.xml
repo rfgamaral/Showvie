@@ -6,8 +6,6 @@
     <string name="textSettings">Setări</string>
     <string name="textSettingsMdbListAuthorizeSummarySignOut">Conectat. Clic pentru a te deconecta.</string>
     <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Conectat ca %1$s. Clic pentru a te deconecta.</string>
-    <string name="textSettingsMdbListSyncTitle">Sincronizare MDBList</string>
-    <string name="textSettingsMdbListSyncSummary">Sincronizează datele între MDBList și Showvie.</string>
     <string name="textSettingsMdbListQuickSyncTitle">Încărcare instantanee MDBList</string>
     <string name="textSettingsMdbListQuickRemoveTitle">Eliminarea datelor MDBList</string>
     <string name="textSettingsMdbListQuickRemoveSummary">Oferă ștergerea datelor din contul MDBList după ce le ștergi din aplicație.</string>

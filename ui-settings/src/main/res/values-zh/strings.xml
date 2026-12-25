@@ -6,8 +6,6 @@
   <string name="textSettings">设置</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">已登录。点击登出。</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">已以用户： %1$s 登录，点击登出。</string>
-  <string name="textSettingsMdbListSyncTitle">MDBList 同步</string>
-  <string name="textSettingsMdbListSyncSummary">双向同步 MDBList 和 Showvie 的数据。</string>
   <string name="textSettingsMdbListQuickSyncTitle">MDBList 即时上传</string>
   <string name="textSettingsMdbListQuickRemoveTitle">MDBList 数据移除</string>
   <string name="textSettingsMdbListQuickRemoveSummary">提供在您移除应用的数据后，同步移除 MDBList 账号中相应数据的功能。</string>

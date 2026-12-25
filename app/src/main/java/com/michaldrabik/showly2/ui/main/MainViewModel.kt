@@ -106,6 +106,10 @@ class MainViewModel @Inject constructor(
     }
   }
 
+  fun checkMdbListOnOpen() {
+    viewModelScope.launch { account.checkOnOpen() }
+  }
+
   fun refreshMdbListSyncSchedule() {
     viewModelScope.launch {
       mdbListCase.run {

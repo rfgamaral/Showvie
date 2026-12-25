@@ -9,8 +9,8 @@
   <string name="textSettingsMdbListAuthorizeSummarySignIn">Tap to sign in to MDBList for automatic sync, combined ratings, and discussions.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">Signed in. Tap to sign out.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Signed in as %1$s. Tap to sign out.</string>
-  <string name="textSettingsMdbListSyncTitle">@string/textMdbListSync</string>
-  <string name="textSettingsMdbListSyncSummary">Sync your library between MDBList and Showvie.</string>
+  <string name="textSettingsMdbListImportTitle">Automatic Import</string>
+  <string name="textSettingsMdbListImportSummary">Check MDBList for changes in the background and when you open Showvie.</string>
   <string name="textSettingsMdbListQuickSyncTitle">Instant Upload</string>
   <string name="textSettingsMdbListQuickSyncSummary">Automatically upload changes to MDBList as you make them in Showvie.</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Sync Removals</string>

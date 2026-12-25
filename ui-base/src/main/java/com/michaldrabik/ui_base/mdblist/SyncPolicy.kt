@@ -20,10 +20,12 @@ internal object SyncPolicy {
     remaining: Long,
     reset: Long,
     retry: Long,
+    foreground: Boolean = false,
   ): Boolean {
     if (now / 1000 < retry) return false
     if (now / 1000 < reset && limit > 0 && remaining <= limit / 10) return false
-    return last <= 0 || last > now || now - last >= MINUTES.toMillis(intervalMinutes(limit))
+    val interval = if (foreground) 5L else intervalMinutes(limit)
+    return last <= 0 || last > now || now - last >= MINUTES.toMillis(interval)
   }
 
   fun refreshAll(

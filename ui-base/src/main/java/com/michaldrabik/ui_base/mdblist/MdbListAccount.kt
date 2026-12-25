@@ -1,6 +1,8 @@
 package com.michaldrabik.ui_base.mdblist
 
+import android.content.SharedPreferences
 import androidx.work.WorkManager
+import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.settings.SettingsRepository
@@ -11,6 +13,7 @@ import com.michaldrabik.ui_model.MdbListSyncSchedule
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
+import javax.inject.Named
 import javax.inject.Singleton
 
 @Singleton
@@ -20,8 +23,35 @@ class MdbListAccount @Inject constructor(
   private val local: LocalDataSource,
   private val workManager: WorkManager,
   private val events: EventsManager,
+  @Named("networkPreferences") private val preferences: SharedPreferences,
 ) {
   val syncLock = Mutex()
+
+  suspend fun checkOnOpen() {
+    if (shouldCheck(foreground = true)) MdbListSyncWorker.scheduleCheck(workManager)
+  }
+
+  suspend fun setAutomaticImport(enabled: Boolean) {
+    val schedule = if (enabled) MdbListSyncSchedule.AUTOMATIC else MdbListSyncSchedule.OFF
+    settings.update(settings.load().copy(mdbListSyncSchedule = schedule))
+    MdbListSyncWorker.schedulePeriodic(workManager, schedule, cancelExisting = true)
+    if (enabled) checkOnOpen()
+  }
+
+  internal suspend fun shouldCheck(foreground: Boolean): Boolean {
+    if (!session.isAuthorized() || settings.load().mdbListSyncSchedule == MdbListSyncSchedule.OFF) return false
+    val lastSync = preferences.getLong(MdbListSyncWorker.KEY_LAST_SYNC_TIMESTAMP, 0)
+    val lastAttempt = if (foreground) preferences.getLong(MdbListSyncWorker.LAST_OPEN_CHECK, 0) else 0
+    return SyncPolicy.shouldCheck(
+      now = nowUtcMillis(),
+      last = maxOf(lastSync, lastAttempt),
+      limit = session.dailyLimit,
+      remaining = session.remaining,
+      reset = session.resetAt,
+      retry = session.retryAt,
+      foreground = foreground,
+    )
+  }
 
   suspend fun connect(url: String) {
     syncLock.withLock {
@@ -29,6 +59,7 @@ class MdbListAccount @Inject constructor(
       session.authorize(url)
       resetSync(connected = true)
       events.sendEvent(MdbListConnected)
+      MdbListSyncWorker.scheduleCheck(workManager)
     }
   }
 

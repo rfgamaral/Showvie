@@ -64,6 +64,13 @@ class SettingsMdbListViewModel @Inject constructor(
     }
   }
 
+  fun enableAutomaticImport(enable: Boolean) {
+    viewModelScope.launch {
+      account.setAutomaticImport(enable)
+      refreshSettings()
+    }
+  }
+
   fun enableQuickRemove(enable: Boolean) {
     viewModelScope.launch {
       settings.update(settings.load().copy(mdbListQuickRemoveEnabled = enable))

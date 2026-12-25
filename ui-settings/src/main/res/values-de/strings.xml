@@ -6,8 +6,6 @@
   <string name="textSettings">Einstellungen</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">Eingeloggt. Tippe hier zum ausloggen.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Eingeloggt als %1$s. Tippe hier zum ausloggen.</string>
-  <string name="textSettingsMdbListSyncTitle">MDBList Sync</string>
-  <string name="textSettingsMdbListSyncSummary">Synchronisiere deine Daten zwischen MDBList und Showvie.</string>
   <string name="textSettingsMdbListQuickSyncTitle">Sofortupload zu MDBList</string>
   <string name="textSettingsMdbListQuickRemoveTitle">MDBList Daten entfernen</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Option um deine Daten von MDBList zu entfernen, nachdem du diese innerhalb der App gelöscht hast.</string>

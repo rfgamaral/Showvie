@@ -118,6 +118,7 @@ class MainActivity :
 
   override fun onStart() {
     super.onStart()
+    viewModel.checkMdbListOnOpen()
     ShowsMoviesSyncWorker.schedule(workManager)
   }
 

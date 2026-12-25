@@ -6,8 +6,6 @@
   <string name="textSettings">الإعدادات</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">تم تسجيل الدخول. انقر لتسجيل الخروج.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOutUser">تم تسجيل الدخول ك %1$s. إضغط لتسجيل الخروج.</string>
-  <string name="textSettingsMdbListSyncTitle">مزامنة MDBList</string>
-  <string name="textSettingsMdbListSyncSummary">مزامنة البيانات بين MDBList و Showvie.</string>
   <string name="textSettingsMdbListQuickSyncTitle">الرفع الفوري ل MDBList</string>
   <string name="textSettingsMdbListQuickRemoveTitle">الحذف الفوري في MDBList</string>
   <string name="textSettingsMdbListQuickRemoveSummary">حذف فوري لبيانات المسلسلات والأفلام في MDBList بعد أن تحذفهم في Showvie.</string>

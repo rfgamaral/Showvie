@@ -8,11 +8,15 @@ The [MDBList API](https://api.mdblist.com/schema/?format=json) exposes activity 
 
 ### When to sync
 
-Connecting enables Automatic Import and Instant Upload. Automatic Import checks MDBList for changes. Instant Upload sends new changes made in Showvie. Pulling down on Progress requests an import.
+Connecting enables Automatic Import and Instant Upload. Users can turn either one off in [Settings](settings.md#mdblist). Automatic Import checks MDBList for changes. Instant Upload sends new changes made in Showvie.
 
 Tapping the MDBList icon in Progress shows the last sync time. **Sync Now** and pulling down on Progress both send queued changes and import all categories. Neither uploads the rest of the library, even when Instant Upload is on.
 
-Android checks eligibility at most every 15 minutes. The target interval in minutes is 4,320 divided by the square root of the account's daily request limit, rounded up and bounded by 15 minutes and one day. The square root gives larger allowances more frequent refreshes while keeping polling a small share of the budget. Unlimited accounts use 15 minutes. With an unknown allowance Showvie waits three hours between checks. Automatic checks reserve the final tenth of a known allowance until reset and respect the server's retry time.
+Signing in requests an immediate import. With Automatic Import on, opening or returning to Showvie requests a check if five minutes have passed since the last sync and the last foreground attempt. This catches up after Android delays background work without blocking the screen. A queued check waits for connectivity and checks eligibility again before contacting MDBList.
+
+[WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent) keeps the periodic schedule across normal app exits and reboots. [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby) and battery restrictions can delay it. The app needs no continuously running service or persistent notification.
+
+Android checks background eligibility at most every 15 minutes. The target interval in minutes is 4,320 divided by the square root of the account's daily request limit, rounded up and bounded by 15 minutes and one day. The square root gives larger allowances more frequent refreshes while keeping polling a small share of the budget. Unlimited accounts use 15 minutes. With an unknown allowance Showvie waits three hours between background checks. All automatic checks reserve the final tenth of a known allowance until reset and respect the server's retry time.
 
 Showvie reads `/sync/last_activities` and fetches each changed category as a complete snapshot. A journal change also refreshes history and ratings. A manual import always checks everything. Automatic import does this on the first eligible check and again after a day to catch missed deletions. The app advances a category's timestamp only when it finishes that category.
 

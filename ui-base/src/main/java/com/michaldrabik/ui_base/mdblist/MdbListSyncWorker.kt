@@ -56,8 +56,10 @@ class MdbListSyncWorker @AssistedInject constructor(
   companion object {
     const val TAG_ID = "MDBLIST_SYNC_WORK_ID"
     const val KEY_LAST_SYNC_TIMESTAMP = "last_sync"
+    internal const val LAST_OPEN_CHECK = "last_open_check"
     internal const val LAST_FULL_IMPORT = "last_full_import"
     private const val PERIODIC = "MDBLIST_PERIODIC"
+    private const val FOREGROUND = "MDBLIST_FOREGROUND"
     private const val MANUAL = "MDBLIST_MANUAL"
     private const val PROGRESS = 823
     private const val RESULT = 827
@@ -73,13 +75,25 @@ class MdbListSyncWorker @AssistedInject constructor(
       workManager.enqueueUniqueWork(MANUAL, ExistingWorkPolicy.KEEP, request)
     }
 
+    internal fun scheduleCheck(workManager: WorkManager) {
+      val request = OneTimeWorkRequestBuilder<MdbListSyncWorker>()
+        .setConstraints(network)
+        .setInputData(workDataOf(AUTOMATIC to true, FOREGROUND to true))
+        .addTag(TAG_ID)
+        .build()
+      workManager.enqueueUniqueWork(FOREGROUND, ExistingWorkPolicy.KEEP, request)
+    }
+
     fun schedulePeriodic(
       workManager: WorkManager,
       schedule: MdbListSyncSchedule,
       cancelExisting: Boolean,
     ) {
       if (cancelExisting || schedule == MdbListSyncSchedule.OFF) workManager.cancelUniqueWork(PERIODIC)
-      if (schedule == MdbListSyncSchedule.OFF) return
+      if (schedule == MdbListSyncSchedule.OFF) {
+        workManager.cancelUniqueWork(FOREGROUND)
+        return
+      }
       val request = PeriodicWorkRequestBuilder<MdbListSyncWorker>(15, MINUTES)
         .setConstraints(network)
         .setInitialDelay(15, MINUTES)
@@ -99,7 +113,9 @@ class MdbListSyncWorker @AssistedInject constructor(
         if (!automatic) events.sendEvent(MdbListSyncAuthError)
         return@withLock Result.failure()
       }
-      if (automatic && !shouldCheck()) return@withLock Result.success()
+      val foreground = inputData.getBoolean(FOREGROUND, false)
+      if (automatic && !account.shouldCheck(foreground)) return@withLock Result.success()
+      if (foreground) preferences.edit().putLong(LAST_OPEN_CHECK, nowUtcMillis()).apply()
       var refreshWidgets = false
       try {
         events.sendEvent(MdbListSyncStart)
@@ -147,20 +163,11 @@ class MdbListSyncWorker @AssistedInject constructor(
           }
           notificationManager().notify(RESULT, createErrorNotification(message))
         }
-        if (automatic && connected && error !is RejectedItemsException) Result.retry() else Result.failure()
+        val retry = automatic && !foreground && connected && error !is RejectedItemsException
+        if (retry) Result.retry() else Result.failure()
       } finally {
         if (refreshWidgets) (applicationContext as WidgetsProvider).requestAllWidgetsUpdate()
         if (!automatic) notificationManager().cancel(PROGRESS)
       }
     }
-
-  private fun shouldCheck() =
-    SyncPolicy.shouldCheck(
-      now = nowUtcMillis(),
-      last = preferences.getLong(KEY_LAST_SYNC_TIMESTAMP, 0),
-      limit = session.dailyLimit,
-      remaining = session.remaining,
-      reset = session.resetAt,
-      retry = session.retryAt,
-    )
 }

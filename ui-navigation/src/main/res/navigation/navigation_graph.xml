@@ -724,13 +724,6 @@
     android:label="fragmentSettings"
     >
     <action
-      android:id="@+id/actionSettingsFragmentToMdbListSync"
-      app:destination="@id/mdbListSyncFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionSettingsFragmentToSpoilersShows"
       app:destination="@id/settingsSpoilersShowsDialog"
       app:launchSingleTop="true"

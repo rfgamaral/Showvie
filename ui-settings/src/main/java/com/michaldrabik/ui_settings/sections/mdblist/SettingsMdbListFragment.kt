@@ -4,12 +4,9 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
-import androidx.work.WorkInfo.State
-import androidx.work.WorkManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.ui_base.BaseFragment
-import com.michaldrabik.ui_base.mdblist.MdbListSyncWorker
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openMdbListSignIn
@@ -17,6 +14,7 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.databinding.FragmentSettingsMdbListBinding
+import com.michaldrabik.ui_model.MdbListSyncSchedule
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -33,8 +31,6 @@ class SettingsMdbListFragment : BaseFragment<SettingsMdbListViewModel>(R.layout.
     savedInstanceState: Bundle?,
   ) {
     super.onViewCreated(view, savedInstanceState)
-    setupView()
-    setupWorkManager()
     launchAndRepeatStarted(
       { viewModel.uiState.collect { render(it) } },
       { viewModel.messageFlow.collect { showSnack(it) } },
@@ -42,32 +38,20 @@ class SettingsMdbListFragment : BaseFragment<SettingsMdbListViewModel>(R.layout.
     )
   }
 
-  private fun setupView() {
-    with(binding) {
-      settingsMdbListSync.onClick {
-        navigateTo(R.id.actionSettingsFragmentToMdbListSync)
-      }
-    }
-  }
-
-  private fun setupWorkManager() {
-    WorkManager
-      .getInstance(requireAppContext())
-      .getWorkInfosByTagLiveData(MdbListSyncWorker.TAG_ID)
-      .observe(viewLifecycleOwner) {
-        binding.settingsMdbListSyncProgress.visibleIf(it.any { work -> work.state == State.RUNNING })
-      }
-  }
-
   private fun render(uiState: SettingsMdbListUiState) {
     uiState.run {
       with(binding) {
         settingsMdbListAuthorizeProgress.visibleIf(isSigningOut)
-        settingsMdbListSync.visibleIf(isSignedInMdbList)
+        settingsMdbListImport.visibleIf(isSignedInMdbList)
         settingsMdbListQuickSync.visibleIf(isSignedInMdbList)
         settingsMdbListQuickRemove.visibleIf(isSignedInMdbList)
         settingsMdbListIcon.visibleIf(!isSignedInMdbList && !isSigningOut)
         settingsMdbListAuthorizeIcon.visibleIf(isSignedInMdbList)
+
+        settingsMdbListImportSwitch.isChecked = settings?.mdbListSyncSchedule == MdbListSyncSchedule.AUTOMATIC
+        settingsMdbListImport.onClick {
+          viewModel.enableAutomaticImport(!settingsMdbListImportSwitch.isChecked)
+        }
 
         settingsMdbListQuickRemoveSwitch.isChecked = settings?.mdbListQuickRemoveEnabled ?: false
         settingsMdbListQuickRemove.onClick {
