@@ -26,6 +26,8 @@
   <dimen name="progressOverscrollIcon">35dp</dimen>
   <dimen name="progressOverscrollProgress">48dp</dimen>
 
+  <dimen name="progressTipOffset">104dp</dimen>
+
   <dimen name="progressImageHeight">120dp</dimen>
   <dimen name="progressImageWidth">80dp</dimen>
 

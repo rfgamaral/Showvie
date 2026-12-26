@@ -4,4 +4,5 @@ import com.michaldrabik.ui_settings.views.SettingsFiltersView
 
 data class SettingsUiState(
   val filter: SettingsFiltersView.SettingsFilter? = null,
+  val isDeveloperVisible: Boolean = false,
 )

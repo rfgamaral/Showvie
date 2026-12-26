@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:id="@+id/settingsDeveloperContent"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  tools:theme="@style/AppTheme"
+  >
+
+  <TextView
+    android:id="@+id/settingsCategoryDeveloper"
+    style="@style/Settings.Category"
+    android:text="@string/textSettingsDeveloper"
+    />
+
+  <LinearLayout
+    android:id="@+id/settingsDeveloperShowTips"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsDeveloperShowTipsTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsDeveloperShowTipsSummary"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/settingsDeveloperHideTips"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsDeveloperHideTipsTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsDeveloperHideTipsSummary"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/settingsDeveloperHide"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsDeveloperHideTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsDeveloperHideSummary"
+      />
+
+  </LinearLayout>
+
+</LinearLayout>

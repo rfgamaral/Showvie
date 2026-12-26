@@ -52,6 +52,12 @@ The [movie History sheet](sync.md#what-to-sync) uses Today, Yesterday and Last f
 
 Sync Removals also enables individual play removal in movie History while online. The trash icon matches the date text so the action looks available in either theme. Each removal requires confirmation and affects only the selected MDBList play.
 
+### Developer
+
+The **Developer** section has tools for testing the app. It starts visible in debug builds and hidden in release builds, where most people don't need it. Tapping the app version or the ID below it seven times shows the section, with a countdown for the last three taps. **Hide This Section** hides it again. The choice survives a restart. Its text is in English only.
+
+Tips start hidden in debug builds so they don't get in the way of everyday work. **Show All Tips** brings back every tip as on a new release install, and opening a tip dismisses only that one. **Hide All Tips** dismisses them all.
+
 ## Consequences
 
 Tapping the selected category again shows all settings. Leaving Settings and opening it again also shows all categories.

@@ -15,6 +15,7 @@ import com.michaldrabik.ui_settings.databinding.FragmentSettingsBinding
 import com.michaldrabik.ui_settings.sections.spoilers.SettingsSpoilersFragment
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.BACKUP
+import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.DEVELOPER
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.GENERAL
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MDBLIST
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MISC
@@ -76,11 +77,15 @@ class SettingsFragment : BaseFragment<SettingsViewModel>(R.layout.fragment_setti
 
   private fun render(uiState: SettingsUiState) {
     uiState.run {
-      renderFiltered(uiState.filter)
+      binding.settingsFilters.setDeveloperVisible(isDeveloperVisible)
+      renderFiltered(filter, isDeveloperVisible)
     }
   }
 
-  private fun renderFiltered(filter: SettingsFilter?) {
+  private fun renderFiltered(
+    filter: SettingsFilter?,
+    isDeveloperVisible: Boolean,
+  ) {
     with(binding) {
       settingsCategoryMdbList.visibleIf(filter == MDBLIST || filter == null)
       settingsCategoryGeneral.visibleIf(filter == GENERAL || filter == null)
@@ -88,6 +93,7 @@ class SettingsFragment : BaseFragment<SettingsViewModel>(R.layout.fragment_setti
       settingsCategorySpoilers.visibleIf(filter == SPOILERS || filter == null)
       settingsCategoryWidgets.visibleIf(filter == WIDGETS || filter == null)
       settingsCategoryBackup.visibleIf(filter == BACKUP || filter == null)
+      settingsCategoryDeveloper.visibleIf(isDeveloperVisible && (filter == DEVELOPER || filter == null))
       settingsCategoryMisc.visibleIf(filter == MISC || filter == null)
     }
   }

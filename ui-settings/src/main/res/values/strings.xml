@@ -77,6 +77,22 @@
   <string name="textSettingsBackupImportTitle">Import</string>
   <string name="textSettingsBackupImportDescription">Import your backup file to restore data on this device.</string>
 
+  <string name="textSettingsDeveloper" translatable="false">Developer</string>
+  <string name="textSettingsDeveloperShowTipsTitle" translatable="false">Show All Tips</string>
+  <string name="textSettingsDeveloperShowTipsSummary" translatable="false">Show every tip, even ones already viewed.</string>
+  <string name="textSettingsDeveloperTipsShown" translatable="false">All tips are showing.</string>
+  <string name="textSettingsDeveloperHideTipsTitle" translatable="false">Hide All Tips</string>
+  <string name="textSettingsDeveloperHideTipsSummary" translatable="false">Hide every tip, even ones not viewed yet.</string>
+  <string name="textSettingsDeveloperTipsHidden" translatable="false">All tips are hidden.</string>
+  <string name="textSettingsDeveloperHideTitle" translatable="false">Hide This Section</string>
+  <string name="textSettingsDeveloperHideSummary" translatable="false">Tap the app version 7 times to show it again.</string>
+  <plurals name="textSettingsDeveloperClicksLeft" translatable="false">
+    <item quantity="one">%d more tap to show the Developer section.</item>
+    <item quantity="other">%d more taps to show the Developer section.</item>
+  </plurals>
+  <string name="textSettingsDeveloperShown" translatable="false">Developer section is showing.</string>
+  <string name="textSettingsDeveloperHidden" translatable="false">Developer section is hidden.</string>
+
   <string name="textSettingsSpoilers">Spoilers</string>
   <string name="textSettingsSpoilersShows">Shows</string>
   <string name="textSettingsSpoilersShowsSummary">Manage spoiler settings for shows.</string>

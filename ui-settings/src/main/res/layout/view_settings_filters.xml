@@ -68,6 +68,13 @@
         />
 
       <com.google.android.material.chip.Chip
+        android:id="@+id/developerChip"
+        style="@style/ShowlyChip.Filter"
+        android:checkable="true"
+        android:text="@string/textSettingsDeveloper"
+        />
+
+      <com.google.android.material.chip.Chip
         android:id="@+id/miscChip"
         style="@style/ShowlyChip.Filter"
         android:checkable="true"

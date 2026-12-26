@@ -7,8 +7,10 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.core.view.children
+import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_settings.databinding.ViewSettingsFiltersBinding
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.BACKUP
+import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.DEVELOPER
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.GENERAL
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MDBLIST
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MISC
@@ -37,11 +39,19 @@ class SettingsFiltersView : FrameLayout {
           spoilersChip.id -> SPOILERS
           widgetsChip.id -> WIDGETS
           backupChip.id -> BACKUP
+          developerChip.id -> DEVELOPER
           miscChip.id -> MISC
           else -> null
         }
         onFilterChanged?.invoke(filter)
       }
+    }
+  }
+
+  fun setDeveloperVisible(visible: Boolean) {
+    with(binding.developerChip) {
+      visibleIf(visible)
+      if (!visible) isChecked = false
     }
   }
 
@@ -56,6 +66,7 @@ class SettingsFiltersView : FrameLayout {
     SPOILERS,
     WIDGETS,
     BACKUP,
+    DEVELOPER,
     MISC,
   }
 }

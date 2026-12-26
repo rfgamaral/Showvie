@@ -199,6 +199,9 @@ class ProgressFragment :
           bottom = systemInsets.bottom + dimenToPx(R.dimen.bottomNavigationHeightPadded),
         )
 
+        (progressTipItem.layoutParams as ViewGroup.MarginLayoutParams)
+          .updateMargins(top = statusBarHeight + dimenToPx(recyclerPadding) + dimenToPx(R.dimen.progressTipOffset))
+
         (progressEmptyView.root.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarHeight + dimenToPx(R.dimen.spaceBig))
 

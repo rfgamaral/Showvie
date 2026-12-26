@@ -36,21 +36,25 @@ class MainTipsCaseTest : BaseMockTest() {
   @Test
   fun `Should return true if tip has been show`() {
     val tip = Tip.MENU_DISCOVER
-    every { sharedPreferences.getBoolean(tip.name, false) } returns true
+    every { sharedPreferences.getBoolean(tip.name, any()) } returns true
 
     assertThat(SUT.isTipShown(tip)).isTrue()
   }
 
   @Test
-  fun `Should return false if tips has not been shown`() {
+  fun `Should return false if tip has not been shown`() {
     val tip = Tip.MENU_DISCOVER
-    every { sharedPreferences.getBoolean(tip.name, false) } returns false
+    every { sharedPreferences.getBoolean(tip.name, any()) } returns false
 
-    if (BuildConfig.DEBUG) {
-      assertThat(SUT.isTipShown(tip)).isTrue()
-    } else {
-      assertThat(SUT.isTipShown(tip)).isFalse()
-    }
+    assertThat(SUT.isTipShown(tip)).isFalse()
+  }
+
+  @Test
+  fun `Should count new tips as shown only in debug builds`() {
+    val tip = Tip.MENU_DISCOVER
+    every { sharedPreferences.getBoolean(tip.name, any()) } answers { secondArg() }
+
+    assertThat(SUT.isTipShown(tip)).isEqualTo(BuildConfig.DEBUG)
   }
 
   @Test
