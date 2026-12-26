@@ -334,6 +334,7 @@
     android:layout_height="wrap_content"
     android:layout_marginEnd="@dimen/spaceNormal"
     android:layout_marginBottom="@dimen/spaceNormal"
+    android:contentDescription="@string/textComment"
     android:visibility="gone"
     app:backgroundTint="?attr/colorAccent"
     app:fabSize="mini"
