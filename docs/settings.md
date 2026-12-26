@@ -14,6 +14,12 @@ The category filter belongs to the current Settings screen. Returning to that sc
 
 A show already on the Watchlist keeps its place without a prompt. Adding to the Watchlist alone leaves Progress unchanged. Removing a show from either list leaves the other alone. Hiding a show removes it from both.
 
+### Collection search
+
+Local search in Shows, Movies and Lists ignores leading and trailing spaces so a space added by the keyboard won’t hide a match. The field keeps the text as typed. A query containing only spaces shows all results allowed by the other filters.
+
+Opening a result keeps the search active. Back returns to the filtered results at the same scroll position with the keyboard closed, so people can check several matches without retyping the query. Closing the search clears the filter.
+
 ### Collection layouts
 
 The button beside the filters shows the current layout. Tapping it cycles through a detailed list, a compact list, posters with titles and posters only. Each layout has a distinct icon. A screen reader announces both the current layout and the next one.

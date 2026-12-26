@@ -3,7 +3,6 @@ package com.michaldrabik.ui_my_movies.mymovies
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.postDelayed
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
@@ -12,7 +11,6 @@ import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.common.CollectionLayoutManager
 import com.michaldrabik.ui_base.common.OnScrollResetListener
-import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
@@ -47,8 +45,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MyMoviesFragment :
   BaseFragment<MyMoviesViewModel>(R.layout.fragment_my_movies),
-  OnScrollResetListener,
-  OnSearchClickListener {
+  OnScrollResetListener {
 
   @Inject lateinit var settings: SettingsViewModeRepository
 
@@ -60,7 +57,7 @@ class MyMoviesFragment :
 
   private var adapter: MyMoviesAdapter? = null
   private var layoutManager: CollectionLayoutManager? = null
-  private var isSearching = false
+  private val isSearching get() = (requireParentFragment() as FollowedMoviesFragment).isSearching
   private val gridSpanSize by lazy { settings.tabletGridSpanSize }
 
   override fun onViewCreated(
@@ -164,22 +161,6 @@ class MyMoviesFragment :
     }
     val bundle = CollectionFiltersGenreBottomSheet.createBundle(MY_MOVIES)
     navigateToSafe(R.id.actionFollowedMoviesFragmentToGenres, bundle)
-  }
-
-  override fun onEnterSearch() {
-    isSearching = true
-    with(binding.myMoviesRecycler) {
-      translationY = dimenToPx(R.dimen.myMoviesSearchLocalOffset).toFloat()
-      smoothScrollToPosition(0)
-    }
-  }
-
-  override fun onExitSearch() {
-    isSearching = false
-    with(binding.myMoviesRecycler) {
-      translationY = 0F
-      postDelayed(200) { layoutManager?.scrollToPosition(0) }
-    }
   }
 
   override fun onScrollReset() = binding.myMoviesRecycler.scrollToPosition(0)

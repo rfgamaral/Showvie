@@ -32,7 +32,7 @@ class FollowedMoviesViewModel @Inject constructor(
   }
 
   fun onSearchQuery(searchQuery: String?) {
-    searchQueryState.value = searchQuery
+    searchQueryState.value = searchQuery?.trim()?.ifEmpty { null }
   }
 
   fun refreshData() {

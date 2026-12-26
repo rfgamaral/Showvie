@@ -12,7 +12,6 @@ import androidx.core.view.postDelayed
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updateMargins
 import androidx.core.view.updatePadding
-import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
@@ -39,12 +38,10 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeIf
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.gone
-import com.michaldrabik.ui_base.utilities.extensions.hideKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
-import com.michaldrabik.ui_base.utilities.extensions.showKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.updateTopMargin
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
@@ -96,6 +93,7 @@ class ListsFragment :
       searchViewTranslation = it.getFloat("ARG_SEARCH_POSITION")
       tabsTranslation = it.getFloat("ARG_TABS_POSITION")
       isFabHidden = it.getBoolean("ARG_FAB_HIDDEN")
+      isSearching = it.getBoolean("ARG_SEARCHING")
     }
   }
 
@@ -125,6 +123,7 @@ class ListsFragment :
     outState.putFloat("ARG_SEARCH_POSITION", searchViewTranslation)
     outState.putFloat("ARG_TABS_POSITION", tabsTranslation)
     outState.putBoolean("ARG_FAB_HIDDEN", isFabHidden)
+    outState.putBoolean("ARG_SEARCHING", isSearching)
   }
 
   override fun onPause() {
@@ -144,8 +143,11 @@ class ListsFragment :
         onSettingsClickListener = { openSettings() }
       }
       with(fragmentListsSearchLocalView) {
+        bind(isSearching, viewModel::onSearchQuery)
+        translationY = tabsTranslation
         onCloseClickListener = { exitSearch() }
       }
+      fragmentListsIcons.visibleIf(!isSearching)
       fragmentListsModeTabs.run {
         onModeSelected = { (requireActivity() as ModeHost).setMode(it, force = true) }
         showMovies(moviesEnabled)
@@ -259,21 +261,9 @@ class ListsFragment :
   private fun enterSearch() {
     resetTranslations()
     with(binding) {
-      fragmentListsSearchLocalView.fadeIn(150)
+      fragmentListsSearchLocalView.open()
       fragmentListsIcons.gone()
       fragmentListsRecycler.smoothScrollToPosition(0)
-      with(fragmentListsSearchLocalView.binding.searchViewLocalInput) {
-        setText("")
-        doAfterTextChanged {
-          viewModel.loadItems(
-            searchQuery = it.toString().trim(),
-            resetScroll = true,
-          )
-        }
-        visible()
-        showKeyboard()
-        requestFocus()
-      }
     }
     isSearching = true
   }
@@ -282,16 +272,10 @@ class ListsFragment :
     with(binding) {
       isSearching = false
       resetTranslations()
-      fragmentListsSearchLocalView.gone()
+      fragmentListsSearchLocalView.close()
       fragmentListsIcons.visible()
       fragmentListsRecycler.translationY = 0F
       fragmentListsRecycler.postDelayed(200) { layoutManager?.scrollToPosition(0) }
-      with(fragmentListsSearchLocalView.binding.searchViewLocalInput) {
-        setText("")
-        gone()
-        hideKeyboard()
-        clearFocus()
-      }
     }
   }
 
@@ -348,11 +332,11 @@ class ListsFragment :
   private fun openListDetails(listItem: ListsItem) {
     disableUi()
     hideNavigation()
+    binding.fragmentListsSearchLocalView.dismissKeyboard()
     binding.fragmentListsRoot
       .fadeOut(150) {
         val bundle = bundleOf(ARG_LIST to listItem.list)
         navigateToSafe(R.id.actionListsFragmentToDetailsFragment, bundle)
-        exitSearch()
       }.add(animations)
   }
 

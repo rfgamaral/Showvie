@@ -3,7 +3,6 @@ package com.michaldrabik.ui_my_shows.myshows
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.postDelayed
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
@@ -13,7 +12,6 @@ import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.common.CollectionLayoutManager
 import com.michaldrabik.ui_base.common.OnScrollResetListener
-import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
@@ -51,8 +49,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MyShowsFragment :
   BaseFragment<MyShowsViewModel>(R.layout.fragment_my_shows),
-  OnScrollResetListener,
-  OnSearchClickListener {
+  OnScrollResetListener {
 
   @Inject lateinit var settings: SettingsViewModeRepository
 
@@ -64,7 +61,7 @@ class MyShowsFragment :
 
   private var adapter: MyShowsAdapter? = null
   private var layoutManager: CollectionLayoutManager? = null
-  private var isSearching = false
+  private val isSearching get() = (requireParentFragment() as FollowedShowsFragment).isSearching
   private val tabletGridSpanSize by lazy { settings.tabletGridSpanSize }
 
   override fun onViewCreated(
@@ -188,22 +185,6 @@ class MyShowsFragment :
 
     val bundle = CollectionFiltersGenreBottomSheet.createBundle(MY_SHOWS)
     navigateToSafe(R.id.actionFollowedShowsFragmentToGenres, bundle)
-  }
-
-  override fun onEnterSearch() {
-    isSearching = true
-    with(binding) {
-      myShowsRecycler.translationY = dimenToPx(R.dimen.myShowsSearchLocalOffset).toFloat()
-      myShowsRecycler.smoothScrollToPosition(0)
-    }
-  }
-
-  override fun onExitSearch() {
-    isSearching = false
-    with(binding.myShowsRecycler) {
-      translationY = 0F
-      postDelayed(200) { layoutManager?.scrollToPosition(0) }
-    }
   }
 
   override fun onScrollReset() = binding.myShowsRecycler.scrollToPosition(0)

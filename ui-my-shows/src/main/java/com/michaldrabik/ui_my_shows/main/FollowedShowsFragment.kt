@@ -4,14 +4,12 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.clearFragmentResultListener
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.viewpager.widget.ViewPager
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.common.OnScrollResetListener
-import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.OnTabReselectedListener
 import com.michaldrabik.ui_base.common.sheets.context_menu.ContextMenuBottomSheet
 import com.michaldrabik.ui_base.utilities.extensions.add
@@ -19,17 +17,12 @@ import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.disableUi
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.enableUi
-import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
-import com.michaldrabik.ui_base.utilities.extensions.gone
-import com.michaldrabik.ui_base.utilities.extensions.hideKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
 import com.michaldrabik.ui_base.utilities.extensions.onClick
-import com.michaldrabik.ui_base.utilities.extensions.showKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.updateTopMargin
-import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_my_shows.R
@@ -56,7 +49,8 @@ class FollowedShowsFragment :
   private var searchViewTranslation = 0F
   private var tabsViewTranslation = 0F
   private var currentPage = 0
-  private var isSearching = false
+  internal var isSearching = false
+    private set
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -65,6 +59,7 @@ class FollowedShowsFragment :
       searchViewTranslation = it.getFloat("ARG_SEARCH_POSITION")
       tabsViewTranslation = it.getFloat("ARG_TABS_POSITION")
       currentPage = it.getInt("ARG_PAGE")
+      isSearching = it.getBoolean("ARG_SEARCHING")
     }
   }
 
@@ -91,6 +86,7 @@ class FollowedShowsFragment :
     outState.putFloat("ARG_SEARCH_POSITION", searchViewTranslation)
     outState.putFloat("ARG_TABS_POSITION", tabsViewTranslation)
     outState.putInt("ARG_PAGE", currentPage)
+    outState.putBoolean("ARG_SEARCHING", isSearching)
   }
 
   override fun onResume() {
@@ -120,6 +116,8 @@ class FollowedShowsFragment :
         onStatsClickListener = { openStatistics() }
       }
       with(followedShowsSearchLocalView) {
+        bind(isSearching, viewModel::onSearchQuery)
+        translationY = tabsViewTranslation
         onCloseClickListener = { exitSearch() }
       }
       followedShowsModeTabs.run {
@@ -142,6 +140,7 @@ class FollowedShowsFragment :
   private fun setupPager() {
     with(binding) {
       followedShowsPager.run {
+        translationY = searchOffset()
         offscreenPageLimit = FollowedPagesAdapter.PAGES_COUNT
         adapter = FollowedPagesAdapter(childFragmentManager, requireContext())
         addOnPageChangeListener(pageChangeListener)
@@ -178,35 +177,24 @@ class FollowedShowsFragment :
   }
 
   private fun enterSearch() {
-    with(binding) {
-      resetTranslations()
-      followedShowsSearchLocalView.fadeIn(150)
-      with(followedShowsSearchLocalView.binding.searchViewLocalInput) {
-        setText("")
-        doAfterTextChanged { viewModel.onSearchQuery(it?.toString()) }
-        visible()
-        showKeyboard()
-        requestFocus()
-      }
-      isSearching = true
-      childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onEnterSearch() }
-    }
+    binding.followedShowsSearchLocalView.open()
+    setSearching(true)
   }
 
   private fun exitSearch() {
-    with(binding) {
-      isSearching = false
-      childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onExitSearch() }
-      resetTranslations()
-      followedShowsSearchLocalView.gone()
-      with(followedShowsSearchLocalView.binding.searchViewLocalInput) {
-        setText("")
-        gone()
-        hideKeyboard()
-        clearFocus()
-      }
-    }
+    if (!isSearching) return
+    binding.followedShowsSearchLocalView.close()
+    setSearching(false)
   }
+
+  private fun setSearching(active: Boolean) {
+    isSearching = active
+    resetTranslations()
+    binding.followedShowsPager.translationY = searchOffset()
+    childFragmentManager.fragments.forEach { (it as? OnScrollResetListener)?.onScrollReset() }
+  }
+
+  private fun searchOffset() = if (isSearching) dimenToPx(R.dimen.myShowsSearchLocalOffset).toFloat() else 0F
 
   private fun openMainSearch() {
     with(binding) {
@@ -225,11 +213,11 @@ class FollowedShowsFragment :
   fun openShowDetails(show: Show) {
     disableUi()
     hideNavigation()
+    binding.followedShowsSearchLocalView.dismissKeyboard()
     binding.followedShowsRoot
       .fadeOut(150) {
         val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.tmdbId) }
         navigateToSafe(R.id.actionFollowedShowsFragmentToShowDetailsFragment, bundle)
-        exitSearch()
       }.add(animations)
   }
 

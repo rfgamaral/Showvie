@@ -42,6 +42,7 @@ class ListsViewModel @Inject constructor(
 ) : ViewModel() {
 
   private var loadItemsJob: Job? = null
+  private var searchQuery = ""
 
   private val itemsState = MutableStateFlow<List<ListsItem>?>(null)
   private val scrollState = MutableStateFlow(Event(false))
@@ -57,10 +58,14 @@ class ListsViewModel @Inject constructor(
     }
   }
 
-  fun loadItems(
-    resetScroll: Boolean,
-    searchQuery: String? = null,
-  ) {
+  fun onSearchQuery(query: String) {
+    val trimmed = query.trim()
+    if (searchQuery == trimmed) return
+    searchQuery = trimmed
+    loadItems(resetScroll = true)
+  }
+
+  fun loadItems(resetScroll: Boolean) {
     loadItemsJob?.cancel()
     loadItemsJob = viewModelScope.launch {
       sortOrderState.value = sortCase.loadSortOrder()
@@ -116,7 +121,7 @@ class ListsViewModel @Inject constructor(
 
   private fun onEvent(event: EventSync) {
     if (event in arrayOf(MdbListSyncError, MdbListSyncAuthError, MdbListSyncSuccess)) {
-      loadItems(resetScroll = true)
+      loadItems(resetScroll = searchQuery.isEmpty())
     }
   }
 

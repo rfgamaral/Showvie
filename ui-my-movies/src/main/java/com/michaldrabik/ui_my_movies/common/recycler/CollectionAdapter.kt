@@ -36,6 +36,10 @@ class CollectionAdapter(
     private const val VIEW_TYPE_FILTERS = 2
   }
 
+  init {
+    stateRestorationPolicy = StateRestorationPolicy.PREVENT_WHEN_EMPTY
+  }
+
   override val asyncDiffer = AsyncListDiffer(this, CollectionItemDiffCallback())
 
   var listViewMode: ListViewMode = LIST_NORMAL
