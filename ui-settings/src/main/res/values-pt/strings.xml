@@ -14,6 +14,8 @@
   <string name="textSettingsRecentShowsSummary">Número de itens recentes a serem exibidos em \'Coleção\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Próximos</string>
   <string name="textSettingsUpcomingSectionSummary">Ativar/desativar a seção \'Em breve\' na aba \'Progresso\'.</string>
+  <string name="textSettingsThemeTitle">Tema</string>
+  <string name="textSettingsThemeSummary">Selecione o tema principal.</string>
   <string name="textSettingsMyShowsCountryTitle">Região</string>
   <string name="textSettingsMyShowsCountrySummary">Selecione uma região para usar com os dados de serviços de streaming.</string>
   <string name="textSettingsMyShowsLanguageTitle">Idioma</string>

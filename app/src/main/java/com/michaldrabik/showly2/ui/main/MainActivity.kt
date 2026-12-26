@@ -3,6 +3,7 @@ package com.michaldrabik.showly2.ui.main
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Color.TRANSPARENT
+import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
@@ -12,6 +13,7 @@ import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
@@ -102,8 +104,11 @@ class MainActivity :
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge(
-      statusBarStyle = SystemBarStyle.dark(TRANSPARENT),
-      navigationBarStyle = SystemBarStyle.dark(ContextCompat.getColor(this, R.color.colorBlackTranslucentMedium)),
+      statusBarStyle = SystemBarStyle.auto(TRANSPARENT, TRANSPARENT),
+      navigationBarStyle = SystemBarStyle.auto(
+        lightScrim = ContextCompat.getColor(this, R.color.colorWhiteTranslucentMedium),
+        darkScrim = ContextCompat.getColor(this, R.color.colorBlackTranslucentMedium),
+      ),
     )
 
     binding = ActivityMainBinding.inflate(layoutInflater)
@@ -182,6 +187,20 @@ class MainActivity :
       bottomMenuView.isModeMenuEnabled = hasMoviesEnabled()
       bottomMenuView.onModeSelected = { setMode(it) }
       viewMask.onClick { /* NOOP */ }
+    }
+    setupStatusBar()
+  }
+
+  private fun setupStatusBar() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+    val controller = WindowCompat.getInsetsController(window, window.decorView)
+    val isLight = controller.isAppearanceLightStatusBars
+    with(binding) {
+      root.viewTreeObserver.addOnGlobalLayoutListener {
+        root.post {
+          controller.isAppearanceLightStatusBars = isLight && !viewMask.isVisible && !tutorialView.isVisible
+        }
+      }
     }
   }
 

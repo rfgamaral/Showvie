@@ -14,6 +14,8 @@
   <string name="textSettingsRecentShowsSummary">Numero di elementi recenti da mostrare in \'Raccolta\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Sezione \"In arrivo\"</string>
   <string name="textSettingsUpcomingSectionSummary">Attiva/disattiva la sezione \"In arrivo\" nella scheda \"Progressi\".</string>
+  <string name="textSettingsThemeTitle">Tema</string>
+  <string name="textSettingsThemeSummary">Selezione il tema principale.</string>
   <string name="textSettingsMyShowsCountryTitle">Regione</string>
   <string name="textSettingsMyShowsCountrySummary">Selezionare la regione da utilizzare con i dati dei servizi di streaming.</string>
   <string name="textSettingsMyShowsLanguageTitle">Lingua</string>

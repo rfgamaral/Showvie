@@ -8,18 +8,38 @@
   <color name="colorAccentAlt">#FFFFFF</color>
   <color name="colorError">#F44336</color>
 
+  <color name="colorTextPrimary">@color/colorWhite</color>
+  <color name="colorTextSecondary">@color/colorGrayLight</color>
+  <color name="colorTab">#A1A1A1</color>
+  <color name="colorBottomMenuItem">#909090</color>
+  <color name="colorBottomMenuSeparator">#343945</color>
+  <color name="colorBottomMenuIndicator">#E6323339</color>
+  <color name="colorSheetNavigationBar">@color/colorTransparent</color>
+  <color name="colorProgressIndicator">@color/colorGrayDark</color>
+  <color name="colorProgressTrack">#343945</color>
+  <color name="colorPlaceholderBackground">#1C1F29</color>
+  <color name="colorPlaceholderStroke">#5A6070</color>
+  <color name="colorPlaceholderIcon">#5A6070</color>
+  <color name="colorCardBackground">#1C1F29</color>
+  <color name="colorChipStroke">#66AAAAAA</color>
+  <color name="colorSwitchThumb">#FFFFFF</color>
+  <color name="colorSwitchTrack">#5A6070</color>
+  <color name="colorPickerText">#FFFFFF</color>
+  <color name="colorInfoSnackbar">@color/colorWhite</color>
+  <color name="colorInfoSnackbarText">@color/colorBlack</color>
+
   <color name="colorTransparent">#00000000</color>
   <color name="colorBlack">#000000</color>
   <color name="colorBlackTranslucent">#B2000000</color>
   <color name="colorBlackTranslucentMedium">#66000000</color>
+  <color name="colorWhiteTranslucentMedium">#66FFFFFF</color>
   <color name="colorBlackTranslucentLight">#40000000</color>
   <color name="colorWhite">#FFFFFF</color>
   <color name="colorGrayLight">#AAAAAA</color>
   <color name="colorGray">#636363</color>
-  <color name="colorGrayDark">#303030</color>
+  <color name="colorGrayDark">#2A2E3A</color>
 
   <color name="colorBlue">#17283A</color>
-  <color name="colorBlueLight">#70767C</color>
   <color name="colorBlueLight2x">#91989F</color>
 
   <color name="colorNotificationDark">@color/colorAccent</color>

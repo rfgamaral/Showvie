@@ -15,12 +15,14 @@ import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralMainCase
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralStreamingsCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -34,6 +36,7 @@ class SettingsGeneralViewModel @Inject constructor(
   private val settingsState = MutableStateFlow<Settings?>(null)
   private val languageState = MutableStateFlow(AppLanguage.ENGLISH)
   private val countryState = MutableStateFlow<AppCountry?>(null)
+  private val themeState = MutableStateFlow(mainCase.getTheme())
   private val dateFormatState = MutableStateFlow<AppDateFormat?>(null)
   private val moviesEnabledState = MutableStateFlow(true)
   private val streamingsEnabledState = MutableStateFlow(true)
@@ -116,6 +119,15 @@ class SettingsGeneralViewModel @Inject constructor(
     }
   }
 
+  fun setTheme(
+    theme: AppTheme,
+    context: Context,
+  ) {
+    mainCase.setTheme(theme)
+    themeState.value = theme
+    theme.applyTo(context)
+  }
+
   fun setProgressType(type: ProgressNextEpisodeType) {
     viewModelScope.launch {
       mainCase.setProgressType(type)
@@ -180,6 +192,8 @@ class SettingsGeneralViewModel @Inject constructor(
       progressDateSelectionType = s11,
       watchlistAddition = s12,
     )
+  }.combine(themeState) { state, theme ->
+    state.copy(theme = theme)
   }.stateIn(
     scope = viewModelScope,
     started = SharingStarted.WhileSubscribed(SUBSCRIBE_STOP_TIMEOUT),

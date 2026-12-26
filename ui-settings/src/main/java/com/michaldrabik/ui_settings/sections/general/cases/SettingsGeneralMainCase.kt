@@ -18,6 +18,7 @@ import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -104,6 +105,12 @@ class SettingsGeneralMainCase @Inject constructor(
 
   fun setCountry(country: AppCountry) {
     settingsRepository.country = country.code
+  }
+
+  fun getTheme() = AppTheme.fromCode(settingsRepository.theme)
+
+  fun setTheme(theme: AppTheme) {
+    settingsRepository.theme = theme.code
   }
 
   fun getProgressType() = settingsRepository.progressNextEpisodeType

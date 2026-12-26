@@ -8,11 +8,13 @@ import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 
 data class SettingsGeneralUiState(
   val settings: Settings? = null,
   val language: AppLanguage = AppLanguage.ENGLISH,
   val country: AppCountry? = null,
+  val theme: AppTheme = AppTheme.SYSTEM,
   val dateFormat: AppDateFormat? = null,
   val moviesEnabled: Boolean = true,
   val newsEnabled: Boolean = false,

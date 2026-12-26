@@ -20,6 +20,8 @@
   <string name="textSettingsRecentShowsSummary">Number of recent items to display in \'Collection\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Upcoming Section</string>
   <string name="textSettingsUpcomingSectionSummary">Enable/disable \'Upcoming\' section in \'Progress\' tab.</string>
+  <string name="textSettingsThemeTitle">Theme</string>
+  <string name="textSettingsThemeSummary">Select main theme.</string>
   <string name="textSettingsMyShowsCountryTitle">Region</string>
   <string name="textSettingsMyShowsCountrySummary">Select region to use with streaming services data.</string>
   <string name="textSettingsMyShowsLanguageTitle">Language</string>

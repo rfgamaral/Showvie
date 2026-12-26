@@ -17,6 +17,7 @@
     android:paddingStart="@dimen/spaceTiny"
     android:paddingEnd="@dimen/spaceTiny"
     app:backgroundTint="@color/colorTransparent"
+    app:elevation="0dp"
     app:itemActiveIndicatorStyle="@style/ShowlyBottomBar.Indicator"
     app:itemIconTint="@drawable/selector_bottom_menu"
     app:itemPaddingBottom="10dp"

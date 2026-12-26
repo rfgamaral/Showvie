@@ -14,6 +14,8 @@
   <string name="textSettingsRecentShowsSummary">Liczba ostatnio dodanych elementów w zakładce \'Kolekcja\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Sekcja \'Nadchodzące\'</string>
   <string name="textSettingsUpcomingSectionSummary">Włącz/wyłącz sekcję \"Nadchodzące\" w zakładce \"Postęp\".</string>
+  <string name="textSettingsThemeTitle">Motyw</string>
+  <string name="textSettingsThemeSummary">Wybierz główny motyw.</string>
   <string name="textSettingsMyShowsCountryTitle">Region</string>
   <string name="textSettingsMyShowsCountrySummary">Wybierz region dla danych serwisów streamingowych.</string>
   <string name="textSettingsMyShowsLanguageTitle">Język</string>

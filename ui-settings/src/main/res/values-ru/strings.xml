@@ -14,6 +14,8 @@
   <string name="textSettingsRecentShowsSummary">Количество недавно добавленных для отображения в \'Коллекциях\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Секция Предстоящие</string>
   <string name="textSettingsUpcomingSectionSummary">Включить/выключить раздел «Предстоящие» на вкладке «Прогресс».</string>
+  <string name="textSettingsThemeTitle">Тема</string>
+  <string name="textSettingsThemeSummary">Выберите главную тему.</string>
   <string name="textSettingsMyShowsCountryTitle">Регион</string>
   <string name="textSettingsMyShowsCountrySummary">Выберите регион для использования с данными потоковых сервисов.</string>
   <string name="textSettingsMyShowsLanguageTitle">Язык</string>

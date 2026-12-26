@@ -28,6 +28,7 @@ import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.databinding.FragmentSettingsGeneralBinding
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -75,6 +76,7 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         renderSettings(settings)
         renderLanguage(language)
         renderCountry(country)
+        renderTheme(theme)
         renderProgressType(progressNextType)
         renderDateSelection(progressDateSelectionType)
         renderWatchlistAddition(watchlistAddition)
@@ -115,6 +117,13 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
     with(binding) {
       settingsCountryValue.text = country.displayName
       settingsCountry.onClick { showCountryDialog(country) }
+    }
+  }
+
+  private fun renderTheme(theme: AppTheme) {
+    with(binding) {
+      settingsThemeValue.setText(theme.displayName)
+      settingsTheme.onClick { showThemeDialog(theme) }
     }
   }
 
@@ -250,6 +259,20 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
           viewModel.setCountry(options[index])
         }
         dialog.dismiss()
+      }.show()
+  }
+
+  private fun showThemeDialog(theme: AppTheme) {
+    val options = AppTheme.entries
+    val selected = options.indexOf(theme)
+
+    MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
+      .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
+      .setSingleChoiceItems(options.map { getString(it.displayName) }.toTypedArray(), selected) { dialog, index ->
+        dialog.dismiss()
+        if (index != selected) {
+          viewModel.setTheme(options[index], requireAppContext())
+        }
       }.show()
   }
 

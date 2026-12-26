@@ -14,6 +14,8 @@
   <string name="textSettingsRecentShowsSummary">Anzahl an Einträgen, die unter \'Sammlung\' zu sehen sind.</string>
   <string name="textSettingsUpcomingSectionTitle">\'Demnächst\' Abschnitt</string>
   <string name="textSettingsUpcomingSectionSummary">Aktiviere/deaktiviere den Abschnitt \'Demnächst\' in \'Fortschritte\'.</string>
+  <string name="textSettingsThemeTitle">Thema</string>
+  <string name="textSettingsThemeSummary">Thema auswählen.</string>
   <string name="textSettingsMyShowsCountryTitle">Region</string>
   <string name="textSettingsMyShowsCountrySummary">Wähle deine Region aus, die für Streaming Service Informationen verwendet werden soll.</string>
   <string name="textSettingsMyShowsLanguageTitle">Sprache</string>

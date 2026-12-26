@@ -35,8 +35,11 @@ The S stays inside the adaptive icon's safe zone, so no launcher shape cuts it. 
 The app takes its colors from the icon:
 
 - The accent is the ribbon's blue, for highlights, controls and anything branded, such as notifications and shortcuts.
-- The second accent is the white of the ribbon's back, for selected tabs and menu items.
-- The background and surfaces are dark, with the same blue tint as the icon's background.
+- The second accent, for selected tabs and menu items, is the white of the ribbon's back in the dark theme and a near-black with the same blue tint in the light theme.
+- In the dark theme, the background and surfaces are dark, with the same blue tint as the icon's background.
+- In the light theme, surfaces are white on a pale gray background with the same blue tint. The accent is a darker shade of the ribbon's blue so text in it stays readable on white.
+
+Third-party logos keep their colors. Logos with white or pale lettering have a light theme version with dark lettering.
 
 Errors stay red, so they always read as errors.
 

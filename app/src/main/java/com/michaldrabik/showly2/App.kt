@@ -12,6 +12,7 @@ import com.michaldrabik.ui_base.common.AppScopeProvider
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.utilities.extensions.notificationManager
 import com.michaldrabik.ui_model.Settings
+import com.michaldrabik.ui_settings.helpers.AppTheme
 import com.michaldrabik.ui_widgets.calendar.CalendarWidgetProvider
 import com.michaldrabik.ui_widgets.calendar_movies.CalendarMoviesWidgetProvider
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider
@@ -104,6 +105,7 @@ class App :
       Timber.plant(Timber.DebugTree())
     }
 
+    AppTheme.fromCode(settingsRepository.theme).applyTo(this)
     setupSettings()
     setupStrictMode()
     setupNotificationChannels()

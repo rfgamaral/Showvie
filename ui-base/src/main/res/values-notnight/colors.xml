@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="colorBackground">#F2F4F8</color>
+
+  <color name="colorPrimary">#FFFFFF</color>
+  <color name="colorPrimaryDark">#F2F4F8</color>
+  <color name="colorAccent">#186FC2</color>
+  <color name="colorAccentAlt">#171A22</color>
+  <color name="colorError">#D32F2F</color>
+
+  <color name="colorTextPrimary">#171A22</color>
+  <color name="colorTextSecondary">#5C6370</color>
+  <color name="colorTab">#646C7B</color>
+  <color name="colorBottomMenuItem">#6B7280</color>
+  <color name="colorBottomMenuSeparator">#D5DAE3</color>
+  <color name="colorBottomMenuIndicator">#E4E9F1</color>
+  <color name="colorSheetNavigationBar">@color/colorBlackTranslucentMedium</color>
+  <color name="colorProgressIndicator">#A3ABB9</color>
+  <color name="colorProgressTrack">#D5DAE3</color>
+  <color name="colorPlaceholderBackground">#6B7688</color>
+  <color name="colorPlaceholderStroke">#6B7688</color>
+  <color name="colorPlaceholderIcon">#D5DAE3</color>
+  <color name="colorCardBackground">#FFFFFF</color>
+  <color name="colorChipStroke">#A6AEBC</color>
+  <color name="colorSwitchThumb">#646C7B</color>
+  <color name="colorSwitchTrack">#C2C9D4</color>
+  <color name="colorPickerText">#000000</color>
+  <color name="colorInfoSnackbar">#2A2E3A</color>
+  <color name="colorInfoSnackbarText">#FFFFFF</color>
+
+  <color name="colorGrayLight">#7A8290</color>
+  <color name="colorGrayDark">#DDE2EA</color>
+</resources>

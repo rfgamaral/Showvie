@@ -67,7 +67,7 @@
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
           app:chipCornerRadius="100dp"
-          app:chipStrokeColor="@color/selector_discover_chip_text"
+          app:chipStrokeColor="@color/selector_discover_chip_stroke"
           app:chipStrokeWidth="1dp"
           />
 
@@ -81,7 +81,7 @@
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
           app:chipCornerRadius="100dp"
-          app:chipStrokeColor="@color/selector_discover_chip_text"
+          app:chipStrokeColor="@color/selector_discover_chip_stroke"
           app:chipStrokeWidth="1dp"
           />
 
@@ -95,7 +95,7 @@
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
           app:chipCornerRadius="100dp"
-          app:chipStrokeColor="@color/selector_discover_chip_text"
+          app:chipStrokeColor="@color/selector_discover_chip_stroke"
           app:chipStrokeWidth="1dp"
           />
 
@@ -109,7 +109,7 @@
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
           app:chipCornerRadius="100dp"
-          app:chipStrokeColor="@color/selector_discover_chip_text"
+          app:chipStrokeColor="@color/selector_discover_chip_stroke"
           app:chipStrokeWidth="1dp"
           />
 

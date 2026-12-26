@@ -14,6 +14,8 @@
   <string name="textSettingsRecentShowsSummary">「合集」中最近添加项目的展示数量。</string>
   <string name="textSettingsUpcomingSectionTitle">即将开播模块</string>
   <string name="textSettingsUpcomingSectionSummary">在「进度」选项卡中启用/禁用「即将开播」模块。</string>
+  <string name="textSettingsThemeTitle">主题</string>
+  <string name="textSettingsThemeSummary">选择首要主题。</string>
   <string name="textSettingsMyShowsCountryTitle">地区</string>
   <string name="textSettingsMyShowsCountrySummary">选择用于流媒体服务数据的地区。</string>
   <string name="textSettingsMyShowsLanguageTitle">语言</string>

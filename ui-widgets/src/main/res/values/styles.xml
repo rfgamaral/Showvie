@@ -9,11 +9,11 @@
     <item name="colorWidgetBackground25">#41121212</item>
     <item name="colorWidgetBackground0">#00121212</item>
     <item name="android:textColorPrimary">@color/colorWhite</item>
-    <item name="android:textColorSecondary">@color/colorGrayLight</item>
+    <item name="android:textColorSecondary">#AAAAAA</item>
     <item name="colorPlaceholderIcon">#6A6A6A</item>
     <item name="colorPlaceholderStroke">#6A6A6A</item>
-    <item name="colorAccent">@color/colorAccent</item>
-    <item name="colorBadgeBackground">@color/colorGrayDark</item>
+    <item name="colorAccent">#3591E4</item>
+    <item name="colorBadgeBackground">#303030</item>
   </style>
 
   <style name="AppTheme.Widget.Light" parent="AppTheme">
@@ -23,7 +23,7 @@
     <item name="colorWidgetBackground25">#40F6F7F9</item>
     <item name="colorWidgetBackground0">#00F6F7F9</item>
     <item name="android:textColorPrimary">@color/colorBlue</item>
-    <item name="android:textColorSecondary">@color/colorBlueLight</item>
+    <item name="android:textColorSecondary">#5C6370</item>
     <item name="colorPlaceholderIcon">#4B6383</item>
     <item name="colorPlaceholderStroke">#4B6383</item>
     <item name="colorAccent">#4B6383</item>

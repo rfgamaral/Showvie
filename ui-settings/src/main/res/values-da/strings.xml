@@ -14,6 +14,8 @@
   <string name="textSettingsRecentShowsSummary">Antallet af senest tilføjede elementer der vises i \'Samling\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Kommende Sektion</string>
   <string name="textSettingsUpcomingSectionSummary">Aktiver/deaktiver \'Kommende\' sektion i \'Fremskridt-fanen.</string>
+  <string name="textSettingsThemeTitle">Tema</string>
+  <string name="textSettingsThemeSummary">Vælg hovedtema.</string>
   <string name="textSettingsMyShowsCountryTitle">Område</string>
   <string name="textSettingsMyShowsCountrySummary">Vælg område, der skal bruges med streamingtjenester data.</string>
   <string name="textSettingsMyShowsLanguageTitle">Sprog</string>

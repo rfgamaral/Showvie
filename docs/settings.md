@@ -8,6 +8,12 @@ People may need to switch apps while adjusting a setting, especially when checki
 
 The category filter belongs to the current Settings screen. Returning to that screen keeps the selected category and the position of the filter bar so people can pick up where they left off.
 
+### Theme
+
+**General & UX → Theme** offers System, Light and Dark. **System** is the default so Showvie follows Android's light and dark modes. Choosing Light or Dark keeps that theme until the user changes it. The change applies at once, without a restart, and the splash screen matches it on Android 12 and newer. [Widgets](widgets.md) have a theme setting of their own.
+
+In the light theme, status bar icons turn white while the Welcome message or a tip dims the screen. Before Android 11 they stay dark, because changing them there can leave screens blank.
+
 ### Adding shows
 
 **General & UX → Also add to Watchlist** applies when someone adds an unwatched title to My Shows from its details or long-press menu. **No** is the default so existing users keep their current workflow. **Always** saves the show to both lists in one tap. **Ask** offers both lists or My Shows only. Dismissing the prompt cancels the action.

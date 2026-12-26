@@ -14,6 +14,8 @@
     <string name="textSettingsRecentShowsSummary">Numărul de articole recente care vor fi afișate în „Colecție”.</string>
     <string name="textSettingsUpcomingSectionTitle">Secțiunea urmează</string>
     <string name="textSettingsUpcomingSectionSummary">Activează/dezactivează secțiunea „Urmează” din fila „Progres”.</string>
+    <string name="textSettingsThemeTitle">Teme</string>
+    <string name="textSettingsThemeSummary">Selectează tema principală.</string>
     <string name="textSettingsMyShowsCountryTitle">Regiune</string>
     <string name="textSettingsMyShowsCountrySummary">Selectează regiunea pe care dorești să o utilizezi cu datele serviciilor de streaming.</string>
     <string name="textSettingsMyShowsLanguageTitle">Limba</string>

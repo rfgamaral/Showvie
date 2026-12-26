@@ -8,7 +8,7 @@
   </style>
 
   <style name="UrlInputDialog.NegativeButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
-    <item name="android:textColor">@color/colorGrayLight</item>
+    <item name="android:textColor">@color/colorTextSecondary</item>
     <item name="cornerRadius">100dp</item>
   </style>
 
