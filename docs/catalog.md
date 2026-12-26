@@ -8,6 +8,8 @@ The catalog, discovery feeds and local tracking must work without connecting an 
 
 [TMDB](https://developer.themoviedb.org/docs/finding-data) supplies title details, dates, next episodes, translations, images, community votes, related titles, movie collections and credits. Search uses the same IDs. A season request includes its episodes, so Showvie can fetch seasons in small batches without a request per episode. Specials stay in the data even when the user hides them. Dates without a time display as calendar dates. The links sheet looks up [external episode IDs](https://developer.themoviedb.org/reference/tv-episode-external-ids) only when opened. This keeps IMDb and TVDB links available without a second request for every episode.
 
+Recent searches show each exact query once. Repeating a search moves it to the top so other queries stay within reach.
+
 Discovery uses weekly trending titles, popular titles, recent premieres and anticipated titles. Recent covers the last three months. Anticipated ranks future show premieres and primary movie releases by popularity. Using TMDB for these feeds gives everyone the same catalog without spending an account's sync allowance.
 
 TMDB's trending endpoint cannot apply the discovery filters. Filtered results use Discover with popularity ordering. Filters use TMDB genre and network IDs, plus keywords for narrower categories that have no matching genre. [Daily ID exports](https://developer.themoviedb.org/docs/daily-id-exports) provide the network and keyword names.
