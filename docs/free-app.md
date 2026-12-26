@@ -6,7 +6,7 @@ Showvie needs to decide whether any of its features cost money, and so whether i
 
 ## Decision
 
-Showvie is free, with every feature available to everyone. It has no paid tier, no billing and no locked options. Browsing, tracking, lists, ratings and backups work without an account. The optional [MDBList connection](mdblist.md) gives access to account data, discussions and combined scores.
+Showvie is free, with every feature available to everyone. It has no paid tier, no billing and no locked options. Browsing, tracking, lists, ratings and backups work without an account. The optional [MDBList connection](mdblist.md) gives access to account data, discussions and combined scores. Donations through the GitHub repository's Sponsor button are optional and unlock nothing.
 
 ## Consequences
 
