@@ -7,6 +7,7 @@ import com.michaldrabik.ui_model.SortOrder.NAME
 import com.michaldrabik.ui_model.SortOrder.NEWEST
 import com.michaldrabik.ui_model.SortOrder.RANDOM
 import com.michaldrabik.ui_model.SortOrder.RATING
+import com.michaldrabik.ui_model.SortOrder.RECENTLY_WATCHED
 import com.michaldrabik.ui_model.SortOrder.RUNTIME
 import com.michaldrabik.ui_model.SortOrder.USER_RATING
 import com.michaldrabik.ui_model.SortType
@@ -43,6 +44,9 @@ class MyMoviesSorter @Inject constructor() {
       DATE_ADDED -> {
         compareBy<MyMoviesItem> { it.movie.createdAt }.thenBy { it.movie.tmdbId }
       }
+      RECENTLY_WATCHED -> {
+        compareBy<MyMoviesItem> { it.movie.updatedAt }.thenBy { it.movie.tmdbId }
+      }
       RUNTIME -> {
         compareBy { it.movie.runtime }
       }
@@ -72,6 +76,9 @@ class MyMoviesSorter @Inject constructor() {
       }
       DATE_ADDED -> {
         compareByDescending<MyMoviesItem> { it.movie.createdAt }.thenByDescending { it.movie.tmdbId }
+      }
+      RECENTLY_WATCHED -> {
+        compareByDescending<MyMoviesItem> { it.movie.updatedAt }.thenByDescending { it.movie.tmdbId }
       }
       RUNTIME -> {
         compareByDescending { it.movie.runtime }

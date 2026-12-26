@@ -27,6 +27,39 @@ data class WatchedItem(
   val show: Long?,
 )
 
+internal data class RemovePlays(
+  val play_ids: List<Long>,
+)
+
+internal data class PlayRemoval(
+  val removed: List<Long>,
+  val not_found: List<Long>,
+)
+
+internal data class MovieHistory(
+  val truncated: Boolean,
+  val plays: List<Play>,
+) {
+  data class Play(
+    val play_id: Long,
+    val watched_at: String,
+  )
+}
+
+internal data class MovieIds(
+  val ids: List<Long>,
+)
+
+internal data class MovieState(
+  val items: List<Item>,
+) {
+  data class Item(
+    val id: Long,
+    val watched: Boolean?,
+    val last_watched_at: String?,
+  )
+}
+
 internal data class PlayedTitle(
   val ids: Ids,
 ) {

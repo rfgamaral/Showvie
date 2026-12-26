@@ -20,13 +20,19 @@ The button beside the filters shows the current layout. Tapping it cycles throug
 
 Each Collection tab remembers its own choice. The button stays visible when the filters scroll sideways. Custom lists share a choice and use the detailed list while reordering so the drag handles stay available. Switching layouts keeps the same sort, filters and Recently Added section.
 
-Movie History shows the first watch time under the description in the detailed list. It uses the device's time zone and the same date format as movie details. Compact rows keep the title, release date and ratings.
+Movie History defaults to **Recently Added**, which sorts by first watch. Choose **Recently Watched** to bring rewatches to the top of the All list. The Recently Added grid always uses the first watch.
+
+The detailed list shows the latest watch under the description when sorted by Recently Watched and the first watch for other sorts. It uses the device's time zone and the same date format as movie details. Compact rows keep the title, release date and ratings.
+
+The [movie History sheet](sync.md#what-to-sync) uses Today, Yesterday and Last followed by the weekday for plays two to seven days ago. Older plays show the full date to avoid confusing different weeks. Local calendar days keep the labels accurate across midnight and daylight saving changes. Times follow the user's 12- or 24-hour setting.
 
 ### MDBList
 
 **MDBList Account** shows who is signed in and offers sign-out. **Automatic Import** checks for changes in the background and when Showvie opens. **Instant Upload** sends new edits to MDBList as the user makes them. These switches sit together so users can control each direction independently. The MDBList icon in Progress opens the [sync screen](sync.md).
 
 **Sync Removals** covers both prompts and automatic removals. Showvie offers to remove watch history, Watchlist entries and entire linked lists from MDBList. With Instant Upload also on, removing an item from a custom list or moving back in Quick Progress queues the removal without a second prompt.
+
+Sync Removals also enables individual play removal in movie History while online. The trash icon matches the date text so the action looks available in either theme. Each removal requires confirmation and affects only the selected MDBList play.
 
 ## Consequences
 

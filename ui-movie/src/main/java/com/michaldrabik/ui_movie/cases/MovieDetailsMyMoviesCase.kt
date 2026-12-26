@@ -36,6 +36,8 @@ class MovieDetailsMyMoviesCase @Inject constructor(
       moviesRepository.myMovies.load(movie.ids.tmdb)
     }
 
+  suspend fun watchDates(movie: Movie) = moviesRepository.myMovies.watchHistory(movie).map { it.watchedAt }
+
   suspend fun addToMyMovies(
     movie: Movie,
     customDate: ZonedDateTime?,

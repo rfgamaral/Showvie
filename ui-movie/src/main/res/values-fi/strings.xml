@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">Historia (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nVain tämä katselukerta poistetaan historiastasi.</string>
+  <string name="textMoviePlayError">Muutosta ei voitu vahvistaa. Päivitä historia synkronoimalla MDBListin kanssa.</string>
   <string name="textInMyMovies">Lisättiin historiaan</string>
   <string name="textInMoviesWatchlist">Lisätty katselulistalle</string>
   <string name="textInHidden">Piilotetut</string>

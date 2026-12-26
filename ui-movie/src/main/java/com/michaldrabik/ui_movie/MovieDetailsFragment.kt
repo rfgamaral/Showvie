@@ -26,6 +26,7 @@ import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.Mode
+import com.michaldrabik.common.extensions.dateFromMillis
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.common.WidgetsProvider
@@ -86,6 +87,8 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_FAMILY
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_OPTIONS
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_TITLE
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_TYPE
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_MANAGE_LISTS
 import dagger.hilt.android.AndroidEntryPoint
@@ -121,6 +124,9 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
     requireActivity().requestedOrientation = SCREEN_ORIENTATION_PORTRAIT
     setupView()
     setupInsets()
+    setFragmentResultListener(MovieHistoryBottomSheet.REQUEST_HISTORY) { _, result ->
+      viewModel.onHistoryChanged(requireNotNull(result.getLongArray(ARG_OPTIONS)).toList())
+    }
 
     launchAndRepeatStarted(
       { viewModel.uiState.collect { render(it) } },
@@ -221,10 +227,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
             else -> movieDetailsAddButton.setState(ADD, it.withAnimation)
           }
           movieDetailsHideLabel.visibleIf(!it.isHidden)
-          movieDetailsWatchedBadge.visibleIf(it.isMyMovie && it.watchedAt != null)
-          it.watchedAt?.let { date ->
-            movieDetailsWatchedBadge.text = uiState.meta?.watchedAtDateFormat?.format(date.toLocalZone())
-          }
+          renderWatchDates(it.watchDates, meta)
         }
         image?.let { renderImage(it) }
         listsCount?.let {
@@ -237,6 +240,34 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
           movieDetailsManageListsLabel.text = text
         }
         ratingState?.let { renderRating(it) }
+      }
+    }
+  }
+
+  private fun renderWatchDates(
+    dates: List<Long>,
+    meta: MovieDetailsMeta?,
+  ) {
+    with(binding.movieDetailsWatchedBadge) {
+      visibleIf(dates.isNotEmpty())
+      val first = dates.lastOrNull() ?: return
+      text = meta?.watchedAtDateFormat?.format(dateFromMillis(first).toLocalZone())
+      val showHistory = dates.size > 1 && meta?.isSignedIn == true
+      val arrow = if (showHistory) R.drawable.ic_arrow_right else 0
+      setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, arrow, 0)
+      minimumHeight = if (showHistory) dimenToPx(R.dimen.spaceHuge) else 0
+      if (showHistory) {
+        contentDescription = "${getString(R.string.textMovieHistory, dates.size)}, $text"
+        onClick {
+          navigateToSafe(
+            R.id.actionMovieDetailsFragmentToHistory,
+            bundleOf(ARG_MOVIE_ID to movieId.id, ARG_TITLE to binding.movieDetailsTitle.text.toString()),
+          )
+        }
+      } else {
+        contentDescription = null
+        setOnClickListener(null)
+        isClickable = false
       }
     }
   }

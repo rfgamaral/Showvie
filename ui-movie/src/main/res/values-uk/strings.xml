@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">Історія (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nЗ історії буде видалено лише цей перегляд.</string>
+  <string name="textMoviePlayError">Не вдалося підтвердити зміну. Синхронізуйте з MDBList, щоб оновити історію.</string>
   <string name="textInMyMovies">Додано до історії</string>
   <string name="textInMoviesWatchlist">Додано в \'На потім\'</string>
   <string name="textInHidden">Приховане</string>

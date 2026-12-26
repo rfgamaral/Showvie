@@ -21,6 +21,7 @@ import com.michaldrabik.repository.mappers.CustomListMapper
 import com.michaldrabik.repository.mappers.UserRatingsMapper
 import com.michaldrabik.repository.movies.MovieDetailsRepository
 import com.michaldrabik.repository.movies.MoviesRepository
+import com.michaldrabik.repository.movies.MyMoviesRepository.Play
 import com.michaldrabik.repository.shows.ShowsRepository
 import com.michaldrabik.ui_model.CustomList
 import com.michaldrabik.ui_model.IdTmdb
@@ -47,6 +48,25 @@ class MdbListImportTest {
 
   init {
     coEvery { transactions.withTransaction<Any?>(any()) } coAnswers { firstArg<suspend () -> Any?>().invoke() }
+  }
+
+  @Test
+  fun `a play still present after removal leaves local history untouched`() {
+    val movies = mockk<MoviesRepository>(relaxed = true)
+    val history = MdbListHistory(local, remote, mockk(), mockk(), movies, transactions)
+    val id = IdTmdb(42)
+    val play = Play(100, 2)
+    coEvery { movies.myMovies.load(id) } returns com.michaldrabik.ui_model.Movie.EMPTY
+    coEvery { movies.myMovies.watchHistory(any()) } returns listOf(Play(100, 1), play)
+    coEvery { remote.removePlay(2) } returns Unit
+    coEvery { remote.fetchMovieHistory(42) } returns mapOf(1L to 100L, 2L to 100L)
+
+    assertThrows(IllegalStateException::class.java) {
+      runBlocking { history.removeMoviePlay(id, play) }
+    }
+
+    coVerify { remote.removePlay(2) }
+    coVerify(exactly = 0) { transactions.withTransaction<Any?>(any()) }
   }
 
   @Test

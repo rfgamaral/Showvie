@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">Geçmiş (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nGeçmişinizden yalnızca bu izleme kaydı kaldırılacak.</string>
+  <string name="textMoviePlayError">Değişiklik doğrulanamadı. Geçmişinizi güncellemek için MDBList ile eşitleyin.</string>
   <string name="textInMyMovies">Geçmişe eklendi</string>
   <string name="textInMoviesWatchlist">İstek listesine eklendi</string>
   <string name="textInHidden">Gizlenmiş</string>

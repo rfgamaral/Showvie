@@ -12,9 +12,14 @@ import com.michaldrabik.data_remote.mdblist.model.ListOrder
 import com.michaldrabik.data_remote.mdblist.model.MdbList
 import com.michaldrabik.data_remote.mdblist.model.Media
 import com.michaldrabik.data_remote.mdblist.model.Message
+import com.michaldrabik.data_remote.mdblist.model.MovieHistory
+import com.michaldrabik.data_remote.mdblist.model.MovieIds
 import com.michaldrabik.data_remote.mdblist.model.MoviePlays
+import com.michaldrabik.data_remote.mdblist.model.MovieState
+import com.michaldrabik.data_remote.mdblist.model.PlayRemoval
 import com.michaldrabik.data_remote.mdblist.model.Posted
 import com.michaldrabik.data_remote.mdblist.model.RatingItem
+import com.michaldrabik.data_remote.mdblist.model.RemovePlays
 import com.michaldrabik.data_remote.mdblist.model.SavedList
 import com.michaldrabik.data_remote.mdblist.model.SyncPage
 import com.michaldrabik.data_remote.mdblist.model.SyncRequest
@@ -87,6 +92,21 @@ internal interface MdbListService {
   suspend fun episodePlays(
     @Query("cursor") cursor: String?,
   ): Response<EpisodePlays>
+
+  @POST("sync/watched/plays/remove")
+  suspend fun removePlays(
+    @Body request: RemovePlays,
+  ): PlayRemoval
+
+  @GET("sync/history/movie/tmdb/{id}")
+  suspend fun movieHistory(
+    @Path("id") id: Long,
+  ): MovieHistory
+
+  @POST("sync/state/movie/tmdb")
+  suspend fun movieState(
+    @Body request: MovieIds,
+  ): MovieState
 
   @GET("sync/ratings?limit=1000")
   suspend fun ratings(

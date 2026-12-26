@@ -26,6 +26,9 @@ data class MyMoviesItem(
   val sortOrder: SortOrder? = null,
 ) : MovieListItem {
 
+  val watchDate: Long
+    get() = if (sortOrder == SortOrder.RECENTLY_WATCHED) movie.updatedAt else movie.createdAt
+
   enum class Type {
     HEADER,
     RECENT_MOVIES,

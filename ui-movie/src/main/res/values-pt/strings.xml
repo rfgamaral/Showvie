@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">Histórico (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nApenas esta visualização será removida do teu histórico.</string>
+  <string name="textMoviePlayError">Não foi possível confirmar a alteração. Sincronize com o MDBList para atualizar o histórico.</string>
   <string name="textInMyMovies">Adicionado ao Histórico</string>
   <string name="textInMoviesWatchlist">Adicionado aos Favoritos</string>
   <string name="textInHidden">Oculto</string>

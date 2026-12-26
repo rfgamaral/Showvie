@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="textMovieHistory">Istoric (%d)</string>
+    <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nDoar această vizionare va fi eliminată din istoric.</string>
+    <string name="textMoviePlayError">Modificarea nu a putut fi confirmată. Sincronizează cu MDBList pentru a actualiza istoricul.</string>
     <string name="textInMyMovies">Adăugat la istoric</string>
     <string name="textInMoviesWatchlist">Adăugat la lista de urmărire</string>
     <string name="textInHidden">Ascuns</string>

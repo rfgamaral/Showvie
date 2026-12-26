@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">观看历史 (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\n只会从观看历史中移除这一次的观看记录。</string>
+  <string name="textMoviePlayError">无法确认更改。请与 MDBList 同步以刷新观看历史。</string>
   <string name="textInMyMovies">已添加到观看历史</string>
   <string name="textInMoviesWatchlist">已加入待看列表</string>
   <string name="textInHidden">已隐藏</string>

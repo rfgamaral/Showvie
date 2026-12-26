@@ -5,14 +5,17 @@ import com.michaldrabik.common.extensions.dateFromMillis
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.common.extensions.toUtcDateTime
 import com.michaldrabik.data_local.LocalDataSource
+import com.michaldrabik.data_local.database.model.MdbListSyncLog
 import com.michaldrabik.data_local.database.model.MdbListSyncLog.Companion.FIRST_SHOW_WATCH
 import com.michaldrabik.data_local.database.model.MdbListSyncLog.Companion.MOVIE_PLAYS
+import com.michaldrabik.data_local.database.model.MdbListSyncQueue.Type
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.data_remote.mdblist.MdbListApi
 import com.michaldrabik.data_remote.mdblist.model.WatchedItem
 import com.michaldrabik.repository.EpisodesManager
 import com.michaldrabik.repository.SyncCatalog
 import com.michaldrabik.repository.movies.MoviesRepository
+import com.michaldrabik.repository.movies.MyMoviesRepository.Play
 import com.michaldrabik.ui_model.IdTmdb
 import java.time.ZonedDateTime
 import javax.inject.Inject
@@ -31,6 +34,41 @@ class MdbListHistory @Inject constructor(
     val episodeDates = dates(snapshot.episodes)
     importMovies(movieDates, refreshDates)
     importEpisodes(snapshot.episodes, episodeDates)
+  }
+
+  suspend fun removeMoviePlay(
+    movieId: IdTmdb,
+    play: Play,
+  ) {
+    val playId = requireNotNull(play.id)
+    val id = movieId.id
+    val movie = requireNotNull(movies.myMovies.load(movieId))
+    val saved = movies.myMovies.watchHistory(movie)
+    check(saved.size > 1 && play in saved)
+    check(local.mdbListSyncQueue.getAll().none { it.type == Type.MOVIE && it.idTmdb == id })
+
+    remote.removePlay(playId)
+    val remaining = remote.fetchMovieHistory(id)
+    check(playId !in remaining)
+    transactions.withTransaction {
+      val current = local.myMovies.getById(id)
+      check(current?.updatedAt == movie.updatedAt && current.createdAt == movie.createdAt)
+      val localFirst = saved.last().takeIf { it.id == null }?.watchedAt
+      val latest = remaining.values.maxOrNull()
+      if (latest != null) {
+        val first = minOf(localFirst ?: latest, remaining.values.min())
+        movies.myMovies.insert(movieId, dateFromMillis(latest), first)
+        local.mdbListSyncLog.record(listOf(MdbListSyncLog("watched:movie", id, latest)))
+      } else {
+        if (localFirst == null) {
+          movies.myMovies.delete(movieId)
+        } else {
+          movies.myMovies.insert(movieId, dateFromMillis(localFirst))
+        }
+        local.mdbListSyncLog.forget("watched:movie", listOf(id))
+      }
+      local.mdbListSyncLog.replace(MOVIE_PLAYS + id, remaining)
+    }
   }
 
   private fun dates(items: List<WatchedItem>) =

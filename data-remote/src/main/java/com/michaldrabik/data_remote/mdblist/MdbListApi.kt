@@ -8,8 +8,10 @@ import com.michaldrabik.data_remote.mdblist.model.ListItem
 import com.michaldrabik.data_remote.mdblist.model.ListItems
 import com.michaldrabik.data_remote.mdblist.model.ListOrder
 import com.michaldrabik.data_remote.mdblist.model.Message
+import com.michaldrabik.data_remote.mdblist.model.MovieIds
 import com.michaldrabik.data_remote.mdblist.model.Pagination
 import com.michaldrabik.data_remote.mdblist.model.RankedItem
+import com.michaldrabik.data_remote.mdblist.model.RemovePlays
 import com.michaldrabik.data_remote.mdblist.model.Snapshot
 import com.michaldrabik.data_remote.mdblist.model.SyncPage
 import com.michaldrabik.data_remote.mdblist.model.SyncRequest
@@ -113,6 +115,29 @@ class MdbListApi @Inject internal constructor(
       page.pagination
     }
     return first
+  }
+
+  suspend fun removePlay(playId: Long) {
+    require(playId > 0)
+    val result = service.removePlays(RemovePlays(listOf(playId)))
+    check(playId in result.removed || playId in result.not_found)
+  }
+
+  suspend fun fetchMovieHistory(id: Long): Map<Long, Long> {
+    val state = service.movieState(MovieIds(listOf(id))).items.single()
+    check(state.id == id)
+    if (!requireNotNull(state.watched)) return emptyMap()
+    val history = service.movieHistory(id)
+    val plays = if (history.truncated) {
+      fetchMoviePlays(setOf(id)).getValue(id)
+    } else {
+      history.plays.associate {
+        require(it.play_id > 0)
+        it.play_id to Instant.parse(it.watched_at).toEpochMilli()
+      }
+    }
+    check(plays.values.maxOrNull() == Instant.parse(requireNotNull(state.last_watched_at)).toEpochMilli())
+    return plays
   }
 
   suspend fun fetchRatings() = collectPages(service::ratings, includeEpisodes = true)

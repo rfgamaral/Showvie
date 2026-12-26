@@ -74,6 +74,14 @@ class DateFormatProvider @Inject constructor(
     return createDateFormat(pattern)
   }
 
+  fun loadTimeFormat(): DateTimeFormatter {
+    val pattern = when (valueOf(settingsRepository.dateFormat)) {
+      DEFAULT_12, MONTH_FIRST_12, MISC_12 -> "h:mm a"
+      DEFAULT_24, MONTH_FIRST_24, MISC_24 -> "HH:mm"
+    }
+    return DateTimeFormatter.ofPattern(pattern)
+  }
+
   fun loadFullHourFormat(): DateTimeFormatter {
     val pattern = when (valueOf(settingsRepository.dateFormat)) {
       DEFAULT_12 -> DAY_HOUR_1

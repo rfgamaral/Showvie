@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">Historik (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nKun denne visning fjernes fra din historik.</string>
+  <string name="textMoviePlayError">Ændringen kunne ikke bekræftes. Synkroniser med MDBList for at opdatere din historik.</string>
   <string name="textInMyMovies">Føjet til historik</string>
   <string name="textInMoviesWatchlist">Tilføjet til Se Senere</string>
   <string name="textInHidden">Skjult</string>

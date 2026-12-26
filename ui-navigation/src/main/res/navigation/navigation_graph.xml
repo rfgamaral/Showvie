@@ -452,6 +452,11 @@
       app:launchSingleTop="true"
       />
     <action
+      android:id="@+id/actionMovieDetailsFragmentToHistory"
+      app:destination="@id/movieHistoryDialog"
+      app:launchSingleTop="true"
+      />
+    <action
       android:id="@+id/actionMovieDetailsFragmentToLinks"
       app:destination="@id/linksDialog"
       app:launchSingleTop="true"
@@ -931,6 +936,12 @@
     android:id="@+id/historyDatesDialog"
     android:name="com.michaldrabik.ui_progress.history.filters.HistoryPeriodFilterBottomSheet"
     android:label="dialogHistoryDates"
+    />
+
+  <dialog
+    android:id="@+id/movieHistoryDialog"
+    android:name="com.michaldrabik.ui_movie.MovieHistoryBottomSheet"
+    android:label="dialogMovieHistory"
     />
 
   <dialog

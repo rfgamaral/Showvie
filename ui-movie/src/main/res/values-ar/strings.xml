@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">السجل (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nستُحذف هذه المشاهدة فقط من سجلّ المشاهدة.</string>
+  <string name="textMoviePlayError">تعذر التحقق من التغيير. زامن مع MDBList لتحديث السجل.</string>
   <string name="textInMyMovies">إضافة إلى السجل</string>
   <string name="textInMoviesWatchlist">تمت الإضافة إلى قائمة المشاهدة</string>
   <string name="textInHidden">المخفية</string>

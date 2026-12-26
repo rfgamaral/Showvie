@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textInMyMovies">Added to history</string>
+  <string name="textMovieHistory">History (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nOnly this play will be removed from your history.</string>
+  <string name="textMoviePlayError">Couldn’t verify the change. Sync with MDBList to refresh your history.</string>
   <string name="textInMoviesWatchlist">Added to watchlist</string>
   <string name="textInHidden">Hidden</string>
 

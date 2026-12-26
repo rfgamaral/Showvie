@@ -3,10 +3,12 @@ package com.michaldrabik.repository.movies
 import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.data_local.LocalDataSource
+import com.michaldrabik.data_local.database.model.MdbListSyncLog.Companion.MOVIE_PLAYS
 import com.michaldrabik.data_local.database.model.MyMovie
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.Movie
 import java.time.ZonedDateTime
 import javax.inject.Inject
 
@@ -20,6 +22,22 @@ class MyMoviesRepository @Inject constructor(
     localSource.myMovies.getById(id.id)?.let {
       mappers.movie.fromDatabase(it)
     }
+
+  data class Play(
+    val watchedAt: Long,
+    val id: Long? = null,
+  )
+
+  suspend fun watchHistory(movie: Movie): List<Play> {
+    val plays = localSource.mdbListSyncLog
+      .get(MOVIE_PLAYS + movie.ids.tmdb.id)
+      .map { Play(it.version, it.id) }
+      .sortedByDescending { it.watchedAt }
+    if (plays.firstOrNull()?.watchedAt != movie.updatedAt || plays.last().watchedAt < movie.createdAt) {
+      return listOf(Play(movie.createdAt))
+    }
+    return if (plays.last().watchedAt == movie.createdAt) plays else plays + Play(movie.createdAt)
+  }
 
   suspend fun loadAll() =
     localSource.myMovies

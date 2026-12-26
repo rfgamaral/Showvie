@@ -5,9 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.errors.ErrorHelper
 import com.michaldrabik.common.errors.ShowlyError.CoroutineCancellation
 import com.michaldrabik.common.errors.ShowlyError.ResourceNotFoundError
-import com.michaldrabik.common.extensions.dateFromMillis
-import com.michaldrabik.common.extensions.nowUtc
-import com.michaldrabik.common.extensions.toUtcZone
+import com.michaldrabik.common.extensions.nowUtcMillis
+import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
@@ -99,12 +98,17 @@ class MovieDetailsViewModel @Inject constructor(
         val isHidden = async { hiddenCase.isHidden(movie) }
 
         val myMovie = isMyMovie.await()
+        val signedIn = userManager.isAuthorized()
         val isFollowed = FollowedState(
           isMyMovie = myMovie != null,
           isWatchlist = isWatchlist.await(),
           isHidden = isHidden.await(),
           withAnimation = false,
-          watchedAt = myMovie?.createdAt?.let { dateFromMillis(it) },
+          watchDates = when {
+            myMovie == null -> emptyList()
+            signedIn -> myMoviesCase.watchDates(myMovie)
+            else -> listOf(myMovie.createdAt)
+          },
         )
 
         progressJob.cancel()
@@ -118,7 +122,7 @@ class MovieDetailsViewModel @Inject constructor(
           dateFormat = dateFormatProvider.loadShortDayFormat(),
           commentsDateFormat = dateFormatProvider.loadFullHourFormat(),
           watchedAtDateFormat = dateFormatProvider.loadFullHourFormat(),
-          isSignedIn = userManager.isAuthorized(),
+          isSignedIn = signedIn,
         )
 
         loadBackgroundImage(movie)
@@ -197,6 +201,16 @@ class MovieDetailsViewModel @Inject constructor(
     }
   }
 
+  fun onHistoryChanged(dates: List<Long>) {
+    if (dates == followedState.value?.watchDates) return
+    followedState.value = if (dates.isEmpty()) {
+      FollowedState.idle()
+    } else {
+      FollowedState.inMyMovies().copy(watchDates = dates, withAnimation = false)
+    }
+    viewModelScope.launch { eventChannel.send(RequestWidgetsUpdate) }
+  }
+
   fun addToMyMovies(
     isCustomDateSelected: Boolean = false,
     customDate: ZonedDateTime? = null,
@@ -209,7 +223,7 @@ class MovieDetailsViewModel @Inject constructor(
       myMoviesCase.addToMyMovies(movie, customDate)
       followedState.value = FollowedState
         .inMyMovies()
-        .copy(watchedAt = customDate?.toUtcZone() ?: nowUtc())
+        .copy(watchDates = listOf(customDate?.toMillis() ?: nowUtcMillis()))
       eventChannel.send(RequestWidgetsUpdate)
     }
   }

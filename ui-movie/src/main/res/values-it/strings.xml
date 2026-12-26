@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="textMovieHistory">Cronologia (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nSolo questa visione verrà rimossa dalla cronologia.</string>
+  <string name="textMoviePlayError">Impossibile verificare la modifica. Sincronizza con MDBList per aggiornare la cronologia.</string>
   <string name="textInMyMovies">Aggiunto alla cronologia</string>
   <string name="textInMoviesWatchlist">Aggiunto alla lista da vedere</string>
   <string name="textInHidden">Nascosti</string>
