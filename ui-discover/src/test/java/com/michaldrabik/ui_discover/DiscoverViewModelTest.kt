@@ -248,6 +248,35 @@ class DiscoverViewModelTest : BaseMockTest() {
     }
 
   @Test
+  fun `Should report no results only once loading succeeds without any`() =
+    runTest {
+      val job = launch(UnconfinedTestDispatcher()) { SUT.uiState.collect {} }
+      coEvery { showsCase.isCacheValid() } returns false
+      coEvery { showsCase.loadRemoteShows(any()) } coAnswers {
+        delay(1000)
+        emptyList()
+      }
+
+      SUT.loadShows()
+      assertThat(SUT.uiState.value.items).isEmpty()
+      assertThat(SUT.uiState.value.isEmpty).isFalse()
+      advanceUntilIdle()
+      assertThat(SUT.uiState.value.isEmpty).isTrue()
+
+      coEvery { showsCase.loadRemoteShows(any()) } throws Error()
+      SUT.loadShows()
+      advanceUntilIdle()
+      assertThat(SUT.uiState.value.isEmpty).isFalse()
+
+      coEvery { showsCase.loadRemoteShows(any()) } returns listOf(TestData.DISCOVER_LIST_ITEM)
+      SUT.loadShows()
+      advanceUntilIdle()
+      assertThat(SUT.uiState.value.isEmpty).isFalse()
+
+      job.cancel()
+    }
+
+  @Test
   fun `Should post error message on error`() =
     runTest {
       val stateResult = mutableListOf<DiscoverUiState>()

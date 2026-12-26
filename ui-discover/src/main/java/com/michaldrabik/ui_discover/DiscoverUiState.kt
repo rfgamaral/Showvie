@@ -6,6 +6,7 @@ import com.michaldrabik.ui_model.DiscoverFilters
 
 data class DiscoverUiState(
   val items: List<DiscoverListItem>? = null,
+  val isEmpty: Boolean = false,
   val isLoading: Boolean? = null,
   val isSyncing: Boolean? = null,
   var filters: DiscoverFilters? = null,

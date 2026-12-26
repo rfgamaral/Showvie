@@ -235,6 +235,7 @@ internal class DiscoverFragment :
     with(binding) {
       discoverModeTabsView.fadeOut(duration = 200).add(animations)
       discoverFiltersView.fadeOut(duration = 200).add(animations)
+      discoverEmptyView.fadeOut(duration = 200).add(animations)
       discoverRecycler
         .fadeOut(duration = 200) {
           navigateToSafe(R.id.actionDiscoverFragmentToSearchFragment)
@@ -310,6 +311,7 @@ internal class DiscoverFragment :
           }
           discoverRecycler.fadeIn(200, withHardware = true)
         }
+        discoverEmptyView.visibleIf(isEmpty)
         isSyncing?.let {
           discoverSearchView.setMdbListProgress(it)
           discoverSearchView.isEnabled = !it

@@ -28,6 +28,7 @@ import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visible
+import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_discover_movies.databinding.FragmentDiscoverMoviesBinding
@@ -208,6 +209,7 @@ internal class DiscoverMoviesFragment :
     with(binding) {
       discoverMoviesTabsView.fadeOut(duration = 200).add(animations)
       discoverMoviesFiltersView.fadeOut(duration = 200).add(animations)
+      discoverMoviesEmptyView.fadeOut(duration = 200).add(animations)
       discoverMoviesRecycler
         .fadeOut(duration = 200) {
           navigateToSafe(R.id.actionDiscoverMoviesFragmentToSearchFragment)
@@ -283,6 +285,7 @@ internal class DiscoverMoviesFragment :
           }
           discoverMoviesRecycler.fadeIn(200, withHardware = true)
         }
+        discoverMoviesEmptyView.visibleIf(isEmpty)
         isSyncing?.let {
           discoverMoviesSearchView.setMdbListProgress(it)
           discoverMoviesSearchView.isEnabled = !it
