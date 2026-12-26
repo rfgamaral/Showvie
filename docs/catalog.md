@@ -19,5 +19,6 @@ TMDB's trending endpoint cannot apply the discovery filters. Filtered results us
 - A show and a movie can have the same number. Mixed results pair the media type with the TMDB ID.
 - A search or feed summary cannot replace a saved detail page. Opening a title fills its missing details.
 - A title without a known date cannot appear in Anticipated. A next episode needs an entry from TMDB.
+- TMDB's images use a Let's Encrypt certificate that Android 7.0 doesn't trust. Showvie includes Let's Encrypt's root certificate so posters load there too.
 - Changing language invalidates localized collection data. Missing translations fall back to the available title or overview.
 - [MDBList](mdblist.md) adds scores and discussions to the same titles when the user connects an account.
