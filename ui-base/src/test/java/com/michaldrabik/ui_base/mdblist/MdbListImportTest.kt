@@ -50,6 +50,23 @@ class MdbListImportTest {
   }
 
   @Test
+  fun `a rewatch keeps the first play as the movie's added date`() =
+    runBlocking {
+      val first = Instant.parse("2023-12-26T19:40:00Z").toEpochMilli()
+      val latest = "2026-12-19T23:54:00Z"
+      val movies = mockk<MoviesRepository>(relaxed = true)
+      val history = MdbListHistory(local, remote, mockk(relaxed = true), mockk(), movies, transactions)
+      coEvery { remote.fetchWatched() } returns Snapshot(movies = listOf(WatchedItem(42, latest, null)))
+      coEvery { remote.fetchMoviePlays(setOf(42L)) } returns mapOf(
+        42L to mapOf(2L to Instant.parse(latest).toEpochMilli(), 1L to first),
+      )
+
+      history.sync(refreshDates = true)
+
+      coVerify { movies.myMovies.insert(IdTmdb(42), match { it.toInstant() == Instant.parse(latest) }, first) }
+    }
+
+  @Test
   fun `unchanged account activity cannot undo a local unwatch or rating removal`() =
     runBlocking {
       val date = "2026-03-07T04:05:06Z"

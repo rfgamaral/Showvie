@@ -28,11 +28,12 @@ data class MyMovie(
   companion object {
     fun fromTmdbId(
       tmdbId: Long,
-      timestamp: Long,
+      watchedAt: Long,
+      addedAt: Long,
     ) = MyMovie(
       idTmdb = tmdbId,
-      createdAt = timestamp,
-      updatedAt = timestamp,
+      createdAt = addedAt,
+      updatedAt = watchedAt,
     )
   }
 }

@@ -62,6 +62,7 @@ class MdbListSyncWorker @AssistedInject constructor(
     internal const val LAST_OPEN_CHECK = "last_open_check"
     const val LAST_FAILED = "sync_failed"
     internal const val LAST_FULL_IMPORT = "last_full_import"
+    private const val HISTORY_DATES = "history_dates"
     private const val PERIODIC = "MDBLIST_PERIODIC"
     private const val FOREGROUND = "MDBLIST_FOREGROUND"
     private const val MANUAL = "MDBLIST_MANUAL"
@@ -131,17 +132,22 @@ class MdbListSyncWorker @AssistedInject constructor(
       try {
         events.sendEvent(MdbListSyncStart)
         val pending = quickSync.run()
-        val versions = SyncPolicy.versions(remote.fetchSyncActivity())
+        val activity = remote.fetchSyncActivity()
+        val versions = SyncPolicy.versions(activity)
         val full = !automatic || SyncPolicy.refreshAll(nowUtcMillis(), preferences.getLong(LAST_FULL_IMPORT, 0))
+        val lastDates = preferences.getString(HISTORY_DATES, null)
+        val dateVersion = listOf(activity.watched_at, activity.journal_at).joinToString()
+        val refreshDates = full || lastDates != dateVersion
 
         suspend fun sync(
           key: String,
           message: Int,
+          force: Boolean = full,
           run: suspend () -> Unit,
         ) {
           if (key in pending.rejected) return
           val version = versions.getValue(key)
-          if (!full && version == preferences.getString(key, null)) return
+          if (!force && version == preferences.getString(key, null)) return
           val status = context.getString(message)
           events.sendEvent(MdbListSyncProgress(status))
           if (!automatic) notificationManager().notify(PROGRESS, createProgressNotification(status))
@@ -149,11 +155,14 @@ class MdbListSyncWorker @AssistedInject constructor(
           run()
           preferences.edit().putString(key, version).apply()
         }
-        sync("history", R.string.textSyncWatched, history::sync)
-        sync("watchlist", R.string.textSyncWatchlist, collection::watchlist)
-        sync("dropped", R.string.textSyncDropped, collection::status)
-        sync("ratings", R.string.textSyncRatings, ratings::sync)
-        sync("lists", R.string.textSyncLists, lists::sync)
+        sync("history", R.string.textSyncWatched, force = refreshDates) {
+          history.sync(refreshDates)
+          preferences.edit().putString(HISTORY_DATES, dateVersion).apply()
+        }
+        sync("watchlist", R.string.textSyncWatchlist, run = collection::watchlist)
+        sync("dropped", R.string.textSyncDropped, run = collection::status)
+        sync("ratings", R.string.textSyncRatings, run = ratings::sync)
+        sync("lists", R.string.textSyncLists, run = lists::sync)
         if (pending.rejected.isNotEmpty()) throw RejectedItemsException()
         if (confirmation != null) {
           events.sendEvent(MdbListSyncProgress(context.getString(R.string.textMdbListUploading)))

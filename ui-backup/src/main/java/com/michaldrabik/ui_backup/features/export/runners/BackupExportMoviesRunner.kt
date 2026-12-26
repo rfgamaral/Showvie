@@ -58,7 +58,8 @@ internal class BackupExportMoviesRunner @Inject constructor(
         BackupMovie(
           tmdbId = it.idTmdb,
           title = it.title,
-          addedAt = dateIsoStringFromMillis(it.updatedAt),
+          addedAt = dateIsoStringFromMillis(it.createdAt),
+          watchedAt = dateIsoStringFromMillis(it.updatedAt),
         )
       }
       val collectionWatchlist = watchlistMovies.map {

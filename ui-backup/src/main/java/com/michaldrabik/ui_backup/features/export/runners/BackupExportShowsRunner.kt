@@ -59,7 +59,7 @@ internal class BackupExportShowsRunner @Inject constructor(
 
   private suspend fun exportShowsCollection(): BackupShows =
     withContext(dispatchers.IO) {
-      val myShowsAsync = async { localSource.myShows.getAll() }
+      val myShowsAsync = async { localSource.myShows.getForBackup() }
       val watchlistShowsAsync = async { localSource.watchlistShows.getAll() }
       val hiddenShowsAsync = async { localSource.archiveShows.getAll() }
 
@@ -71,8 +71,9 @@ internal class BackupExportShowsRunner @Inject constructor(
         BackupShow(
           tmdbId = it.idTmdb,
           title = it.title,
-          addedAt = dateIsoStringFromMillis(it.createdAt),
-          updatedAt = dateIsoStringFromMillis(it.updatedAt),
+          addedAt = dateIsoStringFromMillis(it.addedAt),
+          updatedAt = dateIsoStringFromMillis(it.lastWatchedAt ?: 0L),
+          firstWatchedAt = it.firstWatchedAt?.let(::dateIsoStringFromMillis),
         )
       }
       val collectionWatchlist = watchlistShows.map {

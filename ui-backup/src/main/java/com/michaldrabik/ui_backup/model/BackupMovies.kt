@@ -14,6 +14,7 @@ data class BackupMovie(
   @Json(name = "tmId") val tmdbId: Long,
   @Json(name = "t") val title: String,
   @Json(name = "a") val addedAt: String,
+  @Json(name = "w") val watchedAt: String? = null,
 )
 
 // Ratings

@@ -14,9 +14,11 @@ import com.michaldrabik.data_remote.mdblist.model.Snapshot
 import com.michaldrabik.data_remote.mdblist.model.SyncPage
 import com.michaldrabik.data_remote.mdblist.model.SyncRequest
 import com.michaldrabik.data_remote.mdblist.model.TmdbId
+import com.michaldrabik.data_remote.mdblist.model.WatchedItem
 import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
+import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -82,6 +84,36 @@ class MdbListApi @Inject internal constructor(
   suspend fun fetchSyncActivity() = service.activities()
 
   suspend fun fetchWatched() = collectPages(service::watched, includeEpisodes = true)
+
+  suspend fun fetchMoviePlays(ids: Set<Long>): Map<Long, Map<Long, Long>> {
+    val plays = mutableMapOf<Long, MutableMap<Long, Long>>()
+    if (ids.isEmpty()) return plays
+    forEachPage(service::moviePlays) { page ->
+      for (play in page.movies) {
+        val id = play.movie.ids.tmdb ?: continue
+        if (id !in ids) continue
+        require(play.play_id > 0)
+        val time = Instant.parse(requireNotNull(play.watched_at)).toEpochMilli()
+        plays.getOrPut(id) { mutableMapOf() }[play.play_id] = time
+      }
+      page.pagination
+    }
+    return plays
+  }
+
+  suspend fun fetchFirstShowWatches(episodes: List<WatchedItem>): Map<Long, Long> {
+    val shows = episodes.associate { it.tmdb to requireNotNull(it.show) }
+    val first = mutableMapOf<Long, Long>()
+    forEachPage(service::episodePlays) { page ->
+      for (play in page.episodes) {
+        val show = shows[play.episode.ids.tmdb] ?: continue
+        val time = Instant.parse(requireNotNull(play.watched_at)).toEpochMilli()
+        first[show] = minOf(first[show] ?: time, time)
+      }
+      page.pagination
+    }
+    return first
+  }
 
   suspend fun fetchRatings() = collectPages(service::ratings, includeEpisodes = true)
 

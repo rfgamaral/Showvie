@@ -12,6 +12,8 @@ The file uses TMDB IDs for titles, watched episodes, pinned and on-hold titles a
 
 My Shows and the Watchlist each store their own entries. Restore can add a missing membership even when the show is already in the other list. Hidden shows stay separate. This preserves unwatched shows in Progress across devices without creating a watch.
 
+My Shows keeps the original addition date for unwatched shows and for undoing all watches. The optional `f` field preserves an earlier first watch when episode records only contain the latest play. Restore uses the earliest known watch so rewatches leave Recently Added in the same order. Movie History keeps the first and latest watch dates separately.
+
 Restore uses the [catalog](catalog.md) to fill in missing details. It recalculates season completion from the episode records. List counts and identities must agree with the saved items before import.
 
 ## Consequences

@@ -7,6 +7,16 @@ interface MyShowsLocalDataSource {
 
   suspend fun getAll(): List<Show>
 
+  data class Entry(
+    val idTmdb: Long,
+    val title: String,
+    val addedAt: Long,
+    val lastWatchedAt: Long?,
+    val firstWatchedAt: Long?,
+  )
+
+  suspend fun getForBackup(): List<Entry>
+
   suspend fun getAll(ids: List<Long>): List<Show>
 
   suspend fun getAllRecent(limit: Int): List<Show>

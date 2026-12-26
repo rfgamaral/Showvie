@@ -41,12 +41,13 @@ class MyShowsRepository @Inject constructor(
   suspend fun insert(
     id: IdTmdb,
     lastWatchedAt: Long,
+    addedAt: Long? = null,
   ) {
-    val nowUtc = nowUtcMillis()
+    val createdAt = addedAt ?: nowUtcMillis()
     val dbShow = MyShow.fromTmdbId(
       tmdbId = id.id,
-      createdAt = nowUtc,
-      updatedAt = nowUtc,
+      createdAt = createdAt,
+      updatedAt = createdAt,
       watchedAt = lastWatchedAt,
     )
     transactions.withTransaction {

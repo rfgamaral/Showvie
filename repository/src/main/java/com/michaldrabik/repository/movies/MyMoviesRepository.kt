@@ -2,7 +2,6 @@ package com.michaldrabik.repository.movies
 
 import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.common.extensions.toMillis
-import com.michaldrabik.common.extensions.toUtcZone
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.MyMovie
 import com.michaldrabik.data_local.utilities.TransactionsProvider
@@ -42,11 +41,10 @@ class MyMoviesRepository @Inject constructor(
   suspend fun insert(
     id: IdTmdb,
     customDate: ZonedDateTime?,
+    addedAt: Long? = null,
   ) {
-    val movie = MyMovie.fromTmdbId(
-      tmdbId = id.id,
-      timestamp = customDate?.toUtcZone()?.toMillis() ?: nowUtcMillis(),
-    )
+    val watchedAt = customDate?.toMillis() ?: nowUtcMillis()
+    val movie = MyMovie.fromTmdbId(id.id, watchedAt, addedAt ?: watchedAt)
     transactions.withTransaction {
       with(localSource) {
         myMovies.insert(listOf(movie))

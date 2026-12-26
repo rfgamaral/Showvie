@@ -41,7 +41,7 @@ class MyMoviesSorter @Inject constructor() {
           .thenBy { getTitle(it) }
       }
       DATE_ADDED -> {
-        compareBy { it.movie.updatedAt }
+        compareBy<MyMoviesItem> { it.movie.createdAt }.thenBy { it.movie.tmdbId }
       }
       RUNTIME -> {
         compareBy { it.movie.runtime }
@@ -71,7 +71,7 @@ class MyMoviesSorter @Inject constructor() {
           .thenBy { getTitle(it) }
       }
       DATE_ADDED -> {
-        compareByDescending { it.movie.updatedAt }
+        compareByDescending<MyMoviesItem> { it.movie.createdAt }.thenByDescending { it.movie.tmdbId }
       }
       RUNTIME -> {
         compareByDescending { it.movie.runtime }

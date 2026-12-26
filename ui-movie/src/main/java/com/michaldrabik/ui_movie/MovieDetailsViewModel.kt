@@ -104,7 +104,7 @@ class MovieDetailsViewModel @Inject constructor(
           isWatchlist = isWatchlist.await(),
           isHidden = isHidden.await(),
           withAnimation = false,
-          watchedAt = myMovie?.updatedAt?.let { dateFromMillis(it) },
+          watchedAt = myMovie?.createdAt?.let { dateFromMillis(it) },
         )
 
         progressJob.cancel()

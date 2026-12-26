@@ -7,4 +7,9 @@ data class MdbListSyncLog(
   val bucket: String,
   val id: Long,
   val version: Long,
-)
+) {
+  companion object {
+    const val FIRST_SHOW_WATCH = "first:show"
+    const val MOVIE_PLAYS = "plays:movie:"
+  }
+}

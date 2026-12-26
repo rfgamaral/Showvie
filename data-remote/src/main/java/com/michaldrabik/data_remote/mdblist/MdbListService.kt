@@ -4,6 +4,7 @@ import com.michaldrabik.data_remote.mdblist.model.Activities
 import com.michaldrabik.data_remote.mdblist.model.Deleted
 import com.michaldrabik.data_remote.mdblist.model.DiscussionPage
 import com.michaldrabik.data_remote.mdblist.model.Dropped
+import com.michaldrabik.data_remote.mdblist.model.EpisodePlays
 import com.michaldrabik.data_remote.mdblist.model.ListDetails
 import com.michaldrabik.data_remote.mdblist.model.ListItem
 import com.michaldrabik.data_remote.mdblist.model.ListItems
@@ -11,6 +12,7 @@ import com.michaldrabik.data_remote.mdblist.model.ListOrder
 import com.michaldrabik.data_remote.mdblist.model.MdbList
 import com.michaldrabik.data_remote.mdblist.model.Media
 import com.michaldrabik.data_remote.mdblist.model.Message
+import com.michaldrabik.data_remote.mdblist.model.MoviePlays
 import com.michaldrabik.data_remote.mdblist.model.Posted
 import com.michaldrabik.data_remote.mdblist.model.RatingItem
 import com.michaldrabik.data_remote.mdblist.model.SavedList
@@ -75,6 +77,16 @@ internal interface MdbListService {
   suspend fun watched(
     @Query("cursor") cursor: String?,
   ): Response<SyncPage<WatchedItem>>
+
+  @GET("sync/watched?mediatype=movie&plays=all&limit=1000")
+  suspend fun moviePlays(
+    @Query("cursor") cursor: String?,
+  ): Response<MoviePlays>
+
+  @GET("sync/watched?mediatype=episode&plays=all&limit=1000")
+  suspend fun episodePlays(
+    @Query("cursor") cursor: String?,
+  ): Response<EpisodePlays>
 
   @GET("sync/ratings?limit=1000")
   suspend fun ratings(

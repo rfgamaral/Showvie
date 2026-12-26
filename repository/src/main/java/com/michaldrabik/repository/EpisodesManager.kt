@@ -86,13 +86,13 @@ class EpisodesManager @Inject constructor(
         isShowFollowed -> {
           episodesLocalSource.upsertChunked(toSet)
           seasonsLocalSource.update(listOf(dbSeason))
-          updateLastWatchTime(show.tmdbId)
         }
         else -> {
           episodesLocalSource.delete(toSet)
           seasonsLocalSource.delete(listOf(dbSeason))
         }
       }
+      updateLastWatchTime(show.tmdbId, watchedEpisodes)
     }
   }
 
@@ -159,7 +159,7 @@ class EpisodesManager @Inject constructor(
       }
 
       onEpisodeSet(season, show)
-      updateLastWatchTime(show.tmdbId)
+      updateLastWatchTime(show.tmdbId, listOf(dbEpisode))
     }
   }
 
@@ -178,7 +178,7 @@ class EpisodesManager @Inject constructor(
           .filter { it.idTmdb in seasons }
           .map { it.copy(isWatched = false) },
       )
-      updateLastWatchTime(showId.id)
+      updateLastWatchTime(showId.id, removed)
     }
   }
 
@@ -265,20 +265,29 @@ class EpisodesManager @Inject constructor(
 
   private suspend fun startWatching(
     id: IdTmdb,
-    importedAt: Long? = null,
+    importedLastWatch: Long? = null,
   ) {
     val saved = showsRepository.watchlistShows.exists(id)
     if (saved) showsRepository.watchlistShows.delete(id)
-    val last = importedAt ?: episodesLocalSource.getLatestWatchTime(id.id) ?: 0L
-    val track = saved || importedAt != null
+    val last = importedLastWatch ?: episodesLocalSource.getLatestWatchTime(id.id) ?: 0L
+    val track = saved || importedLastWatch != null
     if (track && !showsRepository.myShows.exists(id) && !showsRepository.hiddenShows.exists(id)) {
-      showsRepository.myShows.insert(id, last)
+      val addedAt = importedLastWatch?.let { episodesLocalSource.getFirstWatchTime(id.id) }
+      showsRepository.myShows.insert(id, last, addedAt = addedAt)
     } else {
       showsRepository.myShows.updateWatchedAt(id.id, last)
     }
   }
 
-  private suspend fun updateLastWatchTime(showId: Long) {
-    showsRepository.myShows.updateWatchedAt(showId, episodesLocalSource.getLatestWatchTime(showId) ?: 0L)
+  private suspend fun updateLastWatchTime(
+    showId: Long,
+    removed: List<EpisodeDb>,
+  ) {
+    val last = episodesLocalSource.getLatestWatchTime(showId)
+    if (removed.isNotEmpty()) {
+      val firstRemoved = removed.mapNotNull { it.lastWatchedAt?.toMillis() }.minOrNull()
+      episodesLocalSource.forgetFirstWatch(showId, firstRemoved.takeIf { last != null })
+    }
+    showsRepository.myShows.updateWatchedAt(showId, last ?: 0L)
   }
 }

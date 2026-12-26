@@ -109,8 +109,9 @@ internal class BackupImportMoviesRunner @Inject constructor(
       }
 
       catalog.ensure(Mode.MOVIES, listOf(movie.tmdbId))
-      val timestamp = movie.addedAt.toUtcDateTime()?.toMillis() ?: nowUtcMillis()
-      val myMovie = MyMovie.fromTmdbId(movie.tmdbId, timestamp)
+      val addedAt = movie.addedAt.toUtcDateTime()?.toMillis() ?: nowUtcMillis()
+      val watchedAt = movie.watchedAt.toUtcDateTime()?.toMillis() ?: addedAt
+      val myMovie = MyMovie.fromTmdbId(movie.tmdbId, watchedAt, addedAt)
       localSource.myMovies.insert(listOf(myMovie))
 
       Timber.d("Added to history ${movie.tmdbId} ...")

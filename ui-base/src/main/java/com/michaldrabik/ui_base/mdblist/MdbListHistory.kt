@@ -1,9 +1,12 @@
 package com.michaldrabik.ui_base.mdblist
 
 import com.michaldrabik.common.Mode
+import com.michaldrabik.common.extensions.dateFromMillis
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.common.extensions.toUtcDateTime
 import com.michaldrabik.data_local.LocalDataSource
+import com.michaldrabik.data_local.database.model.MdbListSyncLog.Companion.FIRST_SHOW_WATCH
+import com.michaldrabik.data_local.database.model.MdbListSyncLog.Companion.MOVIE_PLAYS
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.data_remote.mdblist.MdbListApi
 import com.michaldrabik.data_remote.mdblist.model.WatchedItem
@@ -22,11 +25,11 @@ class MdbListHistory @Inject constructor(
   private val movies: MoviesRepository,
   private val transactions: TransactionsProvider,
 ) {
-  suspend fun sync() {
+  suspend fun sync(refreshDates: Boolean = false) {
     val snapshot = remote.fetchWatched()
     val movieDates = dates(snapshot.movies)
     val episodeDates = dates(snapshot.episodes)
-    importMovies(movieDates)
+    importMovies(movieDates, refreshDates)
     importEpisodes(snapshot.episodes, episodeDates)
   }
 
@@ -36,27 +39,80 @@ class MdbListHistory @Inject constructor(
       it.tmdb to requireNotNull(it.last_watched_at.toUtcDateTime())
     }
 
-  private suspend fun importMovies(dates: Map<Long, ZonedDateTime>) {
+  private suspend fun importMovies(
+    dates: Map<Long, ZonedDateTime>,
+    refreshDates: Boolean,
+  ) {
     val key = "watched:movie"
     val previous = local.mdbListSyncLog.get(key).associate { it.id to it.version }
+    val latestDates = dates.mapValues { it.value.toMillis() }
+    val changed = previous.any { (id, time) -> latestDates[id] != time }
+    val plays = if (refreshDates || changed) remote.fetchMoviePlays(dates.keys) else null
     val missing = dates.keys - local.myMovies.getAllTmdbIds().toSet()
     val unavailable = catalog.ensure(Mode.MOVIES, missing, skipUnavailable = true)
     val available = dates - unavailable
     transactions.withTransaction {
-      val current = local.myMovies.getAll().associate { it.idTmdb to it.updatedAt }
+      val previousFirst = if (plays == null) emptyMap() else replaceMoviePlays(plays)
+      val current = local.myMovies.getAll().associateBy { it.idTmdb }
       val hidden = local.archiveMovies.getAllTmdbIds().toSet()
       for ((id, date) in available) {
-        val watched = current[id]
-        if (id in hidden || watched == date.toMillis() || previous[id] == date.toMillis()) continue
-        if (watched == null || watched == previous[id] || watched < date.toMillis()) {
-          movies.myMovies.insert(IdTmdb(id), date)
+        if (id in hidden) continue
+        val movie = current[id]
+        val watched = movie?.updatedAt
+        val latest = latestDates.getValue(id)
+        if (watched != latest && previous[id] == latest) continue
+        if (watched != null && watched != previous[id] && watched > latest) continue
+        val first = plays?.get(id)?.values?.minOrNull()
+        val confirmed = movie != null && movie.createdAt == previousFirst[MOVIE_PLAYS + id] && watched == previous[id]
+        val added = if (first != null && confirmed) {
+          minOf(first, latest)
+        } else {
+          minOf(movie?.createdAt ?: latest, first ?: latest, latest)
         }
+        if (movie?.updatedAt == latest && movie.createdAt == added) continue
+        movies.myMovies.insert(IdTmdb(id), date, added.takeIf { it < latest })
       }
       for ((id, date) in previous) {
-        if (id !in dates && current[id] == date) movies.myMovies.delete(IdTmdb(id))
+        val movie = current[id] ?: continue
+        if (id in dates || movie.updatedAt != date) continue
+        val first = previousFirst[MOVIE_PLAYS + id]
+        if (first != null && movie.createdAt < first) {
+          movies.myMovies.insert(IdTmdb(id), dateFromMillis(movie.createdAt))
+        } else {
+          movies.myMovies.delete(IdTmdb(id))
+        }
       }
-      local.mdbListSyncLog.replace(key, available.mapValues { it.value.toMillis() })
+      local.mdbListSyncLog.replace(key, latestDates - unavailable)
     }
+  }
+
+  private suspend fun replaceMoviePlays(plays: Map<Long, Map<Long, Long>>): Map<String, Long> {
+    val previous = local.mdbListSyncLog.getMoviePlays().groupBy { it.bucket }
+    val incoming = plays.mapKeys { MOVIE_PLAYS + it.key }
+    for (bucket in previous.keys + incoming.keys) {
+      val saved = previous[bucket].orEmpty().associate { it.id to it.version }
+      val updated = incoming[bucket].orEmpty()
+      if (saved != updated) local.mdbListSyncLog.replace(bucket, updated)
+    }
+    return previous.mapValues { (_, entries) -> entries.minOf { it.version } }
+  }
+
+  private suspend fun syncFirstShowWatches(
+    items: List<WatchedItem>,
+    dates: Map<Long, ZonedDateTime>,
+    removedShows: Set<Long>,
+    firstImport: Boolean,
+  ) {
+    val byShow = items.groupBy { requireNotNull(it.show) }
+    val saved = local.mdbListSyncLog.get(FIRST_SHOW_WATCH).associate { it.id to it.version }
+    val retained = saved - removedShows
+    val needsPlays = byShow.keys.any { firstImport || it !in retained }
+    val plays = if (needsPlays) remote.fetchFirstShowWatches(items) else emptyMap()
+    val first = retained + byShow.mapValues { (id, episodes) ->
+      val earliest = episodes.minOf { dates.getValue(it.tmdb).toMillis() }
+      minOf(earliest, retained[id] ?: earliest, plays[id] ?: earliest)
+    }
+    if (first != saved) local.mdbListSyncLog.replace(FIRST_SHOW_WATCH, first)
   }
 
   private suspend fun importEpisodes(
@@ -66,8 +122,11 @@ class MdbListHistory @Inject constructor(
     val key = "watched:episode"
     val previous = local.mdbListSyncLog.get(key).associate { it.id to it.version }
     val byShow = items.groupBy { requireNotNull(it.show) }
-    val removed = local.episodes.getAllWatched().filter { it.idTmdb in previous && it.idTmdb !in dates }
-    val affected = byShow.keys + removed.map { it.idShowTmdb }
+    val localWatched = local.episodes.getAllWatched().associateBy { it.idTmdb }
+    val removedShows = (previous.keys - dates.keys).mapNotNull { localWatched[it]?.idShowTmdb }.toSet()
+    val active = items.filter { it.tmdb in localWatched || previous[it.tmdb] != dates.getValue(it.tmdb).toMillis() }
+    syncFirstShowWatches(active, dates, removedShows, firstImport = previous.isEmpty())
+    val affected = byShow.keys + removedShows
     val confirmed = mutableMapOf<Long, Long>()
     for (showId in affected) {
       val watched = byShow[showId].orEmpty().associate { it.tmdb to dates.getValue(it.tmdb) }

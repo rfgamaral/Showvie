@@ -87,10 +87,10 @@ class MyMovieAllView : MovieView<MyMoviesItem> {
         }
 
       if (!compact) bindDescription(item)
-      val showWatchDate = !compact && item.movie.updatedAt > 0 && item.watchFormat != null
+      val showWatchDate = !compact && item.movie.createdAt > 0 && item.watchFormat != null
       collectionMovieReleaseDate.visibleIf(showWatchDate)
       if (showWatchDate) {
-        collectionMovieReleaseDate.text = item.watchFormat?.format(dateFromMillis(item.movie.updatedAt).toLocalZone())
+        collectionMovieReleaseDate.text = item.watchFormat?.format(dateFromMillis(item.movie.createdAt).toLocalZone())
       }
       bindRating(item)
 

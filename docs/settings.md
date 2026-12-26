@@ -20,7 +20,7 @@ The button beside the filters shows the current layout. Tapping it cycles throug
 
 Each Collection tab remembers its own choice. The button stays visible when the filters scroll sideways. Custom lists share a choice and use the detailed list while reordering so the drag handles stay available. Switching layouts keeps the same sort, filters and Recently Added section.
 
-Movie History shows the latest watch time under the description in the detailed list. It uses the device's time zone and the same date format as movie details. Compact rows keep the title, release date and ratings.
+Movie History shows the first watch time under the description in the detailed list. It uses the device's time zone and the same date format as movie details. Compact rows keep the title, release date and ratings.
 
 ### MDBList
 

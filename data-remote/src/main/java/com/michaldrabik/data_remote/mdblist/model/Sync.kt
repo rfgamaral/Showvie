@@ -27,6 +27,35 @@ data class WatchedItem(
   val show: Long?,
 )
 
+internal data class PlayedTitle(
+  val ids: Ids,
+) {
+  data class Ids(
+    val tmdb: Long?,
+  )
+}
+
+internal data class MoviePlays(
+  val movies: List<Play>,
+  val pagination: Pagination,
+) {
+  data class Play(
+    val play_id: Long,
+    val movie: PlayedTitle,
+    val watched_at: String?,
+  )
+}
+
+internal data class EpisodePlays(
+  val episodes: List<Play>,
+  val pagination: Pagination,
+) {
+  data class Play(
+    val episode: PlayedTitle,
+    val watched_at: String?,
+  )
+}
+
 data class RatingItem(
   val rating: Float,
   val rating_precise: Float?,

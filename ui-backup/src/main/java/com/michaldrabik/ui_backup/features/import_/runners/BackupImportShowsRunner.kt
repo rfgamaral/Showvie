@@ -8,6 +8,8 @@ import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.common.extensions.toUtcDateTime
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.ArchiveShow
+import com.michaldrabik.data_local.database.model.MdbListSyncLog
+import com.michaldrabik.data_local.database.model.MdbListSyncLog.Companion.FIRST_SHOW_WATCH
 import com.michaldrabik.data_local.database.model.MyShow
 import com.michaldrabik.data_local.database.model.Rating
 import com.michaldrabik.data_local.database.model.WatchlistShow
@@ -46,10 +48,16 @@ internal class BackupImportShowsRunner @Inject constructor(
   private suspend fun runImport(backup: BackupShows) {
     withContext(dispatchers.IO) {
       importShowsCollection(backup)
+      val shows = backup.collectionHistory.associateBy { it.tmdbId }
       for ((showId, episodes) in backup.progressEpisodes.groupBy { it.showTmdbId }) {
         val watched = episodes.associate { it.tmdbId to it.addedAt?.toUtcDateTime() }
         catalog.ensureEpisodes(showId, watched.keys)
         episodesManager.mergeWatchedEpisodes(showId, watched)
+        val first = shows[showId]?.firstWatchedAt?.toUtcDateTime()?.toMillis() ?: continue
+        val current = localSource.episodes.getFirstWatchTime(showId) ?: continue
+        if (first < current) {
+          localSource.mdbListSyncLog.record(listOf(MdbListSyncLog(FIRST_SHOW_WATCH, showId, first)))
+        }
       }
 
       importShowsPinned(backup)

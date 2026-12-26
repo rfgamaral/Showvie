@@ -125,7 +125,7 @@ class MdbListCollection @Inject constructor(
     if (shows.myShows.exists(id)) return true
     if (!catalog.ensureEpisodes(id.id, skipUnavailable = true)) return false
     val watchedAt = local.episodes.getLatestWatchTime(id.id)
-    shows.myShows.insert(id, watchedAt ?: 0L)
+    shows.myShows.insert(id, watchedAt ?: 0L, addedAt = local.episodes.getFirstWatchTime(id.id))
     return true
   }
 }

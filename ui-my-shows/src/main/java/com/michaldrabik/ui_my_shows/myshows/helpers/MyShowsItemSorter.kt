@@ -41,7 +41,7 @@ class MyShowsItemSorter @Inject constructor() {
           .thenBy { getTitle(it) }
       }
       DATE_ADDED -> {
-        compareBy { it.show.createdAt }
+        compareBy<MyShowsItem> { it.show.createdAt }.thenBy { it.show.tmdbId }
       }
       RECENTLY_WATCHED -> {
         compareBy { it.show.updatedAt }
@@ -71,7 +71,7 @@ class MyShowsItemSorter @Inject constructor() {
           .thenBy { getTitle(it) }
       }
       DATE_ADDED -> {
-        compareByDescending { it.show.createdAt }
+        compareByDescending<MyShowsItem> { it.show.createdAt }.thenByDescending { it.show.tmdbId }
       }
       RECENTLY_WATCHED -> {
         compareByDescending { it.show.updatedAt }

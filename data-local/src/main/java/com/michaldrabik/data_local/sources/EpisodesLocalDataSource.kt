@@ -53,6 +53,13 @@ interface EpisodesLocalDataSource {
     toTime: Long,
   ): Episode?
 
+  suspend fun getFirstWatchTime(showTmdbId: Long): Long?
+
+  suspend fun forgetFirstWatch(
+    showTmdbId: Long,
+    removedAt: Long?,
+  )
+
   suspend fun getLatestWatchTime(showTmdbId: Long): Long?
 
   suspend fun getLastWatched(showTmdbId: Long): Episode?

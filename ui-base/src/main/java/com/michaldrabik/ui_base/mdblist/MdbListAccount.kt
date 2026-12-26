@@ -82,7 +82,7 @@ class MdbListAccount @Inject constructor(
   }
 
   private suspend fun resetSync(connected: Boolean) {
-    local.mdbListSyncLog.deleteAll()
+    local.mdbListSyncLog.clearAccount()
     local.mdbListSyncQueue.deleteAll()
     val schedule = if (connected) MdbListSyncSchedule.AUTOMATIC else MdbListSyncSchedule.OFF
     settings.update(

@@ -12,6 +12,9 @@ interface MdbListSyncLogDao : MdbListSyncLogLocalDataSource {
   @Query("SELECT * FROM mdblist_sync_log WHERE bucket = :bucket")
   override suspend fun get(bucket: String): List<MdbListSyncLog>
 
+  @Query("SELECT * FROM mdblist_sync_log WHERE bucket GLOB '${MdbListSyncLog.MOVIE_PLAYS}*'")
+  override suspend fun getMoviePlays(): List<MdbListSyncLog>
+
   @Upsert
   override suspend fun record(items: List<MdbListSyncLog>)
 
@@ -24,8 +27,11 @@ interface MdbListSyncLogDao : MdbListSyncLogLocalDataSource {
   @Query("DELETE FROM mdblist_sync_log WHERE bucket = :bucket")
   suspend fun delete(bucket: String)
 
-  @Query("DELETE FROM mdblist_sync_log")
-  override suspend fun deleteAll()
+  @Query(
+    "DELETE FROM mdblist_sync_log WHERE bucket != '${MdbListSyncLog.FIRST_SHOW_WATCH}' OR NOT EXISTS (" +
+      "SELECT 1 FROM episodes WHERE id_show_tmdb = mdblist_sync_log.id AND is_watched = 1)",
+  )
+  override suspend fun clearAccount()
 
   @Transaction
   override suspend fun replace(

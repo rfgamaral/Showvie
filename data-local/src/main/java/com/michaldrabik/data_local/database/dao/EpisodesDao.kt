@@ -9,6 +9,7 @@ import androidx.room.OnConflictStrategy.Companion.REPLACE
 import androidx.room.Query
 import androidx.room.Transaction
 import com.michaldrabik.data_local.database.model.Episode
+import com.michaldrabik.data_local.database.model.MdbListSyncLog
 import com.michaldrabik.data_local.sources.EpisodesLocalDataSource
 
 @Dao
@@ -97,6 +98,22 @@ interface EpisodesDao : EpisodesLocalDataSource {
     episodeNumber: Int,
     toTime: Long,
   ): Episode?
+
+  @Query(
+    "SELECT MIN(watched_at) FROM (" +
+      "SELECT last_watched_at AS watched_at FROM episodes WHERE id_show_tmdb = :showTmdbId AND is_watched = 1 " +
+      "UNION ALL SELECT version FROM mdblist_sync_log WHERE bucket = '${MdbListSyncLog.FIRST_SHOW_WATCH}' AND id = :showTmdbId)",
+  )
+  override suspend fun getFirstWatchTime(showTmdbId: Long): Long?
+
+  @Query(
+    "DELETE FROM mdblist_sync_log WHERE bucket = '${MdbListSyncLog.FIRST_SHOW_WATCH}' AND id = :showTmdbId " +
+      "AND (:removedAt IS NULL OR version = :removedAt)",
+  )
+  override suspend fun forgetFirstWatch(
+    showTmdbId: Long,
+    removedAt: Long?,
+  )
 
   @Query("SELECT MAX(last_watched_at) FROM episodes WHERE id_show_tmdb = :showTmdbId AND is_watched = 1")
   override suspend fun getLatestWatchTime(showTmdbId: Long): Long?

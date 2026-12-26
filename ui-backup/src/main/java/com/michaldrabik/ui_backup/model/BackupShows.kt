@@ -19,6 +19,7 @@ data class BackupShow(
   @Json(name = "t") val title: String,
   @Json(name = "a") val addedAt: String,
   @Json(name = "u") val updatedAt: String,
+  @Json(name = "f") val firstWatchedAt: String? = null,
 )
 
 data class BackupEpisode(

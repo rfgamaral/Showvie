@@ -137,6 +137,18 @@ class MyShowsRepositoryTest : BaseMockTest() {
   }
 
   @Test
+  fun `Should use the imported date instead of the sync time for Recently Added`() {
+    runBlocking {
+      SUT.insert(IdTmdb(10L), lastWatchedAt = 666L, addedAt = 333L)
+
+      coVerify {
+        myShowsLocalSource.insert(match { it.single().createdAt == 333L && it.single().lastWatchedAt == 666L })
+      }
+      coVerify { hiddenShowsLocalDataSource.deleteById(10L) }
+    }
+  }
+
+  @Test
   fun `Should delete show from database using TMDB ID`() {
     runBlocking {
       val slot = slot<Long>()
