@@ -2,11 +2,15 @@ package com.michaldrabik.ui_people.gallery
 
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.addCallback
 import androidx.core.os.bundleOf
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updateMargins
 import androidx.fragment.app.viewModels
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
@@ -44,7 +48,7 @@ class PersonGalleryFragment : BaseFragment<PersonGalleryViewModel>(R.layout.frag
   ) {
     super.onViewCreated(view, savedInstanceState)
     setupView()
-    setupStatusBar()
+    setupInsets()
 
     launchAndRepeatStarted(
       { viewModel.uiState.collect { render(it) } },
@@ -79,12 +83,18 @@ class PersonGalleryFragment : BaseFragment<PersonGalleryViewModel>(R.layout.frag
     }
   }
 
-  private fun setupStatusBar() {
+  private fun setupInsets() {
     requireView().doOnApplyWindowInsets { _, insets, _, _ ->
-      val margin = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top
+      val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
       with(binding) {
-        personGalleryBackArrow.updateTopMargin(margin)
-        personGalleryBrowserIcon.updateTopMargin(margin)
+        personGalleryBackArrow.updateTopMargin(inset.top)
+        personGalleryBrowserIcon.updateTopMargin(inset.top)
+        personGalleryPagerIndicator.updateLayoutParams<MarginLayoutParams> {
+          updateMargins(bottom = inset.bottom + dimenToPx(R.dimen.spaceNormal))
+        }
+        personGalleryPagerIndicatorWhite.updateLayoutParams<MarginLayoutParams> {
+          updateMargins(bottom = inset.bottom + dimenToPx(R.dimen.spaceNormal))
+        }
       }
     }
   }
