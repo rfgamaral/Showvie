@@ -23,7 +23,7 @@ class ListDetailsSortCase @Inject constructor(
     listId: Long,
     sortOrder: SortOrder,
     sortType: SortType,
-  ): CustomList =
+  ): CustomList? =
     withContext(dispatchers.IO) {
       localSource.customLists.updateSortByLocal(
         listId,
@@ -31,21 +31,19 @@ class ListDetailsSortCase @Inject constructor(
         sortType.slug,
         nowUtcMillis(),
       )
-      val list = localSource.customLists.getById(listId)!!
-      mappers.customList.fromDatabase(list)
+      localSource.customLists.getById(listId)?.let { mappers.customList.fromDatabase(it) }
     }
 
   suspend fun setFilterTypes(
     listId: Long,
     types: List<Mode>,
-  ): CustomList =
+  ): CustomList? =
     withContext(dispatchers.IO) {
       localSource.customLists.updateFilterTypeLocal(
         listId,
         types.joinToString(",") { it.type },
         nowUtcMillis(),
       )
-      val list = localSource.customLists.getById(listId)!!
-      mappers.customList.fromDatabase(list)
+      localSource.customLists.getById(listId)?.let { mappers.customList.fromDatabase(it) }
     }
 }

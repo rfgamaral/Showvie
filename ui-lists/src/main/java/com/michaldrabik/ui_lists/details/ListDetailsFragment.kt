@@ -381,7 +381,9 @@ class ListDetailsFragment :
           if (it) disableUi() else enableUi()
         }
         deleteEvent?.let { event ->
-          event.consume()?.let { activity?.onBackPressed() }
+          root.post {
+            if (view != null) event.consume()?.let { findNavControl()?.popBackStack(R.id.listDetailsFragment, true) }
+          }
         }
       }
     }

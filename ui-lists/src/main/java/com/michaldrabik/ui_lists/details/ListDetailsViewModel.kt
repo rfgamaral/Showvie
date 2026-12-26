@@ -64,7 +64,7 @@ class ListDetailsViewModel @Inject constructor(
 
   fun loadDetails(id: Long) {
     viewModelScope.launch {
-      val list = mainCase.loadDetails(id)
+      val list = mainCase.loadDetails(id).orClose() ?: return@launch
       val (listItems, totalCount) = itemsCase.loadItems(list)
 
       listDetailsState.value = list
@@ -119,18 +119,18 @@ class ListDetailsViewModel @Inject constructor(
   ) {
     viewModelScope.launch {
       if (isReorderMode) {
-        val list = mainCase.loadDetails(listId).copy(
+        val list = mainCase.loadDetails(listId).orClose()?.copy(
           sortByLocal = SortOrder.RANK,
           sortHowLocal = SortType.ASCENDING,
           filterTypeLocal = Mode.getAll(),
-        )
+        ) ?: return@launch
         val listItems = itemsCase.loadItems(list).first.map { it.copy(isManageMode = true) }
         listItemsState.value = listItems
         manageModeState.value = true
         filtersVisibleState.value = false
         scrollState.value = Event(false)
       } else {
-        val list = mainCase.loadDetails(listId)
+        val list = mainCase.loadDetails(listId).orClose() ?: return@launch
         val listItems = itemsCase.loadItems(list).first.map { it.copy(isManageMode = false) }
         listItemsState.value = listItems
         manageModeState.value = false
@@ -161,7 +161,7 @@ class ListDetailsViewModel @Inject constructor(
     sortType: SortType,
   ) {
     viewModelScope.launch {
-      val list = sortCase.setSortOrder(id, sortOrder, sortType)
+      val list = sortCase.setSortOrder(id, sortOrder, sortType).orClose() ?: return@launch
 
       val currentItems = uiState.value.listItems?.toList() ?: emptyList()
       val sortedItems = itemsCase.sortItems(
@@ -182,7 +182,7 @@ class ListDetailsViewModel @Inject constructor(
     types: List<Mode>,
   ) {
     viewModelScope.launch {
-      val list = sortCase.setFilterTypes(listId, types)
+      val list = sortCase.setFilterTypes(listId, types).orClose() ?: return@launch
       val (sortedItems, _) = itemsCase.loadItems(list)
 
       listDetailsState.value = list
@@ -225,6 +225,11 @@ class ListDetailsViewModel @Inject constructor(
       itemsCase.deleteListItem(listId, item.getTmdbId(), type)
       loadDetails(listId)
     }
+  }
+
+  private fun CustomList?.orClose(): CustomList? {
+    if (this == null) listDeleteState.compareAndSet(null, Event(true))
+    return this
   }
 
   private fun updateItem(newItem: ListDetailsItem) {

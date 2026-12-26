@@ -52,7 +52,7 @@ class ListDetailsMainCase @Inject constructor(
       }
       val list = listsRepository.loadById(listId)
       if (session.isAuthorized() && settingsRepository.load().mdbListQuickSyncEnabled) {
-        list.idMdbList?.let { id ->
+        list?.idMdbList?.let { id ->
           remoteSource.reorderList(id, updateItemsDb.map { RankedItem(it.type, TmdbId(it.idTmdb)) })
         }
       }
@@ -70,7 +70,7 @@ class ListDetailsMainCase @Inject constructor(
     val isAuthorized = session.isAuthorized()
     val isQuickRemove = settingsRepository.load().mdbListQuickRemoveEnabled
     val list = listsRepository.loadById(listId)
-    val listIdMdbList = list.idMdbList
+    val listIdMdbList = list?.idMdbList
 
     if (isQuickRemove && isAuthorized && removeFromMdbList && listIdMdbList != null) {
       try {

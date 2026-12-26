@@ -98,10 +98,8 @@ class ListsRepository @Inject constructor(
     itemType: String,
   ) = localSource.customListsItems.getListsForItem(itemTmdbId.id, itemType)
 
-  suspend fun loadById(listId: Long): CustomList {
-    val listDb = localSource.customLists.getById(listId)!!
-    return mappers.customList.fromDatabase(listDb)
-  }
+  suspend fun loadById(listId: Long): CustomList? =
+    localSource.customLists.getById(listId)?.let { mappers.customList.fromDatabase(it) }
 
   suspend fun loadItemsById(listId: Long) = localSource.customListsItems.getItemsById(listId)
 
