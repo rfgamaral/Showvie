@@ -14,6 +14,7 @@ import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.WatchlistAddition
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
@@ -73,7 +74,7 @@ class ShowMembershipCase @Inject constructor(
     show: Show,
     seasons: List<Season>,
     includeWatchlist: Boolean,
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     val added = transactions.withTransaction {
       if (showsRepository.hiddenShows.exists(show.ids.tmdb)) quickSyncManager.clearHiddenShows(listOf(show.tmdbId))
       val lastWatchedAt = localSource.episodes.getLatestWatchTime(show.tmdbId) ?: 0L
@@ -91,7 +92,7 @@ class ShowMembershipCase @Inject constructor(
   suspend fun addToWatchlist(
     show: Show,
     seasons: List<Season> = emptyList(),
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     transactions.withTransaction {
       if (showsRepository.hiddenShows.exists(show.ids.tmdb)) quickSyncManager.clearHiddenShows(listOf(show.tmdbId))
       showsRepository.watchlistShows.insert(show.ids.tmdb)

@@ -14,6 +14,7 @@ import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
@@ -34,7 +35,7 @@ class ShowContextMenuHiddenCase @Inject constructor(
   suspend fun moveToHidden(
     tmdbId: IdTmdb,
     removeLocalData: Boolean,
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
 
     val (isMyShow, isWatchlist) = awaitAll(

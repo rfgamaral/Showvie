@@ -7,6 +7,8 @@ import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.RatingType
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -22,7 +24,7 @@ class ProgressMoviesMainCase @Inject constructor(
   suspend fun addToMyMovies(
     movie: Movie,
     customDate: ZonedDateTime?,
-  ) {
+  ) = withContext(NonCancellable) {
     moviesRepository.myMovies.insert(movie.ids.tmdb, customDate)
     quickRatings.ask(RatingType.MOVIE, listOf(movie.ids.tmdb))
     onAdded(movie)

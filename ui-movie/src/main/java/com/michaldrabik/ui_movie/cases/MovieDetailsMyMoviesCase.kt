@@ -9,6 +9,7 @@ import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.RatingType
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
@@ -45,7 +46,7 @@ class MovieDetailsMyMoviesCase @Inject constructor(
     movie: Movie,
     customDate: ZonedDateTime?,
   ) {
-    withContext(dispatchers.IO) {
+    withContext(dispatchers.IO + NonCancellable) {
       moviesRepository.myMovies.insert(movie.ids.tmdb, customDate)
       quickRatings.ask(RatingType.MOVIE, listOf(movie.ids.tmdb))
       quickSyncManager.scheduleMovies(listOf(movie.tmdbId))

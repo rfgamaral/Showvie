@@ -7,6 +7,7 @@ import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_lists.manage.recycler.ManageListsItem
 import com.michaldrabik.ui_model.IdTmdb
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -37,7 +38,7 @@ class ManageListsCase @Inject constructor(
     itemId: IdTmdb,
     itemType: String,
     listItem: ManageListsItem,
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     listsRepository.addToList(listItem.list.id, itemId, itemType)
     quickSyncManager.scheduleAddToList(itemId.id, listItem.list.id, Mode.fromType(itemType))
   }
@@ -46,7 +47,7 @@ class ManageListsCase @Inject constructor(
     itemId: IdTmdb,
     itemType: String,
     listItem: ManageListsItem,
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     listsRepository.removeFromList(listItem.list.id, itemId, itemType)
     quickSyncManager.scheduleRemoveFromList(itemId.id, listItem.list.id, Mode.fromType(itemType))
   }

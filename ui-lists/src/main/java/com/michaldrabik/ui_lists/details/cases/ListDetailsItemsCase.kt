@@ -30,6 +30,7 @@ import com.michaldrabik.ui_model.SpoilersSettings
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_model.UserRating
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
@@ -263,7 +264,7 @@ class ListDetailsItemsCase @Inject constructor(
     listId: Long,
     itemTmdbId: IdTmdb,
     itemType: Mode,
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     listsRepository.removeFromList(listId, itemTmdbId, itemType.type)
     val isQuickRemoveEnabled = settingsRepository.load().mdbListQuickRemoveEnabled
     if (isQuickRemoveEnabled) {

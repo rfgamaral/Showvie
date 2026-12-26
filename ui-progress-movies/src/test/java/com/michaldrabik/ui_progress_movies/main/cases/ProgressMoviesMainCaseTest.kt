@@ -14,6 +14,9 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.impl.annotations.RelaxedMockK
 import io.mockk.verify
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -54,6 +57,23 @@ class ProgressMoviesMainCaseTest : BaseMockTest() {
 
       coVerify { moviesRepository.myMovies.insert(IdTmdb(123), null) }
       coVerify { pinnedItemsRepository.removePinnedItem(movie) }
+      coVerify { quickSyncManager.scheduleMovies(listOf(123)) }
+      verify { quickRatings.ask(RatingType.MOVIE, listOf(IdTmdb(123))) }
+    }
+
+  @Test
+  fun `Should queue the upload when the screen closes during the save`() =
+    runTest {
+      val movie = Movie.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(123)))
+      val saved = CompletableDeferred<Unit>()
+      coEvery { moviesRepository.myMovies.insert(any(), any()) } coAnswers { saved.await() }
+
+      val job = launch { SUT.addToMyMovies(movie, null) }
+      runCurrent()
+      job.cancel()
+      saved.complete(Unit)
+      job.join()
+
       coVerify { quickSyncManager.scheduleMovies(listOf(123)) }
       verify { quickRatings.ask(RatingType.MOVIE, listOf(IdTmdb(123))) }
     }

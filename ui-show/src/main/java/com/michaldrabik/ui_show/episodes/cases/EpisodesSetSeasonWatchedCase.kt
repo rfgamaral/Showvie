@@ -10,6 +10,8 @@ import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.SeasonBundle
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 import javax.inject.Inject
 
@@ -30,9 +32,11 @@ class EpisodesSetSeasonWatchedCase @Inject constructor(
   ): Result {
     val bundle = SeasonBundle(season, show)
     if (isChecked) {
-      val added = episodesManager.setSeasonWatched(bundle, customDate)
-      quickRatings.ask(RatingType.SEASON, added.map { it.ids.tmdb })
-      quickSyncManager.scheduleEpisodes(added.map { it.ids.tmdb.id })
+      withContext(NonCancellable) {
+        val added = episodesManager.setSeasonWatched(bundle, customDate)
+        quickRatings.ask(RatingType.SEASON, added.map { it.ids.tmdb })
+        quickSyncManager.scheduleEpisodes(added.map { it.ids.tmdb.id })
+      }
       return Result.SUCCESS
     }
     episodesManager.setSeasonUnwatched(bundle)

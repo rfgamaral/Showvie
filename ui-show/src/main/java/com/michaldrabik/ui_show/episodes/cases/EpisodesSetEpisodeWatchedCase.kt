@@ -8,6 +8,8 @@ import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.EpisodeBundle
 import com.michaldrabik.ui_model.RatingType
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 import javax.inject.Inject
 
@@ -27,9 +29,11 @@ class EpisodesSetEpisodeWatchedCase @Inject constructor(
   ): Result {
     val id = episodeBundle.episode.ids.tmdb.id
     if (isChecked) {
-      episodesManager.setEpisodeWatched(episodeBundle, customDate)
-      quickRatings.ask(RatingType.EPISODE, listOf(episodeBundle.episode.ids.tmdb))
-      quickSyncManager.scheduleEpisodes(listOf(id))
+      withContext(NonCancellable) {
+        episodesManager.setEpisodeWatched(episodeBundle, customDate)
+        quickRatings.ask(RatingType.EPISODE, listOf(episodeBundle.episode.ids.tmdb))
+        quickSyncManager.scheduleEpisodes(listOf(id))
+      }
       return Result.SUCCESS
     }
     episodesManager.setEpisodeUnwatched(episodeBundle)

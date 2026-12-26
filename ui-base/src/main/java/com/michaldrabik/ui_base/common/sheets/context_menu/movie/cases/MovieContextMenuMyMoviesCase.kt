@@ -12,6 +12,7 @@ import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.RatingType
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 import javax.inject.Inject
@@ -29,7 +30,7 @@ class MovieContextMenuMyMoviesCase @Inject constructor(
   suspend fun moveToMyMovies(
     tmdbId: IdTmdb,
     customDate: ZonedDateTime? = null,
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     val movie = Movie.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
 
     val isWatchlist = moviesRepository.watchlistMovies.exists(tmdbId)

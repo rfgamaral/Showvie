@@ -11,6 +11,7 @@ import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -34,7 +35,7 @@ class ShowDetailsHiddenCase @Inject constructor(
   suspend fun addToHidden(
     show: Show,
     removeLocalData: Boolean,
-  ) = withContext(dispatchers.IO) {
+  ) = withContext(dispatchers.IO + NonCancellable) {
     transactions.withTransaction {
       showsRepository.hiddenShows.insert(show.ids.tmdb)
       if (onHold.isOnHold(show)) {

@@ -7,6 +7,8 @@ import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @ViewModelScoped
@@ -20,7 +22,7 @@ class ShowContextMenuPinnedCase @Inject constructor(
     val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
     if (onHoldItemsRepository.isOnHold(show)) {
       onHoldItemsRepository.removeItem(show)
-      quickSyncManager.scheduleStatus(show.tmdbId, onHold = false, remove = true)
+      withContext(NonCancellable) { quickSyncManager.scheduleStatus(show.tmdbId, onHold = false, remove = true) }
     }
     pinnedItemsRepository.addPinnedItem(show)
   }

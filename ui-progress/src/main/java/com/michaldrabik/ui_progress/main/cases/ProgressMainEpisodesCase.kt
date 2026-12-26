@@ -11,6 +11,7 @@ import com.michaldrabik.ui_model.EpisodeBundle
 import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 import javax.inject.Inject
@@ -28,7 +29,7 @@ class ProgressMainEpisodesCase @Inject constructor(
   suspend fun setEpisodeWatched(
     bundle: EpisodeBundle,
     customDate: ZonedDateTime?,
-  ) {
+  ) = withContext(NonCancellable) {
     episodesManager.setEpisodeWatched(bundle, customDate)
     quickRatings.ask(RatingType.EPISODE, listOf(bundle.episode.ids.tmdb))
     quickSyncManager.scheduleEpisodes(listOf(bundle.episode.ids.tmdb.id))

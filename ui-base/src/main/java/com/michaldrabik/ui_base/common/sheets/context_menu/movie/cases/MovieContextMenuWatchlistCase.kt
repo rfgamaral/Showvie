@@ -10,6 +10,7 @@ import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Movie
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -23,7 +24,7 @@ class MovieContextMenuWatchlistCase @Inject constructor(
 ) {
 
   suspend fun moveToWatchlist(tmdbId: IdTmdb) =
-    withContext(dispatchers.IO) {
+    withContext(dispatchers.IO + NonCancellable) {
       val movie = Movie.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
 
       val isMyMovie = moviesRepository.myMovies.exists(tmdbId)

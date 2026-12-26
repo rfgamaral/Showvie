@@ -7,6 +7,7 @@ import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_model.Movie
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -25,7 +26,7 @@ class MovieDetailsWatchlistCase @Inject constructor(
     }
 
   suspend fun addToWatchlist(movie: Movie) {
-    withContext(dispatchers.IO) {
+    withContext(dispatchers.IO + NonCancellable) {
       moviesRepository.watchlistMovies.insert(movie.ids.tmdb)
       pinnedItemsRepository.removePinnedItem(movie)
       quickSyncManager.scheduleMoviesWatchlist(listOf(movie.tmdbId))

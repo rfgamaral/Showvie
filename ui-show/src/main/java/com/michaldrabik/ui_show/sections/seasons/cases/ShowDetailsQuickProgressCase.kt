@@ -8,6 +8,8 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_show.quicksetup.QuickSetupListItem
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 import javax.inject.Inject
 
@@ -22,11 +24,11 @@ class ShowDetailsQuickProgressCase @Inject constructor(
     seasonsItems: List<SeasonListItem>,
     show: Show,
     customDate: ZonedDateTime?,
-  ) {
+  ) = withContext(NonCancellable) {
     val watched = episodesManager.getWatchedEpisodesIds(show).toSet()
     val seasons = seasonsItems.map { it.season }.filterNot { it.isSpecial() }
     val selected = selectedItem.season.number
-    val current = seasons.find { it.number == selected } ?: return
+    val current = seasons.find { it.number == selected } ?: return@withContext
     val remaining = seasons.flatMap { it.episodes }.filter {
       it.season > selected || it.season == selected && it.number > selectedItem.episode.number
     }

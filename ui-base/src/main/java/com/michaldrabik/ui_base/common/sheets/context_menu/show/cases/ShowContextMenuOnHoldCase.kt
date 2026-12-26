@@ -9,6 +9,7 @@ import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -25,7 +26,7 @@ class ShowContextMenuOnHoldCase @Inject constructor(
     val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
     pinnedItemsRepository.removePinnedItem(show)
     onHoldItemsRepository.addItem(show)
-    quickSyncManager.scheduleStatus(show.tmdbId, onHold = true)
+    withContext(NonCancellable) { quickSyncManager.scheduleStatus(show.tmdbId, onHold = true) }
     withContext(dispatchers.IO) {
       announcementManager.refreshShowsAnnouncements()
     }
@@ -35,7 +36,7 @@ class ShowContextMenuOnHoldCase @Inject constructor(
     val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdbId))
     if (onHoldItemsRepository.isOnHold(show)) {
       onHoldItemsRepository.removeItem(show)
-      quickSyncManager.scheduleStatus(show.tmdbId, onHold = false, remove = true)
+      withContext(NonCancellable) { quickSyncManager.scheduleStatus(show.tmdbId, onHold = false, remove = true) }
     }
     withContext(dispatchers.IO) {
       announcementManager.refreshShowsAnnouncements()
