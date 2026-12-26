@@ -40,6 +40,12 @@ You can sync your watch history, watchlist, ratings, and custom lists across dev
 
 No. You choose whether to export your existing library. New changes sync automatically by default, and you can adjust this in Settings.
 
+**Can I import my data from Showly?**
+
+Yes. In Showly for Android, go to **Settings → Backup & Restore → Export**. Then, in Showvie, go to **Settings → Backup & Restore → Import from Showly** and select the exported file.
+
+You can review your data before importing. Existing entries are preserved. Showly exports only one watch date per movie and episode, so previous rewatches cannot be recovered.
+
 **Can I transfer my library to another device without an MDBList account?**
 
 Yes. Go to **Settings → Backup & Restore**, export your data, and import the backup on your new device. You can also schedule automatic backups.

@@ -32,6 +32,9 @@ class SettingsBackupFragment : BaseFragment<SettingsBackupViewModel>(R.layout.fr
       settingsBackupImport.onClick {
         navigateTo(R.id.actionSettingsFragmentToBackupImport)
       }
+      settingsShowlyImport.onClick {
+        navigateTo(R.id.actionSettingsFragmentToShowlyImport)
+      }
     }
   }
 }

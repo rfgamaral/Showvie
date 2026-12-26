@@ -16,6 +16,16 @@ My Shows keeps the original addition date for unwatched shows and for undoing al
 
 Restore uses the [catalog](catalog.md) to fill in missing details. It recalculates season completion from the episode records. List counts and identities must agree with the saved items before import.
 
+### Import from Showly
+
+**Settings → Backup & Restore → Import from Showly** reads Android version 2 JSON exports separately from Showvie backups. The preview checks the file against the local library. Only confirmation starts TMDB lookups. Showvie checks for conflicts again before saving so changes made during the review take priority. It adds missing entries locally without queuing an MDBList upload. Users can review [Upload Existing Data](sync.md#when-to-sync) separately.
+
+The export uses different IDs for titles and episodes. In episode records, `stmId` contains the episode’s TMDB ID. The parent show comes from matching `sId` to a show in the file. The episode ID, parent, season and episode number must agree with the catalog. Showvie skips uncertain matches because providers can number split episodes differently. It rebuilds season completion from individual watches. A season rating requires a matching season on the identified show.
+
+Showvie keeps the single watch date the export supplies. It cannot reconstruct other plays. Pins and On Hold use the title IDs mapped from the file. Custom lists become private local lists, with their original item order and no account link. A matching list name leaves the existing list untouched.
+
+The summary distinguishes existing entries from unmatched items. A missing catalog entry does not block the rest of the import. If the network fails, users can retry without duplicating entries.
+
 ## Consequences
 
 - A backup carries local history, watchlists, hidden items, progress, ratings and custom lists. A hidden movie or an unwatched hidden show can travel between devices even when the account cannot store that status.

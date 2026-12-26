@@ -76,6 +76,8 @@
   <string name="textSettingsBackupExportDescription">Export your data to create a backup or transfer it to new device.</string>
   <string name="textSettingsBackupImportTitle">Import</string>
   <string name="textSettingsBackupImportDescription">Import your backup file to restore data on this device.</string>
+  <string name="textSettingsShowlyImportTitle">Import from Showly</string>
+  <string name="textSettingsShowlyImportDescription">Bring your library over from a Showly backup.</string>
 
   <string name="textSettingsDeveloper" translatable="false">Developer</string>
   <string name="textSettingsDeveloperShowTipsTitle" translatable="false">Show All Tips</string>

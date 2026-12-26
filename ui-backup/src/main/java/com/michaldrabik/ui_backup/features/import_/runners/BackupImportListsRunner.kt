@@ -37,7 +37,7 @@ internal class BackupImportListsRunner @Inject constructor(
       }
     }
 
-  private suspend fun importList(list: BackupList) {
+  suspend fun importList(list: BackupList) {
     val createdAt = list.createdAt.toUtcDateTime() ?: nowUtc()
     val existing = local.customLists.getAll().firstOrNull {
       if (list.mdbListId != null) {
