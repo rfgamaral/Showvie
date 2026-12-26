@@ -31,7 +31,7 @@ class ProgressItemDiffCallback : DiffUtil.ItemCallback<ProgressListItem>() {
   ) = when (oldItem) {
     is ProgressListItem.Episode -> areContentsTheSame(oldItem, (newItem as ProgressListItem.Episode))
     is ProgressListItem.Header -> areContentsTheSame(oldItem, (newItem as ProgressListItem.Header))
-    is ProgressListItem.Filters -> areContentsTheSame(oldItem, (newItem as ProgressListItem.Filters))
+    is ProgressListItem.Filters -> oldItem == newItem
   }
 
   private fun areItemsTheSame(
@@ -60,6 +60,7 @@ class ProgressItemDiffCallback : DiffUtil.ItemCallback<ProgressListItem>() {
     oldItem.sortOrder == newItem.sortOrder &&
     oldItem.spoilers == newItem.spoilers &&
     oldItem.isOnHold == newItem.isOnHold &&
+    oldItem.isDropped == newItem.isDropped &&
     oldItem.userRating == newItem.userRating &&
     oldItem.isPinned == newItem.isPinned
 
@@ -68,15 +69,4 @@ class ProgressItemDiffCallback : DiffUtil.ItemCallback<ProgressListItem>() {
     newItem: ProgressListItem.Header,
   ) = oldItem.textResId == newItem.textResId &&
     oldItem.isCollapsed == newItem.isCollapsed
-
-  private fun areContentsTheSame(
-    oldItem: ProgressListItem.Filters,
-    newItem: ProgressListItem.Filters,
-  ): Boolean =
-    oldItem.sortOrder == newItem.sortOrder &&
-      oldItem.sortType == newItem.sortType &&
-      oldItem.newAtTop == newItem.newAtTop &&
-      oldItem.isUpcoming == newItem.isUpcoming &&
-      oldItem.isUpcomingEnabled == newItem.isUpcomingEnabled &&
-      oldItem.isOnHold == newItem.isOnHold
 }

@@ -7,6 +7,8 @@ interface ArchiveShowsLocalDataSource {
 
   suspend fun getAll(): List<Show>
 
+  suspend fun getDropped(): List<Show>
+
   suspend fun getAll(ids: List<Long>): List<Show>
 
   suspend fun getAllTmdbIds(): List<Long>

@@ -149,7 +149,7 @@ class ProgressFragment :
     }
     adapter = ProgressAdapter(
       itemClickListener = { requireMainFragment().openShowDetails(it.show) },
-      itemLongClickListener = { requireMainFragment().openShowMenu(it.show) },
+      itemLongClickListener = { requireMainFragment().openShowMenu(it.show, showPinButtons = !it.isDropped) },
       headerClickListener = { viewModel.toggleHeaderCollapsed(it.type) },
       detailsClickListener = {
         requireMainFragment().openEpisodeDetails(
@@ -158,10 +158,9 @@ class ProgressFragment :
           season = it.requireSeason(),
         )
       },
-      checkClickListener = viewModel::onEpisodeChecked,
+      checkClickListener = { if (it.isDropped) viewModel.resumeShow(it.show) else viewModel.onEpisodeChecked(it) },
       sortChipClickListener = viewModel::loadSortOrder,
-      upcomingChipClickListener = viewModel::setUpcomingFilter,
-      onHoldChipClickListener = viewModel::setOnHoldFilter,
+      filterClickListener = viewModel::setFilter,
       missingTranslationListener = viewModel::findMissingTranslation,
       missingImageListener = { item: ProgressListItem, force -> viewModel.findMissingImage(item, force) },
       listChangeListener = {
@@ -345,9 +344,14 @@ class ProgressFragment :
         items?.let {
           val resetScroll = scrollReset?.consume() == true
           adapter?.setItems(it, resetScroll)
-          renderFiltersEmpty(uiState)
-          progressEmptyView.root.visibleIf(it.isEmpty() && !isLoading && !isSearching)
-          progressTipItem.visibleIf(it.count() >= 3 && !isTipShown(Tip.WATCHLIST_ITEM_PIN))
+          val filter = (it.firstOrNull() as? ProgressListItem.Filters)?.active
+          val empty = !isLoading && it.all { item -> item is ProgressListItem.Filters }
+          val filtered = isSearching || filter != null
+          progressEmptyView.root.visibleIf(empty && !filtered)
+          progressEmptyFilterView.fadeIf(empty && filtered, duration = 200)
+          progressTipItem.visibleIf(
+            filter != ProgressListItem.Filters.Filter.DROPPED && it.size >= 3 && !isTipShown(Tip.WATCHLIST_ITEM_PIN),
+          )
           progressRecycler
             .fadeIn(
               duration = 200,
@@ -369,21 +373,6 @@ class ProgressFragment :
         }
       }
     }
-  }
-
-  private fun renderFiltersEmpty(uiState: ProgressUiState) {
-    val items = uiState.items ?: emptyList()
-    if (uiState.isLoading) {
-      binding.progressEmptyFilterView.gone()
-      return
-    }
-    if (isSearching) {
-      binding.progressEmptyFilterView.fadeIf(items.isEmpty(), duration = 200)
-      return
-    }
-    val hasActiveFilter = items.filterIsInstance<ProgressListItem.Filters>().firstOrNull()?.hasActiveFilters() == true
-    val isFilterEmpty = hasActiveFilter && items.filterIsInstance<ProgressListItem.Episode>().isEmpty()
-    binding.progressEmptyFilterView.fadeIf(isFilterEmpty, duration = 200)
   }
 
   override fun onScrollReset() {

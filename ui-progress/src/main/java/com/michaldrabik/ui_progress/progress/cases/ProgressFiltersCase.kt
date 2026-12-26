@@ -1,25 +1,25 @@
 package com.michaldrabik.ui_progress.progress.cases
 
 import com.michaldrabik.repository.settings.SettingsRepository
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem.Filters.Filter
 import javax.inject.Inject
 
-@ViewModelScoped
 class ProgressFiltersCase @Inject constructor(
-  private val settingsRepository: SettingsRepository,
+  settingsRepository: SettingsRepository,
 ) {
 
-  fun setUpcomingFilter(isEnabled: Boolean) {
-    settingsRepository.filters.progressShowsUpcoming = isEnabled
-    if (isEnabled) {
-      settingsRepository.filters.progressShowsOnHold = false
-    }
-  }
+  private val filters = settingsRepository.filters
 
-  fun setOnHoldFilter(isEnabled: Boolean) {
-    settingsRepository.filters.progressShowsOnHold = isEnabled
-    if (isEnabled) {
-      settingsRepository.filters.progressShowsUpcoming = false
+  var active: Filter?
+    get() = when {
+      filters.progressShowsUpcoming -> Filter.UPCOMING
+      filters.progressShowsOnHold -> Filter.ON_HOLD
+      filters.progressShowsDropped -> Filter.DROPPED
+      else -> null
     }
-  }
+    set(value) {
+      filters.progressShowsUpcoming = value == Filter.UPCOMING
+      filters.progressShowsOnHold = value == Filter.ON_HOLD
+      filters.progressShowsDropped = value == Filter.DROPPED
+    }
 }

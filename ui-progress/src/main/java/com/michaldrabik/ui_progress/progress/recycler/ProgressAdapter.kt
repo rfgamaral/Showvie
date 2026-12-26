@@ -10,10 +10,9 @@ import com.michaldrabik.ui_progress.progress.views.ProgressItemView
 
 class ProgressAdapter(
   private val itemClickListener: (ProgressListItem) -> Unit,
-  private val itemLongClickListener: (ProgressListItem) -> Unit,
+  private val itemLongClickListener: (ProgressListItem.Episode) -> Unit,
   private val sortChipClickListener: () -> Unit,
-  private val upcomingChipClickListener: (Boolean) -> Unit,
-  private val onHoldChipClickListener: (Boolean) -> Unit,
+  private val filterClickListener: (ProgressListItem.Filters.Filter?) -> Unit,
   private val detailsClickListener: ((ProgressListItem.Episode) -> Unit)?,
   private val checkClickListener: ((ProgressListItem.Episode) -> Unit)?,
   private val headerClickListener: ((ProgressListItem.Header) -> Unit)?,
@@ -54,8 +53,7 @@ class ProgressAdapter(
     VIEW_TYPE_FILTERS -> BaseViewHolder(
       ProgressFiltersView(parent.context).apply {
         onSortChipClicked = this@ProgressAdapter.sortChipClickListener
-        upcomingChipClicked = this@ProgressAdapter.upcomingChipClickListener
-        onHoldChipClicked = this@ProgressAdapter.onHoldChipClickListener
+        onFilterClicked = this@ProgressAdapter.filterClickListener
       },
     )
     else -> throw IllegalStateException()

@@ -26,6 +26,7 @@ import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.helpers.ProgressItemsSorter
 import com.michaldrabik.ui_progress.helpers.TranslationsBundle
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem
+import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem.Filters.Filter
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem.Header.Type
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -33,7 +34,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
-import com.michaldrabik.ui_model.Episode.Companion as EpisodeUi
 
 @Singleton
 class ProgressItemsCase @Inject constructor(
@@ -43,6 +43,7 @@ class ProgressItemsCase @Inject constructor(
   private val showsRepository: ShowsRepository,
   private val translationsRepository: TranslationsRepository,
   private val settingsRepository: SettingsRepository,
+  private val filtersCase: ProgressFiltersCase,
   private val pinnedItemsRepository: PinnedItemsRepository,
   private val onHoldItemsRepository: OnHoldItemsRepository,
   private val ratingsRepository: RatingsRepository,
@@ -63,12 +64,17 @@ class ProgressItemsCase @Inject constructor(
       val nextEpisodeType = settingsRepository.progressNextEpisodeType
       val progressUpcomingDays = settingsRepository.progressUpcomingDays
       val isUpcomingEnabled = progressUpcomingDays > 0
-      val upcomingLimit = nowUtc.plusDays(progressUpcomingDays).toMillis()
-      val filtersItem = loadFiltersItem(isUpcomingEnabled)
+      val filtersItem = loadFiltersItem(isUpcomingEnabled, isWidget)
+      val dropped = filtersItem.active == Filter.DROPPED
+      val upcomingLimit = if (dropped) Long.MAX_VALUE else nowUtc.plusDays(progressUpcomingDays).toMillis()
       val spoilers = settingsRepository.spoilers.getAll()
 
-      val items = showsRepository.myShows
-        .loadAll()
+      val shows = if (dropped) {
+        localSource.archiveShows.getDropped().map { mappers.show.fromDatabase(it) }
+      } else {
+        showsRepository.myShows.loadAll()
+      }
+      val items = shows
         .map { show ->
           async {
             val nextEpisode = findNextEpisode(show.tmdbId, nextEpisodeType, upcomingLimit)
@@ -82,7 +88,11 @@ class ProgressItemsCase @Inject constructor(
             val isUpcoming = nextEpisode?.firstAired?.isAfter(nowUtc) == true
 
             ProgressListItem.Episode(
-              show = show,
+              show = if (dropped) {
+                show.copy(updatedAt = localSource.episodes.getLatestWatchTime(show.tmdbId) ?: 0L)
+              } else {
+                show
+              },
               image = Image.createUnavailable(ImageType.POSTER),
               episode = episodeUi,
               season = seasonUi,
@@ -92,6 +102,7 @@ class ProgressItemsCase @Inject constructor(
               isUpcoming = isUpcoming,
               isPinned = false,
               isOnHold = false,
+              isDropped = dropped,
               spoilers = spoilers,
               dateFormat = dateFormat,
               sortOrder = filtersItem.sortOrder,
@@ -99,28 +110,25 @@ class ProgressItemsCase @Inject constructor(
           }
         }.awaitAll()
 
-      val validItems = items
-        .filter { if (isUpcomingEnabled) true else !it.isUpcoming }
-        .filter { it.episode?.firstAired != null }
+      val validItems = items.filter {
+        dropped || ((isUpcomingEnabled || !it.isUpcoming) && it.episode?.firstAired != null)
+      }
 
       val filledItems = validItems
         .map {
           async {
             val image = imagesProvider.findCachedImage(it.show, ImageType.POSTER)
             val rating = ratingsRepository.shows.loadRatings(listOf(it.show))
-            val isPinned = pinnedItemsRepository.isItemPinned(it.show)
-            val isOnHold = onHoldItemsRepository.isOnHold(it.show)
+            val isPinned = !dropped && pinnedItemsRepository.isItemPinned(it.show)
+            val isOnHold = !dropped && onHoldItemsRepository.isOnHold(it.show)
 
             var translations: TranslationsBundle? = null
             if (language != Config.DEFAULT_LANGUAGE) {
               translations = TranslationsBundle(
                 show = translationsRepository.loadTranslation(it.show, language, onlyLocal = true),
-                episode = translationsRepository.loadTranslation(
-                  it.episode ?: EpisodeUi.EMPTY,
-                  it.show.ids.tmdb,
-                  language,
-                  onlyLocal = true,
-                ),
+                episode = it.episode?.let { episode ->
+                  translationsRepository.loadTranslation(episode, it.show.ids.tmdb, language, onlyLocal = true)
+                },
               )
             }
 
@@ -147,19 +155,22 @@ class ProgressItemsCase @Inject constructor(
               translations = translations,
               userRating = rating.firstOrNull()?.rating,
               watchedCount = watched,
-              totalCount = total,
+              totalCount = if (dropped && it.episode == null) maxOf(total, it.show.airedEpisodes) else total,
             )
           }
         }.awaitAll()
 
       val filteredItems = filterByQuery(searchQuery, filledItems)
-      val groupedItems = groupItems(
-        items = filteredItems,
-        filters = filtersItem,
-        isWidget = isWidget,
-      )
+      val groupedItems = if (dropped) {
+        filteredItems.sortedWith(sorter.sort(filtersItem.sortOrder, filtersItem.sortType))
+      } else {
+        groupItems(filteredItems, filtersItem)
+      }
 
-      if (groupedItems.isNotEmpty() || filtersItem.hasActiveFilters()) {
+      if (groupedItems.isNotEmpty() ||
+        filtersItem.active != null ||
+        (!isWidget && localSource.archiveShows.getDropped().isNotEmpty())
+      ) {
         listOf(filtersItem) + groupedItems
       } else {
         groupedItems
@@ -216,7 +227,6 @@ class ProgressItemsCase @Inject constructor(
   private suspend fun groupItems(
     items: List<ProgressListItem.Episode>,
     filters: ProgressListItem.Filters,
-    isWidget: Boolean,
   ): List<ProgressListItem> =
     coroutineScope {
       val (newItems, pinnedItems, onHoldItems) = awaitAll(
@@ -262,17 +272,13 @@ class ProgressItemsCase @Inject constructor(
       )
 
       buildList {
-        val hasNoFiltersActive = !filters.hasActiveFilters()
-        if (pinnedItems.isNotEmpty() && (hasNoFiltersActive || isWidget)) {
+        val hasNoFiltersActive = filters.active == null
+        if (hasNoFiltersActive) {
           addAll(pinnedItems)
-        }
-        if (newItems.isNotEmpty() && (hasNoFiltersActive || isWidget)) {
           addAll(newItems)
-        }
-        if (airedItems.isNotEmpty() && (hasNoFiltersActive || isWidget)) {
           addAll(airedItems)
         }
-        if (upcomingItems.isNotEmpty() && (filters.isUpcoming || hasNoFiltersActive || isWidget)) {
+        if (upcomingItems.isNotEmpty() && (filters.active == Filter.UPCOMING || hasNoFiltersActive)) {
           val isCollapsed = settingsRepository.isProgressUpcomingCollapsed
           val upcomingHeader = ProgressListItem.Header.create(
             Type.UPCOMING,
@@ -282,7 +288,7 @@ class ProgressItemsCase @Inject constructor(
           addAll(listOf(upcomingHeader))
           if (!isCollapsed) addAll(upcomingItems)
         }
-        if (onHoldItems.isNotEmpty() && (filters.isOnHold || hasNoFiltersActive || isWidget)) {
+        if (onHoldItems.isNotEmpty() && (filters.active == Filter.ON_HOLD || hasNoFiltersActive)) {
           val isCollapsed = settingsRepository.isProgressOnHoldCollapsed
           val onHoldHeader = ProgressListItem.Header.create(Type.ON_HOLD, R.string.textOnHold, isCollapsed)
           addAll(listOf(onHoldHeader))
@@ -291,13 +297,15 @@ class ProgressItemsCase @Inject constructor(
       }
     }
 
-  private fun loadFiltersItem(isUpcomingEnabled: Boolean): ProgressListItem.Filters =
+  private fun loadFiltersItem(
+    isUpcomingEnabled: Boolean,
+    isWidget: Boolean,
+  ): ProgressListItem.Filters =
     ProgressListItem.Filters(
       newAtTop = settingsRepository.sorting.progressShowsNewAtTop,
       sortOrder = settingsRepository.sorting.progressShowsSortOrder,
       sortType = settingsRepository.sorting.progressShowsSortType,
-      isUpcoming = settingsRepository.filters.progressShowsUpcoming,
+      active = if (isWidget) null else filtersCase.active,
       isUpcomingEnabled = isUpcomingEnabled,
-      isOnHold = settingsRepository.filters.progressShowsOnHold,
     )
 }

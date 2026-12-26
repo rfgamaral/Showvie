@@ -41,6 +41,12 @@ interface ArchiveShowsDao : ArchiveShowsLocalDataSource {
   override suspend fun getAll(): List<Show>
 
   @Query(
+    "SELECT shows.* FROM shows INNER JOIN shows_archive USING(id_tmdb) " +
+      "WHERE shows.id_tmdb IN (SELECT id_show_tmdb FROM episodes WHERE is_watched = 1)",
+  )
+  override suspend fun getDropped(): List<Show>
+
+  @Query(
     "SELECT " +
       "shows.id_tmdb, " +
       "shows.id_tvdb, " +

@@ -41,7 +41,7 @@ class ShowDetailsHiddenCase @Inject constructor(
         onHold.removeItem(show)
       }
 
-      if (removeLocalData) {
+      if (removeLocalData && localSource.episodes.getWatchedCount(show.tmdbId) == 0) {
         localSource.episodes.deleteAllUnwatchedForShow(show.tmdbId)
         val seasons = localSource.seasons.getAllByShowId(show.tmdbId)
         val episodes = localSource.episodes.getAllByShowId(show.tmdbId)

@@ -5,19 +5,25 @@ import androidx.lifecycle.viewModelScope
 import androidx.work.WorkManager
 import com.michaldrabik.common.Config
 import com.michaldrabik.data_remote.mdblist.MdbListSession
+import com.michaldrabik.repository.SyncCatalog
 import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
+import com.michaldrabik.ui_base.common.shows.ShowMembershipCase
 import com.michaldrabik.ui_base.mdblist.MdbListSyncWorker
+import com.michaldrabik.ui_base.network.NetworkStatusProvider
 import com.michaldrabik.ui_base.utilities.events.Event
+import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.findReplace
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_model.EpisodeBundle
 import com.michaldrabik.ui_model.Image
+import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
+import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.main.EpisodeCheckActionUiEvent
 import com.michaldrabik.ui_progress.main.ProgressMainUiState
 import com.michaldrabik.ui_progress.main.RequestWidgetsUpdate
@@ -27,6 +33,7 @@ import com.michaldrabik.ui_progress.progress.cases.ProgressItemsCase
 import com.michaldrabik.ui_progress.progress.cases.ProgressSortOrderCase
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -43,6 +50,9 @@ class ProgressViewModel @Inject constructor(
   private val headersCase: ProgressHeadersCase,
   private val sortOrderCase: ProgressSortOrderCase,
   private val filtersCase: ProgressFiltersCase,
+  private val membership: ShowMembershipCase,
+  private val catalog: SyncCatalog,
+  private val network: NetworkStatusProvider,
   private val imagesProvider: ShowImagesProvider,
   private val session: MdbListSession,
   private val workManager: WorkManager,
@@ -87,7 +97,25 @@ class ProgressViewModel @Inject constructor(
       overscrollState.value = session.isAuthorized() && items.isNotEmpty()
 
       eventChannel.send(RequestWidgetsUpdate)
+      if (filtersCase.active == ProgressListItem.Filters.Filter.DROPPED && network.isOnline()) {
+        loadMissingEpisodes(items)
+      }
     }
+  }
+
+  private suspend fun loadMissingEpisodes(items: List<ProgressListItem>) {
+    var changed = false
+    for (item in items.filterIsInstance<ProgressListItem.Episode>()) {
+      if (item.episode != null || item.show.airedEpisodes in 1..item.watchedCount) continue
+      try {
+        if (catalog.ensureEpisodes(item.show.tmdbId, skipUnavailable = true)) changed = true
+      } catch (error: CancellationException) {
+        throw error
+      } catch (error: Exception) {
+        Timber.w(error)
+      }
+    }
+    if (changed) itemsState.value = itemsCase.loadItems(searchQuery ?: "")
   }
 
   fun loadSortOrder() {
@@ -151,14 +179,23 @@ class ProgressViewModel @Inject constructor(
     loadItems(resetScroll = true)
   }
 
-  fun setUpcomingFilter(isEnabled: Boolean) {
-    filtersCase.setUpcomingFilter(isEnabled)
+  fun setFilter(filter: ProgressListItem.Filters.Filter?) {
+    filtersCase.active = filter
     loadItems(resetScroll = true)
   }
 
-  fun setOnHoldFilter(isEnabled: Boolean) {
-    filtersCase.setOnHoldFilter(isEnabled)
-    loadItems(resetScroll = true)
+  fun resumeShow(show: Show) {
+    viewModelScope.launch {
+      try {
+        membership.resumeDropped(show)
+        loadItems()
+      } catch (error: CancellationException) {
+        throw error
+      } catch (error: Exception) {
+        Timber.e(error)
+        messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
+      }
+    }
   }
 
   fun toggleHeaderCollapsed(headerType: ProgressListItem.Header.Type) {

@@ -35,6 +35,7 @@ sealed class ProgressListItem(
     val isUpcoming: Boolean,
     val isPinned: Boolean,
     val isOnHold: Boolean,
+    val isDropped: Boolean,
     val translations: TranslationsBundle? = null,
     val dateFormat: DateTimeFormatter? = null,
     val sortOrder: SortOrder? = null,
@@ -85,9 +86,8 @@ sealed class ProgressListItem(
   data class Filters(
     val sortOrder: SortOrder,
     val sortType: SortType,
-    val isUpcoming: Boolean,
+    val active: Filter?,
     val isUpcomingEnabled: Boolean,
-    val isOnHold: Boolean,
     val newAtTop: Boolean,
   ) : ProgressListItem(
       show = Show.EMPTY,
@@ -95,6 +95,10 @@ sealed class ProgressListItem(
       isLoading = false,
     ) {
 
-    fun hasActiveFilters() = isUpcoming || isOnHold
+    enum class Filter {
+      UPCOMING,
+      ON_HOLD,
+      DROPPED,
+    }
   }
 }

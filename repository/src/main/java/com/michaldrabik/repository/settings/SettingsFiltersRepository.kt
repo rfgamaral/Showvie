@@ -22,6 +22,7 @@ class SettingsFiltersRepository @Inject constructor(
   companion object Key {
     private const val PROGRESS_SHOWS_UPCOMING = "PROGRESS_SHOWS_UPCOMING"
     private const val PROGRESS_SHOWS_ON_HOLD = "PROGRESS_SHOWS_ON_HOLD"
+    private const val PROGRESS_SHOWS_DROPPED = "PROGRESS_SHOWS_DROPPED"
     private const val CALENDAR_SHOWS_PREMIERES = "CALENDAR_SHOWS_PREMIERES"
     private const val HISTORY_SHOWS_PERIOD = "HISTORY_SHOWS_PERIOD"
     private const val MY_SHOWS_TYPE = "MY_SHOWS_TYPE"
@@ -46,6 +47,7 @@ class SettingsFiltersRepository @Inject constructor(
 
   var progressShowsUpcoming by BooleanPreference(preferences, PROGRESS_SHOWS_UPCOMING, false)
   var progressShowsOnHold by BooleanPreference(preferences, PROGRESS_SHOWS_ON_HOLD, false)
+  var progressShowsDropped by BooleanPreference(preferences, PROGRESS_SHOWS_DROPPED, false)
   var calendarPremieresOnly by BooleanPreference(preferences, CALENDAR_SHOWS_PREMIERES, false)
 
   var historyShowsPeriod by EnumPreference(

@@ -258,14 +258,17 @@ class ProgressMainFragment :
     }
   }
 
-  fun openShowMenu(show: Show) {
+  fun openShowMenu(
+    show: Show,
+    showPinButtons: Boolean,
+  ) {
     setFragmentResultListener(REQUEST_ITEM_MENU) { requestKey, _ ->
       if (requestKey == REQUEST_ITEM_MENU) {
         viewModel.loadProgress()
       }
       clearFragmentResultListener(REQUEST_ITEM_MENU)
     }
-    val bundle = ContextMenuBottomSheet.createBundle(show.ids.tmdb, showPinButtons = true)
+    val bundle = ContextMenuBottomSheet.createBundle(show.ids.tmdb, showPinButtons = showPinButtons)
     navigateToSafe(R.id.actionProgressFragmentToItemMenu, bundle)
   }
 

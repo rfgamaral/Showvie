@@ -3,10 +3,12 @@ package com.michaldrabik.ui_progress.progress.views
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnLayout
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.SortType.ASCENDING
@@ -14,6 +16,7 @@ import com.michaldrabik.ui_model.SortType.DESCENDING
 import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.databinding.ViewProgressFiltersBinding
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem
+import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem.Filters.Filter
 
 class ProgressFiltersView : FrameLayout {
 
@@ -24,30 +27,19 @@ class ProgressFiltersView : FrameLayout {
   private val binding = ViewProgressFiltersBinding.inflate(LayoutInflater.from(context), this)
 
   var onSortChipClicked: (() -> Unit)? = null
-  var upcomingChipClicked: ((Boolean) -> Unit)? = null
-  var onHoldChipClicked: ((Boolean) -> Unit)? = null
+  var onFilterClicked: ((Filter?) -> Unit)? = null
 
   init {
     layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
-    with(binding) {
-      progressFiltersSortingChip.onClick {
-        onSortChipClicked?.invoke()
-      }
-      progressFiltersUpcomingChip.onClick(safe = false) {
-        if (!::filters.isInitialized) return@onClick
-        upcomingChipClicked?.invoke(!filters.isUpcoming)
-      }
-      progressFiltersOnHoldChip.onClick(safe = false) {
-        if (!::filters.isInitialized) return@onClick
-        onHoldChipClicked?.invoke(!filters.isOnHold)
-      }
-    }
+    binding.progressFiltersSortingChip.onClick { onSortChipClicked?.invoke() }
   }
 
-  private lateinit var filters: ProgressListItem.Filters
-
   fun bind(filters: ProgressListItem.Filters) {
-    this.filters = filters
+    fun View.bindFilter(filter: Filter) {
+      isSelected = filters.active == filter
+      onClick(safe = false) { onFilterClicked?.invoke(if (isSelected) null else filter) }
+    }
+
     with(binding) {
       val sortIcon = when (filters.sortType) {
         ASCENDING -> R.drawable.ic_arrow_alt_up
@@ -56,8 +48,12 @@ class ProgressFiltersView : FrameLayout {
       progressFiltersSortingChip.closeIcon = ContextCompat.getDrawable(context, sortIcon)
       progressFiltersSortingChip.text = context.getText(filters.sortOrder.displayString)
       progressFiltersUpcomingChip.visibleIf(filters.isUpcomingEnabled)
-      progressFiltersUpcomingChip.isSelected = filters.isUpcoming
-      progressFiltersOnHoldChip.isSelected = filters.isOnHold
+      progressFiltersUpcomingChip.bindFilter(Filter.UPCOMING)
+      progressFiltersOnHoldChip.bindFilter(Filter.ON_HOLD)
+      progressFiltersDroppedChip.bindFilter(Filter.DROPPED)
+      if (filters.active == Filter.DROPPED) {
+        progressFiltersScroll.doOnLayout { it.scrollTo(progressFiltersDroppedChip.left, 0) }
+      }
     }
   }
 }

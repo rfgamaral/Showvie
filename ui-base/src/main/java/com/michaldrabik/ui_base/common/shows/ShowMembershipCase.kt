@@ -50,6 +50,19 @@ class ShowMembershipCase @Inject constructor(
 
   suspend fun hasHistory(show: Show) = localSource.episodes.getWatchedCount(show.tmdbId) > 0
 
+  suspend fun resumeDropped(show: Show) =
+    withContext(dispatchers.IO) {
+      transactions.withTransaction {
+        if (!showsRepository.hiddenShows.exists(show.ids.tmdb)) return@withTransaction
+        val lastWatch = localSource.episodes.getLatestWatchTime(show.tmdbId)
+        val firstWatch = localSource.episodes.getFirstWatchTime(show.tmdbId)
+        showsRepository.myShows.insert(show.ids.tmdb, lastWatch ?: 0L, addedAt = firstWatch)
+        quickSyncManager.clearHiddenShows(listOf(show.tmdbId))
+        quickSyncManager.scheduleStatus(show.tmdbId, onHold = false, remove = true)
+      }
+      announcementManager.refreshShowsAnnouncements()
+    }
+
   suspend fun watchlistAddition(show: Show): WatchlistAddition {
     val option = settings.watchlistAddition
     if (option == WatchlistAddition.NO || isWatchlist(show)) return WatchlistAddition.NO

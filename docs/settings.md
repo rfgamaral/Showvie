@@ -14,6 +14,12 @@ The category filter belongs to the current Settings screen. Returning to that sc
 
 A show already on the Watchlist keeps its place without a prompt. Adding to the Watchlist alone leaves Progress unchanged. Removing a show from either list leaves the other alone. Hiding a show removes it from both.
 
+### Shows in Progress
+
+**Upcoming**, **On Hold** and **Dropped** are mutually exclusive. Tap the selected filter again to return to regular Progress. A hidden show appears under Dropped only after at least one episode has been watched. This keeps titles hidden before watching out of Progress. Dropped shows stay off the home screen widget.
+
+The Dropped filter shows the next unwatched episode when available. **Resume** returns a show to My Shows without marking an episode watched. Showvie keeps its watch dates and sends the status change to MDBList when Instant Upload is on.
+
 ### Collection search
 
 Local search in Shows, Movies and Lists ignores leading and trailing spaces so a space added by the keyboard won’t hide a match. The field keeps the text as typed. A query containing only spaces shows all results allowed by the other filters.

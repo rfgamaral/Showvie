@@ -48,7 +48,7 @@ class ShowContextMenuHiddenCase @Inject constructor(
         onHold.removeItem(show)
       }
 
-      if (removeLocalData && isMyShow) {
+      if (removeLocalData && isMyShow && localSource.episodes.getWatchedCount(tmdbId.id) == 0) {
         localSource.episodes.deleteAllUnwatchedForShow(tmdbId.id)
         val seasons = localSource.seasons.getAllByShowId(tmdbId.id)
         val episodes = localSource.episodes.getAllByShowId(tmdbId.id)

@@ -23,7 +23,6 @@ import com.michaldrabik.ui_base.utilities.extensions.expandTouch
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
-import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.SortOrder.RATING
@@ -79,17 +78,20 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
           translationTitle
         }
 
-      progressItemSubtitle.text = String
-        .format(
+      progressItemSubtitle2.visibleIf(item.episode != null)
+      if (item.episode == null) {
+        progressItemSubtitle.setText(R.string.textNoNextEpisode)
+      } else {
+        val number = String.format(
           ENGLISH,
           context.getString(R.string.textSeasonEpisode),
-          item.episode?.season,
-          item.episode?.number,
-        ).plus(
-          item.episode?.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "",
+          item.episode.season,
+          item.episode.number,
         )
-
-      bindEpisodeTitle(item)
+        val absolute = item.episode.numberAbs ?: 0
+        progressItemSubtitle.text = if (item.show.isAnime && absolute > 0) "$number ($absolute)" else number
+        bindEpisodeTitle(item)
+      }
       progressItemNewBadge.visibleIf(item.isNew())
       progressItemPin.visibleIf(item.isPinned)
       progressItemPause.visibleIf(item.isOnHold)
@@ -190,11 +192,18 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
     detailsClickListener: ((ProgressListItem.Episode) -> Unit)?,
   ) {
     val hasAired = item.episode?.hasAired(item.season ?: Season.EMPTY) == true
-    val color = if (hasAired) android.R.attr.textColorPrimary else android.R.attr.textColorSecondary
+    val color = if (hasAired || item.isDropped) android.R.attr.textColorPrimary else android.R.attr.textColorSecondary
 
     with(binding) {
-      if (hasAired) {
-        progressItemInfoButton.visible()
+      progressItemInfoButton.visibleIf(hasAired && item.season != null)
+      if (item.isDropped) {
+        progressItemCheckButton.run {
+          layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, checkButtonHeight)
+          setText(R.string.textResumeShow)
+          icon = null
+          onClick { checkClickListener?.invoke(item) }
+        }
+      } else if (hasAired) {
         progressItemCheckButton.run {
           layoutParams = LinearLayout.LayoutParams(checkButtonWidth, checkButtonHeight)
           text = ""
@@ -202,7 +211,6 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
           onClick { it.bump { checkClickListener?.invoke(item) } }
         }
       } else {
-        progressItemInfoButton.gone()
         progressItemCheckButton.run {
           layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, checkButtonHeight)
           text = durationPrinter.print(item.episode?.firstAired)
