@@ -58,12 +58,11 @@ class SearchItemView : ShowView<SearchListItem> {
       bindDescription(item)
 
       val year = if (item.year > 0) item.year.toString() else ""
-      showSearchNetwork.text =
-        if (item.network.isNotBlank()) {
-          context.getString(R.string.textNetwork, year, item.network)
-        } else {
-          String.format("%s", year)
-        }
+      showSearchNetwork.text = when {
+        item.network.isBlank() -> year
+        item.year > 0 -> context.getString(R.string.textNetwork, year, item.network)
+        else -> item.network
+      }
 
       showSearchBadge.visibleIf(item.isFollowed)
       showSearchWatchlistBadge.visibleIf(item.isWatchlist)

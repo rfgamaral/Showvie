@@ -54,16 +54,11 @@ class SearchSuggestionView : ShowView<SearchListItem> {
 
       bindDescription(item)
 
-      suggestionNetwork.text =
-        if (item.isShow) {
-          if (item.year > 0) {
-            context.getString(R.string.textNetwork, item.network, item.year.toString())
-          } else {
-            String.format("%s", item.network)
-          }
-        } else {
-          String.format("%s", item.year)
-        }
+      suggestionNetwork.text = when {
+        item.network.isBlank() -> item.year.toString()
+        item.year > 0 -> context.getString(R.string.textNetwork, item.network, item.year.toString())
+        else -> item.network
+      }
 
       suggestionBadge.visibleIf(item.isFollowed)
       suggestionWatchlistBadge.visibleIf(item.isWatchlist)

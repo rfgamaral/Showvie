@@ -125,12 +125,11 @@ class ListDetailsShowItemView : ListDetailsItemView {
       if (!compact) bindDescription(item, show)
       bindRating(item, show)
 
-      listDetailsShowHeader.text =
-        if (show.year > 0) {
-          context.getString(R.string.textNetwork, show.year.toString(), show.network)
-        } else {
-          String.format("%s", show.network)
-        }
+      listDetailsShowHeader.text = when {
+        show.year <= 0 -> show.network
+        show.network.isBlank() -> show.year.toString()
+        else -> context.getString(R.string.textNetwork, show.year.toString(), show.network)
+      }
 
       listDetailsShowUserRating.text = item.userRating.ratingText()
 
