@@ -6,6 +6,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Mode
+import com.michaldrabik.repository.RatingPromptsRepository
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.showly2.ui.main.cases.MainAnnouncementsCase
 import com.michaldrabik.showly2.ui.main.cases.MainBackupCase
@@ -23,12 +24,15 @@ import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
 import com.michaldrabik.ui_base.utilities.extensions.launchDelayed
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
+import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_model.Tip
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -46,6 +50,7 @@ class MainViewModel @Inject constructor(
   private val modesCase: MainModesCase,
   private val linksCase: MainDeepLinksCase,
   private val settingsRepository: SettingsRepository,
+  private val ratingPrompts: RatingPromptsRepository,
 ) : ViewModel() {
 
   private val loadingState = MutableStateFlow(false)
@@ -55,6 +60,12 @@ class MainViewModel @Inject constructor(
   private val whatsNewEvent = MutableStateFlow<Event<Boolean>?>(null)
   private val connection = MutableStateFlow<Event<Boolean>?>(null)
   private val openLinkEvent = MutableStateFlow<Event<DeepLinkBundle>?>(null)
+
+  private val ratingRemindersState = MutableStateFlow(emptyList<RatingPrompt>())
+  val ratingReminders = ratingRemindersState.asStateFlow()
+
+  private var loadRemindersJob: Job? = null
+  private var dismissRemindersJob: Job? = null
 
   fun initialize() {
     viewModelScope.launch {
@@ -117,6 +128,21 @@ class MainViewModel @Inject constructor(
         refreshMdbListQuickSync()
       }
     }
+  }
+
+  fun loadRatingReminders() {
+    loadRemindersJob?.cancel()
+    loadRemindersJob = viewModelScope.launch {
+      dismissRemindersJob?.join()
+      ratingRemindersState.value = ratingPrompts.loadReminders()
+    }
+  }
+
+  fun dismissRatingReminders() {
+    loadRemindersJob?.cancel()
+    val prompts = ratingRemindersState.value
+    ratingRemindersState.value = emptyList()
+    dismissRemindersJob = viewModelScope.launch { ratingPrompts.dismiss(prompts) }
   }
 
   fun refreshBackupExportSchedule() {

@@ -4,11 +4,13 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.movies.MoviesRepository
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
+import com.michaldrabik.ui_base.common.sheets.ratings.QuickRatings
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Movie
+import com.michaldrabik.ui_model.RatingType
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
@@ -21,6 +23,7 @@ class MovieContextMenuMyMoviesCase @Inject constructor(
   private val pinnedItemsRepository: PinnedItemsRepository,
   private val announcementManager: AnnouncementManager,
   private val quickSyncManager: QuickSyncManager,
+  private val quickRatings: QuickRatings,
 ) {
 
   suspend fun moveToMyMovies(
@@ -32,6 +35,7 @@ class MovieContextMenuMyMoviesCase @Inject constructor(
     val isWatchlist = moviesRepository.watchlistMovies.exists(tmdbId)
 
     moviesRepository.myMovies.insert(tmdbId, customDate)
+    quickRatings.ask(RatingType.MOVIE, listOf(tmdbId))
     pinnedItemsRepository.removePinnedItem(movie)
     announcementManager.refreshMoviesAnnouncements()
     with(quickSyncManager) {

@@ -186,7 +186,9 @@ internal class DiscoverFragment :
     with(binding) {
       discoverRoot.doOnApplyWindowInsets { _, insets, _, _ ->
         val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
-        val statusBarSize = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top + tabletOffset
+        val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        val statusBarSize = systemBars.top + tabletOffset
+        val bottomPadding = dimenToPx(R.dimen.bottomNavigationHeightPadded) + systemBars.bottom
 
         val recyclerPadding =
           if (moviesEnabled) {
@@ -203,7 +205,7 @@ internal class DiscoverFragment :
           }
 
         discoverRecycler
-          .updatePadding(top = statusBarSize + dimenToPx(recyclerPadding))
+          .updatePadding(top = statusBarSize + dimenToPx(recyclerPadding), bottom = bottomPadding)
         (discoverSearchView.layoutParams as MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
         (discoverModeTabsView.layoutParams as MarginLayoutParams)

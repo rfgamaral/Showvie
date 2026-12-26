@@ -21,6 +21,7 @@ import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs
@@ -40,6 +41,13 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
     ): Bundle {
       val options = Options(id, type, seasonNumber, episodeNumber, showId)
       return bundleOf(NavigationArgs.ARG_OPTIONS to options)
+    }
+
+    fun create(prompt: RatingPrompt): RatingsBottomSheet {
+      val options = with(prompt) {
+        Options(id, Options.Type.valueOf(type.name), seasonNumber, episodeNumber, showId, prompt)
+      }
+      return RatingsBottomSheet().apply { arguments = bundleOf(NavigationArgs.ARG_OPTIONS to options) }
     }
 
     private const val INITIAL_RATING = 5F
@@ -75,6 +83,14 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
   }
 
   private fun setupView() {
+    options.prompt?.let {
+      with(binding.viewRateSheetPrompt) {
+        root.visible()
+        ratingPromptPoster.loadPoster(it)
+        ratingPromptTitle.text = it.title
+        ratingPromptSubtitle.text = it.subtitle(requireContext())
+      }
+    }
     renderRating(INITIAL_RATING)
     starsViews.forEachIndexed { index, star ->
       star.setOnClickListener {
@@ -115,15 +131,7 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
   ) {
     val currentRating = selectedRating
     selectedRating = rate.coerceIn(1F..10F)
-    starsViews.forEachIndexed { index, view ->
-      view.setImageResource(
-        when {
-          selectedRating >= index + 1 -> R.drawable.ic_star
-          selectedRating > index -> R.drawable.ic_star_half
-          else -> R.drawable.ic_star_empty
-        },
-      )
-    }
+    starsViews.forEachIndexed { index, view -> view.setStar(index, selectedRating) }
     if (animate && currentRating != selectedRating) {
       val direction = if (currentRating > selectedRating) Direction.RIGHT else Direction.LEFT
       binding.viewRateSheetRating.setValueAnimated(selectedRating.ratingText(), direction)
@@ -148,7 +156,7 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
   private fun closeWithSuccess(operation: Options.Operation) {
     val result = bundleOf(NavigationArgs.RESULT to operation)
     setFragmentResult(NavigationArgs.REQUEST_RATING, result)
-    closeSheet()
+    dismiss()
   }
 
   @Parcelize
@@ -158,6 +166,7 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
     val seasonNumber: Int?,
     val episodeNumber: Int?,
     val showId: IdTmdb?,
+    val prompt: RatingPrompt? = null,
   ) : Parcelable {
 
     enum class Type {

@@ -4,9 +4,11 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_local.sources.EpisodesLocalDataSource
 import com.michaldrabik.repository.EpisodesManager
 import com.michaldrabik.repository.settings.SettingsSpoilersRepository
+import com.michaldrabik.ui_base.common.sheets.ratings.QuickRatings
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.EpisodeBundle
+import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Show
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.withContext
@@ -20,6 +22,7 @@ class ProgressMainEpisodesCase @Inject constructor(
   private val quickSyncManager: QuickSyncManager,
   private val spoilersSettings: SettingsSpoilersRepository,
   private val localDataSource: EpisodesLocalDataSource,
+  private val quickRatings: QuickRatings,
 ) {
 
   suspend fun setEpisodeWatched(
@@ -27,6 +30,7 @@ class ProgressMainEpisodesCase @Inject constructor(
     customDate: ZonedDateTime?,
   ) {
     episodesManager.setEpisodeWatched(bundle, customDate)
+    quickRatings.ask(RatingType.EPISODE, listOf(bundle.episode.ids.tmdb))
     quickSyncManager.scheduleEpisodes(listOf(bundle.episode.ids.tmdb.id))
   }
 

@@ -12,6 +12,8 @@ import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.Logger
 import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
 import com.michaldrabik.ui_base.common.shows.ShowMembershipCase
+import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
@@ -61,6 +63,7 @@ class ShowDetailsViewModel @Inject constructor(
   private val userManager: MdbListSession,
   private val seasonsCache: SeasonsCache,
   private val imagesProvider: ShowImagesProvider,
+  private val eventsManager: EventsManager,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
@@ -81,6 +84,12 @@ class ShowDetailsViewModel @Inject constructor(
 
   val parentShowState = showState.asStateFlow()
   val parentFollowedState = followedState.asStateFlow()
+
+  init {
+    viewModelScope.launch {
+      eventsManager.events.collect { if (it is ReloadData) loadUserRating() }
+    }
+  }
 
   fun loadDetails(id: IdTmdb) {
     viewModelScope.launch {

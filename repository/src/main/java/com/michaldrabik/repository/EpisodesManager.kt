@@ -186,7 +186,7 @@ class EpisodesManager @Inject constructor(
     showId: Long,
     dates: Map<Long, ZonedDateTime?>,
     previous: Map<Long, Long>? = null,
-  ) {
+  ): List<Long> =
     transactions.withTransaction {
       val episodes = episodesLocalSource.getAllByShowId(showId)
       check(episodes.map { it.idTmdb }.toSet().containsAll(dates.keys)) { "Missing TMDB episode" }
@@ -223,8 +223,9 @@ class EpisodesManager @Inject constructor(
       } else {
         showsRepository.myShows.updateWatchedAt(showId, last ?: 0L)
       }
+      val unwatched = episodes.filter { !it.isWatched }.map { it.idTmdb }.toSet()
+      changed.filter { it.isWatched && it.idTmdb in unwatched }.map { it.idTmdb }
     }
-  }
 
   suspend fun invalidateSeasons(
     show: Show,

@@ -13,6 +13,22 @@
   android:padding="@dimen/spaceNormal"
   >
 
+  <include
+    android:id="@+id/viewRateSheetPrompt"
+    layout="@layout/view_rating_prompt"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spaceNormal"
+    android:visibility="gone"
+    app:layout_constraintBottom_toTopOf="@id/viewRateSheetRating"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintVertical_bias="0"
+    app:layout_constraintVertical_chainStyle="packed"
+    tools:visibility="visible"
+    />
+
   <com.michaldrabik.ui_base.common.views.RateValueView
     android:id="@+id/viewRateSheetRating"
     android:layout_width="match_parent"
@@ -21,7 +37,7 @@
     app:layout_constraintBottom_toTopOf="@id/viewRateSheetStarsLayout"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/viewRateSheetPrompt"
     app:layout_constraintVertical_bias="0"
     app:layout_constraintVertical_chainStyle="packed"
     />

@@ -10,6 +10,8 @@ import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.common.CollectionLayout
+import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
@@ -49,6 +51,7 @@ class ListDetailsViewModel @Inject constructor(
   private val tipsCase: ListDetailsTipsCase,
   private val showImagesProvider: ShowImagesProvider,
   private val movieImagesProvider: MovieImagesProvider,
+  private val eventsManager: EventsManager,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
@@ -61,6 +64,14 @@ class ListDetailsViewModel @Inject constructor(
   private val loadingState = MutableStateFlow(false)
   private val filtersVisibleState = MutableStateFlow(false)
   val layout = CollectionLayout(settings::customListsViewMode)
+
+  init {
+    viewModelScope.launch {
+      eventsManager.events.collect { event ->
+        if (event is ReloadData && !manageModeState.value) listDetailsState.value?.let { loadDetails(it.id) }
+      }
+    }
+  }
 
   fun loadDetails(id: Long) {
     viewModelScope.launch {

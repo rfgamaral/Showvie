@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:gravity="center_vertical"
+  android:orientation="horizontal"
+  >
+
+  <ImageView
+    android:id="@+id/ratingPromptPoster"
+    android:layout_width="52dp"
+    android:layout_height="78dp"
+    android:background="@drawable/bg_media_view_placeholder"
+    android:importantForAccessibility="no"
+    />
+
+  <LinearLayout
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/spaceMedium"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    >
+
+    <TextView
+      android:id="@+id/ratingPromptTitle"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:ellipsize="end"
+      android:fontFamily="sans-serif-medium"
+      android:maxLines="2"
+      android:textAlignment="viewStart"
+      android:textColor="?android:attr/textColorPrimary"
+      android:textSize="20sp"
+      tools:text="Breaking Bad"
+      />
+
+    <TextView
+      android:id="@+id/ratingPromptSubtitle"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/spaceTiny"
+      android:ellipsize="end"
+      android:maxLines="2"
+      android:textAlignment="viewStart"
+      android:textColor="?android:attr/textColorSecondary"
+      android:textSize="14sp"
+      tools:text="S.02 E.03 · Bit by a Dead Bee"
+      />
+
+  </LinearLayout>
+
+</LinearLayout>

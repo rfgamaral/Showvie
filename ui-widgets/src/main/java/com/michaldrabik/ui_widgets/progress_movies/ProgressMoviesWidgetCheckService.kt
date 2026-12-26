@@ -3,9 +3,12 @@ package com.michaldrabik.ui_widgets.progress_movies
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.JobIntentService
+import com.michaldrabik.common.extensions.nowUtcMillis
+import com.michaldrabik.repository.RatingPromptsRepository
 import com.michaldrabik.ui_base.Logger
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_progress_movies.main.cases.ProgressMoviesMainCase
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -43,6 +46,7 @@ class ProgressMoviesWidgetCheckService :
   override val coroutineContext = Job() + Dispatchers.Main
 
   @Inject lateinit var progressMoviesCase: ProgressMoviesMainCase
+  @Inject lateinit var ratingPrompts: RatingPromptsRepository
 
   override fun onHandleWork(intent: Intent) {
     val movieId = intent.getLongExtra(EXTRA_MOVIE_ID, -1)
@@ -53,7 +57,9 @@ class ProgressMoviesWidgetCheckService :
     }
 
     runBlocking {
-      progressMoviesCase.addToMyMovies(IdTmdb(movieId))
+      if (progressMoviesCase.addToMyMovies(IdTmdb(movieId))) {
+        ratingPrompts.addReminders(RatingType.MOVIE, mapOf(movieId to nowUtcMillis()))
+      }
       (applicationContext as WidgetsProvider).requestMoviesWidgetsUpdate()
     }
   }

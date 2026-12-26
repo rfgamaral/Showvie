@@ -3,9 +3,11 @@ package com.michaldrabik.ui_movie.cases
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.movies.MoviesRepository
+import com.michaldrabik.ui_base.common.sheets.ratings.QuickRatings
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_model.Movie
+import com.michaldrabik.ui_model.RatingType
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -20,6 +22,7 @@ class MovieDetailsMyMoviesCase @Inject constructor(
   private val pinnedItemsRepository: PinnedItemsRepository,
   private val quickSyncManager: QuickSyncManager,
   private val announcementManager: AnnouncementManager,
+  private val quickRatings: QuickRatings,
 ) {
 
   suspend fun getAllIds() =
@@ -44,6 +47,7 @@ class MovieDetailsMyMoviesCase @Inject constructor(
   ) {
     withContext(dispatchers.IO) {
       moviesRepository.myMovies.insert(movie.ids.tmdb, customDate)
+      quickRatings.ask(RatingType.MOVIE, listOf(movie.ids.tmdb))
       quickSyncManager.scheduleMovies(listOf(movie.tmdbId))
       pinnedItemsRepository.removePinnedItem(movie)
       announcementManager.refreshMoviesAnnouncements()

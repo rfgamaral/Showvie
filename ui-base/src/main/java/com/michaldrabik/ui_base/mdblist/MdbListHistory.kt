@@ -13,10 +13,12 @@ import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.data_remote.mdblist.MdbListApi
 import com.michaldrabik.data_remote.mdblist.model.WatchedItem
 import com.michaldrabik.repository.EpisodesManager
+import com.michaldrabik.repository.RatingPromptsRepository
 import com.michaldrabik.repository.SyncCatalog
 import com.michaldrabik.repository.movies.MoviesRepository
 import com.michaldrabik.repository.movies.MyMoviesRepository.Play
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingType
 import java.time.ZonedDateTime
 import javax.inject.Inject
 
@@ -27,13 +29,17 @@ class MdbListHistory @Inject constructor(
   private val episodesManager: EpisodesManager,
   private val movies: MoviesRepository,
   private val transactions: TransactionsProvider,
+  private val ratingPrompts: RatingPromptsRepository,
 ) {
-  suspend fun sync(refreshDates: Boolean = false) {
+  suspend fun sync(
+    refreshDates: Boolean = false,
+    firstImport: Boolean = false,
+  ) {
     val snapshot = remote.fetchWatched()
     val movieDates = dates(snapshot.movies)
     val episodeDates = dates(snapshot.episodes)
-    importMovies(movieDates, refreshDates)
-    importEpisodes(snapshot.episodes, episodeDates)
+    importMovies(movieDates, refreshDates, firstImport)
+    importEpisodes(snapshot.episodes, episodeDates, firstImport)
   }
 
   suspend fun removeMoviePlay(
@@ -80,6 +86,7 @@ class MdbListHistory @Inject constructor(
   private suspend fun importMovies(
     dates: Map<Long, ZonedDateTime>,
     refreshDates: Boolean,
+    firstImport: Boolean,
   ) {
     val key = "watched:movie"
     val previous = local.mdbListSyncLog.get(key).associate { it.id to it.version }
@@ -93,6 +100,7 @@ class MdbListHistory @Inject constructor(
       val previousFirst = if (plays == null) emptyMap() else replaceMoviePlays(plays)
       val current = local.myMovies.getAll().associateBy { it.idTmdb }
       val hidden = local.archiveMovies.getAllTmdbIds().toSet()
+      val watchedNow = mutableMapOf<Long, Long>()
       for ((id, date) in available) {
         if (id in hidden) continue
         val movie = current[id]
@@ -109,7 +117,9 @@ class MdbListHistory @Inject constructor(
         }
         if (movie?.updatedAt == latest && movie.createdAt == added) continue
         movies.myMovies.insert(IdTmdb(id), date, added.takeIf { it < latest })
+        if (movie == null) watchedNow[id] = added
       }
+      if (!firstImport) ratingPrompts.holdImported(RatingType.MOVIE, watchedNow)
       for ((id, date) in previous) {
         val movie = current[id] ?: continue
         if (id in dates || movie.updatedAt != date) continue
@@ -156,6 +166,7 @@ class MdbListHistory @Inject constructor(
   private suspend fun importEpisodes(
     items: List<WatchedItem>,
     dates: Map<Long, ZonedDateTime>,
+    firstImport: Boolean,
   ) {
     val key = "watched:episode"
     val previous = local.mdbListSyncLog.get(key).associate { it.id to it.version }
@@ -172,8 +183,14 @@ class MdbListHistory @Inject constructor(
         for (id in watched.keys) previous[id]?.let { confirmed[id] = it }
         continue
       }
-      episodesManager.mergeWatchedEpisodes(showId, watched, previous)
-      watched.mapValuesTo(confirmed) { it.value.toMillis() }
+      val versions = watched.mapValues { it.value.toMillis() }
+      transactions.withTransaction {
+        val watchedNow = episodesManager.mergeWatchedEpisodes(showId, watched, previous)
+        if (!firstImport) {
+          ratingPrompts.holdImported(RatingType.EPISODE, watchedNow.associateWith { versions.getValue(it) })
+        }
+      }
+      confirmed += versions
     }
     local.mdbListSyncLog.replace(key, confirmed)
   }

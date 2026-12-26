@@ -26,6 +26,15 @@ A show already on the Watchlist keeps its place without a prompt. Adding to the 
 
 The Dropped filter shows the next unwatched episode when available. **Resume** returns a show to My Shows without marking an episode watched. Showvie keeps its watch dates and sends the status change to MDBList when Instant Upload is on.
 
+### Rating prompts
+
+Two options in **General & UX** ask for a rating. **Quick Ratings** opens the rating sheet right after someone marks something as watched in Showvie. **Rating Reminders** shows a bar above the tabs for things watched elsewhere and [imported from MDBList](sync.md#what-to-sync) or marked from a widget. Each option has its own choice of Movies, Shows, Seasons and Episodes because the two interrupt people differently. Both start as **Off**. People rate different things, so any other default would guess for them.
+
+- A movie or an episode qualifies once it's watched. A season qualifies once all its episodes are watched. A show qualifies only when it has ended or been canceled and every regular episode has been watched. Specials only count as episodes.
+- Neither option asks about anything already rated or watched more than seven days ago. Marking a whole season skips its episodes, and Quick Progress never asks because it changes many episodes at once.
+- Several items share one list so they take one interruption. The list shows the 100 latest. Rating some of them leaves the rest in the bar.
+- Dismissing the bar stops reminders for the items in it. Closing the rating sheet keeps the bar and leaves the item watched.
+
 ### Collection search
 
 Local search in Shows, Movies and Lists ignores leading and trailing spaces so a space added by the keyboard won’t hide a match. The field keeps the text as typed. A query containing only spaces shows all results allowed by the other filters.

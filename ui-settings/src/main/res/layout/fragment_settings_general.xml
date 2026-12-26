@@ -364,10 +364,117 @@
   <View
     android:id="@+id/settingsSeparator1"
     style="@style/Settings.Separator"
-    app:layout_constraintBottom_toTopOf="@id/settingsDateSelection"
+    app:layout_constraintBottom_toTopOf="@+id/settingsQuickRatings"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsIncludeSpecials"
+    />
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/settingsQuickRatings"
+    style="@style/Settings.ItemLayout"
+    app:layout_constrainedWidth="true"
+    app:layout_constraintBottom_toTopOf="@+id/settingsRatingReminders"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsSeparator1"
+    >
+
+    <TextView
+      android:id="@+id/settingsQuickRatingsTitle"
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsQuickRatingsTitle"
+      app:layout_constraintBottom_toTopOf="@id/settingsQuickRatingsDescription"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintVertical_chainStyle="packed"
+      />
+
+    <TextView
+      android:id="@+id/settingsQuickRatingsDescription"
+      style="@style/Settings.Summary"
+      android:layout_width="wrap_content"
+      android:layout_marginEnd="@dimen/spaceNormal"
+      android:text="@string/textSettingsQuickRatingsMessage"
+      app:layout_constrainedWidth="true"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toStartOf="@id/settingsQuickRatingsValue"
+      app:layout_constraintHorizontal_bias="0"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsQuickRatingsTitle"
+      />
+
+    <TextView
+      android:id="@+id/settingsQuickRatingsValue"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:gravity="end"
+      android:maxWidth="140dp"
+      android:text="@string/textSettingsRatingOff"
+      android:textColor="?attr/colorAccent"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/settingsRatingReminders"
+    style="@style/Settings.ItemLayout"
+    app:layout_constrainedWidth="true"
+    app:layout_constraintBottom_toTopOf="@+id/settingsSeparator2"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsQuickRatings"
+    >
+
+    <TextView
+      android:id="@+id/settingsRatingRemindersTitle"
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsRatingRemindersTitle"
+      app:layout_constraintBottom_toTopOf="@id/settingsRatingRemindersDescription"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintVertical_chainStyle="packed"
+      />
+
+    <TextView
+      android:id="@+id/settingsRatingRemindersDescription"
+      style="@style/Settings.Summary"
+      android:layout_width="wrap_content"
+      android:layout_marginEnd="@dimen/spaceNormal"
+      android:text="@string/textSettingsRatingRemindersMessage"
+      app:layout_constrainedWidth="true"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toStartOf="@id/settingsRatingRemindersValue"
+      app:layout_constraintHorizontal_bias="0"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsRatingRemindersTitle"
+      />
+
+    <TextView
+      android:id="@+id/settingsRatingRemindersValue"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:gravity="end"
+      android:maxWidth="140dp"
+      android:text="@string/textSettingsRatingOff"
+      android:textColor="?attr/colorAccent"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+  <View
+    android:id="@+id/settingsSeparator2"
+    style="@style/Settings.Separator"
+    app:layout_constraintBottom_toTopOf="@+id/settingsDateSelection"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsRatingReminders"
     />
 
   <androidx.constraintlayout.widget.ConstraintLayout
@@ -377,7 +484,7 @@
     app:layout_constraintBottom_toTopOf="@+id/settingsWatchlistAddition"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsSeparator1"
+    app:layout_constraintTop_toBottomOf="@id/settingsSeparator2"
     >
 
     <TextView

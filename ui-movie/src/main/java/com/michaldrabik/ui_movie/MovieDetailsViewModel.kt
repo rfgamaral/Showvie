@@ -12,6 +12,8 @@ import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.Logger
 import com.michaldrabik.ui_base.dates.DateFormatProvider
+import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
@@ -67,6 +69,7 @@ class MovieDetailsViewModel @Inject constructor(
   private val imagesProvider: MovieImagesProvider,
   private val dateFormatProvider: DateFormatProvider,
   private val announcementManager: AnnouncementManager,
+  private val eventsManager: EventsManager,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
@@ -84,6 +87,12 @@ class MovieDetailsViewModel @Inject constructor(
 
   val parentMovieState = movieState.asStateFlow()
   val parentFollowedState = followedState.asStateFlow()
+
+  init {
+    viewModelScope.launch {
+      eventsManager.events.collect { if (it is ReloadData) loadUserRating() }
+    }
+  }
 
   fun loadDetails(id: IdTmdb) {
     viewModelScope.launch {

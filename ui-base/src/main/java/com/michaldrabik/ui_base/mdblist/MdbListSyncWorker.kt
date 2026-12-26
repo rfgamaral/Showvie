@@ -19,6 +19,7 @@ import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.data_remote.mdblist.MdbListApi
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.data_remote.mdblist.model.RejectedItemsException
+import com.michaldrabik.repository.RatingPromptsRepository
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.events.EventsManager
@@ -50,6 +51,7 @@ class MdbListSyncWorker @AssistedInject constructor(
   private val collection: MdbListCollection,
   private val lists: MdbListLists,
   private val ratings: MdbListRatings,
+  private val ratingPrompts: RatingPromptsRepository,
   private val quickSync: QuickSyncRunner,
   private val uploads: MdbListUploads,
   @Named("networkPreferences") private val preferences: SharedPreferences,
@@ -156,13 +158,14 @@ class MdbListSyncWorker @AssistedInject constructor(
           preferences.edit().putString(key, version).apply()
         }
         sync("history", R.string.textSyncWatched, force = refreshDates) {
-          history.sync(refreshDates)
+          history.sync(refreshDates, firstImport = lastDates == null)
           preferences.edit().putString(HISTORY_DATES, dateVersion).apply()
         }
         sync("watchlist", R.string.textSyncWatchlist, run = collection::watchlist)
         sync("dropped", R.string.textSyncDropped, run = collection::status)
         sync("ratings", R.string.textSyncRatings, run = ratings::sync)
         sync("lists", R.string.textSyncLists, run = lists::sync)
+        if ("ratings" !in pending.rejected) ratingPrompts.releaseImported()
         if (pending.rejected.isNotEmpty()) throw RejectedItemsException()
         if (confirmation != null) {
           events.sendEvent(MdbListSyncProgress(context.getString(R.string.textMdbListUploading)))

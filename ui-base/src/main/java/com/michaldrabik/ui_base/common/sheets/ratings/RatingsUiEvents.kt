@@ -8,3 +8,7 @@ import com.michaldrabik.ui_base.utilities.events.Event
 data class FinishUiEvent(
   val operation: Operation,
 ) : Event<Operation>(operation)
+
+data class RatingsSavedUiEvent(
+  val count: Int,
+) : Event<Int>(count)

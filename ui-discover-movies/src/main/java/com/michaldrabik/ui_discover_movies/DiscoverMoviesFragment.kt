@@ -145,9 +145,11 @@ internal class DiscoverMoviesFragment :
     with(binding) {
       discoverMoviesRoot.doOnApplyWindowInsets { _, insets, _, _ ->
         val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
-        val statusBarSize = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top + tabletOffset
+        val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        val statusBarSize = systemBars.top + tabletOffset
+        val bottomPadding = dimenToPx(R.dimen.bottomNavigationHeightPadded) + systemBars.bottom
         discoverMoviesRecycler
-          .updatePadding(top = statusBarSize + dimenToPx(R.dimen.discoverRecyclerPadding))
+          .updatePadding(top = statusBarSize + dimenToPx(R.dimen.discoverRecyclerPadding), bottom = bottomPadding)
         (discoverMoviesSearchView.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
         (discoverMoviesTabsView.layoutParams as ViewGroup.MarginLayoutParams)

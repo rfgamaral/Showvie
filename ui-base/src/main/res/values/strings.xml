@@ -46,6 +46,19 @@
   <string name="textDisabled">Disabled</string>
   <string name="textRateSaved">Your rating has been saved.</string>
   <string name="textRateRemoved">Your rating has been removed.</string>
+  <string name="textRatingsSaved">Your ratings have been saved.</string>
+  <string name="textRateMovie">Rate movie</string>
+  <string name="textRateShow">Rate show</string>
+  <string name="textRateItem" comment="Season 1 or S.01 E.01">Rate %s</string>
+  <plurals name="textRateItems">
+    <item quantity="one">Rate %d item</item>
+    <item quantity="other">Rate %d items</item>
+  </plurals>
+  <string name="textRateList">Rate what you watched</string>
+  <string name="textRateCount">Rate (%d)</string>
+  <string name="textRateDismiss">Don\'t ask again</string>
+  <string name="textRatingMovie">Movie</string>
+  <string name="textRatingShow">Show</string>
   <string name="textCopiedToClipboard" translatable="false">Copied to clipboard</string>
   <string name="textDays">%1$d days</string>
   <string name="textSelectDate">Select Date</string>

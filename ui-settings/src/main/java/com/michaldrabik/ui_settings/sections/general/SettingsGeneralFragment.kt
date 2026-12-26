@@ -2,6 +2,8 @@ package com.michaldrabik.ui_settings.sections.general
 
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -23,6 +25,7 @@ import com.michaldrabik.ui_model.ProgressDateSelectionType.NOW
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType.LAST_WATCHED
 import com.michaldrabik.ui_model.ProgressNextEpisodeType.OLDEST
+import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.R
@@ -78,6 +81,22 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         renderCountry(country)
         renderTheme(theme)
         renderProgressType(progressNextType)
+        renderRatingTypes(
+          row = settingsQuickRatings,
+          value = settingsQuickRatingsValue,
+          title = R.string.textSettingsQuickRatingsTitle,
+          selected = quickRatings,
+          moviesEnabled = moviesEnabled,
+          onChange = viewModel::setQuickRatings,
+        )
+        renderRatingTypes(
+          row = settingsRatingReminders,
+          value = settingsRatingRemindersValue,
+          title = R.string.textSettingsRatingRemindersTitle,
+          selected = ratingReminders,
+          moviesEnabled = moviesEnabled,
+          onChange = viewModel::setRatingReminders,
+        )
         renderDateSelection(progressDateSelectionType)
         renderWatchlistAddition(watchlistAddition)
         renderProgressUpcoming(progressUpcomingDays)
@@ -168,6 +187,41 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
           viewModel.setWatchlistAddition(WatchlistAddition.entries[index])
           dialog.dismiss()
         }.show()
+    }
+  }
+
+  private fun renderRatingTypes(
+    row: View,
+    value: TextView,
+    @StringRes title: Int,
+    selected: Set<RatingType>,
+    moviesEnabled: Boolean,
+    onChange: (Set<RatingType>) -> Unit,
+  ) {
+    val options = RatingType.entries.filter { it != RatingType.MOVIE || moviesEnabled }
+    val labels = options.map {
+      when (it) {
+        RatingType.MOVIE -> getString(R.string.textMovies)
+        RatingType.SHOW -> getString(R.string.textShows)
+        RatingType.SEASON -> getString(R.string.textSettingsRatingSeasons)
+        RatingType.EPISODE -> getString(R.string.textSettingsRatingEpisodes)
+      }
+    }
+    val checked = options.map { it in selected }
+    value.text = when {
+      checked.none { it } -> getString(R.string.textSettingsRatingOff)
+      checked.all { it } -> getString(R.string.textSettingsRatingEverything)
+      else -> labels.filterIndexed { index, _ -> checked[index] }.joinToString()
+    }
+    row.onClick {
+      val changed = selected.toMutableSet()
+      MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
+        .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
+        .setTitle(title)
+        .setMultiChoiceItems(labels.toTypedArray(), checked.toBooleanArray()) { _, index, isChecked ->
+          if (isChecked) changed += options[index] else changed -= options[index]
+        }.setPositiveButton(R.string.textOk) { _, _ -> onChange(changed) }
+        .show()
     }
   }
 

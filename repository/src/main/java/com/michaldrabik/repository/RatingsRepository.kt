@@ -12,6 +12,7 @@ import com.michaldrabik.repository.movies.ratings.MoviesRatingsRepository
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.repository.shows.ratings.ShowsRatingsRepository
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_model.UserRating
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -70,4 +71,12 @@ class RatingsRepository @Inject constructor(
     }
     return shouldUpload
   }
+
+  suspend fun setRatings(ratings: Map<RatingPrompt, Float>): Boolean =
+    transactions.withTransaction {
+      ratings
+        .map { (prompt, rating) ->
+          with(prompt) { setRating(id, type.name.lowercase(), rating, showId, seasonNumber, episodeNumber) }
+        }.any { it }
+    }
 }

@@ -16,6 +16,8 @@ import com.michaldrabik.data_remote.mdblist.model.SavedList
 import com.michaldrabik.data_remote.mdblist.model.Snapshot
 import com.michaldrabik.data_remote.mdblist.model.TmdbId
 import com.michaldrabik.data_remote.mdblist.model.WatchedItem
+import com.michaldrabik.repository.EpisodesManager
+import com.michaldrabik.repository.RatingPromptsRepository
 import com.michaldrabik.repository.SyncCatalog
 import com.michaldrabik.repository.mappers.CustomListMapper
 import com.michaldrabik.repository.mappers.UserRatingsMapper
@@ -25,8 +27,10 @@ import com.michaldrabik.repository.movies.MyMoviesRepository.Play
 import com.michaldrabik.repository.shows.ShowsRepository
 import com.michaldrabik.ui_model.CustomList
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingType
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -43,6 +47,7 @@ class MdbListImportTest {
   private val local = mockk<LocalDataSource>(relaxed = true)
   private val remote = mockk<MdbListApi>()
   private val transactions = mockk<TransactionsProvider>()
+  private val prompts = mockk<RatingPromptsRepository>(relaxed = true)
   private val mapper = CustomListMapper()
   private val lists = MdbListLists(local, remote, mockk(relaxed = true), mapper, transactions)
 
@@ -53,7 +58,7 @@ class MdbListImportTest {
   @Test
   fun `a play still present after removal leaves local history untouched`() {
     val movies = mockk<MoviesRepository>(relaxed = true)
-    val history = MdbListHistory(local, remote, mockk(), mockk(), movies, transactions)
+    val history = MdbListHistory(local, remote, mockk(), mockk(), movies, transactions, prompts)
     val id = IdTmdb(42)
     val play = Play(100, 2)
     coEvery { movies.myMovies.load(id) } returns com.michaldrabik.ui_model.Movie.EMPTY
@@ -75,7 +80,7 @@ class MdbListImportTest {
       val first = Instant.parse("2023-12-26T19:40:00Z").toEpochMilli()
       val latest = "2026-12-19T23:54:00Z"
       val movies = mockk<MoviesRepository>(relaxed = true)
-      val history = MdbListHistory(local, remote, mockk(relaxed = true), mockk(), movies, transactions)
+      val history = MdbListHistory(local, remote, mockk(relaxed = true), mockk(), movies, transactions, prompts)
       coEvery { remote.fetchWatched() } returns Snapshot(movies = listOf(WatchedItem(42, latest, null)))
       coEvery { remote.fetchMoviePlays(setOf(42L)) } returns mapOf(
         42L to mapOf(2L to Instant.parse(latest).toEpochMilli(), 1L to first),
@@ -84,6 +89,36 @@ class MdbListImportTest {
       history.sync(refreshDates = true)
 
       coVerify { movies.myMovies.insert(IdTmdb(42), match { it.toInstant() == Instant.parse(latest) }, first) }
+      coVerify { prompts.holdImported(RatingType.MOVIE, mapOf(42L to first)) }
+    }
+
+  @Test
+  fun `only first watches found after the first import can lead to a rating reminder`() =
+    runBlocking {
+      val date = "2026-03-07T04:05:06Z"
+      val time = Instant.parse(date).toEpochMilli()
+      val catalog = mockk<SyncCatalog>(relaxed = true)
+      val episodes = mockk<EpisodesManager>(relaxed = true)
+      val history = MdbListHistory(local, remote, catalog, episodes, mockk(relaxed = true), transactions, prompts)
+      val rewatched = mockk<Movie>(relaxed = true) {
+        every { idTmdb } returns 1
+        every { updatedAt } returns 100
+      }
+      coEvery { catalog.ensureEpisodes(any(), any(), any()) } returns true
+      coEvery { episodes.mergeWatchedEpisodes(9, any(), any()) } returns listOf(4)
+      coEvery { local.myMovies.getAll() } returns listOf(rewatched)
+      coEvery { remote.fetchWatched() } returns Snapshot(
+        movies = listOf(WatchedItem(1, date, null), WatchedItem(2, date, null)),
+        episodes = listOf(WatchedItem(3, date, 9), WatchedItem(4, date, 9)),
+      )
+      coEvery { remote.fetchFirstShowWatches(any()) } returns emptyMap()
+
+      history.sync(firstImport = true)
+      coVerify(exactly = 0) { prompts.holdImported(any(), any()) }
+
+      history.sync()
+      coVerify { prompts.holdImported(RatingType.MOVIE, mapOf(2L to time)) }
+      coVerify { prompts.holdImported(RatingType.EPISODE, mapOf(4L to time)) }
     }
 
   @Test
@@ -92,7 +127,7 @@ class MdbListImportTest {
       val date = "2026-03-07T04:05:06Z"
       val time = Instant.parse(date).toEpochMilli()
       val movies = mockk<MoviesRepository>(relaxed = true)
-      val history = MdbListHistory(local, remote, mockk(relaxed = true), mockk(), movies, transactions)
+      val history = MdbListHistory(local, remote, mockk(relaxed = true), mockk(), movies, transactions, prompts)
       val ratings = MdbListRatings(local, remote, UserRatingsMapper(), transactions)
       val savedRatings = local.ratings
       val rating = RatingItem(5F, null, date, movie = RatingItem.Title(TmdbId(42)))
@@ -307,7 +342,7 @@ class MdbListImportTest {
       val movies = mockk<MovieDetailsRepository>()
       val catalog = SyncCatalog(local, mockk(), mockk(), mockk(), mockk(), movies)
       val library = mockk<MoviesRepository>(relaxed = true)
-      val history = MdbListHistory(local, remote, catalog, mockk(), library, transactions)
+      val history = MdbListHistory(local, remote, catalog, mockk(), library, transactions, prompts)
       val date = "2026-03-07T04:05:06Z"
       coEvery { remote.fetchWatched() } returns Snapshot(movies = listOf(WatchedItem(374771, date, null)))
       coEvery { local.movies.getById(374771L) } returns null
@@ -340,7 +375,7 @@ class MdbListImportTest {
     val log = local.mdbListSyncLog
     val movies = mockk<MovieDetailsRepository>()
     val catalog = SyncCatalog(local, mockk(), mockk(), mockk(), mockk(), movies)
-    val history = MdbListHistory(local, remote, catalog, mockk(), mockk(), transactions)
+    val history = MdbListHistory(local, remote, catalog, mockk(), mockk(), transactions, prompts)
     coEvery { remote.fetchWatched() } returns Snapshot(movies = listOf(WatchedItem(155, "2026-03-07T04:05:06Z", null)))
     coEvery { local.movies.getById(155L) } returns null
     coEvery { movies.load(IdTmdb(155)) } throws HttpException(Response.error<Unit>(503, "".toResponseBody()))

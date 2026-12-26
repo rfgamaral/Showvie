@@ -3,11 +3,14 @@ package com.michaldrabik.ui_widgets.progress
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.JobIntentService
+import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.repository.EpisodesManager
+import com.michaldrabik.repository.RatingPromptsRepository
 import com.michaldrabik.ui_base.Logger
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingType
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +54,7 @@ class ProgressWidgetEpisodeCheckService :
 
   @Inject lateinit var episodesManager: EpisodesManager
   @Inject lateinit var quickSyncManager: QuickSyncManager
+  @Inject lateinit var ratingPrompts: RatingPromptsRepository
 
   override fun onHandleWork(intent: Intent) {
     val episodeId = intent.getLongExtra(EXTRA_EPISODE_ID, -1)
@@ -66,6 +70,7 @@ class ProgressWidgetEpisodeCheckService :
     runBlocking {
       if (episodesManager.setEpisodeWatched(episodeId, seasonId, IdTmdb(showId))) {
         quickSyncManager.scheduleEpisodes(listOf(episodeId))
+        ratingPrompts.addReminders(RatingType.EPISODE, mapOf(episodeId to nowUtcMillis()))
       }
       (applicationContext as WidgetsProvider).requestShowsWidgetsUpdate()
     }

@@ -52,6 +52,19 @@
       tools:visibility="visible"
       />
 
+    <com.michaldrabik.showly2.ui.views.RatingReminderView
+      android:id="@+id/ratingReminderView"
+      android:layout_width="match_parent"
+      android:layout_height="@dimen/ratingReminderHeight"
+      android:layout_marginBottom="@dimen/spaceSmall"
+      android:background="@drawable/bg_rating_reminder"
+      android:clipToOutline="true"
+      android:elevation="2dp"
+      android:visibility="gone"
+      app:elevation="2dp"
+      tools:visibility="visible"
+      />
+
     <com.michaldrabik.showly2.ui.views.BottomMenuView
       android:id="@+id/bottomMenuView"
       android:layout_width="match_parent"

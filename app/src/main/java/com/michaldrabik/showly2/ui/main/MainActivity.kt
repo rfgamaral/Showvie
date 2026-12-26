@@ -1,6 +1,7 @@
 package com.michaldrabik.showly2.ui.main
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color.TRANSPARENT
 import android.os.Build
@@ -13,11 +14,14 @@ import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -38,12 +42,17 @@ import com.michaldrabik.showly2.ui.views.WhatsNewView
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
 import com.michaldrabik.ui_base.common.OnShowsMoviesSyncedListener
 import com.michaldrabik.ui_base.common.OnTabReselectedListener
+import com.michaldrabik.ui_base.common.sheets.ratings.QuickRatings
+import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
+import com.michaldrabik.ui_base.common.sheets.ratings.RatingsListBottomSheet
 import com.michaldrabik.ui_base.events.Event
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListQuickSyncSuccess
 import com.michaldrabik.ui_base.events.MdbListStatusLocal
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
+import com.michaldrabik.ui_base.events.MdbListSyncError
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
+import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.events.ShowsMoviesSyncComplete
 import com.michaldrabik.ui_base.mdblist.MdbListUploads
 import com.michaldrabik.ui_base.mdblist.showUploadReview
@@ -64,6 +73,8 @@ import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
+import com.michaldrabik.ui_model.RatingPrompt
+import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.FlowPreview
@@ -85,16 +96,20 @@ class MainActivity :
   companion object {
     private const val NAVIGATION_TRANSITION_DURATION_MS = 250L
     private const val ARG_NAVIGATION_VISIBLE = "ARG_NAVIGATION_VISIBLE"
+    private const val TAG_RATINGS = "TAG_RATINGS"
   }
 
   private val viewModel by viewModels<MainViewModel>()
   private lateinit var binding: ActivityMainBinding
+  private var isOpeningRatings = false
 
   private val navigationHeight by lazy { dimenToPx(R.dimen.bottomNavigationHeight) }
   private val navigationPadding by lazy { dimenToPx(R.dimen.spaceMedium) }
+  private val ratingReminderHeight by lazy { dimenToPx(R.dimen.ratingReminderHeight) + dimenToPx(R.dimen.spaceSmall) }
   private val decelerateInterpolator by lazy { DecelerateInterpolator(2F) }
 
   @Inject lateinit var workManager: WorkManager
+  @Inject lateinit var quickRatings: QuickRatings
   @Inject lateinit var eventsManager: EventsManager
   @Inject lateinit var session: MdbListSession
   @Inject lateinit var uploads: MdbListUploads
@@ -168,6 +183,8 @@ class MainActivity :
       repeatOnLifecycle(Lifecycle.State.STARTED) {
         launch { viewModel.uiState.collect { render(it) } }
         launch { eventsManager.events.collect { handleEvent(it) } }
+        launch { viewModel.ratingReminders.collect { renderRatingReminder() } }
+        launch { quickRatings.pending.collect { openQuickRatings() } }
         launch { offerExistingData() }
       }
     }
@@ -189,6 +206,79 @@ class MainActivity :
       viewMask.onClick { /* NOOP */ }
     }
     setupStatusBar()
+    setupRatings()
+    setupRatingReminder()
+  }
+
+  private fun setupRatings() {
+    supportFragmentManager.setFragmentResultListener(NavigationArgs.REQUEST_RATING, this) { _, bundle ->
+      val count = bundle.getInt(NavigationArgs.ARG_COUNT)
+      val message = if (count > 1) R.string.textRatingsSaved else R.string.textRateSaved
+      provideSnackbarLayout().showInfoSnackbar(getString(message))
+      viewModel.loadRatingReminders()
+      lifecycleScope.launch { eventsManager.sendEvent(ReloadData) }
+    }
+    val callbacks = object : FragmentManager.FragmentLifecycleCallbacks() {
+      override fun onFragmentAttached(
+        manager: FragmentManager,
+        fragment: Fragment,
+        context: Context,
+      ) {
+        if (fragment.tag == TAG_RATINGS) isOpeningRatings = false
+      }
+
+      override fun onFragmentDetached(
+        manager: FragmentManager,
+        fragment: Fragment,
+      ) {
+        if (fragment.tag == TAG_RATINGS) binding.root.post { openQuickRatings() }
+      }
+    }
+    supportFragmentManager.registerFragmentLifecycleCallbacks(callbacks, false)
+  }
+
+  private fun setupRatingReminder() {
+    with(binding) {
+      ratingReminderView.onRateClick = { openRatings(viewModel.ratingReminders.value) }
+      ratingReminderView.onDismissClick = { viewModel.dismissRatingReminders() }
+      ViewCompat.setOnApplyWindowInsetsListener(navigationHost) { _, insets ->
+        val bars = WindowInsetsCompat.Type.systemBars()
+        val extra = if (isRatingReminderShown()) ratingReminderHeight else 0
+        WindowInsetsCompat
+          .Builder(insets)
+          .setInsets(bars, Insets.add(insets.getInsets(bars), Insets.of(0, 0, 0, extra)))
+          .build()
+      }
+    }
+  }
+
+  private fun isRatingReminderShown() = binding.bottomMenuView.isEnabled && viewModel.ratingReminders.value.isNotEmpty()
+
+  private fun renderRatingReminder() {
+    val isShown = isRatingReminderShown()
+    with(binding) {
+      if (isShown) ratingReminderView.bind(viewModel.ratingReminders.value)
+      ratingReminderView.visibleIf(isShown)
+      if (bottomMenuView.isEnabled) {
+        val reminderHeight = if (isShown) ratingReminderHeight else 0
+        snackbarHost.translationY = -(navigationHeight + navigationPadding + reminderHeight).toFloat()
+      }
+      ViewCompat.requestApplyInsets(navigationHost)
+    }
+  }
+
+  private fun openQuickRatings() {
+    val isStarted = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+    if (isStarted && !isRatingsOpen()) openRatings(quickRatings.takePending())
+  }
+
+  private fun isRatingsOpen() = isOpeningRatings || supportFragmentManager.findFragmentByTag(TAG_RATINGS) != null
+
+  private fun openRatings(prompts: List<RatingPrompt>) {
+    if (prompts.isEmpty() || isRatingsOpen()) return
+    val sheet = prompts.singleOrNull()?.let { RatingsBottomSheet.create(it) } ?: RatingsListBottomSheet.create(prompts)
+    isOpeningRatings = true
+    sheet.show(supportFragmentManager, TAG_RATINGS)
   }
 
   private fun setupStatusBar() {
@@ -293,8 +383,11 @@ class MainActivity :
         .translationY(navigationHeight.toFloat() / 2)
         .setDuration(if (animate) NAVIGATION_TRANSITION_DURATION_MS else 0)
         .setInterpolator(decelerateInterpolator)
-        .withEndAction { bottomMenuView.gone() }
-        .start()
+        .withEndAction {
+          bottomMenuView.gone()
+          ratingReminderView.gone()
+        }.start()
+      ViewCompat.requestApplyInsets(navigationHost)
     }
   }
 
@@ -303,7 +396,8 @@ class MainActivity :
       showAllTips()
       bottomMenuView.visible()
       bottomMenuView.isEnabled = true
-      snackbarHost.translationY = -(navigationHeight + (navigationPadding.toFloat()))
+      renderRatingReminder()
+      viewModel.loadRatingReminders()
       bottomNavigationWrapper
         .animate()
         .alpha(1F)
@@ -454,7 +548,11 @@ class MainActivity :
         }
         viewModel.refreshAnnouncements()
       }
-      MdbListSyncSuccess -> offerExistingData()
+      MdbListSyncSuccess -> {
+        viewModel.loadRatingReminders()
+        offerExistingData()
+      }
+      MdbListSyncError -> viewModel.loadRatingReminders()
       is MdbListStatusLocal -> {
         provideSnackbarLayout().showInfoSnackbar(getString(R.string.textMdbListStatusLocal))
       }

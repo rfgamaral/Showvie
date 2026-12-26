@@ -3,7 +3,9 @@ package com.michaldrabik.ui_show.episodes.cases
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.EpisodesManager
 import com.michaldrabik.repository.settings.SettingsRepository
+import com.michaldrabik.ui_base.common.sheets.ratings.QuickRatings
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
+import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.SeasonBundle
 import com.michaldrabik.ui_model.Show
@@ -17,6 +19,7 @@ class EpisodesSetSeasonWatchedCase @Inject constructor(
   private val quickSyncManager: QuickSyncManager,
   private val session: MdbListSession,
   private val settingsRepository: SettingsRepository,
+  private val quickRatings: QuickRatings,
 ) {
 
   suspend fun setSeasonWatched(
@@ -28,6 +31,7 @@ class EpisodesSetSeasonWatchedCase @Inject constructor(
     val bundle = SeasonBundle(season, show)
     if (isChecked) {
       val added = episodesManager.setSeasonWatched(bundle, customDate)
+      quickRatings.ask(RatingType.SEASON, added.map { it.ids.tmdb })
       quickSyncManager.scheduleEpisodes(added.map { it.ids.tmdb.id })
       return Result.SUCCESS
     }

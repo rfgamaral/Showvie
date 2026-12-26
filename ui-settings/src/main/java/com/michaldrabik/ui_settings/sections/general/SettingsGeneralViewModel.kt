@@ -12,6 +12,7 @@ import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
+import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
@@ -43,6 +44,8 @@ class SettingsGeneralViewModel @Inject constructor(
   private val restartAppState = MutableStateFlow(false)
   private val progressTypeState = MutableStateFlow<ProgressNextEpisodeType?>(null)
   private val watchlistAdditionState = MutableStateFlow(mainCase.watchlistAddition)
+  private val quickRatingsState = MutableStateFlow(mainCase.quickRatings)
+  private val ratingRemindersState = MutableStateFlow(mainCase.ratingReminders)
   private val progressDateSelectionState = MutableStateFlow<ProgressDateSelectionType?>(null)
   private val progressUpcomingDaysState = MutableStateFlow<Long?>(null)
   private val tabletsColumnsState = MutableStateFlow(Config.DEFAULT_LISTS_GRID_SPAN)
@@ -140,6 +143,16 @@ class SettingsGeneralViewModel @Inject constructor(
     watchlistAdditionState.value = value
   }
 
+  fun setQuickRatings(types: Set<RatingType>) {
+    mainCase.quickRatings = types
+    quickRatingsState.value = types
+  }
+
+  fun setRatingReminders(types: Set<RatingType>) {
+    mainCase.ratingReminders = types
+    ratingRemindersState.value = types
+  }
+
   fun setDateSelectionType(type: ProgressDateSelectionType) {
     viewModelScope.launch {
       mainCase.setDateSelectionType(type)
@@ -194,6 +207,10 @@ class SettingsGeneralViewModel @Inject constructor(
     )
   }.combine(themeState) { state, theme ->
     state.copy(theme = theme)
+  }.combine(quickRatingsState) { state, types ->
+    state.copy(quickRatings = types)
+  }.combine(ratingRemindersState) { state, types ->
+    state.copy(ratingReminders = types)
   }.stateIn(
     scope = viewModelScope,
     started = SharingStarted.WhileSubscribed(SUBSCRIBE_STOP_TIMEOUT),

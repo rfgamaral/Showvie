@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.sheets.remove_mdblist.RemoveMdbListBottomSheet
+import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.findReplace
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
@@ -59,6 +61,7 @@ class ShowDetailsEpisodesViewModel @Inject constructor(
   private val markWatchedCase: EpisodesMarkWatchedCase,
   private val seasonsCache: SeasonsCache,
   private val settingsRepository: SettingsRepository,
+  private val eventsManager: EventsManager,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
@@ -71,6 +74,14 @@ class ShowDetailsEpisodesViewModel @Inject constructor(
   init {
     val (showId, seasonId) = savedStateHandle.get<Options>(ARG_OPTIONS)!!
     loadInitialData(showId, seasonId)
+    viewModelScope.launch {
+      eventsManager.events.collect {
+        if (it is ReloadData) {
+          loadEpisodesRating().join()
+          loadSeasonRating()
+        }
+      }
+    }
   }
 
   private fun loadInitialData(
