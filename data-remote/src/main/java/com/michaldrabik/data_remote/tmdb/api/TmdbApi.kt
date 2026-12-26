@@ -15,7 +15,8 @@ internal class TmdbApi(
   private val service: TmdbService,
 ) : TmdbRemoteDataSource {
 
-  override suspend fun fetchShow(tmdbId: Long) = service.show(tmdbId, "external_ids,videos,keywords,content_ratings")
+  override suspend fun fetchShow(tmdbId: Long) =
+    service.show(tmdbId, "external_ids,videos,keywords,content_ratings,season/1")
 
   override suspend fun fetchMovie(tmdbId: Long) = service.movie(tmdbId, "external_ids,videos,keywords")
 

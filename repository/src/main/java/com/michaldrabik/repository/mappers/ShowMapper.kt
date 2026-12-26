@@ -19,7 +19,7 @@ class ShowMapper @Inject constructor(
       year = date?.year ?: -1,
       overview = show.overview.orEmpty(),
       firstAired = date?.toString().orEmpty(),
-      runtime = show.episode_run_time?.firstOrNull { it > 0 } ?: show.last_episode_to_air?.runtime ?: 0,
+      runtime = show.episodeRuntime(),
       certification = show.content_ratings
         ?.results
         ?.firstOrNull { it.iso_3166_1 == "US" }

@@ -21,6 +21,7 @@ class TmdbApiTest {
       val request = chain.request()
       val url = request.url
       val episode = """{"season_number":1,"episode_number":2,"id":82,"name":"Deux"}"""
+      val finale = """{"season_number":5,"episode_number":16,"id":83,"runtime":56}"""
       val show = """{"media_type":"tv","id":13,"name":"Test Show"}"""
       val movie = """{"media_type":"movie","id":13,"title":"Test Movie"}"""
       val json = when (url.encodedPath) {
@@ -40,6 +41,18 @@ class TmdbApiTest {
             "videos":{"results":[{"site":"YouTube","type":"Trailer","key":"demo"}]}
           }
         """
+        "/3/tv/14" -> {
+          val lengths = listOf(59, null, 48, 0, 49).mapIndexed { index, runtime ->
+            """{"season_number":1,"episode_number":$index,"id":$index,"runtime":$runtime}"""
+          }
+          val season = if ("season/1" in url.queryParameter("append_to_response").orEmpty()) {
+            ""","season/1":{"id":23,"season_number":1,"episodes":$lengths}"""
+          } else {
+            ""
+          }
+          """{"id":14,"episode_run_time":[],"last_episode_to_air":$finale$season}"""
+        }
+        "/3/tv/15" -> """{"id":15,"last_episode_to_air":$finale,"season/1":{"success":false}}"""
         "/3/tv/13/season/1/episode/2/external_ids" -> """{"id":82,"imdb_id":"tt456","tvdb_id":13}"""
         "/3/tv/13/season/1" -> """{"id":22,"season_number":1,"episodes":[$episode]}"""
         "/3/tv/13/season/0" -> """{"id":21,"season_number":0,"episodes":[]}"""
@@ -102,6 +115,13 @@ class TmdbApiTest {
       assertEquals("tt456", episodeIds.imdb_id)
       assertEquals(13L, episodeIds.tvdb_id)
       assertEquals("Deux", api.fetchSeasonTranslations(13, 1, "fr").single().name)
+    }
+
+  @Test
+  fun `a show without its own runtime uses the median of its first season before the latest episode`() =
+    runBlocking {
+      assertEquals(49, api.fetchShow(14).episodeRuntime())
+      assertEquals(56, api.fetchShow(15).episodeRuntime())
     }
 
   @Test

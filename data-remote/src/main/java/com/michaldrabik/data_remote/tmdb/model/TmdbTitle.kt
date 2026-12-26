@@ -1,5 +1,7 @@
 package com.michaldrabik.data_remote.tmdb.model
 
+import com.squareup.moshi.Json
+
 data class TmdbTitle(
   val id: Long,
   val media_type: String? = null,
@@ -25,6 +27,7 @@ data class TmdbTitle(
   val videos: Results<Video>? = null,
   val belongs_to_collection: TmdbCollection? = null,
   val seasons: List<TmdbSeason>? = null,
+  @Json(name = "season/1") val first_season: Episodes? = null,
   val last_episode_to_air: TmdbEpisode? = null,
   val next_episode_to_air: TmdbEpisode? = null,
 ) {
@@ -62,11 +65,28 @@ data class TmdbTitle(
     val results: List<T>,
   )
 
+  data class Episodes(
+    val episodes: List<TmdbEpisode>?,
+  )
+
   fun trailer(): String? =
     videos
       ?.results
       ?.firstOrNull { it.site == "YouTube" && it.type == "Trailer" }
       ?.let { "https://www.youtube.com/watch?v=${it.key}" }
+
+  fun episodeRuntime(): Int {
+    val runtimes = first_season
+      ?.episodes
+      .orEmpty()
+      .mapNotNull { it.runtime }
+      .filter { it > 0 }
+      .sorted()
+    return episode_run_time?.firstOrNull { it > 0 }
+      ?: runtimes.getOrNull(runtimes.size / 2)
+      ?: last_episode_to_air?.runtime
+      ?: 0
+  }
 
   fun airedEpisodes(): Int {
     val last = last_episode_to_air ?: return 0
