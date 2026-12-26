@@ -11,15 +11,17 @@ import javax.inject.Inject
 class RatingsMapper @Inject constructor() {
 
   fun fromNetwork(data: Media): Ratings {
-    fun source(name: String) =
-      data.ratings.firstOrNull { it.source == name }?.value?.let {
-        Ratings.Value(it.toString().removeSuffix(".0"), false)
-      }
+    fun source(
+      name: String,
+      suffix: String = "",
+    ) = data.ratings.firstOrNull { it.source == name }?.value?.let {
+      Ratings.Value(it.toString().removeSuffix(".0") + suffix, false)
+    }
     return Ratings(
       score = data.score?.takeIf { it > 0 }?.let { Ratings.Value(it.toString().removeSuffix(".0") + "%", false) },
       imdb = source("imdb"),
       metascore = source("metacritic"),
-      rottenTomatoes = source("tomatoes"),
+      rottenTomatoes = source("tomatoes", "%"),
       mdbListId = data.ids.mdblist,
     )
   }
