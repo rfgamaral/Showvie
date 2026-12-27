@@ -10,6 +10,7 @@ import javax.inject.Singleton
 @Singleton
 class SettingsRatingsRepository @Inject constructor(
   @Named("miscPreferences") private val preferences: SharedPreferences,
+  private val settings: SettingsRepository,
 ) {
 
   companion object Key {
@@ -25,13 +26,28 @@ class SettingsRatingsRepository @Inject constructor(
     get() = load(RATING_REMINDERS)
     set(value) = save(RATING_REMINDERS, value)
 
+  fun isSelected(
+    type: RatingType,
+    quick: Boolean,
+  ): Boolean {
+    val key = if (quick) QUICK_RATINGS else RATING_REMINDERS
+    return type.name in preferences.getStringSet(key, null).orEmpty()
+  }
+
   private fun load(key: String): Set<RatingType> {
     val names = preferences.getStringSet(key, null).orEmpty()
-    return RatingType.entries.filter { it.name in names }.toSet()
+    return RatingType.entries.filter { it.name in names && enabled(it) }.toSet()
   }
+
+  private fun enabled(type: RatingType) =
+    if (type == RatingType.MOVIE) settings.isMoviesEnabled else settings.isShowsEnabled
 
   private fun save(
     key: String,
     types: Set<RatingType>,
-  ) = preferences.edit { putStringSet(key, types.map { it.name }.toSet()) }
+  ) {
+    val previous = preferences.getStringSet(key, null).orEmpty()
+    val updated = RatingType.entries.filter { if (enabled(it)) it in types else it.name in previous }
+    preferences.edit { putStringSet(key, updated.map { it.name }.toSet()) }
+  }
 }

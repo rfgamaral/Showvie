@@ -85,6 +85,11 @@ class SearchFiltersView :
     val hasShows = types.contains(Mode.SHOWS)
     val hasMovies = types.contains(Mode.MOVIES)
     with(binding) {
+      val first = if (types.first() == Mode.SHOWS) viewSearchFiltersShowsChip else viewSearchFiltersMoviesChip
+      if (viewSearchFiltersChipGroup.indexOfChild(first) != 1) {
+        viewSearchFiltersChipGroup.removeView(first)
+        viewSearchFiltersChipGroup.addView(first, 1)
+      }
       viewSearchFiltersShowsChip.isEnabled = hasShows
       viewSearchFiltersShowsChip.visibleIf(hasShows)
       viewSearchFiltersMoviesChip.isEnabled = hasMovies

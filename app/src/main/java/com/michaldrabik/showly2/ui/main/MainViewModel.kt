@@ -13,7 +13,6 @@ import com.michaldrabik.showly2.ui.main.cases.MainBackupCase
 import com.michaldrabik.showly2.ui.main.cases.MainClearingCase
 import com.michaldrabik.showly2.ui.main.cases.MainInitialsCase
 import com.michaldrabik.showly2.ui.main.cases.MainMdbListCase
-import com.michaldrabik.showly2.ui.main.cases.MainModesCase
 import com.michaldrabik.showly2.ui.main.cases.MainTipsCase
 import com.michaldrabik.showly2.ui.main.cases.deeplink.MainDeepLinksCase
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkBundle
@@ -47,7 +46,6 @@ class MainViewModel @Inject constructor(
   private val backupCase: MainBackupCase,
   private val clearingCase: MainClearingCase,
   private val announcementsCase: MainAnnouncementsCase,
-  private val modesCase: MainModesCase,
   private val linksCase: MainDeepLinksCase,
   private val settingsRepository: SettingsRepository,
   private val ratingPrompts: RatingPromptsRepository,
@@ -151,15 +149,11 @@ class MainViewModel @Inject constructor(
     }
   }
 
-  fun setMode(mode: Mode) = modesCase.setMode(mode)
-
-  fun getMode(): Mode = modesCase.getMode()
+  var mode: Mode = settingsRepository.trackingMode.first
 
   fun isTipShown(tip: Tip) = tipsCase.isTipShown(tip)
 
   fun setTipShown(tip: Tip) = tipsCase.setTipShown(tip)
-
-  fun hasMoviesEnabled(): Boolean = settingsRepository.isMoviesEnabled
 
   fun clearMask() {
     maskState.value = false

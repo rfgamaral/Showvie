@@ -55,7 +55,7 @@ class AnnouncementManager @Inject constructor(
     Timber.d("Current time: ${logFormatter.format(now)} UTC")
 
     val settings = settingsRepository.load()
-    if (!settings.episodesNotificationsEnabled) {
+    if (!settingsRepository.isShowsEnabled || !settings.episodesNotificationsEnabled) {
       Timber.d("Episodes announcements are disabled. Exiting...")
       return
     }

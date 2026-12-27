@@ -5,20 +5,15 @@ import android.os.Build
 import android.os.Build.VERSION_CODES.TIRAMISU
 import androidx.appcompat.app.AppCompatDelegate
 import com.michaldrabik.common.Config
-import com.michaldrabik.common.Mode
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_local.sources.MovieCollectionsLocalDataSource
-import com.michaldrabik.repository.settings.SettingsRatingsRepository
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.dates.AppDateFormat
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
-import com.michaldrabik.ui_model.ProgressDateSelectionType
-import com.michaldrabik.ui_model.ProgressNextEpisodeType
-import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Settings
-import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import com.michaldrabik.ui_settings.helpers.AppTheme
 import dagger.hilt.android.scopes.ViewModelScoped
@@ -29,7 +24,6 @@ import javax.inject.Inject
 class SettingsGeneralMainCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val settingsRepository: SettingsRepository,
-  private val ratingsRepository: SettingsRatingsRepository,
   private val collections: MovieCollectionsLocalDataSource,
   private val announcementManager: AnnouncementManager,
 ) {
@@ -58,15 +52,15 @@ class SettingsGeneralMainCase @Inject constructor(
     }
   }
 
-  fun isMoviesEnabled() = settingsRepository.isMoviesEnabled
+  fun getTrackingMode() = settingsRepository.trackingMode
 
-  suspend fun enableMovies(enable: Boolean) {
-    val newMode = if (!enable) Mode.SHOWS else settingsRepository.mode
-    settingsRepository.run {
-      isMoviesEnabled = enable
-      mode = newMode
+  suspend fun setTrackingMode(mode: TrackingMode) {
+    val previous = settingsRepository.trackingMode
+    settingsRepository.trackingMode = mode
+    if (previous.tabs.toSet() != mode.tabs.toSet()) {
+      announcementManager.refreshShowsAnnouncements()
+      announcementManager.refreshMoviesAnnouncements()
     }
-    announcementManager.refreshMoviesAnnouncements()
   }
 
   fun isStreamingsEnabled() = settingsRepository.streamingsEnabled
@@ -114,45 +108,6 @@ class SettingsGeneralMainCase @Inject constructor(
 
   fun setTheme(theme: AppTheme) {
     settingsRepository.theme = theme.code
-  }
-
-  fun getProgressType() = settingsRepository.progressNextEpisodeType
-
-  fun setProgressType(type: ProgressNextEpisodeType) {
-    settingsRepository.progressNextEpisodeType = type
-  }
-
-  var watchlistAddition: WatchlistAddition
-    get() = settingsRepository.watchlistAddition
-    set(value) {
-      settingsRepository.watchlistAddition = value
-    }
-
-  var quickRatings: Set<RatingType>
-    get() = ratingsRepository.quickRatings
-    set(value) {
-      ratingsRepository.quickRatings = value
-    }
-
-  var ratingReminders: Set<RatingType>
-    get() = ratingsRepository.reminders
-    set(value) {
-      ratingsRepository.reminders = value
-    }
-
-  fun getDateSelectionType() = settingsRepository.progressDateSelectionType
-
-  fun setDateSelectionType(type: ProgressDateSelectionType) {
-    settingsRepository.progressDateSelectionType = type
-  }
-
-  fun getProgressUpcomingDays() = settingsRepository.progressUpcomingDays
-
-  fun setProgressUpcomingDays(days: Long) {
-    settingsRepository.progressUpcomingDays = days
-    if (days == 0L) {
-      settingsRepository.filters.progressShowsUpcoming = false
-    }
   }
 
   fun setDateFormat(

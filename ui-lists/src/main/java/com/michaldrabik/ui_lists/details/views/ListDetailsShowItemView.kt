@@ -78,7 +78,7 @@ class ListDetailsShowItemView : ListDetailsItemView {
       }
 
       listDetailsShowRoot.onClick {
-        if (!item.isManageMode) itemClickListener?.invoke(item)
+        if (item.isEnabled && !item.isManageMode) itemClickListener?.invoke(item)
       }
       listDetailsShowRoot.setOutboundRipple(
         size = (context.dimenToPx(R.dimen.collectionItemRippleSpace)).toFloat(),
@@ -136,6 +136,7 @@ class ListDetailsShowItemView : ListDetailsItemView {
       listDetailsShowRank.visibleIf(item.isRankDisplayed)
       listDetailsShowRank.text = String.format(ENGLISH, "%d", item.rankDisplay)
 
+      listDetailsShowRoot.alpha = if (item.isEnabled) 1F else 0.45F
       listDetailsShowHandle.visibleIf(item.isManageMode)
       listDetailsShowStarIcon.visibleIf(!item.isManageMode)
       listDetailsShowUserStarIcon.visibleIf(!item.isManageMode && item.userRating != null)

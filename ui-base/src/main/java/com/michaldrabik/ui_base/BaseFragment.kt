@@ -12,7 +12,6 @@ import androidx.lifecycle.ViewModel
 import com.google.android.material.snackbar.Snackbar
 import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_base.utilities.ModeHost
-import com.michaldrabik.ui_base.utilities.MoviesStatusHost
 import com.michaldrabik.ui_base.utilities.NavigationHost
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.TipsHost
@@ -40,8 +39,7 @@ abstract class BaseFragment<T : ViewModel>(
     get() = (requireActivity() as ModeHost).getMode()
     set(value) = (requireActivity() as ModeHost).setMode(value)
 
-  protected val moviesEnabled: Boolean
-    get() = (requireActivity() as MoviesStatusHost).hasMoviesEnabled()
+  protected val trackingMode get() = (requireActivity() as ModeHost).trackingMode
 
   protected val isTablet by lazy { requireContext().isTablet() }
 

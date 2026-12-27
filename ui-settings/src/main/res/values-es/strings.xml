@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">Borrar caché de imágenes</string>
   <string name="textSettingsDeleteCacheSummary">Haz clic para borrar la caché de imágenes locales. Esto puede ayudar si las imágenes de las series no se cargan correctamente.</string>
   <string name="textSettingsLogoutTitle">Cerrar Sesión MDBList</string>
-  <string name="textSettingsMoviesEnabledTitle">Películas</string>
-  <string name="textSettingsMoviesEnabledSummary">Habilitar/deshabilitar soporte de películas. La aplicación se reiniciará.</string>
   <string name="textSettingsWidgets">Widgets</string>
   <string name="textSettingsThemeWidgetsTitle">Tema</string>
   <string name="textSettingsThemeWidgetsSummary">Seleccionar tema de widgets.</string>

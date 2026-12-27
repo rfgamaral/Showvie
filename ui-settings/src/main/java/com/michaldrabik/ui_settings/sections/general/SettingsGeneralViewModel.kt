@@ -6,27 +6,24 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Config
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.dates.AppDateFormat
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
-import com.michaldrabik.ui_model.ProgressDateSelectionType
-import com.michaldrabik.ui_model.ProgressNextEpisodeType
-import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Settings
-import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import com.michaldrabik.ui_settings.helpers.AppTheme
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralMainCase
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralStreamingsCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class SettingsGeneralViewModel @Inject constructor(
@@ -39,15 +36,9 @@ class SettingsGeneralViewModel @Inject constructor(
   private val countryState = MutableStateFlow<AppCountry?>(null)
   private val themeState = MutableStateFlow(mainCase.getTheme())
   private val dateFormatState = MutableStateFlow<AppDateFormat?>(null)
-  private val moviesEnabledState = MutableStateFlow(true)
+  private val trackingModeState = MutableStateFlow(mainCase.getTrackingMode())
   private val streamingsEnabledState = MutableStateFlow(true)
   private val restartAppState = MutableStateFlow(false)
-  private val progressTypeState = MutableStateFlow<ProgressNextEpisodeType?>(null)
-  private val watchlistAdditionState = MutableStateFlow(mainCase.watchlistAddition)
-  private val quickRatingsState = MutableStateFlow(mainCase.quickRatings)
-  private val ratingRemindersState = MutableStateFlow(mainCase.ratingReminders)
-  private val progressDateSelectionState = MutableStateFlow<ProgressDateSelectionType?>(null)
-  private val progressUpcomingDaysState = MutableStateFlow<Long?>(null)
   private val tabletsColumnsState = MutableStateFlow(Config.DEFAULT_LISTS_GRID_SPAN)
 
   fun loadSettings() {
@@ -61,11 +52,8 @@ class SettingsGeneralViewModel @Inject constructor(
     languageState.value = mainCase.getLanguage()
     countryState.value = mainCase.getCountry()
     dateFormatState.value = mainCase.getDateFormat()
-    moviesEnabledState.value = mainCase.isMoviesEnabled()
+    trackingModeState.value = mainCase.getTrackingMode()
     streamingsEnabledState.value = mainCase.isStreamingsEnabled()
-    progressTypeState.value = mainCase.getProgressType()
-    progressDateSelectionState.value = mainCase.getDateSelectionType()
-    progressUpcomingDaysState.value = mainCase.getProgressUpcomingDays()
     tabletsColumnsState.value = mainCase.getTabletsColumns()
     restartAppState.value = restartApp
   }
@@ -84,9 +72,9 @@ class SettingsGeneralViewModel @Inject constructor(
     }
   }
 
-  fun enableMovies(enable: Boolean) {
+  fun setTrackingMode(mode: TrackingMode) {
     viewModelScope.launch {
-      mainCase.enableMovies(enable)
+      mainCase.setTrackingMode(mode)
       delay(300)
       refreshSettings(restartApp = true)
     }
@@ -131,42 +119,6 @@ class SettingsGeneralViewModel @Inject constructor(
     theme.applyTo(context)
   }
 
-  fun setProgressType(type: ProgressNextEpisodeType) {
-    viewModelScope.launch {
-      mainCase.setProgressType(type)
-      refreshSettings()
-    }
-  }
-
-  fun setWatchlistAddition(value: WatchlistAddition) {
-    mainCase.watchlistAddition = value
-    watchlistAdditionState.value = value
-  }
-
-  fun setQuickRatings(types: Set<RatingType>) {
-    mainCase.quickRatings = types
-    quickRatingsState.value = types
-  }
-
-  fun setRatingReminders(types: Set<RatingType>) {
-    mainCase.ratingReminders = types
-    ratingRemindersState.value = types
-  }
-
-  fun setDateSelectionType(type: ProgressDateSelectionType) {
-    viewModelScope.launch {
-      mainCase.setDateSelectionType(type)
-      refreshSettings()
-    }
-  }
-
-  fun setProgressUpcomingDays(days: Long) {
-    viewModelScope.launch {
-      mainCase.setProgressUpcomingDays(days)
-      refreshSettings()
-    }
-  }
-
   fun setDateFormat(
     format: AppDateFormat,
     context: Context,
@@ -182,35 +134,23 @@ class SettingsGeneralViewModel @Inject constructor(
     languageState,
     countryState,
     dateFormatState,
-    moviesEnabledState,
+    trackingModeState,
     streamingsEnabledState,
-    progressTypeState,
     restartAppState,
-    progressUpcomingDaysState,
     tabletsColumnsState,
-    progressDateSelectionState,
-    watchlistAdditionState,
-  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12 ->
+  ) { s1, s2, s3, s4, s5, s6, s7, s8 ->
     SettingsGeneralUiState(
       settings = s1,
       language = s2,
       country = s3,
       dateFormat = s4,
-      moviesEnabled = s5,
+      tracking = s5,
       streamingsEnabled = s6,
-      progressNextType = s7,
-      restartApp = s8,
-      progressUpcomingDays = s9,
-      tabletColumns = s10,
-      progressDateSelectionType = s11,
-      watchlistAddition = s12,
+      restartApp = s7,
+      tabletColumns = s8,
     )
   }.combine(themeState) { state, theme ->
     state.copy(theme = theme)
-  }.combine(quickRatingsState) { state, types ->
-    state.copy(quickRatings = types)
-  }.combine(ratingRemindersState) { state, types ->
-    state.copy(ratingReminders = types)
   }.stateIn(
     scope = viewModelScope,
     started = SharingStarted.WhileSubscribed(SUBSCRIBE_STOP_TIMEOUT),

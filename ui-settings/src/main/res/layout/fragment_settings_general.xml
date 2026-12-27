@@ -181,7 +181,7 @@
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsTabletColumns"
     style="@style/Settings.ItemLayout"
-    app:layout_constraintBottom_toTopOf="@+id/settingsMoviesEnabled"
+    app:layout_constraintBottom_toTopOf="@+id/settingsTrackingMode"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsDateFormat"
@@ -223,51 +223,47 @@
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsMoviesEnabled"
+  <LinearLayout
+    android:id="@+id/settingsTrackingMode"
     style="@style/Settings.ItemLayout"
-    app:layout_constraintBottom_toTopOf="@id/settingsStreamingsEnabled"
+    app:layout_constraintBottom_toTopOf="@id/settingsFirstTab"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsTabletColumns"
     >
 
     <TextView
-      android:id="@+id/settingsMoviesEnabledTitle"
       style="@style/Settings.Title"
-      android:text="@string/textSettingsMoviesEnabledTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsMoviesEnabledDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
+      android:text="@string/textSettingsTrackingMode"
       />
 
     <TextView
-      android:id="@+id/settingsMoviesEnabledDescription"
+      android:id="@+id/settingsTrackingModeValue"
       style="@style/Settings.Summary"
-      android:layout_marginEnd="@dimen/spaceNormal"
-      android:text="@string/textSettingsMoviesEnabledSummary"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsMoviesEnabledSwitch"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsMoviesEnabledTitle"
       />
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
-      android:id="@+id/settingsMoviesEnabledSwitch"
-      android:layout_width="wrap_content"
-      android:layout_height="0dp"
-      android:background="@null"
-      android:checked="true"
-      android:clickable="false"
-      app:layout_constraintBottom_toBottomOf="@id/settingsMoviesEnabled"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="@id/settingsMoviesEnabled"
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/settingsFirstTab"
+    style="@style/Settings.ItemLayout"
+    app:layout_constraintBottom_toTopOf="@id/settingsStreamingsEnabled"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsTrackingMode"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsFirstTab"
       />
 
-  </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+      android:id="@+id/settingsFirstTabValue"
+      style="@style/Settings.Summary"
+      />
+
+  </LinearLayout>
 
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsStreamingsEnabled"
@@ -275,7 +271,7 @@
     app:layout_constraintBottom_toTopOf="@+id/settingsIncludeSpecials"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/settingsMoviesEnabled"
+    app:layout_constraintTop_toBottomOf="@+id/settingsFirstTab"
     >
 
     <TextView
@@ -318,7 +314,7 @@
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsIncludeSpecials"
     style="@style/Settings.ItemLayout"
-    app:layout_constraintBottom_toTopOf="@id/settingsSeparator1"
+    app:layout_constraintBottom_toTopOf="@id/settingsRecentShowsAmount"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsStreamingsEnabled"
@@ -361,324 +357,13 @@
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
-  <View
-    android:id="@+id/settingsSeparator1"
-    style="@style/Settings.Separator"
-    app:layout_constraintBottom_toTopOf="@+id/settingsQuickRatings"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsIncludeSpecials"
-    />
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsQuickRatings"
-    style="@style/Settings.ItemLayout"
-    app:layout_constrainedWidth="true"
-    app:layout_constraintBottom_toTopOf="@+id/settingsRatingReminders"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsSeparator1"
-    >
-
-    <TextView
-      android:id="@+id/settingsQuickRatingsTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textSettingsQuickRatingsTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsQuickRatingsDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-      />
-
-    <TextView
-      android:id="@+id/settingsQuickRatingsDescription"
-      style="@style/Settings.Summary"
-      android:layout_width="wrap_content"
-      android:layout_marginEnd="@dimen/spaceNormal"
-      android:text="@string/textSettingsQuickRatingsMessage"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsQuickRatingsValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsQuickRatingsTitle"
-      />
-
-    <TextView
-      android:id="@+id/settingsQuickRatingsValue"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:gravity="end"
-      android:maxWidth="140dp"
-      android:text="@string/textSettingsRatingOff"
-      android:textColor="?attr/colorAccent"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsRatingReminders"
-    style="@style/Settings.ItemLayout"
-    app:layout_constrainedWidth="true"
-    app:layout_constraintBottom_toTopOf="@+id/settingsSeparator2"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsQuickRatings"
-    >
-
-    <TextView
-      android:id="@+id/settingsRatingRemindersTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textSettingsRatingRemindersTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsRatingRemindersDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-      />
-
-    <TextView
-      android:id="@+id/settingsRatingRemindersDescription"
-      style="@style/Settings.Summary"
-      android:layout_width="wrap_content"
-      android:layout_marginEnd="@dimen/spaceNormal"
-      android:text="@string/textSettingsRatingRemindersMessage"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsRatingRemindersValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsRatingRemindersTitle"
-      />
-
-    <TextView
-      android:id="@+id/settingsRatingRemindersValue"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:gravity="end"
-      android:maxWidth="140dp"
-      android:text="@string/textSettingsRatingOff"
-      android:textColor="?attr/colorAccent"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <View
-    android:id="@+id/settingsSeparator2"
-    style="@style/Settings.Separator"
-    app:layout_constraintBottom_toTopOf="@+id/settingsDateSelection"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsRatingReminders"
-    />
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsDateSelection"
-    style="@style/Settings.ItemLayout"
-    app:layout_constrainedWidth="true"
-    app:layout_constraintBottom_toTopOf="@+id/settingsWatchlistAddition"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsSeparator2"
-    >
-
-    <TextView
-      android:id="@+id/settingsDateSelectionTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textDateSelectionTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsDateSelectionDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-      />
-
-    <TextView
-      android:id="@+id/settingsDateSelectionDescription"
-      style="@style/Settings.Summary"
-      android:layout_width="wrap_content"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      android:text="@string/textSettingsDateSelectionMessage"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsDateSelectionValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsDateSelectionTitle"
-      />
-
-    <TextView
-      android:id="@+id/settingsDateSelectionValue"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:gravity="end"
-      android:maxLines="2"
-      android:text="@string/textDateSelectionAsk"
-      android:textColor="?attr/colorAccent"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsWatchlistAddition"
-    style="@style/Settings.ItemLayout"
-    app:layout_constrainedWidth="true"
-    app:layout_constraintBottom_toTopOf="@+id/settingsProgressNext"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsDateSelection"
-    >
-
-    <TextView
-      android:id="@+id/settingsWatchlistAdditionTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textWatchlistAdditionTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsWatchlistAdditionDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-      />
-
-    <TextView
-      android:id="@+id/settingsWatchlistAdditionDescription"
-      style="@style/Settings.Summary"
-      android:layout_width="wrap_content"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      android:text="@string/textSettingsWatchlistAdditionMessage"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsWatchlistAdditionValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsWatchlistAdditionTitle"
-      />
-
-    <TextView
-      android:id="@+id/settingsWatchlistAdditionValue"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:gravity="end"
-      android:maxLines="2"
-      android:text="@string/textNo"
-      android:textColor="?attr/colorAccent"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsProgressNext"
-    style="@style/Settings.ItemLayout"
-    app:layout_constrainedWidth="true"
-    app:layout_constraintBottom_toTopOf="@+id/settingsUpcomingSection"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsWatchlistAddition"
-    >
-
-    <TextView
-      android:id="@+id/settingsProgressNextTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textSettingsProgressNextEpisodeTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsProgressNextDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-      />
-
-    <TextView
-      android:id="@+id/settingsProgressNextDescription"
-      style="@style/Settings.Summary"
-      android:layout_width="wrap_content"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      android:text="@string/textSettingsProgressNextEpisodeMessage"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsProgressNextValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsProgressNextTitle"
-      tools:text="@tools:sample/lorem/random"
-      />
-
-    <TextView
-      android:id="@+id/settingsProgressNextValue"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:gravity="end"
-      android:maxLines="2"
-      android:text="@string/textNextEpisodeLastWatched"
-      android:textColor="?attr/colorAccent"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsUpcomingSection"
-    style="@style/Settings.ItemLayout"
-    app:layout_constraintBottom_toTopOf="@id/settingsRecentShowsAmount"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsProgressNext"
-    >
-
-    <TextView
-      android:id="@+id/settingsUpcomingSectionTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textSettingsUpcomingSectionTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsUpcomingSectionDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-      />
-
-    <TextView
-      android:id="@+id/settingsUpcomingSectionDescription"
-      style="@style/Settings.Summary"
-      android:layout_marginEnd="@dimen/spaceNormal"
-      android:text="@string/textSettingsUpcomingSectionSummary"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsUpcomingValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsUpcomingSectionTitle"
-      />
-
-    <TextView
-      android:id="@+id/settingsUpcomingValue"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:gravity="end"
-      android:maxLines="1"
-      android:textColor="?attr/colorAccent"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      tools:text="@tools:sample/lorem"
-      />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
   <LinearLayout
     android:id="@+id/settingsRecentShowsAmount"
     style="@style/Settings.ItemLayout"
     app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsUpcomingSection"
+    app:layout_constraintTop_toBottomOf="@id/settingsIncludeSpecials"
     >
 
     <TextView

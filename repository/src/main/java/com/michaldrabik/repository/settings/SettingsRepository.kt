@@ -6,7 +6,7 @@ import androidx.core.content.edit
 import com.michaldrabik.common.Config.DEFAULT_COUNTRY
 import com.michaldrabik.common.Config.DEFAULT_DATE_FORMAT
 import com.michaldrabik.common.Config.DEFAULT_LANGUAGE
-import com.michaldrabik.common.Mode
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.utilities.TransactionsProvider
@@ -48,7 +48,7 @@ class SettingsRepository @Inject constructor(
     private const val COUNTRY = "KEY_COUNTRY"
     private const val THEME = "KEY_THEME"
     private const val DATE_FORMAT = "KEY_DATE_FORMAT"
-    private const val MODE = "KEY_MOVIES_MODE"
+    private const val TRACKING_MODE = "TRACKING_MODE"
     private const val MOVIES_ENABLED = "KEY_MOVIES_ENABLED"
     private const val PROGRESS_PERCENT = "KEY_PROGRESS_PERCENT"
     private const val STREAMINGS_ENABLED = "KEY_STREAMINGS_ENABLED"
@@ -86,7 +86,13 @@ class SettingsRepository @Inject constructor(
 
   var installTimestamp by LongPreference(preferences, INSTALL_TIMESTAMP, 0L)
   var streamingsEnabled by BooleanPreference(preferences, STREAMINGS_ENABLED, true)
-  var isMoviesEnabled by BooleanPreference(preferences, MOVIES_ENABLED, true)
+  var trackingMode: TrackingMode
+    get() = preferences.getString(TRACKING_MODE, null)?.let(TrackingMode::valueOf)
+      ?: if (preferences.getBoolean(MOVIES_ENABLED, true)) TrackingMode.SHOWS_FIRST else TrackingMode.SHOWS_ONLY
+    set(value) = preferences.edit { putString(TRACKING_MODE, value.name) }
+
+  val isMoviesEnabled get() = trackingMode != TrackingMode.SHOWS_ONLY
+  val isShowsEnabled get() = trackingMode != TrackingMode.MOVIES_ONLY
   var language by StringPreference(preferences, LANGUAGE, DEFAULT_LANGUAGE)
   var country by StringPreference(preferences, COUNTRY, DEFAULT_COUNTRY)
   var theme by IntPreference(preferences, THEME, MODE_NIGHT_FOLLOW_SYSTEM)
@@ -115,13 +121,6 @@ class SettingsRepository @Inject constructor(
     ProgressDateSelectionType::class.java,
   )
   var isLocaleInitialised by BooleanPreference(preferences, LOCALE_INITIALISED, false)
-
-  var mode: Mode
-    get() {
-      val default = Mode.SHOWS.name
-      return Mode.valueOf(preferences.getString(MODE, default) ?: default)
-    }
-    set(value) = preferences.edit(true) { putString(MODE, value.name) }
 
   var progressPercentType: ProgressType
     get() {

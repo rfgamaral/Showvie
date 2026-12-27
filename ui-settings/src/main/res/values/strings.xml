@@ -16,6 +16,7 @@
   <string name="textSettingsMdbListQuickRemoveTitle">Sync Removals</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Offer to remove items from MDBList too. With Instant Upload, removals from custom lists and Quick Progress sync automatically.</string>
   <string name="textSettingsGeneral">General &amp; UX</string>
+  <string name="textSettingsTracking">Tracking</string>
   <string name="textSettingsRecentShowsTitle">Recently Added Amount</string>
   <string name="textSettingsRecentShowsSummary">Number of recent items to display in \'Collection\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Upcoming Section</string>
@@ -52,8 +53,13 @@
   <string name="textSettingsDeleteCacheSummary">Click to clear local images cache. This may help if shows images are not being loaded correctly.</string>
   <string name="textSettingsLogoutTitle">Sign out of MDBList?</string>
   <string name="textSettingsLogoutMessage">Your collection will stay on this device. Pending uploads will be canceled.</string>
-  <string name="textSettingsMoviesEnabledTitle">Movies</string>
-  <string name="textSettingsMoviesEnabledSummary">Enable/disable movies support. App will restart.</string>
+  <string name="textSettingsTrackingMode">What to Track</string>
+  <string name="textSettingsFirstTab">First Tab</string>
+  <string name="textSettingsTrackingRestart">Changing this setting will restart Showvie.</string>
+  <string name="textSettingsApplyRestart">Apply and restart</string>
+  <string name="textTrackBoth">Shows and movies</string>
+  <string name="textTrackShowsOnly">Shows only</string>
+  <string name="textTrackMoviesOnly">Movies only</string>
   <string name="textSettingsWidgets">Widgets</string>
   <string name="textSettingsThemeWidgetsTitle">Theme</string>
   <string name="textSettingsThemeWidgetsSummary">Choose a theme for your widgets.</string>

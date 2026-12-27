@@ -226,7 +226,7 @@ class ListDetailsItemsCase @Inject constructor(
       isLoading = false,
       isRankDisplayed = isRankSort,
       isManageMode = false,
-      isEnabled = true,
+      isEnabled = settingsRepository.isShowsEnabled,
       isWatched = showsRepository.myShows.exists(show.ids.tmdb),
       isWatchlist = showsRepository.watchlistShows.exists(show.ids.tmdb),
       listedAt = listedAt,

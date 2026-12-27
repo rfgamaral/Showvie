@@ -18,7 +18,7 @@
     android:clipToPadding="false"
     android:overScrollMode="never"
     android:paddingStart="@dimen/progressMoviesRecyclerHorizontalSpace"
-    android:paddingTop="@dimen/progressMoviesCalendarTabsViewPadding"
+    android:paddingTop="@dimen/progressMoviesTabsViewPadding"
     android:paddingEnd="@dimen/progressMoviesRecyclerHorizontalSpace"
     android:paddingBottom="@dimen/bottomNavigationHeightPadded"
     android:visibility="gone"

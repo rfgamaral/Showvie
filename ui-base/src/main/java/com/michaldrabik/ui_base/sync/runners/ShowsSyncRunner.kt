@@ -7,14 +7,15 @@ import com.michaldrabik.data_local.database.model.EpisodesSyncLog
 import com.michaldrabik.data_remote.RemoteDataSource
 import com.michaldrabik.repository.EpisodesManager
 import com.michaldrabik.repository.mappers.Mappers
+import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.repository.shows.ShowsRepository
 import com.michaldrabik.ui_model.ShowStatus.CANCELED
 import com.michaldrabik.ui_model.ShowStatus.ENDED
 import com.michaldrabik.ui_model.ShowStatus.UNKNOWN
-import kotlinx.coroutines.delay
-import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.delay
+import timber.log.Timber
 
 /**
  * This class is responsible for fetching and syncing missing/updated episodes data for current progress shows.
@@ -26,6 +27,7 @@ class ShowsSyncRunner @Inject constructor(
   private val mappers: Mappers,
   private val episodesManager: EpisodesManager,
   private val showsRepository: ShowsRepository,
+  private val settings: SettingsRepository,
 ) {
 
   companion object {
@@ -33,6 +35,7 @@ class ShowsSyncRunner @Inject constructor(
   }
 
   suspend fun run(): Int {
+    if (!settings.isShowsEnabled) return 0
     Timber.i("Shows sync initialized.")
 
     val myShows = showsRepository.myShows.loadAll()

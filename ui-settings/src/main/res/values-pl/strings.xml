@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">Wyczyść Obrazki</string>
   <string name="textSettingsDeleteCacheSummary">Kliknij aby wyczyścić pamięć podręczną obrazków jeżeli występują problemy z ich ładowaniem.</string>
   <string name="textSettingsLogoutTitle">MDBList Wylogowanie</string>
-  <string name="textSettingsMoviesEnabledTitle">Filmy</string>
-  <string name="textSettingsMoviesEnabledSummary">Włącz/wyłącz filmy. Aplikacja zostanie ponownie uruchomiona.</string>
   <string name="textSettingsWidgets">Widgety</string>
   <string name="textSettingsThemeWidgetsTitle">Motyw</string>
   <string name="textSettingsThemeWidgetsSummary">Wybierz motyw widgetów.</string>

@@ -45,6 +45,7 @@ interface TmdbRemoteDataSource {
   suspend fun fetchSearch(
     query: String,
     withMovies: Boolean,
+    withShows: Boolean = true,
   ): List<TmdbTitle>
 
   suspend fun findByImdbId(imdbId: String): TmdbFindResult

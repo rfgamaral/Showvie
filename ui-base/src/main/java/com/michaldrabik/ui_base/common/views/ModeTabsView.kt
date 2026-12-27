@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.Mode.MOVIES
 import com.michaldrabik.common.Mode.SHOWS
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.databinding.ViewModeTabsBinding
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
@@ -61,15 +62,21 @@ class ModeTabsView : LinearLayout {
     }
   }
 
-  fun showMovies(show: Boolean) = binding.viewMovies.visibleIf(show)
-
-  fun showLists(
-    show: Boolean,
-    anchorEnd: Boolean = true,
+  fun configure(
+    mode: TrackingMode,
+    withLists: Boolean = false,
   ) {
     with(binding) {
-      viewLists.visibleIf(show)
-      viewSpacer.visibleIf(anchorEnd)
+      val first = if (mode.first == MOVIES) viewMovies else viewShows
+      if (getChildAt(0) != first) {
+        removeView(first)
+        addView(first, 0)
+      }
+      viewShows.visibleIf(SHOWS in mode.tabs)
+      viewMovies.visibleIf(MOVIES in mode.tabs)
+      viewLists.visibleIf(withLists)
+      viewSpacer.visibleIf(withLists && mode.both)
+      this@ModeTabsView.visibleIf(withLists || mode.both)
     }
   }
 

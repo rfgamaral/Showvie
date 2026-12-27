@@ -19,6 +19,7 @@ import androidx.core.view.forEach
 import androidx.core.view.updateLayoutParams
 import com.google.android.material.bottomnavigation.BottomNavigationItemView
 import com.michaldrabik.common.Mode
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.showly2.R
 import com.michaldrabik.showly2.databinding.ViewBottomMenuBinding
 import com.michaldrabik.ui_base.utilities.extensions.add
@@ -44,7 +45,13 @@ class BottomMenuView : FrameLayout {
 
   val binding = ViewBottomMenuBinding.inflate(LayoutInflater.from(context), this)
 
-  var isModeMenuEnabled = true
+  var trackingMode = TrackingMode.SHOWS_FIRST
+    set(value) {
+      field = value
+      val moviesFirst = value.first == Mode.MOVIES
+      binding.bottomMenuModeShows.setText(if (moviesFirst) R.string.textMovies else R.string.textShows)
+      binding.bottomMenuModeMovies.setText(if (moviesFirst) R.string.textShows else R.string.textMovies)
+    }
   var onModeSelected: ((Mode) -> Unit)? = null
 
   private val screenWidth by lazy { screenWidth() }
@@ -70,7 +77,7 @@ class BottomMenuView : FrameLayout {
   }
 
   override fun onInterceptTouchEvent(ev: MotionEvent?): Boolean {
-    if (!isModeMenuEnabled || !isEnabled) {
+    if (!trackingMode.both || !isEnabled) {
       return super.onInterceptTouchEvent(ev)
     }
 
@@ -103,8 +110,8 @@ class BottomMenuView : FrameLayout {
           hideModeMenu()
           isModeMenu = false
           when {
-            ev.x > screenWidth / 2 -> onModeSelected?.invoke(Mode.MOVIES)
-            else -> onModeSelected?.invoke(Mode.SHOWS)
+            ev.x > screenWidth / 2 -> onModeSelected?.invoke(trackingMode.tabs.last())
+            else -> onModeSelected?.invoke(trackingMode.first)
           }
         }
       }

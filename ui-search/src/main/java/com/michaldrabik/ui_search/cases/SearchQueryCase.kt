@@ -1,6 +1,7 @@
 package com.michaldrabik.ui_search.cases
 
 import com.michaldrabik.common.Config
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_remote.RemoteDataSource
 import com.michaldrabik.repository.TranslationsRepository
@@ -17,11 +18,11 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_search.recycler.SearchListItem
 import dagger.hilt.android.scopes.ViewModelScoped
+import java.util.UUID
+import javax.inject.Inject
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
-import java.util.UUID
-import javax.inject.Inject
 
 @ViewModelScoped
 class SearchQueryCase @Inject constructor(
@@ -39,6 +40,7 @@ class SearchQueryCase @Inject constructor(
   suspend fun searchByQuery(query: String): List<SearchListItem> =
     withContext(dispatchers.IO) {
       val withMovies = settingsRepository.isMoviesEnabled
+      val withShows = settingsRepository.trackingMode != TrackingMode.MOVIES_ONLY
       val myShowsIds = showsRepository.myShows.loadAllIds()
       val watchlistShowsIds = showsRepository.watchlistShows.loadAllIds()
       val myMoviesIds = moviesRepository.myMovies.loadAllIds()
@@ -46,7 +48,7 @@ class SearchQueryCase @Inject constructor(
       val spoilers = settingsRepository.spoilers.getAll()
 
       remoteSource.tmdb
-        .fetchSearch(query, withMovies)
+        .fetchSearch(query, withMovies, withShows)
         .mapIndexed { index, item ->
           val order = index + 1
           async {

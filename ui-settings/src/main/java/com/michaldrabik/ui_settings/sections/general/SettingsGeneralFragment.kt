@@ -1,14 +1,15 @@
 package com.michaldrabik.ui_settings.sections.general
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.jakewharton.processphoenix.ProcessPhoenix
 import com.michaldrabik.common.Config
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.common.extensions.nowUtc
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.BaseFragment
@@ -19,16 +20,9 @@ import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
-import com.michaldrabik.ui_model.ProgressDateSelectionType
-import com.michaldrabik.ui_model.ProgressDateSelectionType.ALWAYS_ASK
-import com.michaldrabik.ui_model.ProgressDateSelectionType.NOW
-import com.michaldrabik.ui_model.ProgressNextEpisodeType
-import com.michaldrabik.ui_model.ProgressNextEpisodeType.LAST_WATCHED
-import com.michaldrabik.ui_model.ProgressNextEpisodeType.OLDEST
-import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.Settings
-import com.michaldrabik.ui_model.WatchlistAddition
 import com.michaldrabik.ui_settings.R
+import com.michaldrabik.ui_settings.databinding.DialogTrackingHeaderBinding
 import com.michaldrabik.ui_settings.databinding.FragmentSettingsGeneralBinding
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import com.michaldrabik.ui_settings.helpers.AppTheme
@@ -59,9 +53,6 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
       settingsIncludeSpecials.onClick {
         viewModel.enableSpecialSeasons(!settingsIncludeSpecialsSwitch.isChecked)
       }
-      settingsMoviesEnabled.onClick {
-        viewModel.enableMovies(!settingsMoviesEnabledSwitch.isChecked)
-      }
       settingsStreamingsEnabled.onClick {
         viewModel.enableStreamings(!settingsStreamingsEnabledSwitch.isChecked)
       }
@@ -73,38 +64,63 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
       with(uiState) {
         settingsRecentShowsAmount.onClick { showRecentShowsDialog(settings) }
 
-        settingsMoviesEnabledSwitch.isChecked = moviesEnabled
+        renderTracking(tracking)
         settingsStreamingsEnabledSwitch.isChecked = streamingsEnabled
 
         renderSettings(settings)
         renderLanguage(language)
         renderCountry(country)
         renderTheme(theme)
-        renderProgressType(progressNextType)
-        renderRatingTypes(
-          row = settingsQuickRatings,
-          value = settingsQuickRatingsValue,
-          title = R.string.textSettingsQuickRatingsTitle,
-          selected = quickRatings,
-          moviesEnabled = moviesEnabled,
-          onChange = viewModel::setQuickRatings,
-        )
-        renderRatingTypes(
-          row = settingsRatingReminders,
-          value = settingsRatingRemindersValue,
-          title = R.string.textSettingsRatingRemindersTitle,
-          selected = ratingReminders,
-          moviesEnabled = moviesEnabled,
-          onChange = viewModel::setRatingReminders,
-        )
-        renderDateSelection(progressDateSelectionType)
-        renderWatchlistAddition(watchlistAddition)
-        renderProgressUpcoming(progressUpcomingDays)
         renderDateFormat(dateFormat, language)
         renderTabletColumns(tabletColumns)
 
         if (restartApp) restartApp()
       }
+    }
+  }
+
+  private fun renderTracking(tracking: TrackingMode) {
+    val media = listOf(
+      (if (tracking.both) tracking else TrackingMode.SHOWS_FIRST) to R.string.textTrackBoth,
+      TrackingMode.SHOWS_ONLY to R.string.textTrackShowsOnly,
+      TrackingMode.MOVIES_ONLY to R.string.textTrackMoviesOnly,
+    )
+    val tabs = listOf(TrackingMode.SHOWS_FIRST to R.string.textShows, TrackingMode.MOVIES_FIRST to R.string.textMovies)
+    with(binding) {
+      val selected = media.indexOfFirst { it.first == tracking }
+      settingsTrackingModeValue.setText(media[selected].second)
+      settingsTrackingMode.onClick { showTrackingDialog(R.string.textSettingsTrackingMode, media, selected) }
+      settingsFirstTab.visibleIf(tracking.both)
+      if (tracking.both) {
+        val first = tabs.indexOfFirst { it.first == tracking }
+        settingsFirstTabValue.setText(tabs[first].second)
+        settingsFirstTab.onClick { showTrackingDialog(R.string.textSettingsFirstTab, tabs, first) }
+      }
+      settingsIncludeSpecials.visibleIf(tracking != TrackingMode.MOVIES_ONLY)
+    }
+  }
+
+  private fun showTrackingDialog(
+    @StringRes title: Int,
+    options: List<Pair<TrackingMode, Int>>,
+    selected: Int,
+  ) {
+    val header = DialogTrackingHeaderBinding.inflate(layoutInflater)
+    header.title.setText(title)
+    var choice = selected
+    val dialog = MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
+      .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
+      .setCustomTitle(header.root)
+      .setSingleChoiceItems(options.map { getString(it.second) }.toTypedArray(), selected, null)
+      .setNegativeButton(R.string.textCancel, null)
+      .setPositiveButton(R.string.textSettingsApplyRestart) { _, _ ->
+        viewModel.setTrackingMode(options[choice].first)
+      }.show()
+    val applyButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+    applyButton.isEnabled = false
+    dialog.listView.setOnItemClickListener { _, _, index, _ ->
+      choice = index
+      applyButton.isEnabled = choice != selected
     }
   }
 
@@ -146,96 +162,6 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
     }
   }
 
-  private fun renderProgressUpcoming(progressUpcomingDays: Long?) {
-    if (progressUpcomingDays == null) return
-    with(binding) {
-      settingsUpcomingValue.text = if (progressUpcomingDays > 0L) {
-        getString(R.string.textDays, progressUpcomingDays)
-      } else {
-        getString(R.string.textDisabled)
-      }
-      settingsUpcomingSection.onClick {
-        showProgressUpcomingDialog(progressUpcomingDays)
-      }
-    }
-  }
-
-  private fun renderProgressType(type: ProgressNextEpisodeType?) {
-    if (type == null) return
-    with(binding) {
-      settingsProgressNextValue.text = when (type) {
-        LAST_WATCHED -> getString(R.string.textNextEpisodeLastWatched)
-        OLDEST -> getString(R.string.textNextEpisodeOldest)
-      }
-      settingsProgressNext.onClick { showProgressTypeDialog(type) }
-    }
-  }
-
-  private fun renderWatchlistAddition(value: WatchlistAddition) {
-    val labels = WatchlistAddition.entries.map {
-      when (it) {
-        WatchlistAddition.ALWAYS -> getString(R.string.textAlways)
-        WatchlistAddition.ASK -> getString(R.string.textAsk)
-        WatchlistAddition.NO -> getString(R.string.textNo)
-      }
-    }
-    binding.settingsWatchlistAdditionValue.text = labels[value.ordinal]
-    binding.settingsWatchlistAddition.onClick {
-      MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
-        .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
-        .setSingleChoiceItems(labels.toTypedArray(), value.ordinal) { dialog, index ->
-          viewModel.setWatchlistAddition(WatchlistAddition.entries[index])
-          dialog.dismiss()
-        }.show()
-    }
-  }
-
-  private fun renderRatingTypes(
-    row: View,
-    value: TextView,
-    @StringRes title: Int,
-    selected: Set<RatingType>,
-    moviesEnabled: Boolean,
-    onChange: (Set<RatingType>) -> Unit,
-  ) {
-    val options = RatingType.entries.filter { it != RatingType.MOVIE || moviesEnabled }
-    val labels = options.map {
-      when (it) {
-        RatingType.MOVIE -> getString(R.string.textMovies)
-        RatingType.SHOW -> getString(R.string.textShows)
-        RatingType.SEASON -> getString(R.string.textSettingsRatingSeasons)
-        RatingType.EPISODE -> getString(R.string.textSettingsRatingEpisodes)
-      }
-    }
-    val checked = options.map { it in selected }
-    value.text = when {
-      checked.none { it } -> getString(R.string.textSettingsRatingOff)
-      checked.all { it } -> getString(R.string.textSettingsRatingEverything)
-      else -> labels.filterIndexed { index, _ -> checked[index] }.joinToString()
-    }
-    row.onClick {
-      val changed = selected.toMutableSet()
-      MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
-        .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
-        .setTitle(title)
-        .setMultiChoiceItems(labels.toTypedArray(), checked.toBooleanArray()) { _, index, isChecked ->
-          if (isChecked) changed += options[index] else changed -= options[index]
-        }.setPositiveButton(R.string.textOk) { _, _ -> onChange(changed) }
-        .show()
-    }
-  }
-
-  private fun renderDateSelection(type: ProgressDateSelectionType?) {
-    if (type == null) return
-    with(binding) {
-      settingsDateSelectionValue.text = when (type) {
-        ALWAYS_ASK -> getString(R.string.textDateSelectionAsk)
-        NOW -> getString(R.string.textDateSelectionNow)
-      }
-      settingsDateSelection.onClick { showDateSelectionTypeDialog(type) }
-    }
-  }
-
   private fun renderDateFormat(
     format: AppDateFormat?,
     language: AppLanguage,
@@ -258,32 +184,6 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
       .setSingleChoiceItems(options.map { getString(it.displayName) }.toTypedArray(), selected) { dialog, index ->
         if (index != selected) {
           viewModel.setLanguage(options[index])
-        }
-        dialog.dismiss()
-      }.show()
-  }
-
-  private fun showProgressUpcomingDialog(days: Long) {
-    val options = Config.PROGRESS_UPCOMING_OPTIONS
-    val selected = options.indexOfFirst { it.toLong() == days }
-
-    MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
-      .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
-      .setSingleChoiceItems(
-        options
-          .map {
-            if (it == 0) {
-              getString(
-                R.string.textDisabled,
-              )
-            } else {
-              getString(R.string.textDays, it)
-            }
-          }.toTypedArray(),
-        selected,
-      ) { dialog, index ->
-        if (index != selected) {
-          viewModel.setProgressUpcomingDays(options[index].toLong())
         }
         dialog.dismiss()
       }.show()
@@ -327,48 +227,6 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         if (index != selected) {
           viewModel.setTheme(options[index], requireAppContext())
         }
-      }.show()
-  }
-
-  private fun showProgressTypeDialog(type: ProgressNextEpisodeType) {
-    val options = ProgressNextEpisodeType.values()
-    val displayOptions = options.map {
-      val option = when (it) {
-        LAST_WATCHED -> R.string.textNextEpisodeLastWatched
-        OLDEST -> R.string.textNextEpisodeOldest
-      }
-      getString(option)
-    }
-    val selected = options.indexOf(type)
-
-    MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
-      .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
-      .setSingleChoiceItems(displayOptions.toTypedArray(), selected) { dialog, index ->
-        if (index != selected) {
-          viewModel.setProgressType(options[index])
-        }
-        dialog.dismiss()
-      }.show()
-  }
-
-  private fun showDateSelectionTypeDialog(type: ProgressDateSelectionType) {
-    val options = ProgressDateSelectionType.values()
-    val displayOptions = options.map {
-      val option = when (it) {
-        ALWAYS_ASK -> R.string.textDateSelectionAsk
-        NOW -> R.string.textDateSelectionNow
-      }
-      getString(option)
-    }
-    val selected = options.indexOf(type)
-
-    MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)
-      .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
-      .setSingleChoiceItems(displayOptions.toTypedArray(), selected) { dialog, index ->
-        if (index != selected) {
-          viewModel.setDateSelectionType(options[index])
-        }
-        dialog.dismiss()
       }.show()
   }
 

@@ -1,6 +1,7 @@
 package com.michaldrabik.ui_search.cases
 
 import com.michaldrabik.common.Config
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.MovieSearch
@@ -19,11 +20,11 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_search.recycler.SearchListItem
 import dagger.hilt.android.scopes.ViewModelScoped
+import java.util.UUID
+import javax.inject.Inject
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
-import java.util.UUID
-import javax.inject.Inject
 
 @ViewModelScoped
 class SearchSuggestionsCase @Inject constructor(
@@ -104,7 +105,8 @@ class SearchSuggestionsCase @Inject constructor(
       val language = translationsRepository.getLanguage()
       val moviesEnabled = settingsRepository.isMoviesEnabled
 
-      if (showsCache == null) {
+      val showsEnabled = settingsRepository.trackingMode != TrackingMode.MOVIES_ONLY
+      if (showsEnabled && showsCache == null) {
         showsCache = localSource.shows.getAllForSearch()
       }
       if (moviesEnabled && moviesCache == null) {
@@ -112,7 +114,7 @@ class SearchSuggestionsCase @Inject constructor(
       }
 
       if (translationsRepository.getLanguage() != Config.DEFAULT_LANGUAGE) {
-        if (showTranslationsCache == null) {
+        if (showsEnabled && showTranslationsCache == null) {
           showTranslationsCache = translationsRepository.loadAllShowsLocal(language)
         }
         if (moviesEnabled && movieTranslationsCache == null) {

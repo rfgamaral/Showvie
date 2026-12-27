@@ -123,6 +123,7 @@ class PersonDetailsCreditsCase @Inject constructor(
       isWatchlist = isWatchlist,
       translation = translation,
       spoilers = spoilersSettings,
+      showsEnabled = settingsRepository.isShowsEnabled,
     )
   }
 

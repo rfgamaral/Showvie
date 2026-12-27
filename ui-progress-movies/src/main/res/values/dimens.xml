@@ -7,7 +7,9 @@
   <dimen name="progressMoviesHeaderTextSize">22sp</dimen>
   <dimen name="progressMoviesSearchViewPadding">104dp</dimen>
   <dimen name="progressMoviesTabsViewPadding">148dp</dimen>
-  <dimen name="progressMoviesCalendarTabsViewPadding">148dp</dimen>
+  <dimen name="progressMoviesSearchViewPaddingNoModes">68dp</dimen>
+  <dimen name="progressMoviesTabsViewPaddingNoModes">112dp</dimen>
+  <dimen name="progressMoviesOverscrollPaddingNoModes">96dp</dimen>
 
   <dimen name="progressMoviesImageHeight">120dp</dimen>
   <dimen name="progressMoviesImageWidth">80dp</dimen>

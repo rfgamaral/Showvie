@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">Очистити кеш зображень</string>
   <string name="textSettingsDeleteCacheSummary">Натисніть, щоб очистити кеш локальних зображень. Це може допомогти, якщо зображення серіалів не завантажуються коректно.</string>
   <string name="textSettingsLogoutTitle">Вихід з MDBList</string>
-  <string name="textSettingsMoviesEnabledTitle">Фільми</string>
-  <string name="textSettingsMoviesEnabledSummary">Увімкнути/вимкнути підтримку фільмів. Додаток перезавантажиться.</string>
   <string name="textSettingsWidgets">Віджети</string>
   <string name="textSettingsThemeWidgetsTitle">Тема</string>
   <string name="textSettingsThemeWidgetsSummary">Оберіть тему віджетів.</string>

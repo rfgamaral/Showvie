@@ -76,9 +76,20 @@ internal class TmdbApi(
   override suspend fun fetchSearch(
     query: String,
     withMovies: Boolean,
-  ) = pages(50) { page ->
-    service.search(if (withMovies) "multi" else "tv", query, page)
-  }.filter { !withMovies || it.media_type == "tv" || it.media_type == "movie" }
+    withShows: Boolean,
+  ): List<TmdbTitle> {
+    val type = when {
+      !withShows -> "movie"
+      !withMovies -> "tv"
+      else -> "multi"
+    }
+    val titles = pages(50) { page -> service.search(type, query, page) }
+    return when (type) {
+      "movie" -> titles.map { it.copy(media_type = "movie") }
+      "tv" -> titles
+      else -> titles.filter { it.media_type == "tv" || it.media_type == "movie" }
+    }
+  }
 
   override suspend fun findByImdbId(imdbId: String) = service.find(imdbId)
 

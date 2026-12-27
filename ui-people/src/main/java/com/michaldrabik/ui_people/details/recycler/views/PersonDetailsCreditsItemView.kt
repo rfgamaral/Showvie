@@ -67,6 +67,8 @@ class PersonDetailsCreditsItemView : FrameLayout {
       viewPersonCreditsItemPlaceholder.setImageResource(R.drawable.ic_television)
       viewPersonCreditsItemIcon.setImageResource(R.drawable.ic_television)
       viewPersonCreditsItemNetwork.translationY = spaceNano
+      viewPersonCreditsItemRoot.alpha = if (item.showsEnabled) 1F else 0.45F
+      viewPersonCreditsItemRoot.isEnabled = item.showsEnabled
       viewPersonCreditsItemBadge.visibleIf(item.isMy)
       viewPersonCreditsItemWatchlistBadge.visibleIf(item.isWatchlist)
     }

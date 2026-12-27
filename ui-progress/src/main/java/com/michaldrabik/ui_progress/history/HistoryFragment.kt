@@ -117,7 +117,7 @@ internal class HistoryFragment :
   }
 
   private fun setupInsets() {
-    val recyclerPadding = if (moviesEnabled) {
+    val recyclerPadding = if (trackingMode.both) {
       R.dimen.progressHistoryTabsViewPadding
     } else {
       R.dimen.progressHistoryTabsViewPaddingNoModes

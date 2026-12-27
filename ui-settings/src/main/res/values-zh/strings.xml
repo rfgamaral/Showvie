@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">清理图片缓存</string>
   <string name="textSettingsDeleteCacheSummary">点击清除本地图片缓存。如果显示图片未正确加载，这可能会有帮助。</string>
   <string name="textSettingsLogoutTitle">登出 MDBList</string>
-  <string name="textSettingsMoviesEnabledTitle">电影</string>
-  <string name="textSettingsMoviesEnabledSummary">启用/禁用电影模块。应用会重启。</string>
   <string name="textSettingsWidgets">桌面小部件</string>
   <string name="textSettingsThemeWidgetsTitle">主题</string>
   <string name="textSettingsThemeWidgetsSummary">选择桌面小部件主题。</string>

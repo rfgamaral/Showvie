@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">Limpar cache de imagens</string>
   <string name="textSettingsDeleteCacheSummary">Clique para limpar o cache de imagens locais. Isso pode ajudar se imagens não estão sendo carregadas corretamente.</string>
   <string name="textSettingsLogoutTitle">MDBList Sair</string>
-  <string name="textSettingsMoviesEnabledTitle">Filmes</string>
-  <string name="textSettingsMoviesEnabledSummary">Ativar/desativar o suporte a filmes. O aplicativo reiniciará.</string>
   <string name="textSettingsWidgets">Widgets</string>
   <string name="textSettingsThemeWidgetsTitle">Tema</string>
   <string name="textSettingsThemeWidgetsSummary">Selecione o tema dos widgets.</string>

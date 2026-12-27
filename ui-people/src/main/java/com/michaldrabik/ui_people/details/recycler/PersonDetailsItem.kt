@@ -44,6 +44,7 @@ sealed class PersonDetailsItem {
     val isWatchlist: Boolean,
     val translation: Translation?,
     val spoilers: SpoilersSettings,
+    val showsEnabled: Boolean,
     val isLoading: Boolean = false,
   ) : PersonDetailsItem() {
     override fun getId() = "${show.tmdbId}show"

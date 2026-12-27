@@ -129,6 +129,7 @@ internal class DiscoverMoviesFragment :
         }
       }
       discoverMoviesTabsView.run {
+        configure(trackingMode)
         translationY = tabsViewPosition
         onModeSelected = { mode = it }
         selectMovies()
@@ -149,14 +150,16 @@ internal class DiscoverMoviesFragment :
         val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
         val statusBarSize = systemBars.top + tabletOffset
         val bottomPadding = dimenToPx(R.dimen.bottomNavigationHeightPadded) + systemBars.bottom
+        val top = if (trackingMode.both) R.dimen.discoverRecyclerPadding else R.dimen.discoverRecyclerPaddingNoTabs
+        val filters = if (trackingMode.both) R.dimen.collectionFiltersMargin else R.dimen.collectionFiltersMarginNoTabs
         discoverMoviesRecycler
-          .updatePadding(top = statusBarSize + dimenToPx(R.dimen.discoverRecyclerPadding), bottom = bottomPadding)
+          .updatePadding(top = statusBarSize + dimenToPx(top), bottom = bottomPadding)
         (discoverMoviesSearchView.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
         (discoverMoviesTabsView.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionTabsMargin))
         (discoverMoviesFiltersView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionFiltersMargin))
+          .updateMargins(top = statusBarSize + dimenToPx(filters))
         discoverMoviesSwipeRefresh.setProgressViewOffset(
           true,
           swipeRefreshStartOffset + statusBarSize,

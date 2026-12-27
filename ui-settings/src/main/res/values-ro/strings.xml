@@ -36,8 +36,6 @@
     <string name="textSettingsDeleteCacheTitle">Șterge memoria cache a imaginilor</string>
     <string name="textSettingsDeleteCacheSummary">Selectează pentru a șterge memoria cache a imaginilor locale. Acest lucru poate fi util dacă imaginile nu se încarcă corect.</string>
     <string name="textSettingsLogoutTitle">Deconectare MDBList</string>
-    <string name="textSettingsMoviesEnabledTitle">Filme</string>
-    <string name="textSettingsMoviesEnabledSummary">Activează/dezactivează suportul pentru filme. Aplicația se va reporni.</string>
     <string name="textSettingsNewsEnabledTitle">Știri</string>
     <string name="textSettingsNewsEnabledSummary">Activează/dezactivează secțiunea de știri. Aplicația se va reporni.</string>
     <string name="textSettingsWidgets">Widgeturi</string>

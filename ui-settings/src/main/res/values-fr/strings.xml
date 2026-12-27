@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">Vider la mémoire cache des images</string>
   <string name="textSettingsDeleteCacheSummary">Cliquez pour vider la mémoire cache des images. Cela peut aider si les images des séries ne se chargent pas correctement.</string>
   <string name="textSettingsLogoutTitle">Déconnexion de MDBList</string>
-  <string name="textSettingsMoviesEnabledTitle">Films</string>
-  <string name="textSettingsMoviesEnabledSummary">Activer/désactiver la prise en compte des films. L\'application va redémarrer.</string>
   <string name="textSettingsWidgets">Widgets</string>
   <string name="textSettingsThemeWidgetsTitle">Thème</string>
   <string name="textSettingsThemeWidgetsSummary">Sélectionnez le thème des widgets.</string>

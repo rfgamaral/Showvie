@@ -136,7 +136,7 @@ internal class DiscoverFragment :
         translationY = searchViewPosition
       }
       discoverModeTabsView.run {
-        visibleIf(moviesEnabled)
+        configure(trackingMode)
         translationY = tabsViewPosition
         onModeSelected = { mode = it }
         selectShows()
@@ -191,14 +191,14 @@ internal class DiscoverFragment :
         val bottomPadding = dimenToPx(R.dimen.bottomNavigationHeightPadded) + systemBars.bottom
 
         val recyclerPadding =
-          if (moviesEnabled) {
+          if (trackingMode.both) {
             R.dimen.discoverRecyclerPadding
           } else {
             R.dimen.discoverRecyclerPaddingNoTabs
           }
 
         val filtersPadding =
-          if (moviesEnabled) {
+          if (trackingMode.both) {
             R.dimen.collectionFiltersMargin
           } else {
             R.dimen.collectionFiltersMarginNoTabs

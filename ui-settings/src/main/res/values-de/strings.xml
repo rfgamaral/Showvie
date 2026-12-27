@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">Lösche Bildcache</string>
   <string name="textSettingsDeleteCacheSummary">Klicke hier, um den lokalen Bildcache zu löschen. Dies kann hilfreich sein, wenn Bilder nicht korrekt geladen werden.</string>
   <string name="textSettingsLogoutTitle">Bei MDBList Ausloggen</string>
-  <string name="textSettingsMoviesEnabledTitle">Filme</string>
-  <string name="textSettingsMoviesEnabledSummary">Aktiviere/Deaktiviere die Unterstützung für Filme. Die App wird neu gestartet.</string>
   <string name="textSettingsWidgets">Widgets</string>
   <string name="textSettingsThemeWidgetsTitle">Thema</string>
   <string name="textSettingsThemeWidgetsSummary">Widget-Thema auswählen.</string>

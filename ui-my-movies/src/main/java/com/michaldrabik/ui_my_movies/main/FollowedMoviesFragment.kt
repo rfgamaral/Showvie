@@ -118,7 +118,7 @@ class FollowedMoviesFragment :
       followedMoviesModeTabs.run {
         onModeSelected = { mode = it }
         onListsSelected = { navigateTo(R.id.actionNavigateListsFragment) }
-        showLists(true)
+        configure(trackingMode, withLists = true)
         selectMovies()
       }
       followedMoviesSearchIcon.run {

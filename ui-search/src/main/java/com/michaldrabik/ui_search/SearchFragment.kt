@@ -15,7 +15,6 @@ import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
-import com.michaldrabik.common.Mode
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.common.sheets.context_menu.ContextMenuBottomSheet
@@ -347,12 +346,7 @@ class SearchFragment :
         sortOrder?.let { event ->
           event.consume()?.let { openSortingDialog(it.first, it.second) }
         }
-        isMoviesEnabled.let { isEnabled ->
-          val types = mutableListOf(Mode.SHOWS).apply {
-            if (isEnabled) add(Mode.MOVIES)
-          }
-          searchFiltersView.setEnabledTypes(types)
-        }
+        searchFiltersView.setEnabledTypes(trackingMode.tabs)
         searchEmptyView.fadeIf(isEmpty)
         searchInitialView.fadeIf(isInitial)
         searchFiltersView.visibleIf(isFiltersVisible)

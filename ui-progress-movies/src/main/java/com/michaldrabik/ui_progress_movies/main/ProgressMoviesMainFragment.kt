@@ -36,7 +36,6 @@ import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.showKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.visible
-import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_navigation.java.NavigationArgs
@@ -133,7 +132,7 @@ class ProgressMoviesMainFragment :
       }
 
       with(progressMoviesModeTabs) {
-        visibleIf(moviesEnabled)
+        configure(trackingMode)
         onModeSelected = { mode = it }
         selectMovies()
       }
@@ -169,10 +168,20 @@ class ProgressMoviesMainFragment :
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
         (progressMoviesModeTabs.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionTabsMargin))
+        val searchPadding = if (trackingMode.both) {
+          R.dimen.progressMoviesSearchLocalViewPadding
+        } else {
+          R.dimen.progressMoviesSearchLocalViewPaddingNoModes
+        }
         (progressMoviesSearchLocalView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.progressMoviesSearchLocalViewPadding))
+          .updateMargins(top = statusBarSize + dimenToPx(searchPadding))
         arrayOf(progressMoviesSideIcons, progressMoviesTabs).forEach {
-          val margin = statusBarSize + dimenToPx(R.dimen.progressMoviesSearchViewPadding)
+          val padding = if (trackingMode.both) {
+            R.dimen.progressMoviesSearchViewPadding
+          } else {
+            R.dimen.progressMoviesSearchViewPaddingNoModes
+          }
+          val margin = statusBarSize + dimenToPx(padding)
           (it.layoutParams as ViewGroup.MarginLayoutParams).updateMargins(top = margin)
         }
       }

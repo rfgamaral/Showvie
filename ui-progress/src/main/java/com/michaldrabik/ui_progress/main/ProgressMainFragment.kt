@@ -38,7 +38,6 @@ import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.showKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.visible
-import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_episodes.details.EpisodeDetailsBottomSheet
 import com.michaldrabik.ui_model.Episode
@@ -158,7 +157,7 @@ class ProgressMainFragment :
       }
 
       with(progressMainPagerModeTabs) {
-        visibleIf(moviesEnabled)
+        configure(trackingMode)
         onModeSelected = { mode = it }
         selectShows()
       }
@@ -187,14 +186,17 @@ class ProgressMainFragment :
       progressMainRoot.doOnApplyWindowInsets { _, insets, _, _ ->
         val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
         val statusBarSize = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top + tabletOffset
-        val progressTabsMargin = if (moviesEnabled) {
+        val progressTabsMargin = if (trackingMode.both) {
           R.dimen.progressSearchViewPadding
         } else {
           R.dimen.progressSearchViewPaddingNoModes
         }
 
-        val progressMainSearchLocalMargin =
-          if (moviesEnabled) R.dimen.progressSearchLocalViewPadding else R.dimen.progressSearchLocalViewPaddingNoModes
+        val progressMainSearchLocalMargin = if (trackingMode.both) {
+          R.dimen.progressSearchLocalViewPadding
+        } else {
+          R.dimen.progressSearchLocalViewPaddingNoModes
+        }
         (progressMainSearchView.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
         (progressMainSearchLocalView.layoutParams as ViewGroup.MarginLayoutParams)

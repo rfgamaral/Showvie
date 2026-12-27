@@ -241,14 +241,24 @@ class ProgressMoviesFragment :
         val systemInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 
         statusBarHeight = systemInsets.top + tabletOffset
+        val top = if (trackingMode.both) {
+          R.dimen.progressMoviesTabsViewPadding
+        } else {
+          R.dimen.progressMoviesTabsViewPaddingNoModes
+        }
+        val overscroll = if (trackingMode.both) {
+          R.dimen.progressMoviesOverscrollPadding
+        } else {
+          R.dimen.progressMoviesOverscrollPaddingNoModes
+        }
         progressMoviesMainRecycler.updatePadding(
-          top = statusBarHeight + dimenToPx(R.dimen.progressMoviesTabsViewPadding),
+          top = statusBarHeight + dimenToPx(top),
           bottom = systemInsets.bottom + dimenToPx(R.dimen.bottomNavigationHeightPadded),
         )
         (progressMoviesEmptyView.rootLayout.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarHeight + dimenToPx(R.dimen.spaceBig))
         (progressMoviesOverscroll.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarHeight + dimenToPx(R.dimen.progressMoviesOverscrollPadding))
+          .updateMargins(top = statusBarHeight + dimenToPx(overscroll))
       }
     }
   }

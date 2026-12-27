@@ -3,6 +3,7 @@ package com.michaldrabik.ui_settings.sections.spoilers
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.viewModels
+import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
@@ -36,6 +37,9 @@ class SettingsSpoilersFragment : BaseFragment<SettingsSpoilersViewModel>(R.layou
 
   private fun setupView() {
     with(binding) {
+      settingsSpoilersShows.visibleIf(Mode.SHOWS in trackingMode.tabs)
+      settingsSpoilersEpisodes.visibleIf(Mode.SHOWS in trackingMode.tabs)
+      settingsSpoilersMovies.visibleIf(Mode.MOVIES in trackingMode.tabs)
       settingsSpoilersShows.onClick {
         navigateToSafe(R.id.actionSettingsFragmentToSpoilersShows)
       }

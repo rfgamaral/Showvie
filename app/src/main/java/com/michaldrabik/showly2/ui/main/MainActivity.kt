@@ -59,7 +59,6 @@ import com.michaldrabik.ui_base.mdblist.showUploadReview
 import com.michaldrabik.ui_base.network.NetworkStatusProvider
 import com.michaldrabik.ui_base.sync.ShowsMoviesSyncWorker
 import com.michaldrabik.ui_base.utilities.ModeHost
-import com.michaldrabik.ui_base.utilities.MoviesStatusHost
 import com.michaldrabik.ui_base.utilities.NavigationHost
 import com.michaldrabik.ui_base.utilities.SnackbarHost
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
@@ -77,12 +76,12 @@ import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
 
 @AndroidEntryPoint
 class MainActivity :
@@ -90,7 +89,6 @@ class MainActivity :
   SnackbarHost,
   NavigationHost,
   ModeHost,
-  MoviesStatusHost,
   TipsDelegate by MainTipsDelegate() {
 
   companion object {
@@ -201,7 +199,7 @@ class MainActivity :
           bottomMargin = margins.bottom + inset
         }
       }
-      bottomMenuView.isModeMenuEnabled = hasMoviesEnabled()
+      bottomMenuView.trackingMode = trackingMode
       bottomMenuView.onModeSelected = { setMode(it) }
       viewMask.onClick { /* NOOP */ }
     }
@@ -314,7 +312,7 @@ class MainActivity :
   private fun setupNavigation() {
     findNavControl()?.run {
       val graph = navInflater.inflate(R.navigation.navigation_graph).apply {
-        val destination = when (viewModel.getMode()) {
+        val destination = when (viewModel.mode) {
           SHOWS -> R.id.progressMainFragment
           MOVIES -> R.id.progressMoviesMainFragment
           else -> throw IllegalStateException()
@@ -419,8 +417,9 @@ class MainActivity :
     mode: Mode,
     force: Boolean,
   ) {
-    if (force || viewModel.getMode() != mode) {
-      viewModel.setMode(mode)
+    if (mode !in trackingMode.tabs) return
+    if (force || viewModel.mode != mode) {
+      viewModel.mode = mode
       val target = when (binding.bottomMenuView.binding.bottomNavigationView.selectedItemId) {
         R.id.menuDiscover -> getMenuDiscoverAction()
         R.id.menuCollection -> getMenuCollectionAction()
@@ -433,9 +432,9 @@ class MainActivity :
     }
   }
 
-  override fun getMode() = viewModel.getMode()
+  override fun getMode() = viewModel.mode
 
-  override fun hasMoviesEnabled() = viewModel.hasMoviesEnabled()
+  override val trackingMode get() = settingsRepository.trackingMode
 
   private fun render(uiState: MainUiState) {
     with(binding) {
@@ -606,19 +605,19 @@ class MainActivity :
   }
 
   private fun getMenuDiscoverAction() =
-    when (viewModel.getMode()) {
+    when (viewModel.mode) {
       SHOWS -> R.id.actionNavigateDiscoverFragment
       MOVIES -> R.id.actionNavigateDiscoverMoviesFragment
     }
 
   private fun getMenuCollectionAction() =
-    when (viewModel.getMode()) {
+    when (viewModel.mode) {
       SHOWS -> R.id.actionNavigateFollowedShowsFragment
       MOVIES -> R.id.actionNavigateFollowedMoviesFragment
     }
 
   private fun getMenuProgressAction(): Int =
-    when (viewModel.getMode()) {
+    when (viewModel.mode) {
       SHOWS -> R.id.actionNavigateProgressFragment
       MOVIES -> R.id.actionNavigateProgressMoviesFragment
     }

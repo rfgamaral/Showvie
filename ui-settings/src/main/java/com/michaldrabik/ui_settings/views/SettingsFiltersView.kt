@@ -16,6 +16,7 @@ import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MDB
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MISC
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.NOTIFICATIONS
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.SPOILERS
+import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.TRACKING
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.WIDGETS
 
 class SettingsFiltersView : FrameLayout {
@@ -35,6 +36,7 @@ class SettingsFiltersView : FrameLayout {
         val filter = when (checkedIds.firstOrNull()) {
           mdbListChip.id -> MDBLIST
           generalChip.id -> GENERAL
+          trackingChip.id -> TRACKING
           notificationsChip.id -> NOTIFICATIONS
           spoilersChip.id -> SPOILERS
           widgetsChip.id -> WIDGETS
@@ -47,6 +49,8 @@ class SettingsFiltersView : FrameLayout {
       }
     }
   }
+
+  fun setNotificationsVisible(visible: Boolean) = binding.notificationsChip.visibleIf(visible)
 
   fun setDeveloperVisible(visible: Boolean) {
     with(binding.developerChip) {
@@ -62,6 +66,7 @@ class SettingsFiltersView : FrameLayout {
   enum class SettingsFilter {
     MDBLIST,
     GENERAL,
+    TRACKING,
     NOTIFICATIONS,
     SPOILERS,
     WIDGETS,

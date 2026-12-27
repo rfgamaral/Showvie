@@ -40,6 +40,13 @@
         />
 
       <com.google.android.material.chip.Chip
+        android:id="@+id/trackingChip"
+        style="@style/ShowlyChip.Filter"
+        android:checkable="true"
+        android:text="@string/textSettingsTracking"
+        />
+
+      <com.google.android.material.chip.Chip
         android:id="@+id/notificationsChip"
         style="@style/ShowlyChip.Filter"
         android:checkable="true"

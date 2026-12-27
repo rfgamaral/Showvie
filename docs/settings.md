@@ -8,6 +8,16 @@ People may need to switch apps while adjusting a setting, especially when checki
 
 The category filter belongs to the current Settings screen. Returning to that screen keeps the selected category and the position of the filter bar so people can pick up where they left off.
 
+**General & UX** covers how the app looks and what it shows. **Tracking** covers what happens when someone watches, rates or follows something. Each section has its own header and category, so none of them needs dividers.
+
+### What to track
+
+**General & UX → What to Track** offers Shows only, Movies only, or both. With both enabled, **First Tab** sets the order in Progress, Discover and Collection. Showvie starts on the first tab. Switching tabs carries over between screens for the current session without changing the startup preference. Collection keeps Lists available in every mode.
+
+The choice controls navigation, search results, announcements and rating prompts. It leaves the library and MDBList sync intact so switching back restores access to the same titles. Mixed lists and person credits keep disabled titles visible for context.
+
+Changing what to track or which tab comes first requires a restart to refresh the open screens. Both dialogs let people review their selection before choosing **Apply and restart**. Dismissing the dialog keeps the current setting.
+
 ### Theme
 
 **General & UX → Theme** offers System, Light and Dark. **System** is the default so Showvie follows Android's light and dark modes. Choosing Light or Dark keeps that theme until the user changes it. The change applies at once, without a restart, and the splash screen matches it on Android 12 and newer. [Widgets](widgets.md) have a theme setting of their own.
@@ -16,7 +26,7 @@ In the light theme, status bar icons turn white while the Welcome message or a t
 
 ### Adding shows
 
-**General & UX → Also add to Watchlist** applies when someone adds an unwatched title to My Shows from its details or long-press menu. **No** is the default so existing users keep their current workflow. **Always** saves the show to both lists in one tap. **Ask** offers both lists or My Shows only. Dismissing the prompt cancels the action.
+**Tracking → Also add to Watchlist** applies when someone adds an unwatched title to My Shows from its details or long-press menu. **No** is the default so existing users keep their current workflow. **Always** saves the show to both lists in one tap. **Ask** offers both lists or My Shows only. Dismissing the prompt cancels the action.
 
 A show already on the Watchlist keeps its place without a prompt. Adding to the Watchlist alone leaves Progress unchanged. Removing a show from either list leaves the other alone. Hiding a show removes it from both.
 
@@ -28,7 +38,7 @@ The Dropped filter shows the next unwatched episode when available. **Resume** r
 
 ### Rating prompts
 
-Two options in **General & UX** ask for a rating. **Quick Ratings** opens the rating sheet right after someone marks something as watched in Showvie. **Rating Reminders** shows a bar above the tabs for things watched elsewhere and [imported from MDBList](sync.md#what-to-sync) or marked from a widget. Each option has its own choice of Movies, Shows, Seasons and Episodes because the two interrupt people differently. Both start as **Off**. People rate different things, so any other default would guess for them.
+Two options in **Tracking** ask for a rating. **Quick Ratings** opens the rating sheet right after someone marks something as watched in Showvie. **Rating Reminders** shows a bar above the tabs for things watched elsewhere and [imported from MDBList](sync.md#what-to-sync) or marked from a widget. Each option has its own choice of Movies, Shows, Seasons and Episodes because the two interrupt people differently. Both start as **Off**. People rate different things, so any other default would guess for them.
 
 - A movie or an episode qualifies once it's watched. A season qualifies once all its episodes are watched. A show qualifies only when it has ended or been canceled and every regular episode has been watched. Specials only count as episodes.
 - Neither option asks about anything already rated or watched more than seven days ago. Marking a whole season skips its episodes, and Quick Progress never asks because it changes many episodes at once.

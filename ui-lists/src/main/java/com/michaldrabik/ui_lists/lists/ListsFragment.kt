@@ -150,8 +150,7 @@ class ListsFragment :
       fragmentListsIcons.visibleIf(!isSearching)
       fragmentListsModeTabs.run {
         onModeSelected = { (requireActivity() as ModeHost).setMode(it, force = true) }
-        showMovies(moviesEnabled)
-        showLists(true, anchorEnd = moviesEnabled)
+        configure(trackingMode, withLists = true)
         selectLists()
       }
       fragmentListsCreateListButton.run {

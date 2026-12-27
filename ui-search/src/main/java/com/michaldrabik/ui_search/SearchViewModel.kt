@@ -59,7 +59,6 @@ class SearchViewModel @Inject constructor(
   private val emptyState = MutableStateFlow(false)
   private val initialState = MutableStateFlow(false)
   private val filtersVisibleState = MutableStateFlow(false)
-  private val moviesEnabledState = MutableStateFlow(true)
   private val resetScrollEvent = MutableStateFlow<Event<Boolean>?>(null)
 
   private var isSearching = false
@@ -102,17 +101,13 @@ class SearchViewModel @Inject constructor(
       currentSearch = null
     }
 
-    fun setResultsState(
-      items: List<SearchListItem>,
-      isMoviesEnabled: Boolean,
-    ) {
+    fun setResultsState(items: List<SearchListItem>) {
       searchItemsState.value = items
       searchItemsAnimateEvent.value = Event(true)
       searchingState.value = false
       emptyState.value = items.isEmpty()
       initialState.value = false
       filtersVisibleState.value = items.isNotEmpty()
-      moviesEnabledState.value = isMoviesEnabled
       suggestionsItemsState.value = emptyList()
       resetScrollEvent.value = Event(true)
     }
@@ -126,11 +121,10 @@ class SearchViewModel @Inject constructor(
         setInitialState()
 
         val results = searchQueryCase.searchByQuery(trimmed)
-        val isMoviesEnabled = searchFiltersCase.isMoviesEnabled
         val items = results.also { currentSearch = it }
         recentSearchesCase.saveRecentSearch(trimmed)
 
-        setResultsState(items, isMoviesEnabled)
+        setResultsState(items)
       } catch (t: Throwable) {
         onError()
       } finally {
@@ -295,11 +289,10 @@ class SearchViewModel @Inject constructor(
     searchingState,
     emptyState,
     initialState,
-    moviesEnabledState,
     resetScrollEvent,
     searchOptionsState,
     filtersVisibleState,
-  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11 ->
+  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10 ->
     SearchUiState(
       searchItems = s1,
       searchItemsAnimate = s2,
@@ -308,10 +301,9 @@ class SearchViewModel @Inject constructor(
       isSearching = s5,
       isEmpty = s6,
       isInitial = s7,
-      isMoviesEnabled = s8,
-      resetScroll = s9,
-      searchOptions = s10,
-      isFiltersVisible = s11,
+      resetScroll = s8,
+      searchOptions = s9,
+      isFiltersVisible = s10,
     )
   }.stateIn(
     scope = viewModelScope,

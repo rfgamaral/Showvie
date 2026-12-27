@@ -18,6 +18,5 @@ data class SearchUiState(
   val isEmpty: Boolean = false,
   val isInitial: Boolean = false,
   val isFiltersVisible: Boolean = false,
-  val isMoviesEnabled: Boolean = false,
   val resetScroll: Event<Boolean>? = null,
 )

@@ -6,6 +6,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
+import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
@@ -21,6 +22,7 @@ import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MDB
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.MISC
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.NOTIFICATIONS
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.SPOILERS
+import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.TRACKING
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.WIDGETS
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -61,6 +63,7 @@ class SettingsFragment : BaseFragment<SettingsViewModel>(R.layout.fragment_setti
   private fun setupView() {
     with(binding) {
       settingsToolbar.setOnClickListener { activity?.onBackPressed() }
+      settingsFilters.setNotificationsVisible(Mode.SHOWS in trackingMode.tabs)
       settingsFilters.onFilterChanged = viewModel::setFilter
     }
   }
@@ -89,7 +92,10 @@ class SettingsFragment : BaseFragment<SettingsViewModel>(R.layout.fragment_setti
     with(binding) {
       settingsCategoryMdbList.visibleIf(filter == MDBLIST || filter == null)
       settingsCategoryGeneral.visibleIf(filter == GENERAL || filter == null)
-      settingsCategoryNotifications.visibleIf(filter == NOTIFICATIONS || filter == null)
+      settingsCategoryTracking.visibleIf(filter == TRACKING || filter == null)
+      settingsCategoryNotifications.visibleIf(
+        Mode.SHOWS in trackingMode.tabs && (filter == NOTIFICATIONS || filter == null),
+      )
       settingsCategorySpoilers.visibleIf(filter == SPOILERS || filter == null)
       settingsCategoryWidgets.visibleIf(filter == WIDGETS || filter == null)
       settingsCategoryBackup.visibleIf(filter == BACKUP || filter == null)

@@ -103,8 +103,13 @@ class CalendarMoviesFragment :
     binding.progressMoviesCalendarRecycler.doOnApplyWindowInsets { view, insets, padding, _ ->
       val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
       val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+      val top = if (trackingMode.both) {
+        R.dimen.progressMoviesTabsViewPadding
+      } else {
+        R.dimen.progressMoviesTabsViewPaddingNoModes
+      }
       view.updatePadding(
-        top = inset.top + tabletOffset + dimenToPx(R.dimen.progressMoviesCalendarTabsViewPadding),
+        top = inset.top + tabletOffset + dimenToPx(top),
         bottom = inset.bottom + padding.bottom,
       )
     }

@@ -36,8 +36,6 @@
   <string name="textSettingsDeleteCacheTitle">Görüntü Önbelleğini Temizle</string>
   <string name="textSettingsDeleteCacheSummary">Yerel görüntü önbelleğini temizlemek için dokunun. Bu, dizi görüntülerinin doğru yüklenmediğinde yardımcı olabilir.</string>
   <string name="textSettingsLogoutTitle">MDBList Çıkış Yap</string>
-  <string name="textSettingsMoviesEnabledTitle">Filmler</string>
-  <string name="textSettingsMoviesEnabledSummary">Film desteğini etkinleştirin/devre dışı bırakın. Uygulama yeniden başlatılacaktır.</string>
   <string name="textSettingsWidgets">Widget’lar</string>
   <string name="textSettingsThemeWidgetsTitle">Tema</string>
   <string name="textSettingsThemeWidgetsSummary">Widget\'ların temasını seçin.</string>

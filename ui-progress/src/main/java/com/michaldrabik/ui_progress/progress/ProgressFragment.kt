@@ -179,10 +179,10 @@ class ProgressFragment :
   private fun setupInsets() {
     with(binding) {
       val recyclerPadding =
-        if (moviesEnabled) R.dimen.progressTabsViewPadding else R.dimen.progressTabsViewPaddingNoModes
+        if (trackingMode.both) R.dimen.progressTabsViewPadding else R.dimen.progressTabsViewPaddingNoModes
 
       val overscrollPadding =
-        if (moviesEnabled) R.dimen.progressOverscrollPadding else R.dimen.progressOverscrollPaddingNoModes
+        if (trackingMode.both) R.dimen.progressOverscrollPadding else R.dimen.progressOverscrollPaddingNoModes
 
       if (statusBarHeight != 0) {
         (progressOverscroll.layoutParams as ViewGroup.MarginLayoutParams)
