@@ -22,7 +22,7 @@ The decisions behind Showvie and the direction it's taking, one document for eac
 - [sync.md](sync.md) explains how Showvie syncs user data.
 - [settings.md](settings.md) covers the theme, and how Settings keeps the selected category.
 - [widgets.md](widgets.md) explains how the home screen shows progress and releases.
-- [app-version.md](app-version.md): the app's version numbers, the changelog and What's New.
+- [app-version.md](app-version.md): the app's version numbers, the changelog, What's New and releases.
 - [database.md](database.md): the database's version, and when schema changes need migrations.
 - [backups.md](backups.md): the backup format's version, and reading older files.
 

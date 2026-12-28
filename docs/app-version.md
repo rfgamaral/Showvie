@@ -19,6 +19,12 @@ A change gets a line when users will notice it. Refactors, documents, tests and 
 - A change that adjusts something unreleased edits its line instead of adding another.
 - Whoever commits the change shows the line to the user.
 
+Releases are started by hand, with the Release Android App workflow on GitHub. It picks the version from the changelog: a minor one when there's something under New, and a patch when there are only Improved or Fixed changes. A major version is picked by hand, for big changes. A version in `versions.gradle` that was never released goes out as it is, which is how the first release is 1.0.0.
+
+The workflow commits the version and the dated changelog to `main`, adds the tag, such as `v1.6.0`, and publishes the APK. It does that only after lint, tests, the build and the signature check pass, so a failed check changes nothing. If only the last step fails, the release stays a draft on GitHub's Releases page. Set its tag to the version's and publish it there, because a new run has nothing left to release.
+
+A test run stops before publishing and attaches the APK to its page instead. That APK has the next version and the release key, so it installs over the released app. Android then refuses lower versions until it's uninstalled, which matters after a Major test run.
+
 What's New opens after an update to a new minor or major version, with the notes of every version since the last time it opened. Patch updates don't interrupt, and their notes wait for the next time it opens. It stays closed after a first install, where nothing is new yet.
 
 ## Consequences
