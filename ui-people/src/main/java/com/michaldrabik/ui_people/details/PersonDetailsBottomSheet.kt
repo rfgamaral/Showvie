@@ -24,7 +24,6 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
-import com.michaldrabik.ui_base.utilities.extensions.screenHeight
 import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.viewBinding
@@ -91,11 +90,17 @@ class PersonDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_person_de
     )
   }
 
+  override fun setupHeight(
+    behavior: BottomSheetBehavior<*>,
+    screenHeight: Int,
+  ) {
+    behavior.peekHeight = (screenHeight * 0.55).toInt()
+  }
+
   private fun setupView() {
     with(binding) {
       val behavior: BottomSheetBehavior<*> = (dialog as BottomSheetDialog).behavior
       with(behavior) {
-        peekHeight = (screenHeight() * 0.55).toInt()
         skipCollapsed = true
         state = BottomSheetBehavior.STATE_COLLAPSED
       }

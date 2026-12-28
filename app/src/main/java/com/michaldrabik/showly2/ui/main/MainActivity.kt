@@ -21,6 +21,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
@@ -202,6 +203,10 @@ class MainActivity :
 
   private fun setupView() {
     with(binding) {
+      root.doOnApplyWindowInsets { view, insets, _, _ ->
+        val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+        view.updatePadding(left = bars.left, right = bars.right)
+      }
       bottomNavigationWrapper.doOnApplyWindowInsets { _, insets, _, margins ->
         val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
         bottomNavigationWrapper.updateLayoutParams<MarginLayoutParams> {

@@ -1,11 +1,8 @@
 package com.michaldrabik.ui_gallery.fanart
 
 import android.annotation.SuppressLint
-import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
-import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 import android.content.res.Configuration
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
-import android.content.res.Configuration.ORIENTATION_PORTRAIT
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
@@ -21,12 +18,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
-import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
 import com.michaldrabik.ui_base.utilities.extensions.updateTopMargin
-import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_gallery.R
@@ -36,16 +31,14 @@ import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.ImageFamily
 import com.michaldrabik.ui_model.ImageFamily.SHOW
 import com.michaldrabik.ui_model.ImageType
-import com.michaldrabik.ui_model.ImageType.POSTER
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_FAMILY
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_TYPE
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
-@SuppressLint("SetTextI18n", "DefaultLocale", "SourceLockedOrientationActivity")
+@SuppressLint("SetTextI18n", "DefaultLocale")
 @AndroidEntryPoint
 class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_art_gallery) {
 
@@ -64,9 +57,6 @@ class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_a
     savedInstanceState: Bundle?,
   ) {
     super.onViewCreated(view, savedInstanceState)
-    if (type != POSTER) {
-      requireActivity().requestedOrientation = SCREEN_ORIENTATION_FULL_USER
-    }
     setupView()
     setupInsets()
 
@@ -83,28 +73,19 @@ class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_a
 
   override fun onDestroyView() {
     galleryAdapter = null
-    requireActivity().requestedOrientation = SCREEN_ORIENTATION_PORTRAIT
     super.onDestroyView()
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
     super.onConfigurationChanged(newConfig)
+    if (view != null) updateIndicators(newConfig)
+  }
+
+  private fun updateIndicators(config: Configuration) {
+    val landscape = config.orientation == ORIENTATION_LANDSCAPE
     with(binding) {
-      when (newConfig.orientation) {
-        ORIENTATION_LANDSCAPE -> {
-          artGalleryPagerIndicatorWhite.visible()
-          artGalleryPagerIndicator.gone()
-          artGalleryPagerIndicatorWhite.setViewPager(artGalleryPager)
-        }
-        ORIENTATION_PORTRAIT -> {
-          artGalleryPagerIndicatorWhite.gone()
-          artGalleryPagerIndicator.visible()
-          artGalleryPagerIndicator.setViewPager(artGalleryPager)
-        }
-        else -> {
-          Timber.d("Unused orientation")
-        }
-      }
+      artGalleryPagerIndicatorWhite.visibleIf(landscape)
+      artGalleryPagerIndicator.visibleIf(!landscape)
     }
   }
 
@@ -124,9 +105,12 @@ class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_a
       artGalleryPager.run {
         adapter = galleryAdapter
         offscreenPageLimit = 2
-        artGalleryPagerIndicator.setViewPager(this)
-        adapter?.registerAdapterDataObserver(artGalleryPagerIndicator.adapterDataObserver)
+        for (indicator in listOf(artGalleryPagerIndicator, artGalleryPagerIndicatorWhite)) {
+          indicator.setViewPager(this)
+          adapter?.registerAdapterDataObserver(indicator.adapterDataObserver)
+        }
       }
+      updateIndicators(resources.configuration)
     }
   }
 

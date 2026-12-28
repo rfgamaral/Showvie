@@ -10,6 +10,7 @@ import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.onClick
+import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_people.R
 import com.michaldrabik.ui_people.databinding.ViewPersonGalleryImageBinding
@@ -24,6 +25,7 @@ class PersonGalleryImageView : ConstraintLayout {
 
   init {
     layoutParams = LayoutParams(MATCH_PARENT, MATCH_PARENT)
+    binding.viewPersonGalleryImage.reloadOnResize()
   }
 
   private val cornerRadius by lazy { context.dimenToPx(R.dimen.galleryImageCorner) }

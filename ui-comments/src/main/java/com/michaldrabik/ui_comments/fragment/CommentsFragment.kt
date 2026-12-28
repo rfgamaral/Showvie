@@ -49,7 +49,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_COMMENT
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.parcelize.Parcelize
 
-@SuppressLint("SetTextI18n", "DefaultLocale", "SourceLockedOrientationActivity")
+@SuppressLint("SetTextI18n", "DefaultLocale")
 @AndroidEntryPoint
 class CommentsFragment : BaseFragment<CommentsViewModel>(R.layout.fragment_comments) {
 

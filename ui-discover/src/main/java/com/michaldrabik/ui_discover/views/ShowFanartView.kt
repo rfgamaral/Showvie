@@ -9,6 +9,7 @@ import com.michaldrabik.ui_base.common.views.ShowView
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
+import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_discover.R
 import com.michaldrabik.ui_discover.databinding.ViewShowFanartBinding
@@ -26,6 +27,7 @@ class ShowFanartView : ShowView<DiscoverListItem> {
 
   init {
     with(binding) {
+      showFanartImage.reloadOnResize()
       showFanartRoot.onClick { itemClickListener?.invoke(item) }
       showFanartRoot.onLongClick { itemLongClickListener?.invoke(item) }
     }

@@ -1,5 +1,6 @@
 package com.michaldrabik.ui_base
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +12,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.michaldrabik.ui_base.utilities.NavigationHost
+import com.michaldrabik.ui_base.utilities.extensions.screenHeight
 
 abstract class BaseBottomSheetFragment(
   @LayoutRes val layoutResId: Int,
@@ -31,6 +33,26 @@ abstract class BaseBottomSheetFragment(
   ) {
     super.onViewCreated(view, savedInstanceState)
     expandSheet()
+  }
+
+  override fun onStart() {
+    super.onStart()
+    setupHeight()
+  }
+
+  override fun onConfigurationChanged(newConfig: Configuration) {
+    super.onConfigurationChanged(newConfig)
+    setupHeight()
+  }
+
+  protected open fun setupHeight(
+    behavior: BottomSheetBehavior<*>,
+    screenHeight: Int,
+  ) = Unit
+
+  private fun setupHeight() {
+    val dialog = dialog as? BottomSheetDialog ?: return
+    setupHeight(dialog.behavior, screenHeight())
   }
 
   protected fun navigateTo(

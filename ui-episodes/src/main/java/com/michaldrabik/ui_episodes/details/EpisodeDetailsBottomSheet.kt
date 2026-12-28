@@ -34,6 +34,7 @@ import com.michaldrabik.ui_base.utilities.extensions.invisible
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.optionalParcelable
+import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.setTextFade
 import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
@@ -133,6 +134,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
 
   private fun setupView() {
     binding.run {
+      episodeDetailsImage.reloadOnResize()
       val (_, episode, _, isWatched, showTabs) = options
       episodeDetailsTitle.text = when (episode.title) {
         "Episode ${episode.number}" -> String.format(

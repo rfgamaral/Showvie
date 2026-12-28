@@ -17,7 +17,6 @@ import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.requireLong
 import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 import com.michaldrabik.ui_base.utilities.extensions.requireString
-import com.michaldrabik.ui_base.utilities.extensions.screenHeight
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Person
@@ -83,10 +82,16 @@ class PeopleListBottomSheet : BaseBottomSheetFragment(R.layout.view_people_list)
     )
   }
 
+  override fun setupHeight(
+    behavior: BottomSheetBehavior<*>,
+    screenHeight: Int,
+  ) {
+    behavior.peekHeight = (screenHeight * 0.45).toInt()
+  }
+
   private fun setupView() {
     val behavior: BottomSheetBehavior<*> = (dialog as BottomSheetDialog).behavior
     with(behavior) {
-      peekHeight = (screenHeight() * 0.45).toInt()
       skipCollapsed = true
       state = BottomSheetBehavior.STATE_COLLAPSED
     }

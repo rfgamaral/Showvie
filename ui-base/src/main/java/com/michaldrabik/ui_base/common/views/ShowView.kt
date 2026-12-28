@@ -2,6 +2,8 @@ package com.michaldrabik.ui_base.common.views
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import android.widget.ImageView
 import com.bumptech.glide.Glide
@@ -9,13 +11,10 @@ import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
-import com.michaldrabik.common.Config.MAIN_GRID_SPAN
-import com.michaldrabik.common.Config.MAIN_GRID_SPAN_TABLET
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.ListItem
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.isTablet
-import com.michaldrabik.ui_base.utilities.extensions.screenWidth
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.withFailListener
 import com.michaldrabik.ui_base.utilities.extensions.withSuccessListener
@@ -34,16 +33,11 @@ abstract class ShowView<Item : ListItem> : FrameLayout {
   constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
 
   private val cornerRadius by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
-  private val gridPadding by lazy { context.dimenToPx(R.dimen.gridPadding) }
   private val centerCropTransformation by lazy { CenterCrop() }
   private val cornersTransformation by lazy { RoundedCorners(cornerRadius) }
 
   private val isTablet by lazy { context.isTablet() }
-  private val span by lazy { if (isTablet) MAIN_GRID_SPAN_TABLET else MAIN_GRID_SPAN }
-  private val width by lazy {
-    (screenWidth().toFloat() - (2.0 * gridPadding)) / span
-  }
-  private val height by lazy { width * ASPECT_RATIO }
+  private var span = 0
 
   protected abstract val imageView: ImageView
   protected abstract val placeholderView: ImageView
@@ -55,14 +49,20 @@ abstract class ShowView<Item : ListItem> : FrameLayout {
   var missingTranslationListener: ((Item) -> Unit)? = null
 
   open fun bind(item: Item) {
-    layoutParams = LayoutParams(
-      (
-        width * item.image.type
-          .getSpan(isTablet)
-          .toFloat()
-      ).toInt(),
-      height.toInt(),
-    )
+    span = item.image.type.getSpan(isTablet)
+    layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+  }
+
+  override fun onMeasure(
+    widthMeasureSpec: Int,
+    heightMeasureSpec: Int,
+  ) {
+    if (span == 0 || MeasureSpec.getMode(heightMeasureSpec) == MeasureSpec.EXACTLY) {
+      super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+      return
+    }
+    val height = (MeasureSpec.getSize(widthMeasureSpec) / span * ASPECT_RATIO).toInt()
+    super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY))
   }
 
   protected open fun loadImage(item: Item) {

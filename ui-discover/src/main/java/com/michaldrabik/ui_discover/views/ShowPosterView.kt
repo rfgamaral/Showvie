@@ -9,6 +9,7 @@ import com.michaldrabik.ui_base.common.views.ShowView
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
+import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_discover.R
@@ -27,6 +28,7 @@ class ShowPosterView : ShowView<DiscoverListItem> {
 
   init {
     with(binding) {
+      showPosterImage.reloadOnResize()
       showPosterRoot.onClick { itemClickListener?.invoke(item) }
       showPosterRoot.onLongClick { itemLongClickListener?.invoke(item) }
     }

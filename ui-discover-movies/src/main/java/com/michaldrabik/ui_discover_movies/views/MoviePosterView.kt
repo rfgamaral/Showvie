@@ -9,6 +9,7 @@ import com.michaldrabik.ui_base.common.views.MovieView
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
+import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_discover_movies.R
@@ -26,6 +27,7 @@ class MoviePosterView : MovieView<DiscoverMovieListItem> {
   private val binding = ViewMoviePosterBinding.inflate(LayoutInflater.from(context), this)
 
   init {
+    binding.moviePosterImage.reloadOnResize()
     with(binding.moviePosterRoot) {
       onClick { itemClickListener?.invoke(item) }
       onLongClick { itemLongClickListener?.invoke(item) }

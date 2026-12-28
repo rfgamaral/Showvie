@@ -2,8 +2,6 @@ package com.michaldrabik.ui_movie
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-import android.content.res.Configuration.ORIENTATION_PORTRAIT
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -19,7 +17,6 @@ import androidx.fragment.app.viewModels
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.bumptech.glide.Glide
-import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade
 import com.google.android.material.snackbar.Snackbar
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
@@ -53,8 +50,6 @@ import com.michaldrabik.ui_base.utilities.extensions.onLongClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
 import com.michaldrabik.ui_base.utilities.extensions.requireLong
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
-import com.michaldrabik.ui_base.utilities.extensions.screenHeight
-import com.michaldrabik.ui_base.utilities.extensions.screenWidth
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.titleDetails
 import com.michaldrabik.ui_base.utilities.extensions.visible
@@ -95,7 +90,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import java.time.ZoneOffset.UTC
 
-@SuppressLint("SetTextI18n", "DefaultLocale", "SourceLockedOrientationActivity")
+@SuppressLint("SetTextI18n", "DefaultLocale")
 @AndroidEntryPoint
 class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragment_movie_details) {
 
@@ -106,13 +101,6 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
 
   private val movieId by lazy { IdTmdb(requireLong(ARG_MOVIE_ID)) }
 
-  private val imageHeight by lazy {
-    if (resources.configuration.orientation == ORIENTATION_PORTRAIT) {
-      screenHeight()
-    } else {
-      screenWidth()
-    }
-  }
   private val imageRatio by lazy { resources.getString(R.string.detailsImageRatio).toFloat() }
   private val imagePadded by lazy { resources.getBoolean(R.bool.detailsImagePadded) }
 
@@ -121,7 +109,6 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
     savedInstanceState: Bundle?,
   ) {
     super.onViewCreated(view, savedInstanceState)
-    requireActivity().requestedOrientation = SCREEN_ORIENTATION_PORTRAIT
     setupView()
     setupInsets()
     setFragmentResultListener(MovieHistoryBottomSheet.REQUEST_HISTORY) { _, result ->
@@ -144,7 +131,9 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
   private fun setupView() {
     with(binding) {
       hideNavigation()
-      movieDetailsImageGuideline.setGuidelineBegin((imageHeight * imageRatio).toInt())
+      root.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+        movieDetailsImageGuideline.setGuidelineBegin((view.height * imageRatio).toInt())
+      }
       movieDetailsBackArrow.onClick { requireActivity().onBackPressed() }
       movieDetailsImage.onClick {
         val bundle = bundleOf(
@@ -365,7 +354,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
       Glide
         .with(this@MovieDetailsFragment)
         .load(image.fullFileUrl)
-        .transform(CenterCrop())
+        .dontTransform()
         .transition(withCrossFade(IMAGE_FADE_DURATION_MS))
         .withFailListener {
           movieDetailsImageProgress.gone()

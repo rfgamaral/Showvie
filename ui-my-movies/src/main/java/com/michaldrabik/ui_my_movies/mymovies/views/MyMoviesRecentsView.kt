@@ -7,8 +7,8 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import android.widget.GridLayout
+import androidx.core.view.children
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
-import com.michaldrabik.ui_base.utilities.extensions.screenWidth
 import com.michaldrabik.ui_my_movies.R
 import com.michaldrabik.ui_my_movies.databinding.ViewMyMoviesRecentsBinding
 import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesItem
@@ -28,10 +28,6 @@ class MyMoviesRecentsView : FrameLayout {
 
   private val itemMargin by lazy { context.dimenToPx(R.dimen.spaceTiny) }
   private val itemHeight by lazy { context.dimenToPx(R.dimen.myMoviesFanartHeight) }
-  private val itemWidth by lazy {
-    val space = context.dimenToPx(R.dimen.screenMarginHorizontal) * 2
-    ((screenWidth() - space) / 2) - itemMargin
-  }
 
   fun bind(
     item: MyMoviesItem.RecentsSection,
@@ -49,7 +45,6 @@ class MyMoviesRecentsView : FrameLayout {
         bind(showItem, clickListener, longClickListener)
       }
       val layoutParams = GridLayout.LayoutParams().apply {
-        width = itemWidth
         height = itemHeight
         columnSpec = GridLayout.spec(index % 2, 1F)
         if (index % 2 == 0) {
@@ -60,5 +55,14 @@ class MyMoviesRecentsView : FrameLayout {
       }
       binding.myMoviesRecentsContainer.addView(view, layoutParams)
     }
+  }
+
+  override fun onMeasure(
+    widthMeasureSpec: Int,
+    heightMeasureSpec: Int,
+  ) {
+    val itemWidth = MeasureSpec.getSize(widthMeasureSpec) / 2 - itemMargin
+    binding.myMoviesRecentsContainer.children.forEach { it.layoutParams.width = itemWidth }
+    super.onMeasure(widthMeasureSpec, heightMeasureSpec)
   }
 }

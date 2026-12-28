@@ -9,6 +9,7 @@ import com.michaldrabik.ui_base.common.views.MovieView
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
+import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_discover_movies.R
 import com.michaldrabik.ui_discover_movies.databinding.ViewMovieFanartBinding
@@ -25,6 +26,7 @@ class MovieFanartView : MovieView<DiscoverMovieListItem> {
   private val binding = ViewMovieFanartBinding.inflate(LayoutInflater.from(context), this)
 
   init {
+    binding.movieFanartImage.reloadOnResize()
     with(binding.movieFanartRoot) {
       onClick { itemClickListener?.invoke(item) }
       onLongClick { itemLongClickListener?.invoke(item) }

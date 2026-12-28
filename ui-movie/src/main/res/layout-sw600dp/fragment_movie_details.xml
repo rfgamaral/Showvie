@@ -57,6 +57,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="?attr/colorPlaceholderBackground"
+        android:cropToPadding="true"
+        android:scaleType="centerCrop"
         app:layout_constraintBottom_toTopOf="@id/movieDetailsImageGuideline"
         app:layout_constraintTop_toTopOf="parent"
         />

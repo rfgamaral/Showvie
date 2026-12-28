@@ -12,7 +12,6 @@ import com.michaldrabik.ui_base.BaseBottomSheetFragment
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
-import com.michaldrabik.ui_base.utilities.extensions.screenHeight
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.MyShowsSection
 import com.michaldrabik.ui_model.MyShowsSection.ALL
@@ -48,11 +47,17 @@ internal class MyShowsFiltersBottomSheet : BaseBottomSheetFragment(R.layout.view
     )
   }
 
+  override fun setupHeight(
+    behavior: BottomSheetBehavior<*>,
+    screenHeight: Int,
+  ) {
+    behavior.maxHeight = (screenHeight * 0.9).toInt()
+  }
+
   @SuppressLint("SetTextI18n")
   private fun setupView() {
     val behavior: BottomSheetBehavior<*> = (dialog as BottomSheetDialog).behavior
     behavior.skipCollapsed = true
-    behavior.maxHeight = (screenHeight() * 0.9).toInt()
 
     with(binding) {
       rootItemsLayout.removeAllViews()

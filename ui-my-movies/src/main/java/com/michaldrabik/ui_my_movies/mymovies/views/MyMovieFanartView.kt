@@ -13,6 +13,7 @@ import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
+import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.withFailListener
 import com.michaldrabik.ui_model.Image
@@ -32,6 +33,7 @@ class MyMovieFanartView : FrameLayout {
   init {
     setBackgroundResource(R.drawable.bg_media_view_elevation)
     elevation = context.dimenToPx(R.dimen.elevationSmall).toFloat()
+    binding.myMovieFanartImage.reloadOnResize()
   }
 
   private val cornerRadius by lazy { context.dimenToPx(R.dimen.myMoviesFanartCorner) }

@@ -2,8 +2,6 @@ package com.michaldrabik.ui_show
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-import android.content.res.Configuration.ORIENTATION_PORTRAIT
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
@@ -19,7 +17,6 @@ import androidx.fragment.app.viewModels
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.bumptech.glide.Glide
-import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade
 import com.google.android.material.snackbar.Snackbar
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
@@ -48,8 +45,6 @@ import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
 import com.michaldrabik.ui_base.utilities.extensions.requireLong
-import com.michaldrabik.ui_base.utilities.extensions.screenHeight
-import com.michaldrabik.ui_base.utilities.extensions.screenWidth
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.titleDetails
 import com.michaldrabik.ui_base.utilities.extensions.visible
@@ -82,7 +77,7 @@ import com.michaldrabik.ui_show.databinding.FragmentShowDetailsBinding
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 
-@SuppressLint("SetTextI18n", "DefaultLocale", "SourceLockedOrientationActivity")
+@SuppressLint("SetTextI18n", "DefaultLocale")
 @AndroidEntryPoint
 class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment_show_details) {
 
@@ -93,13 +88,6 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
 
   private val showId by lazy { IdTmdb(requireLong(ARG_SHOW_ID)) }
 
-  private val imageHeight by lazy {
-    if (resources.configuration.orientation == ORIENTATION_PORTRAIT) {
-      screenHeight()
-    } else {
-      screenWidth()
-    }
-  }
   private val imageRatio by lazy { resources.getString(R.string.detailsImageRatio).toFloat() }
   private val imagePadded by lazy { resources.getBoolean(R.bool.detailsImagePadded) }
 
@@ -108,7 +96,6 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
     savedInstanceState: Bundle?,
   ) {
     super.onViewCreated(view, savedInstanceState)
-    requireActivity().requestedOrientation = SCREEN_ORIENTATION_PORTRAIT
     setupView()
     setupInsets()
 
@@ -128,7 +115,9 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
   private fun setupView() {
     with(binding) {
       hideNavigation()
-      showDetailsImageGuideline.setGuidelineBegin((imageHeight * imageRatio).toInt())
+      root.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+        showDetailsImageGuideline.setGuidelineBegin((view.height * imageRatio).toInt())
+      }
       showDetailsBackArrow.onClick { requireActivity().onBackPressed() }
       showDetailsImage.onClick {
         val bundle = bundleOf(
@@ -329,7 +318,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
       Glide
         .with(this@ShowDetailsFragment)
         .load(image.fullFileUrl)
-        .transform(CenterCrop())
+        .dontTransform()
         .transition(withCrossFade(IMAGE_FADE_DURATION_MS))
         .withFailListener {
           showDetailsImageProgress.gone()
