@@ -97,6 +97,7 @@ class MainActivity :
   companion object {
     private const val NAVIGATION_TRANSITION_DURATION_MS = 250L
     private const val ARG_NAVIGATION_VISIBLE = "ARG_NAVIGATION_VISIBLE"
+    private const val ARG_MENU_ITEM = "ARG_MENU_ITEM"
     private const val TAG_RATINGS = "TAG_RATINGS"
   }
 
@@ -204,6 +205,7 @@ class MainActivity :
         }
       }
       bottomMenuView.trackingMode = trackingMode
+      bottomMenuView.onItemSelected = ::selectMenuItem
       bottomMenuView.onModeSelected = { setMode(it) }
       viewMask.onClick { /* NOOP */ }
     }
@@ -325,26 +327,18 @@ class MainActivity :
       }
       setGraph(graph, Bundle.EMPTY)
     }
-    with(binding.bottomMenuView.binding.bottomNavigationView) {
-      setOnItemSelectedListener { item ->
-        if (selectedItemId == item.itemId) {
-          doForFragments { (it as? OnTabReselectedListener)?.onTabReselected() }
-          return@setOnItemSelectedListener true
-        }
+  }
 
-        val target = when (item.itemId) {
-          R.id.menuProgress -> getMenuProgressAction()
-          R.id.menuDiscover -> getMenuDiscoverAction()
-          R.id.menuCollection -> getMenuCollectionAction()
-          else -> throw IllegalStateException("Invalid menu item.")
-        }
-
-        findNavControl()?.navigate(target)
-        showNavigation(true)
-
-        return@setOnItemSelectedListener true
-      }
+  private fun selectMenuItem(itemId: Int) {
+    if (binding.bottomMenuView.selectedItemId == itemId) {
+      doForFragments { (it as? OnTabReselectedListener)?.onTabReselected() }
+      return
     }
+
+    val target = getMenuAction(itemId) ?: error("Invalid menu item.")
+    findNavControl()?.navigate(target)
+    binding.bottomMenuView.selectedItemId = itemId
+    showNavigation(true)
   }
 
   private fun setupBackPressed() {
@@ -362,7 +356,7 @@ class MainActivity :
             R.id.followedMoviesFragment,
             R.id.listsFragment,
             -> {
-              bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuProgress
+              selectMenuItem(R.id.menuProgress)
             }
             else -> {
               remove()
@@ -411,10 +405,8 @@ class MainActivity :
   }
 
   override fun navigateToDiscover() {
-    with(binding) {
-      bottomMenuView.isEnabled = true
-      bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuDiscover
-    }
+    binding.bottomMenuView.isEnabled = true
+    selectMenuItem(R.id.menuDiscover)
   }
 
   override fun setMode(
@@ -424,15 +416,8 @@ class MainActivity :
     if (mode !in trackingMode.tabs) return
     if (force || viewModel.mode != mode) {
       viewModel.mode = mode
-      val target = when (binding.bottomMenuView.binding.bottomNavigationView.selectedItemId) {
-        R.id.menuDiscover -> getMenuDiscoverAction()
-        R.id.menuCollection -> getMenuCollectionAction()
-        R.id.menuProgress -> getMenuProgressAction()
-        else -> 0
-      }
-      if (target != 0) {
-        findNavControl()?.navigate(target)
-      }
+      val target = getMenuAction(binding.bottomMenuView.selectedItemId) ?: return
+      findNavControl()?.navigate(target)
     }
   }
 
@@ -492,8 +477,7 @@ class MainActivity :
     supportFragmentManager.setFragmentResultListener(OnboardingDialog.COMPLETE, this) { _, result ->
       viewModel.mode = trackingMode.first
       binding.bottomMenuView.trackingMode = trackingMode
-      val menu = binding.bottomMenuView.binding.bottomNavigationView.menu
-      menu.findItem(R.id.menuProgress).isChecked = true
+      binding.bottomMenuView.selectedItemId = R.id.menuProgress
       setupNavigation()
       navigateToDiscover()
       if (result.getBoolean(OnboardingDialog.INITIAL)) viewModel.checkInitialLanguage()
@@ -532,13 +516,15 @@ class MainActivity :
 
   @SuppressLint("MissingSuperCall")
   override fun onSaveInstanceState(outState: Bundle) {
+    outState.putInt(ARG_MENU_ITEM, binding.bottomMenuView.selectedItemId)
     outState.putBoolean(ARG_NAVIGATION_VISIBLE, binding.bottomNavigationWrapper.translationY == 0F)
     super.onSaveInstanceState(outState)
   }
 
   private fun restoreState(savedInstanceState: Bundle?) {
-    val isNavigationVisible = savedInstanceState?.getBoolean(ARG_NAVIGATION_VISIBLE, true) ?: true
-    if (!isNavigationVisible) hideNavigation(true)
+    if (savedInstanceState == null) return
+    binding.bottomMenuView.selectedItemId = savedInstanceState.getInt(ARG_MENU_ITEM, R.id.menuProgress)
+    if (!savedInstanceState.getBoolean(ARG_NAVIGATION_VISIBLE, true)) hideNavigation(true)
   }
 
   private fun doForFragments(action: (Fragment) -> Unit) {
@@ -589,15 +575,15 @@ class MainActivity :
       }
 
       intent.extras?.containsKey("extraShortcutProgress") == true -> {
-        binding.bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuProgress
+        selectMenuItem(R.id.menuProgress)
       }
 
       intent.extras?.containsKey("extraShortcutDiscover") == true -> {
-        binding.bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuDiscover
+        selectMenuItem(R.id.menuDiscover)
       }
 
       intent.extras?.containsKey("extraShortcutCollection") == true -> {
-        binding.bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuCollection
+        selectMenuItem(R.id.menuCollection)
       }
 
       intent.extras?.containsKey("extraShortcutSearch") == true -> {
@@ -616,6 +602,14 @@ class MainActivity :
       .setPositiveButton(R.string.textClose) { _, _ -> }
       .show()
   }
+
+  private fun getMenuAction(itemId: Int) =
+    when (itemId) {
+      R.id.menuProgress -> getMenuProgressAction()
+      R.id.menuDiscover -> getMenuDiscoverAction()
+      R.id.menuCollection -> getMenuCollectionAction()
+      else -> null
+    }
 
   private fun getMenuDiscoverAction() =
     when (viewModel.mode) {

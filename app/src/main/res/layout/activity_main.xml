@@ -18,63 +18,78 @@
     android:layout_height="match_parent"
     />
 
-  <LinearLayout
+  <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/bottomNavigationWrapper"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_gravity="bottom"
-    android:layout_marginStart="@dimen/bottomMenuHorizontalPadding"
-    android:layout_marginEnd="@dimen/bottomMenuHorizontalPadding"
     android:layout_marginBottom="@dimen/spaceMedium"
     android:elevation="4dp"
-    android:orientation="vertical"
     app:elevation="4dp"
     app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintVertical_bias="1"
     >
 
-    <TextView
-      android:id="@+id/statusView"
-      android:layout_width="match_parent"
-      android:layout_height="@dimen/bottomNoInternetViewHeight"
-      android:layout_marginStart="@dimen/spaceNormal"
-      android:layout_marginEnd="@dimen/spaceNormal"
-      android:layout_marginBottom="@dimen/spaceTiny"
-      android:background="@drawable/bg_status_view"
-      android:gravity="center"
-      android:text="@string/errorNoInternetConnection"
-      android:textColor="?textColorOnSurface"
-      android:textSize="12sp"
-      android:visibility="gone"
-      tools:visibility="visible"
-      />
+    <LinearLayout
+      android:id="@+id/bottomBanners"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="@dimen/bottomMenuHorizontalPadding"
+      android:layout_marginEnd="@dimen/bottomMenuHorizontalPadding"
+      android:clipChildren="false"
+      android:orientation="vertical"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      >
 
-    <com.michaldrabik.showly2.ui.views.RatingReminderView
-      android:id="@+id/ratingReminderView"
-      android:layout_width="match_parent"
-      android:layout_height="@dimen/ratingReminderHeight"
-      android:layout_marginBottom="@dimen/spaceSmall"
-      android:background="@drawable/bg_rating_reminder"
-      android:clipToOutline="true"
-      android:elevation="2dp"
-      android:visibility="gone"
-      app:elevation="2dp"
-      tools:visibility="visible"
-      />
+      <TextView
+        android:id="@+id/statusView"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottomNoInternetViewHeight"
+        android:layout_marginStart="@dimen/spaceNormal"
+        android:layout_marginEnd="@dimen/spaceNormal"
+        android:layout_marginBottom="@dimen/spaceTiny"
+        android:background="@drawable/bg_status_view"
+        android:gravity="center"
+        android:text="@string/errorNoInternetConnection"
+        android:textColor="?textColorOnSurface"
+        android:textSize="12sp"
+        android:visibility="gone"
+        tools:visibility="visible"
+        />
+
+      <com.michaldrabik.showly2.ui.views.RatingReminderView
+        android:id="@+id/ratingReminderView"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/ratingReminderHeight"
+        android:layout_marginBottom="@dimen/spaceSmall"
+        android:background="@drawable/bg_rating_reminder"
+        android:clipToOutline="true"
+        android:elevation="2dp"
+        android:visibility="gone"
+        app:elevation="2dp"
+        tools:visibility="visible"
+        />
+
+    </LinearLayout>
 
     <com.michaldrabik.showly2.ui.views.BottomMenuView
       android:id="@+id/bottomMenuView"
-      android:layout_width="match_parent"
+      android:layout_width="wrap_content"
       android:layout_height="@dimen/bottomNavigationHeight"
+      android:layout_marginStart="17dp"
+      android:layout_marginEnd="17dp"
       android:background="@drawable/bg_bottom_menu"
       android:elevation="2dp"
       app:elevation="2dp"
+      app:layout_constrainedWidth="true"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/bottomBanners"
       />
 
-  </LinearLayout>
+  </androidx.constraintlayout.widget.ConstraintLayout>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout
     android:id="@+id/snackbarHost"
@@ -92,11 +107,10 @@
     android:id="@+id/tutorialTipModeMenu"
     android:layout_width="@dimen/tutorialTipSize"
     android:layout_height="@dimen/tutorialTipSize"
-    android:layout_marginBottom="54dp"
+    android:layout_marginBottom="34dp"
     android:translationZ="10dp"
     app:layout_constraintBottom_toBottomOf="@id/bottomNavigationWrapper"
     app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintHorizontal_bias="@dimen/tipModeMenuRatio"
     app:layout_constraintStart_toStartOf="parent"
     />
 
@@ -104,11 +118,10 @@
     android:id="@+id/tutorialTipDiscover"
     android:layout_width="@dimen/tutorialTipSize"
     android:layout_height="@dimen/tutorialTipSize"
-    android:layout_marginBottom="54dp"
+    android:layout_marginBottom="34dp"
     android:translationZ="10dp"
     app:layout_constraintBottom_toBottomOf="@id/bottomNavigationWrapper"
     app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintHorizontal_bias="@dimen/tipDiscoverRatio"
     app:layout_constraintStart_toStartOf="parent"
     />
 
@@ -116,11 +129,10 @@
     android:id="@+id/tutorialTipMyShows"
     android:layout_width="@dimen/tutorialTipSize"
     android:layout_height="@dimen/tutorialTipSize"
-    android:layout_marginBottom="54dp"
+    android:layout_marginBottom="34dp"
     android:translationZ="10dp"
     app:layout_constraintBottom_toBottomOf="@id/bottomNavigationWrapper"
     app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintHorizontal_bias="@dimen/tipMyShows"
     app:layout_constraintStart_toStartOf="parent"
     />
 

@@ -1,8 +1,10 @@
 package com.michaldrabik.showly2.ui.views
 
-import android.animation.Animator
-import android.animation.AnimatorListenerAdapter
 import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Outline
+import android.transition.Fade
+import android.transition.TransitionManager
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -10,40 +12,33 @@ import android.view.MotionEvent.ACTION_CANCEL
 import android.view.MotionEvent.ACTION_DOWN
 import android.view.MotionEvent.ACTION_MOVE
 import android.view.MotionEvent.ACTION_UP
-import android.view.ViewGroup
-import android.view.ViewPropertyAnimator
+import android.view.View
+import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.children
-import androidx.core.view.forEach
-import androidx.core.view.updateLayoutParams
-import com.google.android.material.bottomnavigation.BottomNavigationItemView
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.showly2.R
 import com.michaldrabik.showly2.databinding.ViewBottomMenuBinding
-import com.michaldrabik.ui_base.utilities.extensions.add
-import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
-import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
-import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
-import com.michaldrabik.ui_base.utilities.extensions.fadeIn
-import com.michaldrabik.ui_base.utilities.extensions.fadeOut
-import com.michaldrabik.ui_base.utilities.extensions.screenWidth
-import com.michaldrabik.ui_base.utilities.extensions.visible
 import kotlin.math.abs
 
 class BottomMenuView : FrameLayout {
-
-  companion object {
-    private const val SWIPE_MIN_THRESHOLD = 150F
-    private const val FADE_DELAY = 150L
-  }
 
   constructor(context: Context) : super(context)
   constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
   constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
 
   val binding = ViewBottomMenuBinding.inflate(LayoutInflater.from(context), this)
+  private val itemIcons = with(binding) {
+    listOf(menuProgress, menuDiscover, menuCollection).associateWith { it.icon }
+  }
+  private val minTabWidth = binding.menuProgress.minWidth
+  private val swipeThreshold = 40 * resources.displayMetrics.density
+  private var touchX = 0F
+
+  var onItemSelected: ((Int) -> Unit)? = null
+  var onModeSelected: ((Mode) -> Unit)? = null
 
   var trackingMode = TrackingMode.SHOWS_FIRST
     set(value) {
@@ -52,110 +47,77 @@ class BottomMenuView : FrameLayout {
       binding.bottomMenuModeShows.setText(if (moviesFirst) R.string.textMovies else R.string.textShows)
       binding.bottomMenuModeMovies.setText(if (moviesFirst) R.string.textShows else R.string.textMovies)
     }
-  var onModeSelected: ((Mode) -> Unit)? = null
 
-  private val screenWidth by lazy { screenWidth() }
-  private val itemIdleColor by lazy { context.colorFromAttr(R.attr.colorBottomMenuItem) }
-  private val itemSelectedColor by lazy { context.colorFromAttr(R.attr.colorBottomMenuItemChecked) }
-  private val animations = mutableListOf<ViewPropertyAnimator?>()
-
-  private var touchX = 0F
-  private var isModeMenu = false
-
-  init {
-    rootView.doOnApplyWindowInsets { _, insets, _, _ ->
-      val bottomInset = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
-      binding.bottomNavigationView.updateLayoutParams<MarginLayoutParams> {
-        height = context.dimenToPx(R.dimen.bottomNavigationHeight) + bottomInset
+  var selectedItemId = NO_ID
+    set(value) {
+      if (field == value) return
+      field = value
+      itemIcons.forEach { (item, icon) ->
+        item.isSelected = item.id == value
+        item.icon = if (item.isSelected) icon else null
+        item.minWidth = minTabWidth + if (item.isSelected) item.iconSize + item.iconPadding else 0
       }
     }
+
+  init {
+    val mode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+    if (mode == Configuration.UI_MODE_NIGHT_NO) {
+      outlineProvider = object : ViewOutlineProvider() {
+        override fun getOutline(
+          view: View,
+          outline: Outline,
+        ) {
+          BACKGROUND.getOutline(view, outline)
+          outline.alpha *= 0.5F
+        }
+      }
+    }
+    selectedItemId = R.id.menuProgress
+    itemIcons.keys.forEach { item -> item.setOnClickListener { onItemSelected?.invoke(item.id) } }
   }
 
   override fun setEnabled(enabled: Boolean) {
     super.setEnabled(enabled)
-    binding.bottomNavigationView.menu.forEach { it.isEnabled = enabled }
+    itemIcons.keys.forEach { it.isEnabled = enabled }
   }
 
-  override fun onInterceptTouchEvent(ev: MotionEvent?): Boolean {
-    if (!trackingMode.both || !isEnabled) {
-      return super.onInterceptTouchEvent(ev)
+  override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+    if (!trackingMode.both || !isEnabled) return false
+    when (ev.actionMasked) {
+      ACTION_DOWN -> touchX = ev.x
+      ACTION_MOVE -> if (abs(ev.x - touchX) > swipeThreshold) {
+        showModes(true)
+        highlightMode(ev.x)
+        return true
+      }
     }
+    return false
+  }
 
-    when (ev?.actionMasked) {
-      ACTION_DOWN -> {
-        touchX = ev.x
-        isModeMenu = false
-        disableTooltips()
-      }
-      ACTION_MOVE -> {
-        val delta = ev.x - touchX
-        if (!isModeMenu && abs(delta) > SWIPE_MIN_THRESHOLD) {
-          isModeMenu = true
-          showModeMenu()
-        }
-        with(binding) {
-          if (isModeMenu) {
-            if (ev.x > screenWidth / 2) {
-              bottomMenuModeShows.setTextColor(itemIdleColor)
-              bottomMenuModeMovies.setTextColor(itemSelectedColor)
-            } else {
-              bottomMenuModeShows.setTextColor(itemSelectedColor)
-              bottomMenuModeMovies.setTextColor(itemIdleColor)
-            }
-          }
-        }
-      }
+  override fun onTouchEvent(event: MotionEvent): Boolean {
+    if (!binding.bottomMenuModeLayout.isVisible) return super.onTouchEvent(event)
+    when (event.actionMasked) {
+      ACTION_MOVE -> highlightMode(event.x)
       ACTION_UP, ACTION_CANCEL -> {
-        if (isModeMenu) {
-          hideModeMenu()
-          isModeMenu = false
-          when {
-            ev.x > screenWidth / 2 -> onModeSelected?.invoke(trackingMode.tabs.last())
-            else -> onModeSelected?.invoke(trackingMode.first)
-          }
+        showModes(false)
+        if (event.actionMasked == ACTION_UP && isEnabled) {
+          onModeSelected?.invoke(if (isFirstMode(event.x)) trackingMode.first else trackingMode.tabs.last())
         }
       }
     }
-
-    return super.onInterceptTouchEvent(ev)
+    return true
   }
 
-  private fun showModeMenu() {
-    with(binding) {
-      bottomMenuModeShows.setTextColor(itemIdleColor)
-      bottomMenuModeMovies.setTextColor(itemIdleColor)
-      bottomNavigationView.fadeOut(FADE_DELAY).add(animations)
-      bottomMenuModeLayout.fadeIn(FADE_DELAY).add(animations)
-    }
+  private fun isFirstMode(x: Float) = (x < width / 2F) != (layoutDirection == LAYOUT_DIRECTION_RTL)
+
+  private fun highlightMode(x: Float) {
+    binding.bottomMenuModeShows.isSelected = isFirstMode(x)
+    binding.bottomMenuModeMovies.isSelected = !binding.bottomMenuModeShows.isSelected
   }
 
-  private fun hideModeMenu() {
-    with(binding) {
-      with(animations) {
-        forEach {
-          it?.setListener(object : AnimatorListenerAdapter() {
-            override fun onAnimationCancel(animation: Animator) {
-              bottomNavigationView.visible()
-              bottomNavigationView.alpha = 1F
-            }
-          })
-          it?.cancel()
-        }
-        clear()
-      }
-      bottomNavigationView.fadeIn(FADE_DELAY).add(animations)
-      bottomMenuModeLayout.fadeOut(FADE_DELAY).add(animations)
-    }
-  }
-
-  private fun disableTooltips() {
-    val content = binding.bottomNavigationView.getChildAt(0)
-    if (content is ViewGroup) {
-      content.children.forEach {
-        if (it is BottomNavigationItemView) {
-          it.setOnLongClickListener(null)
-        }
-      }
-    }
+  private fun showModes(show: Boolean) {
+    TransitionManager.beginDelayedTransition(this, Fade().setDuration(150L))
+    binding.bottomNavigationView.isInvisible = show
+    binding.bottomMenuModeLayout.isVisible = show
   }
 }

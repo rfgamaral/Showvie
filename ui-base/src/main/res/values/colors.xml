@@ -11,9 +11,7 @@
   <color name="colorTextPrimary">@color/colorWhite</color>
   <color name="colorTextSecondary">@color/colorGrayLight</color>
   <color name="colorTab">#A1A1A1</color>
-  <color name="colorBottomMenuItem">#909090</color>
   <color name="colorBottomMenuSeparator">#343945</color>
-  <color name="colorBottomMenuIndicator">#E6323339</color>
   <color name="colorSheetNavigationBar">@color/colorTransparent</color>
   <color name="colorProgressIndicator">@color/colorGrayDark</color>
   <color name="colorProgressTrack">#343945</color>

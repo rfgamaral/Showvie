@@ -1,5 +1,6 @@
 package com.michaldrabik.showly2.ui.main.delegates
 
+import android.view.View
 import androidx.lifecycle.DefaultLifecycleObserver
 import com.michaldrabik.showly2.databinding.ActivityMainBinding
 import com.michaldrabik.showly2.ui.main.MainViewModel
@@ -45,12 +46,23 @@ class MainTipsDelegate :
   }
 
   private fun setupTips() {
+    with(binding.bottomMenuView.binding) {
+      binding.tutorialTipModeMenu.alignWith(menuProgress)
+      binding.tutorialTipDiscover.alignWith(menuDiscover)
+      binding.tutorialTipMyShows.alignWith(menuCollection)
+    }
     tips.entries.forEach { (tip, view) ->
       view.visibleIf(!isTipShown(tip))
       view.onClick {
         it.gone()
         showTip(tip)
       }
+    }
+  }
+
+  private fun View.alignWith(item: View) {
+    item.addOnLayoutChangeListener { _, left, _, right, _, _, _, _, _ ->
+      translationX = (left + right - binding.bottomMenuView.width) / 2F
     }
   }
 

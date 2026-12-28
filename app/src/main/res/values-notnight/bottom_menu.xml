@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bottomMenuSurface">@color/colorPrimary</color>
+  <color name="bottomMenuBorder">#7374849C</color>
+  <color name="bottomMenuItem">@color/colorTextSecondary</color>
+  <color name="bottomMenuIndicator">@color/colorAccent</color>
+</resources>

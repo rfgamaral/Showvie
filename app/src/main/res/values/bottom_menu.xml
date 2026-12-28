@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bottomMenuSurface">#202635</color>
+  <color name="bottomMenuBorder">#4D74849C</color>
+  <color name="bottomMenuItem">#C3C9D5</color>
+  <color name="bottomMenuIndicator">#214E80</color>
+  <dimen name="bottomMenuInset">5dp</dimen>
+
+  <style name="ShowvieBottomMenuItem" parent="RoundTextButton">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">match_parent</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:minWidth">@dimen/bottomNavigationHeight</item>
+    <item name="android:insetTop">@dimen/bottomMenuInset</item>
+    <item name="android:insetBottom">@dimen/bottomMenuInset</item>
+    <item name="android:paddingTop">@dimen/spaceTiny</item>
+    <item name="android:paddingBottom">@dimen/spaceTiny</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="android:textSize">12.5sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textColor">@color/selector_bottom_menu</item>
+    <item name="backgroundTint">@color/selector_bottom_menu_background</item>
+    <item name="iconGravity">textStart</item>
+    <item name="iconPadding">@dimen/spaceTiny</item>
+    <item name="iconTint">@color/selector_bottom_menu</item>
+    <item name="iconSize">18dp</item>
+  </style>
+
+  <style name="ShowvieBottomMenuMode">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">match_parent</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:gravity">center</item>
+    <item name="android:background">@drawable/bg_bottom_menu_mode</item>
+    <item name="android:textColor">@color/selector_bottom_menu</item>
+    <item name="android:textSize">20sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+</resources>

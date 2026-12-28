@@ -29,10 +29,7 @@
     <item name="textColorErrorSnackbar">@color/colorWhite</item>
 
     <item name="colorBottomMenuBackground">@color/colorPrimary</item>
-    <item name="colorBottomMenuItem">@color/colorBottomMenuItem</item>
-    <item name="colorBottomMenuItemChecked">@color/colorAccentAlt</item>
     <item name="colorBottomMenuSeparator">@color/colorBottomMenuSeparator</item>
-    <item name="colorBottomMenuIndicator">@color/colorBottomMenuIndicator</item>
 
     <item name="colorSearchViewBackground">@color/colorPrimary</item>
     <item name="colorSearchViewControl">@color/colorTextSecondary</item>
@@ -292,19 +289,6 @@
 
   <style name="DeclineOutlinedButton" parent="RoundOutlinedButton">
     <item name="strokeColor">@color/colorGrayLight</item>
-  </style>
-
-  <style name="ShowlyBottomBar" parent="Widget.MaterialComponents.BottomNavigationView">
-    <item name="itemTextAppearanceInactive">@style/ShowlyBottomBar.Text</item>
-    <item name="itemTextAppearanceActive">@style/ShowlyBottomBar.Text</item>
-  </style>
-
-  <style name="ShowlyBottomBar.Text" parent="TextAppearance.Material3.LabelMedium">
-    <item name="android:textSize">12sp</item>
-  </style>
-
-  <style name="ShowlyBottomBar.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-    <item name="android:color">?colorBottomMenuIndicator</item>
   </style>
 
   <style name="ShowlySwitch" parent="Widget.Material3.CompoundButton.Switch">

@@ -41,6 +41,12 @@ The app takes its colors from the icon:
 
 Third-party logos keep their colors. Logos with white or pale lettering have a light theme version with dark lettering.
 
+The floating navigation bar shows all three labels. Only the selected tab shows an icon beside its label, with both in white on blue. The bar fits the three labels and one icon, so its width stays the same when switching tabs.
+
+The selected tab takes its full width immediately so the label stays readable as the tap ripple fades. Swiping across the bar switches between Shows and Movies when both are enabled.
+
+A subtle shadow separates the bar from the content beneath it. The shadow is half as opaque in the light theme because it stands out more against pale backgrounds. The blue-gray border is 30% opaque in the dark theme and 45% in the light theme to keep the edge visible on white.
+
 Errors stay red, so they always read as errors.
 
 ## Consequences
