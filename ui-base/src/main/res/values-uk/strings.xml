@@ -6,7 +6,14 @@
   <string name="textApply">Застосувати</string>
   <string name="textCancel">Скасувати</string>
   <string name="textClose">Закрити</string>
+  <string name="textBackToTop">На початок</string>
   <string name="textShare">Поділитись</string>
+  <string name="textShareTitle">Поділитися: %1$s</string>
+  <string name="layoutDetailedList">Докладний список</string>
+  <string name="layoutCompactList">Компактний список</string>
+  <string name="layoutTitledGrid">Постери з назвами</string>
+  <string name="layoutPosterGrid">Лише постери</string>
+  <string name="layoutSwitch">%1$s. Перемкнути на «%2$s»</string>
   <string name="textNow">Щойно</string>
   <string name="textNotNow">Не зараз</string>
   <string name="textReleaseDay">День виходу</string>
@@ -21,13 +28,14 @@
   <string name="textSeason">Сезон %1$d</string>
   <string name="textSpecials">Спецвипуски</string>
   <string name="textEpisode">Серія %1$d</string>
-  <string name="textSeasonEpisode">S.%02d E.%02d</string>
+  <string name="textSeasonEpisode">С.%1$02d Е.%2$02d</string>
   <string name="textSortBy">Сортувати:</string>
   <string name="textSpoilersWarning">Цей коментар містить спойлери.\nТоркніться, щоб прочитати.</string>
   <string name="textCommentedOn">Коментар від %s</string>
   <string name="textNetwork">%1$s (%2$s)</string>
   <string name="textNetworks" comment="TV network like HBO, AMC, Showtime, Disney etc.">Мережа:</string>
   <string name="textGenres">Жанри:</string>
+  <string name="textTba">Ще невідомо</string>
   <string name="textShows">Серіали</string>
   <string name="textMovies">Фільми</string>
   <string name="textLists">Списки</string>
@@ -39,7 +47,28 @@
   <string name="textDisabled">Вимкнено</string>
   <string name="textRateSaved">Ваша оцінка була збережена.</string>
   <string name="textRateRemoved">Ваша оцінка була видалена.</string>
-  <string name="textDays">%1$d днів</string>
+  <string name="textRatingsSaved">Ваші оцінки збережено.</string>
+  <string name="textRateMovie">Оцінити фільм</string>
+  <string name="textRateShow">Оцінити серіал</string>
+  <string name="textRateItem">Оцінити «%s»</string>
+  <plurals name="textRateItems">
+    <item quantity="one">Оцінити %d елемент</item>
+    <item quantity="few">Оцінити %d елементи</item>
+    <item quantity="many">Оцінити %d елементів</item>
+    <item quantity="other">Оцінити %d елемента</item>
+  </plurals>
+  <string name="textRateList">Оцініть переглянуте</string>
+  <string name="textRateCount">Оцінити (%d)</string>
+  <string name="textRateDismiss">Більше не запитувати</string>
+  <string name="textRatingMovie">Фільм</string>
+  <string name="textRatingShow">Серіал</string>
+  <string name="textCopiedToClipboard">Скопійовано в буфер обміну</string>
+  <plurals name="textDays">
+    <item quantity="one">%1$,d день</item>
+    <item quantity="few">%1$,d дні</item>
+    <item quantity="many">%1$,d днів</item>
+    <item quantity="other">%1$,d дня</item>
+  </plurals>
   <string name="textSelectDate">Обрати дату</string>
   <string name="textDateSelectionTitle">Вибір дати</string>
   <string name="textDateSelectionDescription">Коли ви це дивилися?</string>
@@ -47,10 +76,10 @@
   <string name="textFeedPopular">Популярне</string>
   <string name="textFeedAnticipated">Очікуване</string>
   <plurals name="textEpisodesLeft" comment="Number of episodes left to see">
-    <item quantity="one">%d залишився</item>
-    <item quantity="few">%d залишилось</item>
-    <item quantity="many">%d залишилось</item>
-    <item quantity="other">%d залишилось</item>
+    <item quantity="one">Залишилося %d</item>
+    <item quantity="few">Залишилося %d</item>
+    <item quantity="many">Залишилося %d</item>
+    <item quantity="other">Залишилося %d</item>
   </plurals>
   <string name="textPeople">Актори та знімальна група</string>
   <string name="textDirecting">Режисура</string>
@@ -63,28 +92,28 @@
   <string name="textAiredAlready">Прем\'єра відбулася</string>
   <string name="textAirsNow">Прем\'єра зараз</string>
   <plurals name="textDaysToAir">
-    <item quantity="one">Прем\'єра за %d день</item>
-    <item quantity="few">Прем\'єра за %d дні</item>
-    <item quantity="many">Прем\'єра за %d днів</item>
-    <item quantity="other">Прем\'єра за %d днів</item>
+    <item quantity="one">Прем’єра за %d день</item>
+    <item quantity="few">Прем’єра за %d дні</item>
+    <item quantity="many">Прем’єра за %d днів</item>
+    <item quantity="other">Прем’єра за %d дня</item>
   </plurals>
   <plurals name="textHoursToAir">
-    <item quantity="one">Прем\'єра за годину</item>
-    <item quantity="few">Прем\'єра за %d години</item>
-    <item quantity="many">Прем\'єра за %d годин</item>
-    <item quantity="other">Прем\'єра за %d годин</item>
+    <item quantity="one">Прем’єра за %d годину</item>
+    <item quantity="few">Прем’єра за %d години</item>
+    <item quantity="many">Прем’єра за %d годин</item>
+    <item quantity="other">Прем’єра за %d години</item>
   </plurals>
   <plurals name="textMinutesToAir">
-    <item quantity="one">Прем\'єра зараз</item>
-    <item quantity="few">Прем\'єра за %d хвилини</item>
-    <item quantity="many">Прем\'єра за %d хвилин</item>
-    <item quantity="other">Прем\'єра за %d хвилин</item>
+    <item quantity="one">Прем’єра за %d хвилину</item>
+    <item quantity="few">Прем’єра за %d хвилини</item>
+    <item quantity="many">Прем’єра за %d хвилин</item>
+    <item quantity="other">Прем’єра за %d хвилини</item>
   </plurals>
   <plurals name="textMdbListQuickSyncComplete">
-    <item quantity="one">1 елемент успішно синхронізовано.</item>
-    <item quantity="few">%d елементи успішно синхронізовано.</item>
-    <item quantity="many">%d елементів успішно синхронізовано.</item>
-    <item quantity="other">%d елементів успішно синхронізовано.</item>
+    <item quantity="one">Синхронізовано %d елемент.</item>
+    <item quantity="few">Синхронізовано %d елементи.</item>
+    <item quantity="many">Синхронізовано %d елементів.</item>
+    <item quantity="other">Синхронізовано %d елемента.</item>
   </plurals>
   <string name="textToday">Сьогодні</string>
   <string name="textTomorrow">Завтра</string>
@@ -104,14 +133,38 @@
   <string name="textNewSeasonAvailable">Новий сезон вже доступний!</string>
   <string name="textNewSeasonAvailableSoon">Новий сезон буде доступний найближчим часом!</string>
   <string name="textNewMovieAvailable">Фільм вийшов в прокат!</string>
+  <string name="channelGeneral">Загальна інформація</string>
+  <string name="channelGeneralDescription">Загальна інформація й оголошення</string>
+  <string name="channelShows">Про серіали</string>
+  <string name="channelShowsDescription">Інформація про серіали</string>
+  <string name="channelEpisodes">Анонси серій</string>
+  <string name="channelEpisodesDescription">Анонси серій і сезонів</string>
+  <string name="channelMovies">Анонси фільмів</string>
+  <string name="channelMoviesDescription">Оголошення про фільми</string>
   <string name="textMdbListSync">Синхронізація MDBList</string>
+  <string name="textMdbListUploadTitle">Надіслати наявні дані в MDBList?</string>
+  <string name="textMdbListUploadMessage">Showvie знайшов на цьому пристрої дані для надсилання.\n\n%1$s\n\nЇх також можна надіслати пізніше в розділі «Синхронізація MDBList».</string>
+  <string name="textMdbListUploadMovies">Переглянуті фільми · %1$d</string>
+  <string name="textMdbListUploadEpisodes">Переглянуті серії · %1$d</string>
+  <string name="textMdbListUploadWatchlist">Записи в списку «На потім» · %1$d</string>
+  <string name="textMdbListUploadRatings">Оцінки · %1$d</string>
+  <string name="textMdbListUploadStatuses">Покинуті й призупинені серіали · %1$d</string>
+  <string name="textMdbListUploadLists">Власні списки · %1$d</string>
+  <string name="textMdbListUploadItems">Елементи списків · %1$d</string>
+  <string name="textMdbListUpload">Надіслати</string>
+  <string name="textMdbListUploading">Надсилання наявних даних…</string>
+  <string name="textMdbListUploadChanged">Дані змінилися. Перегляньте їх ще раз перед надсиланням.</string>
   <string name="textMdbListSyncComplete">Синхронізацію успішно завершено.</string>
   <string name="textMdbListSyncRunning">Виконується…</string>
   <string name="textMdbListSyncError">Помилка синхронізації MDBList.</string>
-  <string name="textMdbListSyncErrorFull">Помилка синхронізації MDBList. Будь ласка, перевірте ваше з\'єднання з інтернетом і спробуйте ще раз або зв\'яжіться з нами, якщо помилка не зникає.</string>
+  <string name="textMdbListSyncErrorFull">Не вдалося завершити синхронізацію з MDBList. Перевірте з’єднання й обліковий запис, а потім спробуйте ще раз.</string>
   <string name="textRemoveFromMdbList">Видалити з MDBList?</string>
-  <string name="textRemoveFromMdbListWatchlist">Бажаєте видалити цей елемент з розділу \'На потім\' вашого облікового запису MDBList?</string>
-  <string name="textRemoveFromMdbListProgress">Бажаєте видалити цей елемент з розділу \'Прогрес\' вашого облікового запису MDBList?</string>
+  <string name="textRemoveFromMdbListHidden">Вилучити серіал зі списку «Покинуті» в MDBList?</string>
+  <string name="textRemoveFromMdbListWatchlist">Вилучити цей запис зі списку «На потім» у MDBList?</string>
+  <string name="textRemoveFromMdbListProgress">Видалити цю історію переглядів із MDBList?</string>
+  <string name="textAlsoAddToWatchlist">Додати серіал і до списку «На потім»?</string>
+  <string name="textAddToBoth">До обох списків</string>
+  <string name="textMyShowsOnly">Лише до «Моїх серіалів»</string>
   <string name="textAddToMyShows">Додати до моїх серіалів</string>
   <string name="textAddToMyMovies">Додати до історії</string>
   <string name="textAddToWatchlist">Додати в \'На потім\'</string>
@@ -129,17 +182,27 @@
   <string name="textNewAlwaysAtTop">Спочатку нові серії</string>
   <string name="menuPin">Закріпити</string>
   <string name="menuUnpin">Відкріпити</string>
-  <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Закріпити в \'Призупинено\'</string>
-  <string name="menuRemoveOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Відкріпити з \'Призупинено\'</string>
+  <string name="menuAddOnHold">Призупинити</string>
+  <string name="menuRemoveOnHold">Продовжити перегляд</string>
   <string name="errorGeneral">Ой… Щось пішло не так.\nБудь ласка, зв\'яжіться з нами, якщо помилка не зникає.</string>
-  <string name="errorMdbListAuthorization">Помилка авторизації облікового запису MDBList.\nБудь ласка, увійдіть і спробуйте знову.</string>
+  <string name="errorMdbListAuthorization">Не вдалося підключитися до MDBList. Увійдіть знову в налаштуваннях.</string>
   <string name="errorSeasonsNotLoaded">Будь ласка, дочекайтеся завантаження даних про сезони.</string>
   <string name="errorEpisodeNotAired">Прем\'єра цієї серії ще не відбулася.</string>
   <string name="errorCouldNotLoadDiscover">Нам не вдалося завантажити сторінку Огляд.\nБудь ласка, зв\'яжіться з нами, якщо помилка не зникає.</string>
-  <string name="errorMalformedShow">Схоже, цього серіалу більше не існує в базі даних TMDB або воно є дублюючим.\n\nНатисніть \'ОК\', щоб видалити його з додатка.</string>
-  <string name="errorMalformedMovie">Схоже, цього фільму більше не існує в базі даних TMDB або воно є дублюючим.\n\nНатисніть \'ОК\', щоб видалити його з додатка.</string>
+  <string name="errorMalformedShow">Цей серіал більше недоступний у TMDB. Натисніть OK, щоб видалити його із Showvie.</string>
+  <string name="errorMalformedMovie">Цей фільм більше недоступний у TMDB. Натисніть OK, щоб видалити його із Showvie.</string>
   <string name="errorCouldNotLoadShow">Нам не вдалося завантажити інформацію про цей серіал.\nБудь ласка, зв\'яжіться з нами, якщо помилка не зникає.</string>
   <string name="errorCouldNotLoadMovie">Нам не вдалося завантажити інформацію про цей фільм.\nБудь ласка, зв\'яжіться з нами, якщо помилка не зникає.</string>
   <string name="errorCouldNotLoadSearchResults">Нам не вдалося завантажити результати пошуку.\nБудь ласка, зв\'яжіться з нами, якщо помилка не зникає.</string>
   <string name="errorNoInternetConnection">Немає доступу до інтернету. Перевірте підключення до мережі.</string>
+  <string name="errorCouldNotFindApp">На цьому пристрої немає застосунку, який може відкрити посилання.</string>
+  <string name="textMdbListLoginSuccess">Ви ввійшли в MDBList.</string>
+  <string name="textSettingsMdbListAuthorizeTitle">Підключити MDBList</string>
+  <string name="textSyncWatched">Синхронізація історії переглядів…</string>
+  <string name="textSyncRatings">Синхронізація оцінок…</string>
+  <string name="textSyncWatchlist">Синхронізація списку «На потім»…</string>
+  <string name="textSyncDropped">Синхронізація покинутих і призупинених серіалів…</string>
+  <string name="textSyncLists">Синхронізація списків…</string>
+  <string name="textMdbListStatusLocal">Збережено на цьому пристрої. Для синхронізації стану серіалу в MDBList потрібна історія переглядів.</string>
+  <string name="errorMdbListRequestLimit">Досягнуто ліміту запитів до MDBList. Спробуйте пізніше.</string>
 </resources>

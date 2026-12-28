@@ -123,7 +123,7 @@ abstract class ContextMenuBottomSheet : BaseBottomSheetFragment(R.layout.view_co
   ) {
     setFragmentResultListener(REQUEST_REMOVE_MDBLIST) { _, bundle ->
       if (bundle.getBoolean(RESULT, false)) {
-        val text = resources.getQuantityString(R.plurals.textMdbListQuickSyncComplete, 1)
+        val text = resources.getQuantityString(R.plurals.textMdbListQuickSyncComplete, 1, 1)
         (requireActivity() as SnackbarHost).provideSnackbarLayout().showInfoSnackbar(text)
       }
       close()

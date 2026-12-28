@@ -2,4 +2,8 @@
 <resources>
   <string name="menuProgress">Progress</string>
   <string name="menuCalendar">Calendar</string>
+  <string name="widgetShowsProgress">Shows Progress</string>
+  <string name="widgetMoviesProgress">Movies Progress</string>
+  <string name="widgetShowsCalendar">Shows Calendar</string>
+  <string name="widgetMoviesCalendar">Movies Calendar</string>
 </resources>

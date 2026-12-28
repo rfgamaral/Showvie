@@ -8,6 +8,12 @@
   <string name="textBackupExportSuccess">Tietojen vienti onnistui.</string>
   <string name="textBackupImportSuccess">Tietojen tuonti onnistui.</string>
   <string name="errorImportCancelled">Tietojen tuonti peruttiin.</string>
+  <string name="textBackupImporting">Tuodaan…</string>
+  <string name="textBackupImportingTitle">Tuodaan…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Virheellinen Showvie-varmuuskopio tai tiedostomuotoa ei tueta.</string>
+  <string name="errorBackupImport">Varmuuskopion tuonti epäonnistui. Tarkista tiedosto ja yhteytesi ja yritä uudelleen.</string>
+  <string name="errorBackupExport">Varmuuskopion tallennus epäonnistui. Tarkista tiedoston sijainti ja yritä uudelleen.</string>
+  <string name="errorBackupValidation">Vietyä tiedostoa ei voitu vahvistaa. Yritä uudelleen tai ota meihin yhteyttä, jos ongelma jatkuu.</string>
   <string name="textBackupExportSchedule">Ajoitus</string>
   <string name="textBackupExportOptionOff">Ei käytössä</string>
   <string name="textBackupExportOption6Hours">6 tunnin välein</string>

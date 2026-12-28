@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="showlyImportTitle">Importér fra Showly</string>
+  <string name="showlyInstructions">Gå til Indstillinger → Backup &amp; Gendan → Eksport i Showly til Android. Gem JSON-filen, og vælg den her.\n\nDu kan gennemgå sikkerhedskopien før importen. Showly gemmer kun én visningsdato pr. film og afsnit.</string>
+  <string name="showlySelectFile">Vælg sikkerhedskopi</string>
+  <string name="showlyInvalid">Filen kunne ikke læses. Vælg en JSON-sikkerhedskopi i version 2, der er eksporteret fra Showly til Android.</string>
+  <string name="showlyReading">Tjekker sikkerhedskopien…</string>
+  <string name="showlyReview">Gennemgå import</string>
+  <string name="showlyNothing">Intet at importere</string>
+  <string name="showlyEmpty">Denne sikkerhedskopi er tom.</string>
+  <string name="showlyConfirm">Showvie sammenholder disse elementer med TMDB og tilføjer manglende data på denne enhed. Eksisterende poster ændres ikke. Der uploades intet til MDBList.</string>
+  <string name="showlyImporting">Importerer fra Showly</string>
+  <string name="showlyPreparing">Forbereder import…</string>
+  <string name="showlyProgress">Tjekker titler og sæsoner på TMDB…\n%1$,d af %2$,d</string>
+  <string name="showlySaving">Gemmer dit bibliotek…</string>
+  <string name="showlyComplete">Importen er fuldført</string>
+  <string name="showlyDone">Færdig</string>
+  <string name="showlyFailed">Importen kunne ikke fuldføres. Tjek din forbindelse, og prøv igen.</string>
+  <string name="showlyShows">Mine Serier · %1$,d</string>
+  <string name="showlyMovies">Filmhistorik · %1$,d</string>
+  <string name="showlyWatches">Sete afsnit · %1$,d</string>
+  <string name="showlyWatchlist">Se Senere · %1$,d</string>
+  <string name="showlyHidden">Skjult · %1$,d</string>
+  <string name="showlyPinned">Fastgjort · %1$,d</string>
+  <string name="showlyOnHold">På Pause · %1$,d</string>
+  <string name="showlyRatings">Bedømmelser · %1$,d</string>
+  <string name="showlyLists">Egne lister · %1$,d</string>
+  <string name="showlyItems">Elementer på lister · %1$,d</string>
+  <string name="showlyExisting">Eksisterende poster eller dubletter · %1$,d</string>
+  <string name="showlySkipped">Sprunget over · %1$,d</string>
+  <string name="showlyUnmatched">%1$s — manglende eller tvetydigt TMDB-id</string>
+  <string name="showlyUnavailable">%1$s — ingen tilsvarende post på TMDB</string>
+  <string name="showlyShowId">Showly-serie %1$s</string>
+  <string name="showlyEpisode">%1$s S%2$02dA%3$02d</string>
+  <string name="showlySeason">%1$s S%2$02d</string>
+  <string name="showlyShowRating">Seriebedømmelse (Showly-id %1$s)</string>
+  <string name="showlyMovieRating">Filmbedømmelse (Showly-id %1$s)</string>
+  <string name="showlyMissingShowRating">Seriebedømmelse (TMDB-id %1$s)</string>
+  <string name="showlyMissingMovieRating">Filmbedømmelse (TMDB-id %1$s)</string>
+  <string name="showlyFlag">Status (Showly-id %1$s)</string>
+  <string name="showlyListItem">%1$s, element %2$d</string>
+</resources>

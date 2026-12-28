@@ -2,5 +2,12 @@
 <resources>
   <string name="textMdbListSyncStarted">Synchronisation im Hintergrund gestartet.</string>
   <string name="textMdbListSyncStart">Jetzt Synchronisieren</string>
+  <string name="textMdbListSyncDescription">Verbinde dein Konto, um Verlauf, Watchlist, Bewertungen, abgebrochene und angehaltene Serien sowie eigene Listen zu synchronisieren.</string>
+  <string name="textMdbListCurrent">Keine ausstehenden Uploads.</string>
+  <string name="textMdbListWaiting">Warten auf die erste Synchronisierung.</string>
+  <string name="textMdbListPending">Deine Änderungen warten auf den Upload.</string>
+  <string name="textMdbListOffline">Du bist offline. Sobald du wieder online bist, wird die Synchronisierung fortgesetzt.</string>
+  <string name="textMdbListLocal">Ein Teil deiner Aktivitäten ist nur auf diesem Gerät gespeichert. Prüfe die Daten vor dem Hochladen zu MDBList.</string>
+  <string name="textMdbListUploadExisting">Vorhandene Daten hochladen</string>
   <string name="textMdbListSyncLastTimestamp">Letzte Synchronisierung: %s</string>
 </resources>

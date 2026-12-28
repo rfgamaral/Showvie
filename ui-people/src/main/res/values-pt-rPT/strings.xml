@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textAge">Idade:</string>
+  <string name="textBorn">Nascimento:</string>
+  <string name="textDied">Falecimento:</string>
+  <string name="textCredits">Filmografia</string>
+  <string name="textEpisodes">Episódios</string>
+  <string name="textGalleryEmpty">Não há imagens disponíveis</string>
+</resources>

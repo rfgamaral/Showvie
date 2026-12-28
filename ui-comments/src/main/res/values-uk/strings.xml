@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textComment">Коментувати</string>
-  <string name="textComments2">Коментарі</string>
+  <string name="textComments2">Обговорення</string>
   <string name="textNoComments">Коментарі відсутні.</string>
+  <string name="textCommentDisclaimer">Коментар буде видно всім у MDBList. Позначайте спойлери й поважайте співрозмовників.</string>
   <string name="textSpoilers">Спойлери</string>
   <string name="textCommentPosted">Ваш коментар відправлено.</string>
   <string name="textCommentDeleted">Ваш коментар видалено.</string>
   <string name="textCommentConfirmDeleteTitle">Видалити коментар</string>
   <string name="textCommentConfirmDelete">Ви дійсно бажаєте видалити цей коментар?</string>
+  <string name="errorCommentFormat">Напишіть коментар довжиною до 5000 символів.</string>
+  <string name="textReply">Відповісти</string>
+  <string name="textShowReplies">Показати відповіді</string>
 </resources>

@@ -13,7 +13,6 @@ import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import com.michaldrabik.ui_base.utilities.extensions.findReplace
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_model.Image
@@ -62,6 +61,7 @@ class MyShowsViewModel @Inject constructor(
   private var loadItemsJob: Job? = null
 
   private val itemsState = MutableStateFlow<List<MyShowsItem>?>(null)
+  private val loadingTranslations = mutableSetOf<Long>()
   private val itemsUpdateState = MutableStateFlow<Event<List<Type>?>?>(null)
   val layout = CollectionLayout(settingsRepository.viewMode::myShowsViewMode)
   private val showEmptyViewState = MutableStateFlow(false)
@@ -151,6 +151,7 @@ class MyShowsViewModel @Inject constructor(
       }
 
       itemsState.value = listItems
+      if (isNotSearching) recentShows.forEach(::loadMissingTranslation)
       itemsUpdateState.value = Event(resetScroll)
       showEmptyViewState.value = shows.isEmpty()
     }
@@ -171,32 +172,44 @@ class MyShowsViewModel @Inject constructor(
     force: Boolean,
   ) {
     viewModelScope.launch {
-      updateItem(item.copy(isLoading = true))
+      updateImage(item, isLoading = true)
       try {
         val image = imagesProvider.loadRemoteImage(item.show, item.image.type, force)
-        updateItem(item.copy(isLoading = false, image = image))
+        updateImage(item, isLoading = false, image = image)
       } catch (t: Throwable) {
-        updateItem(item.copy(isLoading = false, image = Image.createUnavailable(item.image.type)))
+        updateImage(item, isLoading = false, image = Image.createUnavailable(item.image.type))
       }
     }
   }
 
   fun loadMissingTranslation(item: MyShowsItem) {
     if (item.translation != null || translationsCase.getLanguage() == Config.DEFAULT_LANGUAGE) return
+    if (!loadingTranslations.add(item.show.tmdbId)) return
     viewModelScope.launch {
       try {
         val translation = translationsCase.loadTranslation(item.show, false)
-        updateItem(item.copy(translation = translation))
+
+        fun translate(row: MyShowsItem) = if (row isSameAs item) row.copy(translation = translation) else row
+
+        itemsState.value = itemsState.value?.map { row ->
+          row.recentsSection?.let { MyShowsItem.createRecentsSection(it.items.map(::translate)) } ?: translate(row)
+        }
       } catch (error: Throwable) {
         Timber.e(error)
+      } finally {
+        loadingTranslations.remove(item.show.tmdbId)
       }
     }
   }
 
-  private fun updateItem(new: MyShowsItem) {
-    val items = uiState.value.items?.toMutableList()
-    items?.findReplace(new) { it.isSameAs(new) }
-    itemsState.value = items
+  private fun updateImage(
+    item: MyShowsItem,
+    isLoading: Boolean,
+    image: Image = item.image,
+  ) {
+    itemsState.value = itemsState.value?.map {
+      if (it isSameAs item) it.copy(isLoading = isLoading, image = image) else it
+    }
   }
 
   private fun CoroutineScope.toListItemAsync(

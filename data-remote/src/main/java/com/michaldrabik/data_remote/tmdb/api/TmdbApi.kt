@@ -70,7 +70,7 @@ internal class TmdbApi(
       .translations(type, tmdbId)
       .translations
       .orEmpty()
-      .firstOrNull { it.iso_639_1 == language && (country == null || it.iso_3166_1 == country) }
+      .firstOrNull { it.language == language && (country == null || it.iso_3166_1 == country) }
   }
 
   override suspend fun fetchSearch(
@@ -225,7 +225,7 @@ internal class TmdbApi(
         if (it.iso_639_1.lowercase() != "zh") true else it.iso_3166_1.lowercase() == "cn"
       } // Chinese Simplified filter
       .associateBy(
-        keySelector = { it.iso_639_1.lowercase() },
+        keySelector = { it.language },
         valueTransform = { it.data ?: TmdbTranslation.Data(null) },
       )
   }

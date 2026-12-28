@@ -2,5 +2,12 @@
 <resources>
   <string name="textMdbListSyncStarted">Синхронізацію розпочато. Процес продовжить роботу у фоновому режимі.</string>
   <string name="textMdbListSyncStart">Синхронізувати</string>
+  <string name="textMdbListSyncDescription">Підключіться, щоб синхронізувати історію переглядів, список «На потім», оцінки, покинуті й призупинені серіали та власні списки.</string>
+  <string name="textMdbListCurrent">Немає даних на надсилання.</string>
+  <string name="textMdbListWaiting">Очікування першої синхронізації.</string>
+  <string name="textMdbListPending">Зміни чекають на надсилання.</string>
+  <string name="textMdbListOffline">Немає підключення до інтернету. Синхронізація відновиться, коли з’явиться зв’язок.</string>
+  <string name="textMdbListLocal">Частину даних про вашу активність збережено лише на цьому пристрої. Перевірте їх перед надсиланням у MDBList.</string>
+  <string name="textMdbListUploadExisting">Надіслати наявні дані</string>
   <string name="textMdbListSyncLastTimestamp">Востаннє синхронізовано: %s</string>
 </resources>

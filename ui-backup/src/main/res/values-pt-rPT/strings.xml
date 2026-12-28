@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textBackupAndRestore">Cópia de segurança e restauro</string>
+  <string name="textBackupExport">Exportar dados</string>
+  <string name="textBackupExportDescription">Exporta os dados das tuas séries e filmes para um ficheiro para criar uma cópia de segurança ou transferi-los para outro dispositivo.</string>
+  <string name="textBackupImport">Importar dados</string>
+  <string name="textBackupImportDescription">Importa os dados das tuas séries e filmes a partir de uma cópia de segurança.\n\nA tua coleção será mantida. Só serão adicionados os itens em falta.</string>
+  <string name="textBackupExportSuccess">Dados exportados com sucesso.</string>
+  <string name="textBackupImportSuccess">Dados importados com sucesso.</string>
+  <string name="errorImportCancelled">Importação de dados cancelada.</string>
+  <string name="textBackupImporting">A importar…</string>
+  <string name="textBackupImportingTitle">A importar…\n\n«%1$s»</string>
+  <string name="errorBackupInvalid">O ficheiro de cópia de segurança do Showvie é inválido ou incompatível.</string>
+  <string name="errorBackupImport">Não foi possível importar a cópia de segurança. Verifica o ficheiro e a ligação e tenta novamente.</string>
+  <string name="errorBackupExport">Não foi possível guardar a cópia de segurança. Verifica a localização do ficheiro e tenta novamente.</string>
+  <string name="errorBackupValidation">Não foi possível verificar o ficheiro exportado. Tenta novamente ou contacta-nos se o problema persistir.</string>
+  <string name="textBackupExportSchedule">Agendar</string>
+  <string name="textBackupExportOptionOff">Desativado</string>
+  <string name="textBackupExportOption6Hours">De 6 em 6 horas</string>
+  <string name="textBackupExportOptionDaily">Todos os dias</string>
+  <string name="textBackupExportOption3Day">De 3 em 3 dias</string>
+  <string name="textBackupExportOptionWeekly">Todas as semanas</string>
+  <string name="textBackupExportOptionOffMessage">As cópias de segurança automáticas estão desativadas.</string>
+  <string name="textBackupExportOptionConfirmMessage">Cópia de segurança automática agendada.</string>
+  <string name="textBackupExportOption6HoursButton">Agendada de 6 em 6 horas</string>
+  <string name="textBackupExportOptionDailyButton">Agendada para todos os dias</string>
+  <string name="textBackupExportOption3DayButton">Agendada de 3 em 3 dias</string>
+  <string name="textBackupExportOptionWeeklyButton">Agendada para todas as semanas</string>
+  <string name="textBackupExportLastTimestamp">Última cópia de segurança: %s</string>
+</resources>

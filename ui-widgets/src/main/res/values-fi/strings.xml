@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuProgress">Katselutila</string>
+  <string name="menuCalendar">Kalenteri</string>
+  <string name="widgetShowsProgress">Sarjojen katselutila</string>
+  <string name="widgetMoviesProgress">Elokuvien katselutila</string>
+  <string name="widgetShowsCalendar">Sarjakalenteri</string>
+  <string name="widgetMoviesCalendar">Elokuvakalenteri</string>
+</resources>

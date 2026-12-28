@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="menuMyMovies">Istorie</string>
+    <string name="menuMyMovies">Istoric</string>
     <string name="menuWatchlistMovies">Lista de urmărire</string>
     <string name="menuHidden">Ascuns</string>
     <string name="textMyMoviesEmpty">Colecția ta de filme este momentan goală.\n\nVizitează <b>Descoperă</b> tab pentru a adăuga primul tău film.</string>

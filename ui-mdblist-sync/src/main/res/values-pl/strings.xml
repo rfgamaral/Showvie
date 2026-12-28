@@ -2,5 +2,12 @@
 <resources>
   <string name="textMdbListSyncStarted">Synchronizacja rozpoczęta i będzie kontynuowana w tle.</string>
   <string name="textMdbListSyncStart">Synchronizuj</string>
+  <string name="textMdbListSyncDescription">Połącz konto, aby synchronizować historię oglądania, listę Na później, oceny, porzucone i wstrzymane seriale oraz własne listy.</string>
+  <string name="textMdbListCurrent">Brak danych oczekujących na wysłanie.</string>
+  <string name="textMdbListWaiting">Oczekiwanie na pierwszą synchronizację.</string>
+  <string name="textMdbListPending">Zmiany czekają na wysłanie.</string>
+  <string name="textMdbListOffline">Brak połączenia z internetem. Synchronizacja zostanie wznowiona po przywróceniu połączenia.</string>
+  <string name="textMdbListLocal">Część aktywności jest zapisana tylko na tym urządzeniu. Sprawdź ją przed wysłaniem do MDBList.</string>
+  <string name="textMdbListUploadExisting">Wyślij istniejące dane</string>
   <string name="textMdbListSyncLastTimestamp">Ostatnio: %s</string>
 </resources>

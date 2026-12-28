@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textMdbListLogoutSuccess">Ви вийшли з облікового запису.</string>
+  <string name="textMdbListLogoutSuccess">Ви вийшли з MDBList.</string>
   <string name="textImagesCacheCleared">Кеш зображень очищено.</string>
   <string name="textTurnOff">Вимкнути</string>
   <string name="textSettings">Налаштування</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOut">Ви увійшли. Натисніть, щоб вийти.</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Ви увійшли як %1$s. Натисніть, щоб вийти.</string>
-  <string name="textSettingsMdbListQuickSyncTitle">Миттєве вивантаження MDBList</string>
-  <string name="textSettingsMdbListQuickRemoveTitle">Видалення даних з MDBList</string>
-  <string name="textSettingsMdbListQuickRemoveSummary">Пропонувати видалити дані з вашого облікового запису MDBList після видалення їх у додатку.</string>
-  <string name="textSettingsGeneral">Загальні &amp; UX</string>
+  <string name="textSettingsMdbListAccount">Обліковий запис MDBList</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignIn">Торкніться, щоб увійти в MDBList і користуватися автоматичною синхронізацією, зведеними рейтингами й обговореннями.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOut">Ви ввійшли. Торкніться, щоб вийти.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Ви ввійшли як %1$s. Торкніться, щоб вийти.</string>
+  <string name="textSettingsMdbListImportTitle">Автоматичний імпорт</string>
+  <string name="textSettingsMdbListImportSummary">Перевіряти зміни в MDBList у фоновому режимі та під час відкриття Showvie.</string>
+  <string name="textSettingsMdbListQuickSyncTitle">Миттєве надсилання</string>
+  <string name="textSettingsMdbListQuickSyncSummary">Автоматично надсилати зміни в MDBList, щойно ви вносите їх у Showvie.</string>
+  <string name="textSettingsMdbListQuickRemoveTitle">Синхронізація видалень</string>
+  <string name="textSettingsMdbListQuickRemoveSummary">Пропонувати видаляти записи також із MDBList. Якщо ввімкнено миттєве надсилання, видалення з власних списків і розділу «Швидкий прогрес» синхронізуються автоматично.</string>
+  <string name="textSettingsGeneral">Загальні налаштування й інтерфейс</string>
+  <string name="textSettingsTracking">Відстеження</string>
   <string name="textSettingsRecentShowsTitle">Кількість нещодавно доданих</string>
   <string name="textSettingsRecentShowsSummary">Кількість нещодавно доданих елементів для показу в розділі \'Колекція\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Розділ Незабаром</string>
@@ -23,6 +29,14 @@
   <string name="textSettingsDateFormatTitle">Формат дати та часу</string>
   <string name="textSettingsIncludeSpecialsTitle">Спеціальні сезони</string>
   <string name="textSettingsIncludeSpecialsSummary">Показувати \'Спеціальні\' сезони на екрані інформації про серіал.</string>
+  <string name="textSettingsQuickRatingsTitle">Швидкі оцінки</string>
+  <string name="textSettingsQuickRatingsMessage">Пропонувати оцінити, коли ви позначаєте щось як переглянуте.</string>
+  <string name="textSettingsRatingRemindersTitle">Нагадування про оцінки</string>
+  <string name="textSettingsRatingRemindersMessage">Нагадувати про те, що ви переглянули в іншому сервісі й ще не оцінили.</string>
+  <string name="textSettingsRatingSeasons">Сезони</string>
+  <string name="textSettingsRatingEpisodes">Серії</string>
+  <string name="textSettingsRatingOff">Вимкнено</string>
+  <string name="textSettingsRatingEverything">Усе</string>
   <string name="textSettingsNotifications">Сповіщення</string>
   <string name="textSettingsPushNotificationsTitle">Push сповіщення</string>
   <string name="textSettingsShowsNotificationsSummary">Отримувати сповіщення про нові фільми, серії, сезони, за якими ви стежите.</string>
@@ -35,7 +49,15 @@
   <string name="textSettingsContactDeveloperTitle">Зв’язатися з розробником</string>
   <string name="textSettingsDeleteCacheTitle">Очистити кеш зображень</string>
   <string name="textSettingsDeleteCacheSummary">Натисніть, щоб очистити кеш локальних зображень. Це може допомогти, якщо зображення серіалів не завантажуються коректно.</string>
-  <string name="textSettingsLogoutTitle">Вихід з MDBList</string>
+  <string name="textSettingsLogoutTitle">Вийти з MDBList?</string>
+  <string name="textSettingsLogoutMessage">Колекція залишиться на цьому пристрої. Надсилання даних у черзі буде скасовано.</string>
+  <string name="textSettingsTrackingMode">Що відстежувати</string>
+  <string name="textSettingsFirstTab">Перша вкладка</string>
+  <string name="textSettingsTrackingRestart">Після зміни цього налаштування Showvie перезапуститься.</string>
+  <string name="textSettingsApplyRestart">Застосувати й перезапустити</string>
+  <string name="textTrackBoth">Серіали й фільми</string>
+  <string name="textTrackShowsOnly">Лише серіали</string>
+  <string name="textTrackMoviesOnly">Лише фільми</string>
   <string name="textSettingsWidgets">Віджети</string>
   <string name="textSettingsThemeWidgetsTitle">Тема</string>
   <string name="textSettingsThemeWidgetsSummary">Оберіть тему віджетів.</string>
@@ -52,6 +74,10 @@
   <string name="textSettingsStreamingServicesMessage">Показувати дані стрімінгових сервісів.</string>
   <string name="textSettingsProgressNextEpisodeTitle">Наступна серія</string>
   <string name="textSettingsProgressNextEpisodeMessage">Розрахувати наступну серію за допомогою:</string>
+  <string name="textWatchlistAdditionTitle">Додавати також до «На потім»</string>
+  <string name="textSettingsWatchlistAdditionMessage">Коли ви додаєте непереглянутий серіал до списку «Мої серіали».</string>
+  <string name="textAlways">Завжди</string>
+  <string name="textAsk">Запитувати</string>
   <string name="textSettingsDateSelectionTitle">Вибір дати</string>
   <string name="textSettingsDateSelectionMessage">Оберіть варіант вибору дати за замовчуванням.</string>
   <string name="textSettingsTabletColumnsTitle">Кількість стовпців у списках</string>
@@ -61,6 +87,8 @@
   <string name="textSettingsBackupExportDescription">Експортуйте свої дані для створення резервної копії або перенесення на новий пристрій.</string>
   <string name="textSettingsBackupImportTitle">Імпорт</string>
   <string name="textSettingsBackupImportDescription">Імпортуйте файл резервної копії для відновлення даних на цьому пристрої.</string>
+  <string name="textSettingsShowlyImportTitle">Імпорт із Showly</string>
+  <string name="textSettingsShowlyImportDescription">Перенесіть колекцію з резервної копії Showly.</string>
   <string name="textSettingsSpoilers">Спойлери</string>
   <string name="textSettingsSpoilersShows">Серіали</string>
   <string name="textSettingsSpoilersShowsSummary">Керування налаштуваннями спойлерів для серіалів.</string>
@@ -102,4 +130,5 @@
   <string name="textNextEpisodeOldest">Найстаріша непереглянута серія</string>
   <string name="textDateSelectionAsk">Завжди питати</string>
   <string name="textDateSelectionNow">Завжди \"Щойно\"</string>
+  <string name="errorMdbListRevoke">Ви вийшли на цьому пристрої. Не вдалося підтвердити відкликання доступу. Перевірте підключені застосунки в MDBList.</string>
 </resources>

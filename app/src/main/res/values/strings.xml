@@ -10,9 +10,9 @@
   <string name="textDisclaimerTitle">Welcome to Showvie</string>
   <string name="textDisclaimerText">You can’t watch, stream, or download TV shows or movies in Showvie.</string>
   <string name="textDisclaimerConfirmText">I understand</string>
-  <string name="textLanguagesChoose2" translatable="false">Language can always be changed later via Settings.</string>
-  <string name="textLeaveEnglish" translatable="false">No, I prefer English</string>
-  <string name="textChangeLanguage" translatable="false">Yes</string>
+  <string name="textLanguagesChoose">Would you like to use %1$s in Showvie?</string>
+  <string name="textLanguagesChoose2">Language can always be changed later via Settings.</string>
+  <string name="textLeaveEnglish">No, I prefer English</string>
 
   <string name="textWhatsNewTitle">What\'s New</string>
   <string name="textWhatsNewSubtitle">Version %s</string>
@@ -22,6 +22,6 @@
   <string name="shortcutSearch">Search</string>
   <string name="shortcutProgress">Progress</string>
 
-  <string name="textUpdateDownloaded" translatable="false">Update is now available.</string>
-  <string name="textUpdateInstall" translatable="false">Install</string>
+  <string name="textUpdateDownloaded">Update is now available.</string>
+  <string name="textUpdateInstall">Install</string>
 </resources>

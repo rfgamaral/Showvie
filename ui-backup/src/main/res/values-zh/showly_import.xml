@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="showlyImportTitle">从 Showly 导入</string>
+  <string name="showlyInstructions">在安卓版 Showly 中，前往“设置 → 备份 &amp; 还原 → 导出”。保存 JSON 文件，然后在这里选择该文件。\n\n你可以在导入前检查备份。Showly 只为每部电影和每一集保存一个观看日期。</string>
+  <string name="showlySelectFile">选择备份</string>
+  <string name="showlyInvalid">无法读取此文件。请选择从安卓版 Showly 导出的第 2 版 JSON 备份。</string>
+  <string name="showlyReading">正在检查备份…</string>
+  <string name="showlyReview">核对导入内容</string>
+  <string name="showlyNothing">没有可导入的内容</string>
+  <string name="showlyEmpty">此备份为空。</string>
+  <string name="showlyConfirm">Showvie 将在 TMDB 上核对这些条目，并在此设备上补充缺失的数据。已有记录将保持不变。不会向 MDBList 上传任何内容。</string>
+  <string name="showlyImporting">正在从 Showly 导入</string>
+  <string name="showlyPreparing">正在准备导入…</string>
+  <string name="showlyProgress">正在通过 TMDB 核对影视作品和季数…\n%1$,d/%2$,d</string>
+  <string name="showlySaving">正在保存你的片库…</string>
+  <string name="showlyComplete">导入完成</string>
+  <string name="showlyDone">完成</string>
+  <string name="showlyFailed">无法完成导入。请检查网络连接后重试。</string>
+  <string name="showlyShows">我的剧集 · %1$,d</string>
+  <string name="showlyMovies">电影观看历史 · %1$,d</string>
+  <string name="showlyWatches">已看的单集 · %1$,d</string>
+  <string name="showlyWatchlist">待看列表 · %1$,d</string>
+  <string name="showlyHidden">已隐藏 · %1$,d</string>
+  <string name="showlyPinned">已置顶 · %1$,d</string>
+  <string name="showlyOnHold">暂缓观看 · %1$,d</string>
+  <string name="showlyRatings">评分 · %1$,d</string>
+  <string name="showlyLists">自定义列表 · %1$,d</string>
+  <string name="showlyItems">列表中的条目 · %1$,d</string>
+  <string name="showlyExisting">已有或重复的记录 · %1$,d</string>
+  <string name="showlySkipped">已跳过 · %1$,d</string>
+  <string name="showlyUnmatched">%1$s — 缺少 TMDB ID 或无法唯一确定 ID</string>
+  <string name="showlyUnavailable">%1$s — 在 TMDB 上找不到匹配的条目</string>
+  <string name="showlyShowId">Showly 剧集 %1$s</string>
+  <string name="showlyEpisode">%1$s 第 %2$02d 季第 %3$02d 集</string>
+  <string name="showlySeason">%1$s 第 %2$02d 季</string>
+  <string name="showlyShowRating">剧集评分（Showly ID %1$s）</string>
+  <string name="showlyMovieRating">电影评分（Showly ID %1$s）</string>
+  <string name="showlyMissingShowRating">剧集评分（TMDB ID %1$s）</string>
+  <string name="showlyMissingMovieRating">电影评分（TMDB ID %1$s）</string>
+  <string name="showlyFlag">观看进度状态（Showly ID %1$s）</string>
+  <string name="showlyListItem">%1$s，第 %2$d 项</string>
+</resources>

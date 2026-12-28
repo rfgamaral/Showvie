@@ -1,7 +1,6 @@
 package com.michaldrabik.showly2
 
 import android.app.Application
-import android.app.NotificationChannel
 import android.os.Build
 import android.os.StrictMode
 import androidx.hilt.work.HiltWorkerFactory
@@ -10,7 +9,7 @@ import com.jakewharton.processphoenix.ProcessPhoenix
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.AppScopeProvider
 import com.michaldrabik.ui_base.common.WidgetsProvider
-import com.michaldrabik.ui_base.utilities.extensions.notificationManager
+import com.michaldrabik.ui_base.fcm.NotificationChannel
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_settings.helpers.AppTheme
 import com.michaldrabik.ui_widgets.calendar.CalendarWidgetProvider
@@ -24,7 +23,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import timber.log.Timber
 import javax.inject.Inject
-import com.michaldrabik.ui_base.fcm.NotificationChannel as AppNotificationChannel
 
 @HiltAndroidApp
 class App :
@@ -74,29 +72,6 @@ class App :
       }
     }
 
-    fun setupNotificationChannels() {
-      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-
-      fun createChannel(channel: AppNotificationChannel) =
-        NotificationChannel(
-          // id =
-          channel.name,
-          // name =
-          channel.displayName,
-          // importance =
-          channel.importance,
-        ).apply {
-          description = channel.description
-        }
-
-      notificationManager().run {
-        createNotificationChannel(createChannel(AppNotificationChannel.GENERAL_INFO))
-        createNotificationChannel(createChannel(AppNotificationChannel.SHOWS_INFO))
-        createNotificationChannel(createChannel(AppNotificationChannel.EPISODES_ANNOUNCEMENTS))
-        createNotificationChannel(createChannel(AppNotificationChannel.MOVIES_ANNOUNCEMENTS))
-      }
-    }
-
     super.onCreate()
 
     if (ProcessPhoenix.isPhoenixProcess(this)) return
@@ -108,7 +83,7 @@ class App :
     AppTheme.fromCode(settingsRepository.theme).applyTo(this)
     setupSettings()
     setupStrictMode()
-    setupNotificationChannels()
+    NotificationChannel.register(this)
   }
 
   override fun requestAllWidgetsUpdate() {

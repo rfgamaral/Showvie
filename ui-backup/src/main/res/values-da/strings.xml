@@ -8,4 +8,23 @@
   <string name="textBackupExportSuccess">Data blev eksporteret med succes.</string>
   <string name="textBackupImportSuccess">Data blev importeret med succes.</string>
   <string name="errorImportCancelled">Dataimporten er blevet annulleret.</string>
+  <string name="textBackupImporting">Importerer…</string>
+  <string name="textBackupImportingTitle">Importerer…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Ugyldig eller ikke-understøttet Showvie-sikkerhedskopi.</string>
+  <string name="errorBackupImport">Kunne ikke importere sikkerhedskopien. Tjek filen og din forbindelse, og prøv igen.</string>
+  <string name="errorBackupExport">Kunne ikke gemme sikkerhedskopien. Tjek filens placering, og prøv igen.</string>
+  <string name="errorBackupValidation">Kunne ikke bekræfte den eksporterede fil. Prøv igen, eller kontakt os, hvis det fortsætter.</string>
+  <string name="textBackupExportSchedule">Tidsplan</string>
+  <string name="textBackupExportOptionOff">Fra</string>
+  <string name="textBackupExportOption6Hours">Hver 6. time</string>
+  <string name="textBackupExportOptionDaily">Hver dag</string>
+  <string name="textBackupExportOption3Day">Hver 3. dag</string>
+  <string name="textBackupExportOptionWeekly">Hver uge</string>
+  <string name="textBackupExportOptionOffMessage">Der tages ikke automatisk sikkerhedskopi.</string>
+  <string name="textBackupExportOptionConfirmMessage">Automatisk sikkerhedskopiering er planlagt.</string>
+  <string name="textBackupExportOption6HoursButton">Planlagt til hver 6. time</string>
+  <string name="textBackupExportOptionDailyButton">Planlagt til hver dag</string>
+  <string name="textBackupExportOption3DayButton">Planlagt til hver 3. dag</string>
+  <string name="textBackupExportOptionWeeklyButton">Planlagt til hver uge</string>
+  <string name="textBackupExportLastTimestamp">Seneste sikkerhedskopi: %s</string>
 </resources>

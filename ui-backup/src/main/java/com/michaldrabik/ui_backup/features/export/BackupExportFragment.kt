@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -119,7 +120,7 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
     writeBackupJsonToFileUseCase(requireContext(), uri, content).fold(
       onSuccess = { /* NO-OP */ },
       onFailure = {
-        showErrorSnack(it)
+        showErrorSnack(R.string.errorBackupExport)
         Timber.e(it)
       },
     )
@@ -134,12 +135,12 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
             viewModel.onExportValidationSuccess()
             showShareSnack(uri)
           }.onFailure {
-            showErrorSnack(it)
+            showErrorSnack(R.string.errorBackupValidation)
             Timber.e(it)
           }
       },
       onFailure = {
-        showErrorSnack(it)
+        showErrorSnack(R.string.errorBackupValidation)
         Timber.e(it)
       },
     )
@@ -153,7 +154,7 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
       addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
-    context?.startActivity(Intent.createChooser(intent, "Share"))
+    context?.startActivity(Intent.createChooser(intent, getString(R.string.textShare)))
   }
 
   private fun showShareSnack(uri: Uri) {
@@ -166,11 +167,11 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
     )
   }
 
-  private fun showErrorSnack(error: Throwable) {
+  private fun showErrorSnack(
+    @StringRes message: Int,
+  ) {
     val host = (requireActivity() as SnackbarHost).provideSnackbarLayout()
-    snackbar = host.showErrorSnackbar(
-      message = error.localizedMessage ?: getString(R.string.errorGeneral),
-    )
+    snackbar = host.showErrorSnackbar(message = getString(message))
   }
 
   override fun onDestroyView() {
@@ -201,7 +202,7 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
         viewModel.clearOneOffState()
       }
       if (error != null) {
-        showErrorSnack(error)
+        showErrorSnack(R.string.errorBackupExport)
         viewModel.clearOneOffState()
       }
     }

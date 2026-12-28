@@ -8,6 +8,7 @@
   <string name="textClose">Close</string>
   <string name="textBackToTop">Back to top</string>
   <string name="textShare">Share</string>
+  <string name="textShareTitle">Share %1$s</string>
   <string name="layoutDetailedList">Detailed list</string>
   <string name="layoutCompactList">Compact list</string>
   <string name="layoutTitledGrid">Posters with titles</string>
@@ -27,14 +28,14 @@
   <string name="textSeason">Season %1$d</string>
   <string name="textSpecials">Specials</string>
   <string name="textEpisode">Episode %1$d</string>
-  <string name="textSeasonEpisode">S.%02d E.%02d</string>
+  <string name="textSeasonEpisode">S.%1$02d E.%2$02d</string>
   <string name="textSortBy">Sort by:</string>
   <string name="textSpoilersWarning">This comment contains spoilers.\nTap to read.</string>
   <string name="textCommentedOn">Commented by %s</string>
   <string name="textNetwork">%1$s (%2$s)</string>
   <string name="textNetworks" comment="TV network like HBO, AMC, Showtime, Disney etc.">Network:</string>
   <string name="textGenres">Genres:</string>
-  <string name="textTba" translatable="false">TBA</string>
+  <string name="textTba">TBA</string>
   <string name="textShows">Shows</string>
   <string name="textMovies">Movies</string>
   <string name="textLists">Lists</string>
@@ -60,8 +61,11 @@
   <string name="textRateDismiss">Don\'t ask again</string>
   <string name="textRatingMovie">Movie</string>
   <string name="textRatingShow">Show</string>
-  <string name="textCopiedToClipboard" translatable="false">Copied to clipboard</string>
-  <string name="textDays">%1$d days</string>
+  <string name="textCopiedToClipboard">Copied to clipboard</string>
+  <plurals name="textDays">
+    <item quantity="one">%1$,d day</item>
+    <item quantity="other">%1$,d days</item>
+  </plurals>
   <string name="textSelectDate">Select Date</string>
   <string name="textDateSelectionTitle">Date Selection</string>
   <string name="textDateSelectionDescription">When did you watch it?</string>
@@ -127,6 +131,15 @@
   <string name="textNewSeasonAvailableSoon">New season will be available soon!</string>
   <string name="textNewMovieAvailable">Movie has been released!</string>
 
+  <string name="channelGeneral">General Info</string>
+  <string name="channelGeneralDescription">General information and announcements</string>
+  <string name="channelShows">Shows Info</string>
+  <string name="channelShowsDescription">Information about shows</string>
+  <string name="channelEpisodes">Episode Announcements</string>
+  <string name="channelEpisodesDescription">Episode and season announcements</string>
+  <string name="channelMovies">Movie Announcements</string>
+  <string name="channelMoviesDescription">Movie announcements</string>
+
   <string name="textMdbListName" translatable="false">MDBList</string>
   <string name="textMdbListSync">MDBList Sync</string>
   <string name="textMdbListUploadTitle">Upload existing data to MDBList?</string>
@@ -187,7 +200,7 @@
   <string name="errorCouldNotLoadMovie">We could not load this movie\'s details at this moment.\nPlease contact us if this keeps happening.</string>
   <string name="errorCouldNotLoadSearchResults">We could not load search results at this moment.\nPlease contact us if this keeps happening.</string>
   <string name="errorNoInternetConnection">No Internet. Please check your connection.</string>
-  <string name="errorCouldNotFindApp" translatable="false">Sorry, we could not find app on this device that could handle this link.</string>
+  <string name="errorCouldNotFindApp">No app on this device can open this link.</string>
 
   <string name="textMdbListLoginSuccess">Signed in to MDBList.</string>
   <string name="textSettingsMdbListAuthorizeTitle">Connect to MDBList</string>

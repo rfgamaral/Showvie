@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Hold styr på det, du ser. Find det næste, du vil se.</string>
+  <string name="onboardingSkip">Spring over</string>
+  <string name="onboardingContinue">Fortsæt</string>
+  <string name="onboardingDone">Færdig</string>
+  <string name="onboardingBack">Tilbage</string>
+  <string name="onboardingStep">Trin %1$d af %2$d</string>
+  <string name="onboardingMdbListHint">Synkroniser din historik, Se senere, bedømmelser og lister på tværs af enheder</string>
+  <string name="onboardingMdbListError">Kunne ikke oprette forbindelse til MDBList. Prøv igen, eller spring dette trin over.</string>
+  <string name="onboardingTrackingHint">Vælg, hvad du vil følge, og hvad du vil se først</string>
+  <string name="onboardingTrackingModeHint">Vælg, hvad du vil kunne finde og følge</string>
+  <string name="onboardingDisplayOrder">Visningsrækkefølge</string>
+  <string name="onboardingDisplayOrderHint">Vælg, om serier eller film skal vises først</string>
+  <string name="onboardingRatings">Bedømmelser</string>
+  <string name="onboardingRatingsHint">Vælg, hvornår du vil bedømme</string>
+  <string name="onboardingQuickHint">Bedøm, så snart du markerer noget som set</string>
+  <string name="onboardingReminderHint">Få påmindelser om det, du registrerer andre steder</string>
+  <string name="onboardingSpoilersHint">Vælg, hvilke oplysninger du vil skjule</string>
+  <string name="onboardingShowsHint">Overalt i Showvie</string>
+  <string name="onboardingMoviesHint">Uden for historikken</string>
+  <string name="onboardingEpisodesHint">Kun for afsnit, du ikke har set</string>
+  <string name="onboardingImages">Billeder</string>
+  <string name="onboardingTitles">Titler</string>
+  <string name="onboardingDescriptions">Beskrivelser</string>
+  <string name="onboardingTap">Tryk for at vise</string>
+  <string name="onboardingTapHint">Tryk på skjulte oplysninger for at se dem</string>
+  <string name="onboardingOff">Fra</string>
+  <string name="onboardingOn">Til</string>
+  <string name="onboardingSaveError">Dine valg kunne ikke gemmes. Prøv igen.</string>
+</resources>

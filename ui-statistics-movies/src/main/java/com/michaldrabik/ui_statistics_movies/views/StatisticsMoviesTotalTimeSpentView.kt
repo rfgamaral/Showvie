@@ -1,6 +1,5 @@
 package com.michaldrabik.ui_statistics_movies.views
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -10,11 +9,8 @@ import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_statistics_movies.R
 import com.michaldrabik.ui_statistics_movies.databinding.ViewStatisticsMoviesCardTotalTimeBinding
-import java.text.NumberFormat
-import java.util.Locale.ENGLISH
 import java.util.concurrent.TimeUnit
 
-@SuppressLint("SetTextI18n")
 class StatisticsMoviesTotalTimeSpentView : MaterialCardView {
 
   constructor(context: Context) : super(context)
@@ -31,20 +27,18 @@ class StatisticsMoviesTotalTimeSpentView : MaterialCardView {
   }
 
   fun bind(timeMinutes: Int) {
-    val formatter = NumberFormat.getNumberInstance(ENGLISH)
-
-    val hours = TimeUnit.MINUTES.toHours(timeMinutes.toLong())
-    val days = TimeUnit.HOURS.toDays(hours)
+    val hours = TimeUnit.MINUTES.toHours(timeMinutes.toLong()).toInt()
+    val days = TimeUnit.MINUTES.toDays(timeMinutes.toLong()).toInt()
 
     with(binding) {
       viewMoviesTotalTimeSpentHoursValue.text =
-        context.getString(R.string.textStatisticsMoviesTotalTimeSpentHours, formatter.format(hours))
+        resources.getQuantityString(R.plurals.textStatisticsMoviesTotalTimeSpentHours, hours, hours)
 
       viewMoviesTotalTimeSpentMinutesValue.text =
-        context.getString(R.string.textStatisticsMoviesTotalTimeSpentMinutes, formatter.format(timeMinutes))
+        resources.getQuantityString(R.plurals.textStatisticsMoviesTotalTimeSpentMinutes, timeMinutes, timeMinutes)
 
       viewMoviesTotalTimeSpentSubValue.text =
-        context.getString(R.string.textStatisticsMoviesTotalTimeSpentDays, formatter.format(days))
+        resources.getQuantityString(R.plurals.textStatisticsMoviesTotalTimeSpentDays, days, days)
     }
   }
 }

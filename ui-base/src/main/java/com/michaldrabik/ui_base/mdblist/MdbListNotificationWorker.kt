@@ -57,7 +57,7 @@ abstract class MdbListNotificationWorker(
   private fun createNotificationChannel(): String {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       val id = "mdblist_sync"
-      val name = "Showvie MDBList Sync"
+      val name = context.getString(R.string.textMdbListSync)
       val channel = NotificationChannel(id, name, NotificationManager.IMPORTANCE_LOW).apply {
         lockscreenVisibility = Notification.VISIBILITY_PRIVATE
         setSound(null, null)

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Regista o que vês. Descobre o que ver a seguir.</string>
+  <string name="onboardingSkip">Saltar</string>
+  <string name="onboardingContinue">Continuar</string>
+  <string name="onboardingDone">Concluir</string>
+  <string name="onboardingBack">Voltar</string>
+  <string name="onboardingStep">Passo %1$d de %2$d</string>
+  <string name="onboardingMdbListHint">Mantém o histórico, a lista «Para ver», as classificações e as tuas listas sincronizados em todos os dispositivos</string>
+  <string name="onboardingMdbListError">Não foi possível estabelecer ligação ao MDBList. Tenta novamente ou salta este passo.</string>
+  <string name="onboardingTrackingHint">Escolhe o que acompanhar e o que aparece primeiro</string>
+  <string name="onboardingTrackingModeHint">Escolhe o que podes explorar e acompanhar</string>
+  <string name="onboardingDisplayOrder">Ordem de apresentação</string>
+  <string name="onboardingDisplayOrderHint">Escolhe se aparecem primeiro as séries ou os filmes</string>
+  <string name="onboardingRatings">Classificações</string>
+  <string name="onboardingRatingsHint">Escolhe quando queres classificar o que viste</string>
+  <string name="onboardingQuickHint">Classifica os títulos assim que os marcas como vistos</string>
+  <string name="onboardingReminderHint">Recebe lembretes do que registaste noutros serviços</string>
+  <string name="onboardingSpoilersHint">Escolhe os detalhes que queres ocultar</string>
+  <string name="onboardingShowsHint">Em toda a aplicação</string>
+  <string name="onboardingMoviesHint">Fora do histórico</string>
+  <string name="onboardingEpisodesHint">Apenas em episódios que ainda não viste</string>
+  <string name="onboardingImages">Imagens</string>
+  <string name="onboardingTitles">Títulos</string>
+  <string name="onboardingDescriptions">Descrições</string>
+  <string name="onboardingTap">Tocar para revelar</string>
+  <string name="onboardingTapHint">Toca nos detalhes ocultos para os ver</string>
+  <string name="onboardingOff">Desativado</string>
+  <string name="onboardingOn">Ativado</string>
+  <string name="onboardingSaveError">Não foi possível guardar as tuas escolhas. Tenta novamente.</string>
+</resources>

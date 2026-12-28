@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textComment">评论</string>
-  <string name="textComments2">评论</string>
+  <string name="textComments2">讨论</string>
   <string name="textNoComments">暂无评论。</string>
+  <string name="textCommentDisclaimer">评论将在 MDBList 上公开发布。请标记剧透内容，尊重他人。</string>
   <string name="textSpoilers">剧透</string>
   <string name="textCommentPosted">您的评论已提交。</string>
   <string name="textCommentDeleted">您的评论已删除。</string>
   <string name="textCommentConfirmDeleteTitle">删除评论</string>
-  <string name="textCommentConfirmDelete">确实是否删除此评论？</string>
+  <string name="textCommentConfirmDelete">确定要删除这条评论吗？</string>
+  <string name="errorCommentFormat">请输入不超过 5,000 个字符的评论。</string>
+  <string name="textReply">回复</string>
+  <string name="textShowReplies">查看回复</string>
 </resources>

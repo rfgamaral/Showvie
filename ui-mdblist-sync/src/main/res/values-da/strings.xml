@@ -2,5 +2,12 @@
 <resources>
   <string name="textMdbListSyncStarted">Synkronisering startet. Den vil fortsætte med at køre i baggrunden.</string>
   <string name="textMdbListSyncStart">Synkroniser Nu</string>
+  <string name="textMdbListSyncDescription">Opret forbindelse for at synkronisere din historik, Se senere, bedømmelser, serier, du har droppet eller sat på pause, og egne lister.</string>
+  <string name="textMdbListCurrent">Ingen afventende uploads.</string>
+  <string name="textMdbListWaiting">Venter på første synkronisering.</string>
+  <string name="textMdbListPending">Venter på at uploade dine ændringer.</string>
+  <string name="textMdbListOffline">Du er offline. Synkroniseringen fortsætter, når du er online igen.</string>
+  <string name="textMdbListLocal">Noget af din aktivitet er kun gemt på denne enhed. Gennemgå den, før du uploader til MDBList.</string>
+  <string name="textMdbListUploadExisting">Upload eksisterende data</string>
   <string name="textMdbListSyncLastTimestamp">Sidst Synkroniseret: %s</string>
 </resources>

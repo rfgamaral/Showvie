@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="showlyImportTitle">Tuo Showlysta</string>
+  <string name="showlyInstructions">Avaa Showlyn Android-sovelluksessa Asetukset → Varmuuskopiointi ja palautus → Vienti. Tallenna JSON-tiedosto ja valitse se täällä.\n\nVoit tarkistaa varmuuskopion ennen tuontia. Showly tallentaa vain yhden katselupäivän elokuvaa tai jaksoa kohden.</string>
+  <string name="showlySelectFile">Valitse varmuuskopio</string>
+  <string name="showlyInvalid">Tiedostoa ei voitu lukea. Valitse Showlyn Android-sovelluksesta viety version 2 JSON-varmuuskopio.</string>
+  <string name="showlyReading">Tarkistetaan varmuuskopiota…</string>
+  <string name="showlyReview">Tarkista tuotavat tiedot</string>
+  <string name="showlyNothing">Ei tuotavaa</string>
+  <string name="showlyEmpty">Varmuuskopio on tyhjä.</string>
+  <string name="showlyConfirm">Showvie vertaa kohteita TMDB:n tietoihin ja lisää puuttuvat tiedot tälle laitteelle. Nykyiset merkinnät säilyvät ennallaan. MDBListiin ei lähetetä mitään.</string>
+  <string name="showlyImporting">Tuonti Showlysta</string>
+  <string name="showlyPreparing">Valmistellaan tuontia…</string>
+  <string name="showlyProgress">Tarkistetaan nimikkeitä ja kausia TMDB:stä…\n%1$,d/%2$,d</string>
+  <string name="showlySaving">Tallennetaan kirjastoasi…</string>
+  <string name="showlyComplete">Tuonti valmis</string>
+  <string name="showlyDone">Valmis</string>
+  <string name="showlyFailed">Tuontia ei voitu viimeistellä. Tarkista yhteytesi ja yritä uudelleen.</string>
+  <string name="showlyShows">Omat sarjat · %1$,d</string>
+  <string name="showlyMovies">Elokuvahistoria · %1$,d</string>
+  <string name="showlyWatches">Katsotut jaksot · %1$,d</string>
+  <string name="showlyWatchlist">Katselulista · %1$,d</string>
+  <string name="showlyHidden">Piilotetut · %1$,d</string>
+  <string name="showlyPinned">Kiinnitetyt · %1$,d</string>
+  <string name="showlyOnHold">Tauolla · %1$,d</string>
+  <string name="showlyRatings">Arviot · %1$,d</string>
+  <string name="showlyLists">Omat listat · %1$,d</string>
+  <string name="showlyItems">Listojen kohteet · %1$,d</string>
+  <string name="showlyExisting">Aiemmat tai päällekkäiset merkinnät · %1$,d</string>
+  <string name="showlySkipped">Ohitetut · %1$,d</string>
+  <string name="showlyUnmatched">%1$s — TMDB-tunnus puuttuu tai on moniselitteinen</string>
+  <string name="showlyUnavailable">%1$s — ei vastaavaa kohdetta TMDB:ssä</string>
+  <string name="showlyShowId">Showly-sarja %1$s</string>
+  <string name="showlyEpisode">%1$s K%2$02dJ%3$02d</string>
+  <string name="showlySeason">%1$s K%2$02d</string>
+  <string name="showlyShowRating">Sarjan arvio (Showly-tunnus %1$s)</string>
+  <string name="showlyMovieRating">Elokuvan arvio (Showly-tunnus %1$s)</string>
+  <string name="showlyMissingShowRating">Sarjan arvio (TMDB-tunnus %1$s)</string>
+  <string name="showlyMissingMovieRating">Elokuvan arvio (TMDB-tunnus %1$s)</string>
+  <string name="showlyFlag">Katselutila (Showly-tunnus %1$s)</string>
+  <string name="showlyListItem">%1$s, kohde %2$d</string>
+</resources>

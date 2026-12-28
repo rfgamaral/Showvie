@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textComment">Comentar</string>
+  <string name="textComments2">Discussão</string>
+  <string name="textNoComments">Ainda não há comentários.</string>
+  <string name="textCommentDisclaimer">O comentário será público no MDBList. Assinala os spoilers e respeita os outros participantes.</string>
+  <string name="textSpoilers">Spoilers</string>
+  <string name="textCommentPosted">O teu comentário foi publicado.</string>
+  <string name="textCommentDeleted">O teu comentário foi eliminado.</string>
+  <string name="textCommentConfirmDeleteTitle">Eliminar comentário</string>
+  <string name="textCommentConfirmDelete">Tens a certeza de que queres eliminar este comentário?</string>
+  <string name="errorCommentFormat">Escreve um comentário com um máximo de 5000 carateres.</string>
+  <string name="textReply">Responder</string>
+  <string name="textShowReplies">Mostrar respostas</string>
+</resources>

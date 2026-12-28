@@ -4,7 +4,7 @@
   <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nGeçmişinizden yalnızca bu izleme kaydı kaldırılacak.</string>
   <string name="textMoviePlayError">Değişiklik doğrulanamadı. Geçmişinizi güncellemek için MDBList ile eşitleyin.</string>
   <string name="textInMyMovies">Geçmişe eklendi</string>
-  <string name="textInMoviesWatchlist">İstek listesine eklendi</string>
+  <string name="textInMoviesWatchlist">İzleme listesine eklendi</string>
   <string name="textInHidden">Gizlenmiş</string>
   <string name="textMovieActorsEmpty">Oyuncular mevcut değil</string>
   <string name="textMovieTrailer">Fragman</string>

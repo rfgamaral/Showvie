@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuLists">Listas</string>
+  <string name="menuList">Lista</string>
+  <string name="textFilters">Filtros:</string>
+  <string name="textListsEmpty">Ainda não tens listas.</string>
+  <string name="textListEmpty">Esta lista está vazia.</string>
+  <string name="textCreateList">Criar lista</string>
+  <string name="textCreateListDescription">Cria uma lista personalizada.</string>
+  <string name="textName">Nome</string>
+  <string name="textDescription">Descrição (opcional)</string>
+  <string name="textDeleteList">Eliminar lista</string>
+  <string name="textEditList">Editar lista</string>
+  <string name="textEditListDescription">Atualiza a tua lista personalizada.</string>
+  <string name="textConfirmDeleteListTitle">Eliminar lista</string>
+  <string name="textConfirmDeleteListSubtitle">Tens a certeza de que queres eliminar esta lista?</string>
+  <string name="textChangeRanks">Alterar ordem</string>
+  <string name="textChangeRanksSubtitle">Arrasta os itens para alterar a ordem da lista</string>
+  <string name="textManageLists">Gerir listas</string>
+  <string name="textManageListsShows">Escolhe em que listas incluir esta série.</string>
+  <string name="textManageListsMovies">Escolhe em que listas incluir este filme.</string>
+  <string name="errorCouldNotCreateList">Não foi possível criar a lista no MDBList. Verifica a ligação e os limites da tua conta.</string>
+  <string name="errorCouldNotUpdateList">Não foi possível atualizar a lista no MDBList. Verifica a ligação e tenta novamente.</string>
+  <string name="errorCouldNotDeleteList">Não foi possível eliminar a lista do MDBList. Verifica a ligação e tenta novamente.</string>
+</resources>

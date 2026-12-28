@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatisticsMovies">Estadísticas</string>
-  <string name="textStatisticsMoviesEmpty">Al menos una película debe estar presente en el <b>Historial</b>\nantes de que se puedan mostrar las estadísticas.</string>
+  <string name="textStatisticsMoviesEmpty">Añade al menos una película al <b>Historial</b>\npara ver las estadísticas.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Tiempo Total Utilizado Viendo</string>
-  <string name="textStatisticsMoviesTotalTimeItIs">y es</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s horas</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s minutos</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">que es alrededor de %s días.</string>
+  <string name="textStatisticsMoviesTotalTimeItIs">equivalentes a</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d hora</item>
+    <item quantity="other">%1$,d horas</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuto</item>
+    <item quantity="other">%1$,d minutos</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">aproximadamente %1$,d día.</item>
+    <item quantity="other">aproximadamente %1$,d días.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Películas Totales Vistas</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s Películas</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d película</item>
+    <item quantity="other">%1$,d películas</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">Géneros Principales</string>
   <string name="textStatisticsMoviesTopGenreSubValue">parece ser santo de tu devoción. Toca para ver más.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">parece ser santo de tu devoción.</string>

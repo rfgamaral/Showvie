@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="showlyImportTitle">استيراد من Showly</string>
+  <string name="showlyInstructions">في تطبيق Showly لنظام Android، انتقل إلى الإعدادات ← نسخة احتياطية واستعادة ← تصدير. احفظ ملف JSON ثم اختره هنا.\n\nيمكنك مراجعة النسخة الاحتياطية قبل الاستيراد. يحفظ Showly تاريخ مشاهدة واحدًا فقط لكل فيلم وحلقة.</string>
+  <string name="showlySelectFile">اختيار نسخة احتياطية</string>
+  <string name="showlyInvalid">تعذّرت قراءة الملف. اختر نسخة احتياطية بالإصدار الثاني من تنسيق JSON تم تصديرها من تطبيق Showly لنظام Android.</string>
+  <string name="showlyReading">جارٍ فحص النسخة الاحتياطية…</string>
+  <string name="showlyReview">مراجعة الاستيراد</string>
+  <string name="showlyNothing">لا توجد بيانات لاستيرادها</string>
+  <string name="showlyEmpty">هذه النسخة الاحتياطية فارغة.</string>
+  <string name="showlyConfirm">سيطابق Showvie هذه العناصر مع بيانات TMDB ويضيف البيانات الناقصة على هذا الجهاز. ستبقى السجلات الحالية كما هي، ولن يُرفع أي شيء إلى MDBList.</string>
+  <string name="showlyImporting">استيراد من Showly</string>
+  <string name="showlyPreparing">جارٍ التحضير للاستيراد…</string>
+  <string name="showlyProgress">جارٍ التحقق من العناوين والمواسم في TMDB…\n%1$,d من %2$,d</string>
+  <string name="showlySaving">جارٍ حفظ مكتبتك…</string>
+  <string name="showlyComplete">اكتمل الاستيراد</string>
+  <string name="showlyDone">تم</string>
+  <string name="showlyFailed">تعذّر إكمال الاستيراد. تحقّق من اتصالك وحاول مجددًا.</string>
+  <string name="showlyShows">مسلسلاتي · %1$,d</string>
+  <string name="showlyMovies">سجل مشاهدة الأفلام · %1$,d</string>
+  <string name="showlyWatches">الحلقات التي شاهدتها · %1$,d</string>
+  <string name="showlyWatchlist">قائمة المشاهدة · %1$,d</string>
+  <string name="showlyHidden">المخفية · %1$,d</string>
+  <string name="showlyPinned">المثبّتة · %1$,d</string>
+  <string name="showlyOnHold">المعلقة · %1$,d</string>
+  <string name="showlyRatings">التقييمات · %1$,d</string>
+  <string name="showlyLists">القوائم المخصّصة · %1$,d</string>
+  <string name="showlyItems">عناصر القوائم · %1$,d</string>
+  <string name="showlyExisting">السجلات الموجودة أو المكرّرة · %1$,d</string>
+  <string name="showlySkipped">العناصر التي تم تخطّيها · %1$,d</string>
+  <string name="showlyUnmatched">%1$s — معرّف TMDB مفقود أو غير واضح</string>
+  <string name="showlyUnavailable">%1$s — لا يوجد سجل مطابق في TMDB</string>
+  <string name="showlyShowId">مسلسل Showly رقم %1$s</string>
+  <string name="showlyEpisode">%1$s، الموسم %2$02d الحلقة %3$02d</string>
+  <string name="showlySeason">%1$s، الموسم %2$02d</string>
+  <string name="showlyShowRating">تقييم مسلسل (معرّف Showly ‏%1$s)</string>
+  <string name="showlyMovieRating">تقييم فيلم (معرّف Showly ‏%1$s)</string>
+  <string name="showlyMissingShowRating">تقييم مسلسل (معرّف TMDB ‏%1$s)</string>
+  <string name="showlyMissingMovieRating">تقييم فيلم (معرّف TMDB ‏%1$s)</string>
+  <string name="showlyFlag">حالة التقدّم (معرّف Showly ‏%1$s)</string>
+  <string name="showlyListItem">%1$s، العنصر %2$d</string>
+</resources>

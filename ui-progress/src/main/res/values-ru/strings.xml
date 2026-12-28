@@ -2,10 +2,15 @@
 <resources>
   <string name="tabCalendar">Календарь</string>
   <string name="tabProgress">Прогресс</string>
-  <string name="textCalendarEmpty">Нет новых эпизодов.</string>
-  <string name="textRecentsEmpty">Недавно вышедших эпизодов нет.</string>
+  <string name="tabHistory">История</string>
+  <string name="textCalendarEmpty">В ближайшее время новых серий нет.</string>
+  <string name="textRecentsEmpty">Нет недавно вышедших серий.</string>
+  <string name="textHistoryEmpty">В истории пока ничего нет.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">На паузе</string>
   <string name="textDiscoverShows">Найти сериалы</string>
+  <string name="textDropped">Брошенные</string>
+  <string name="textResumeShow">Продолжить</string>
+  <string name="textNoNextEpisode">Следующая серия недоступна</string>
   <string name="textEpisodeInfo">Подробнее</string>
   <string name="textMdbListSynchronize">Импортировать из MDBList</string>
   <string name="textProgressEmpty">Ваш <b>Прогресс</b> в настоящее время пуст.\n\nПосетите вкладку <b>Открытия</b>, чтобы добавить сериалы или импортировать вашу коллекцию MDBList.</string>

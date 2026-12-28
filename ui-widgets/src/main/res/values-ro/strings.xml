@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuProgress">Progres</string>
+  <string name="menuCalendar">Calendar</string>
+  <string name="widgetShowsProgress">Progresul serialelor</string>
+  <string name="widgetMoviesProgress">Progresul filmelor</string>
+  <string name="widgetShowsCalendar">Calendarul serialelor</string>
+  <string name="widgetMoviesCalendar">Calendarul filmelor</string>
+</resources>

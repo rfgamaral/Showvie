@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textMdbListLogoutSuccess">Wylogowano.</string>
+  <string name="textMdbListLogoutSuccess">Wylogowano z MDBList.</string>
   <string name="textImagesCacheCleared">Pamięć podręczna obrazków została wyczyszczona.</string>
   <string name="textTurnOff">Wyłącz</string>
   <string name="textSettings">Ustawienia</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOut">Zalogowano. Kliknij aby wylogować.</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Zalogowano jako %1$s.\nKliknij aby wylogować.</string>
-  <string name="textSettingsMdbListQuickSyncTitle">MDBList Szybki Upload</string>
-  <string name="textSettingsMdbListQuickRemoveTitle">MDBList Usuwanie Danych</string>
-  <string name="textSettingsMdbListQuickRemoveSummary">Podczas usuwania danych z aplikacji, proponuj również usunięcie ich z konta MDBList.</string>
-  <string name="textSettingsGeneral">Ogólne</string>
-  <string name="textSettingsRecentShowsTitle">Ilość Ostatnio Dodanych</string>
+  <string name="textSettingsMdbListAccount">Konto MDBList</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignIn">Dotknij, aby zalogować się do MDBList i korzystać z automatycznej synchronizacji, zbiorczych ocen i dyskusji.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOut">Zalogowano. Dotknij, aby się wylogować.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Zalogowano jako %1$s. Dotknij, aby się wylogować.</string>
+  <string name="textSettingsMdbListImportTitle">Automatyczny import</string>
+  <string name="textSettingsMdbListImportSummary">Sprawdzaj zmiany w MDBList w tle i po otwarciu Showvie.</string>
+  <string name="textSettingsMdbListQuickSyncTitle">Natychmiastowe wysyłanie</string>
+  <string name="textSettingsMdbListQuickSyncSummary">Automatycznie wysyłaj zmiany do MDBList od razu po ich wprowadzeniu w Showvie.</string>
+  <string name="textSettingsMdbListQuickRemoveTitle">Synchronizuj usunięcia</string>
+  <string name="textSettingsMdbListQuickRemoveSummary">Pytaj, czy usunąć pozycje również z MDBList. Gdy włączone jest natychmiastowe wysyłanie, usunięcia z własnych list i Szybkiego postępu są synchronizowane automatycznie.</string>
+  <string name="textSettingsGeneral">Ogólne i interfejs</string>
+  <string name="textSettingsTracking">Śledzenie</string>
+  <string name="textSettingsRecentShowsTitle">Liczba ostatnio dodanych tytułów</string>
   <string name="textSettingsRecentShowsSummary">Liczba ostatnio dodanych elementów w zakładce \'Kolekcja\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Sekcja \'Nadchodzące\'</string>
   <string name="textSettingsUpcomingSectionSummary">Włącz/wyłącz sekcję \"Nadchodzące\" w zakładce \"Postęp\".</string>
@@ -23,6 +29,14 @@
   <string name="textSettingsDateFormatTitle">Format Daty i Czasu</string>
   <string name="textSettingsIncludeSpecialsTitle">Sezony Specjalne</string>
   <string name="textSettingsIncludeSpecialsSummary">Pokaż \'Specjalne\' sezony na ekranie informacji o serialu.</string>
+  <string name="textSettingsQuickRatingsTitle">Szybkie oceny</string>
+  <string name="textSettingsQuickRatingsMessage">Poproś o ocenę po oznaczeniu pozycji jako obejrzanej.</string>
+  <string name="textSettingsRatingRemindersTitle">Przypomnienia o ocenie</string>
+  <string name="textSettingsRatingRemindersMessage">Przypominaj o nieocenionych pozycjach obejrzanych gdzie indziej.</string>
+  <string name="textSettingsRatingSeasons">Sezony</string>
+  <string name="textSettingsRatingEpisodes">Odcinki</string>
+  <string name="textSettingsRatingOff">Wyłączone</string>
+  <string name="textSettingsRatingEverything">Wszystko</string>
   <string name="textSettingsNotifications">Powiadomienia</string>
   <string name="textSettingsPushNotificationsTitle">Powiadomienia Push</string>
   <string name="textSettingsShowsNotificationsSummary">Otrzymuj powiadomienia o nowych filmach, odcinkach, sezonach.</string>
@@ -35,7 +49,15 @@
   <string name="textSettingsContactDeveloperTitle">Skontaktuj się z twórcą</string>
   <string name="textSettingsDeleteCacheTitle">Wyczyść Obrazki</string>
   <string name="textSettingsDeleteCacheSummary">Kliknij aby wyczyścić pamięć podręczną obrazków jeżeli występują problemy z ich ładowaniem.</string>
-  <string name="textSettingsLogoutTitle">MDBList Wylogowanie</string>
+  <string name="textSettingsLogoutTitle">Wylogować się z MDBList?</string>
+  <string name="textSettingsLogoutMessage">Kolekcja pozostanie na tym urządzeniu. Oczekujące wysyłki zostaną anulowane.</string>
+  <string name="textSettingsTrackingMode">Co śledzić</string>
+  <string name="textSettingsFirstTab">Pierwsza karta</string>
+  <string name="textSettingsTrackingRestart">Zmiana tego ustawienia spowoduje ponowne uruchomienie Showvie.</string>
+  <string name="textSettingsApplyRestart">Zastosuj i uruchom ponownie</string>
+  <string name="textTrackBoth">Seriale i filmy</string>
+  <string name="textTrackShowsOnly">Tylko seriale</string>
+  <string name="textTrackMoviesOnly">Tylko filmy</string>
   <string name="textSettingsWidgets">Widgety</string>
   <string name="textSettingsThemeWidgetsTitle">Motyw</string>
   <string name="textSettingsThemeWidgetsSummary">Wybierz motyw widgetów.</string>
@@ -52,6 +74,10 @@
   <string name="textSettingsStreamingServicesMessage">Wyświetlaj dane usług streamingowych.</string>
   <string name="textSettingsProgressNextEpisodeTitle">Następny Odcinek</string>
   <string name="textSettingsProgressNextEpisodeMessage">Wybieraj następny odcinek z użyciem:</string>
+  <string name="textWatchlistAdditionTitle">Dodaj też do listy Na później</string>
+  <string name="textSettingsWatchlistAdditionMessage">Gdy dodajesz nieobejrzany serial do listy Moje seriale.</string>
+  <string name="textAlways">Zawsze</string>
+  <string name="textAsk">Pytaj</string>
   <string name="textSettingsDateSelectionTitle">Wybór daty</string>
   <string name="textSettingsDateSelectionMessage">Wybierz domyślną opcję wyboru daty.</string>
   <string name="textSettingsTabletColumnsTitle">Liczba kolumn w listach</string>
@@ -61,6 +87,8 @@
   <string name="textSettingsBackupExportDescription">Eksportuj dane, aby utworzyć kopię zapasową lub przenieść je na nowe urządzenie.</string>
   <string name="textSettingsBackupImportTitle">Import</string>
   <string name="textSettingsBackupImportDescription">Importuj plik kopii zapasowej, aby przywrócić dane na tym urządzeniu.</string>
+  <string name="textSettingsShowlyImportTitle">Importuj z Showly</string>
+  <string name="textSettingsShowlyImportDescription">Przenieś swoją bibliotekę z kopii zapasowej Showly.</string>
   <string name="textSettingsSpoilers">Spoilery</string>
   <string name="textSettingsSpoilersShows">Seriale</string>
   <string name="textSettingsSpoilersShowsSummary">Ustawienia spoilerów dla seriali.</string>
@@ -72,7 +100,7 @@
   <string name="textSettingsSpoilersShowsRatingsWatchlistDescription">Ukryj <b>ocenę</b> seriali dodanych do Na Później</string>
   <string name="textSettingsSpoilersShowsOverviewsHiddenTitle">Ukryte</string>
   <string name="textSettingsSpoilersShowsOverviewsHiddenDescription">Ukryj <b>opis</b> seriali dodanych do Ukrytych</string>
-  <string name="textSettingsSpoilersShowsRatingsHiddenDescription">Ukryj <b>opis</b> seriali dodanych do Ukrytych</string>
+  <string name="textSettingsSpoilersShowsRatingsHiddenDescription">Ukryj <b>ocenę</b> seriali dodanych do Ukrytych</string>
   <string name="textSettingsSpoilersShowsOverviewsNotCollectedTitle">Nie w kolekcji</string>
   <string name="textSettingsSpoilersShowsOverviewsNotCollectedDescription">Ukryj <b>opis</b> seriali, które nie są w twojej kolekcji</string>
   <string name="textSettingsSpoilersShowsRatingsNotCollectedDescription">Ukryj <b>ocenę</b> seriali, które nie są w twojej kolekcji</string>
@@ -102,4 +130,5 @@
   <string name="textNextEpisodeOldest">Najstarszy nieobejrzany odcinek</string>
   <string name="textDateSelectionAsk">Zawsze pytaj</string>
   <string name="textDateSelectionNow">Zawsze \"Teraz\"</string>
+  <string name="errorMdbListRevoke">Wylogowano na tym urządzeniu. Nie udało się potwierdzić cofnięcia dostępu. Sprawdź połączone aplikacje w MDBList.</string>
 </resources>

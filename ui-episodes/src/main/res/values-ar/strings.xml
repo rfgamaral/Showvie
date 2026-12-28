@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textSeasonEpisodeDate">الموسم %02d الحلقة %02d | %s</string>
+  <string name="textSeasonEpisodeDate">الموسم %1$02d الحلقة %2$02d | %3$s</string>
   <string name="textLoadCommentsCount">تعليقات (%d)</string>
-  <string name="textVotes">%.1f (%d تقييم)</string>
+  <plurals name="textVotes">
+    <item quantity="zero">%1$.1f (لا تقييمات)</item>
+    <item quantity="one">%1$.1f (تقييم واحد)</item>
+    <item quantity="two">%1$.1f (تقييمان)</item>
+    <item quantity="few">%1$.1f (%2$,d تقييمات)</item>
+    <item quantity="many">%1$.1f (%2$,d تقييمًا)</item>
+    <item quantity="other">%1$.1f (%2$,d تقييم)</item>
+  </plurals>
 </resources>

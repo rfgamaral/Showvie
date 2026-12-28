@@ -32,7 +32,6 @@ internal sealed class HistoryListItem(
 
   data class Header(
     val date: LocalDateTime,
-    val language: String,
   ) : HistoryListItem(
       show = Show.EMPTY,
       image = Image.createUnknown(ImageType.POSTER),

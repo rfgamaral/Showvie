@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">İzlediklerinizi takip edin. Sırada ne izleyeceğinizi keşfedin.</string>
+  <string name="onboardingSkip">Atla</string>
+  <string name="onboardingContinue">Devam et</string>
+  <string name="onboardingDone">Bitti</string>
+  <string name="onboardingBack">Geri</string>
+  <string name="onboardingStep">Adım %1$d/%2$d</string>
+  <string name="onboardingMdbListHint">İzleme geçmişinizi, izleme listenizi, oylarınızı ve listelerinizi tüm cihazlarınızda eşitleyin</string>
+  <string name="onboardingMdbListError">MDBList’e bağlanılamadı. Tekrar deneyin veya bu adımı atlayın.</string>
+  <string name="onboardingTrackingHint">Neleri takip edeceğinizi ve önce neyin görüneceğini seçin</string>
+  <string name="onboardingTrackingModeHint">Nelere göz atabileceğinizi ve neleri takip edebileceğinizi seçin</string>
+  <string name="onboardingDisplayOrder">Görüntüleme Sırası</string>
+  <string name="onboardingDisplayOrderHint">Önce dizilerin mi yoksa filmlerin mi görüneceğini seçin</string>
+  <string name="onboardingRatings">Oylar</string>
+  <string name="onboardingRatingsHint">Ne zaman oy vermenizin isteneceğini seçin</string>
+  <string name="onboardingQuickHint">İzlendi olarak işaretler işaretlemez oy verin</string>
+  <string name="onboardingReminderHint">Başka yerlerde izlendi olarak işaretledikleriniz için hatırlatma alın</string>
+  <string name="onboardingSpoilersHint">Hangi ayrıntıların gizleneceğini seçin</string>
+  <string name="onboardingShowsHint">Showvie genelinde</string>
+  <string name="onboardingMoviesHint">Geçmiş dışında</string>
+  <string name="onboardingEpisodesHint">Yalnızca izlemediğiniz bölümlerde</string>
+  <string name="onboardingImages">Görseller</string>
+  <string name="onboardingTitles">Başlıklar</string>
+  <string name="onboardingDescriptions">Açıklamalar</string>
+  <string name="onboardingTap">Göstermek için dokun</string>
+  <string name="onboardingTapHint">Gizli ayrıntıları görmek için üzerlerine dokunun</string>
+  <string name="onboardingOff">Kapalı</string>
+  <string name="onboardingOn">Açık</string>
+  <string name="onboardingSaveError">Seçimleriniz kaydedilemedi. Lütfen tekrar deneyin.</string>
+</resources>

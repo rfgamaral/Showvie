@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="showlyImportTitle">Importa da Showly</string>
+  <string name="showlyInstructions">In Showly per Android, vai su Impostazioni → Backup e ripristino → Esporta. Salva il file JSON e selezionalo qui.\n\nPuoi controllare il backup prima di importarlo. Showly salva una sola data di visione per ogni film ed episodio.</string>
+  <string name="showlySelectFile">Scegli backup</string>
+  <string name="showlyInvalid">Impossibile leggere il file. Scegli un backup JSON di versione 2 esportato da Showly per Android.</string>
+  <string name="showlyReading">Verifica del backup…</string>
+  <string name="showlyReview">Controlla importazione</string>
+  <string name="showlyNothing">Niente da importare</string>
+  <string name="showlyEmpty">Questo backup è vuoto.</string>
+  <string name="showlyConfirm">Showvie controllerà questi elementi su TMDB e aggiungerà i dati mancanti su questo dispositivo. Le voci esistenti non verranno modificate. Non verrà caricato nulla su MDBList.</string>
+  <string name="showlyImporting">Importazione da Showly</string>
+  <string name="showlyPreparing">Preparazione dell’importazione…</string>
+  <string name="showlyProgress">Verifica di titoli e stagioni su TMDB…\n%1$,d di %2$,d</string>
+  <string name="showlySaving">Salvataggio della raccolta…</string>
+  <string name="showlyComplete">Importazione completata</string>
+  <string name="showlyDone">Fine</string>
+  <string name="showlyFailed">Impossibile completare l’importazione. Controlla la connessione e riprova.</string>
+  <string name="showlyShows">Le mie serie · %1$,d</string>
+  <string name="showlyMovies">Cronologia dei film · %1$,d</string>
+  <string name="showlyWatches">Episodi visti · %1$,d</string>
+  <string name="showlyWatchlist">Da vedere · %1$,d</string>
+  <string name="showlyHidden">Nascosti · %1$,d</string>
+  <string name="showlyPinned">In evidenza · %1$,d</string>
+  <string name="showlyOnHold">In pausa · %1$,d</string>
+  <string name="showlyRatings">Valutazioni · %1$,d</string>
+  <string name="showlyLists">Liste personalizzate · %1$,d</string>
+  <string name="showlyItems">Elementi delle liste · %1$,d</string>
+  <string name="showlyExisting">Voci già presenti o duplicate · %1$,d</string>
+  <string name="showlySkipped">Voci ignorate · %1$,d</string>
+  <string name="showlyUnmatched">%1$s — ID TMDB mancante o ambiguo</string>
+  <string name="showlyUnavailable">%1$s — nessuna corrispondenza su TMDB</string>
+  <string name="showlyShowId">Serie Showly %1$s</string>
+  <string name="showlyEpisode">%1$s S%2$02dE%3$02d</string>
+  <string name="showlySeason">%1$s S%2$02d</string>
+  <string name="showlyShowRating">Valutazione della serie (ID Showly %1$s)</string>
+  <string name="showlyMovieRating">Valutazione del film (ID Showly %1$s)</string>
+  <string name="showlyMissingShowRating">Valutazione della serie (ID TMDB %1$s)</string>
+  <string name="showlyMissingMovieRating">Valutazione del film (ID TMDB %1$s)</string>
+  <string name="showlyFlag">Stato di avanzamento (ID Showly %1$s)</string>
+  <string name="showlyListItem">%1$s, elemento %2$d</string>
+</resources>

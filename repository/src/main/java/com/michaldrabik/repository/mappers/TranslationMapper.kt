@@ -17,7 +17,7 @@ class TranslationMapper @Inject constructor() {
     Translation(
       title = value?.data?.title ?: value?.data?.name.orEmpty(),
       overview = value?.data?.overview.orEmpty(),
-      language = value?.iso_639_1.orEmpty(),
+      language = value?.language.orEmpty(),
     )
 
   fun fromNetwork(

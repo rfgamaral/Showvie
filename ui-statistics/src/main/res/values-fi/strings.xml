@@ -4,13 +4,28 @@
   <string name="textStatisticsEmpty"><b>Omissa sarjoissa</b> on oltava ainakin\nyksi sarja ennen kuin tilastoja voidaan näyttää.</string>
   <string name="textStatisticsMostWatchedShows">Katsotuimmat sarjat</string>
   <string name="textStatisticsTotalTimeSpent">Kokonaiskatseluaika on</string>
-  <string name="textStatisticsTotalTimeItIs">joka on</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s tuntia</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s minuuttia</string>
-  <string name="textStatisticsTotalTimeSpentDays">eli noin %s päivää.</string>
+  <string name="textStatisticsTotalTimeItIs">eli</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d tunti</item>
+    <item quantity="other">%1$,d tuntia</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuutti</item>
+    <item quantity="other">%1$,d minuuttia</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">eli noin %1$,d päivä.</item>
+    <item quantity="other">eli noin %1$,d päivää.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">Jaksoja katsottu</string>
-  <string name="textStatisticsTotalEpisodesCount">%s jaksoa</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">kattaen %s sarjaa.</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d jakso</item>
+    <item quantity="other">%1$,d jaksoa</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">yhdestä sarjasta.</item>
+    <item quantity="other">yhteensä %1$,d sarjasta.</item>
+  </plurals>
   <string name="textStatisticsTopGenre">Suosituimmat tyylilajit</string>
   <string name="textStatisticsTopGenreSubValue">näyttävät olevan juttusi. Napauta nähdäksesi lisää.</string>
   <string name="textStatisticsTopGenreSubValue2">näyttävät olevan juttusi.</string>
@@ -18,5 +33,5 @@
   <string name="textStatisticsRatings">Viimeksi arvioidut</string>
   <string name="textStatisticsHours">tuntia</string>
   <string name="textStatisticsEpisodes">Jaksot</string>
-  <string name="textStatisticsSeasons">kautta</string>
+  <string name="textStatisticsSeasons">Kaudet</string>
 </resources>

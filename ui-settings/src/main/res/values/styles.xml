@@ -25,7 +25,6 @@
     <item name="android:layout_height">wrap_content</item>
     <item name="android:textColor">?android:attr/textColorSecondary</item>
     <item name="android:textSize">12sp</item>
-    <item name="android:maxLines">3</item>
   </style>
 
   <style name="Settings.ItemLayout" parent="Settings">

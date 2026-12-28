@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textMdbListLogoutSuccess">Olet kirjautunut ulos.</string>
+  <string name="textMdbListLogoutSuccess">Olet kirjautunut ulos MDBLististä.</string>
   <string name="textImagesCacheCleared">Kuvavälimuisti tyhjennettiin.</string>
   <string name="textTurnOff">Poista käytöstä</string>
   <string name="textSettings">Asetukset</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOut">Kirjautuneena. Kirjaudu ulos napauttamalla.</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Kirjautuneena tunnuksella %1$s. Kirjaudu ulos napauttamalla.</string>
-  <string name="textSettingsMdbListQuickSyncTitle">MDBList-pikalähetys</string>
-  <string name="textSettingsMdbListQuickRemoveTitle">Poista tiedot MDBList-tililtä</string>
-  <string name="textSettingsMdbListQuickRemoveSummary">Tarjoa tietojen poistoa MDBList-tililtäsi, kun olet poistanut ne sovelluksesta.</string>
-  <string name="textSettingsGeneral">Yleiset ja käyttölittymä</string>
+  <string name="textSettingsMdbListAccount">MDBList-tili</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignIn">Kirjaudu MDBListiin napauttamalla. Saat käyttöösi automaattisen synkronoinnin, yhdistetyt arviot ja keskustelut.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOut">Olet kirjautunut sisään. Kirjaudu ulos napauttamalla.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Olet kirjautunut käyttäjänä %1$s. Kirjaudu ulos napauttamalla.</string>
+  <string name="textSettingsMdbListImportTitle">Automaattinen tuonti</string>
+  <string name="textSettingsMdbListImportSummary">Tarkista MDBListin muutokset taustalla ja kun avaat Showvien.</string>
+  <string name="textSettingsMdbListQuickSyncTitle">Välitön lähetys</string>
+  <string name="textSettingsMdbListQuickSyncSummary">Lähetä Showviessa tekemäsi muutokset heti automaattisesti MDBListiin.</string>
+  <string name="textSettingsMdbListQuickRemoveTitle">Synkronoi poistot</string>
+  <string name="textSettingsMdbListQuickRemoveSummary">Kysy, poistetaanko kohteet myös MDBLististä. Jos välitön lähetys on käytössä, poistot omilta listoilta ja pikakatselutilasta synkronoidaan automaattisesti.</string>
+  <string name="textSettingsGeneral">Yleiset ja käyttöliittymä</string>
+  <string name="textSettingsTracking">Seuranta</string>
   <string name="textSettingsRecentShowsTitle">Hiljattain lisättyjen määrä</string>
   <string name="textSettingsRecentShowsSummary">Kokoelmassa näytettävien, hiljattain lisättyjen kohteiden määrä.</string>
   <string name="textSettingsUpcomingSectionTitle">Tulossa-osio</string>
@@ -23,6 +29,14 @@
   <string name="textSettingsDateFormatTitle">Päiväysten ja kellonaikojen esitys</string>
   <string name="textSettingsIncludeSpecialsTitle">Erikoiskaudet</string>
   <string name="textSettingsIncludeSpecialsSummary">Näytä erikoistuotantokaudet sarjojen tiedoissa.</string>
+  <string name="textSettingsQuickRatingsTitle">Pika-arviot</string>
+  <string name="textSettingsQuickRatingsMessage">Pyydä arviota, kun merkitset kohteen katsotuksi.</string>
+  <string name="textSettingsRatingRemindersTitle">Arviomuistutukset</string>
+  <string name="textSettingsRatingRemindersMessage">Muistuta muualla katsomistasi kohteista, joita et ole vielä arvioinut.</string>
+  <string name="textSettingsRatingSeasons">Kaudet</string>
+  <string name="textSettingsRatingEpisodes">Jaksot</string>
+  <string name="textSettingsRatingOff">Ei käytössä</string>
+  <string name="textSettingsRatingEverything">Kaikki</string>
   <string name="textSettingsNotifications">Ilmoitukset</string>
   <string name="textSettingsPushNotificationsTitle">Push-ilmoitukset</string>
   <string name="textSettingsShowsNotificationsSummary">Vastaanota ilmoituksia uusista elokuvista sekä seuraamiesi sarjojen jaksoista ja tuotantokausista.</string>
@@ -35,7 +49,15 @@
   <string name="textSettingsContactDeveloperTitle">Ota yhteyttä kehittäjään</string>
   <string name="textSettingsDeleteCacheTitle">Tyhjennä kuvavälimuisti</string>
   <string name="textSettingsDeleteCacheSummary">Tyhjennä paikallinen kuvavälimuisti napauttamalla. Tämä saattaa auttaa, jos sarjojen kuvat eivät lataudu oikein.</string>
-  <string name="textSettingsLogoutTitle">MDBList-uloskirjaus</string>
+  <string name="textSettingsLogoutTitle">Kirjaudutaanko ulos MDBLististä?</string>
+  <string name="textSettingsLogoutMessage">Kokoelmasi säilyy tällä laitteella. Odottavat lähetykset perutaan.</string>
+  <string name="textSettingsTrackingMode">Seurattava sisältö</string>
+  <string name="textSettingsFirstTab">Ensimmäinen välilehti</string>
+  <string name="textSettingsTrackingRestart">Tämän asetuksen muuttaminen käynnistää Showvien uudelleen.</string>
+  <string name="textSettingsApplyRestart">Käytä ja käynnistä uudelleen</string>
+  <string name="textTrackBoth">Sarjat ja elokuvat</string>
+  <string name="textTrackShowsOnly">Vain sarjat</string>
+  <string name="textTrackMoviesOnly">Vain elokuvat</string>
   <string name="textSettingsWidgets">Widgetit</string>
   <string name="textSettingsThemeWidgetsTitle">Teema</string>
   <string name="textSettingsThemeWidgetsSummary">Valitse widgettien teema.</string>
@@ -52,6 +74,10 @@
   <string name="textSettingsStreamingServicesMessage">Näytä suoratoistopalveluiden tiedot.</string>
   <string name="textSettingsProgressNextEpisodeTitle">Seuraava jakso</string>
   <string name="textSettingsProgressNextEpisodeMessage">Seuraavan jakson laskentaperuste:</string>
+  <string name="textWatchlistAdditionTitle">Lisää myös katselulistalle</string>
+  <string name="textSettingsWatchlistAdditionMessage">Kun lisäät katsomattoman sarjan omiin sarjoihisi.</string>
+  <string name="textAlways">Aina</string>
+  <string name="textAsk">Kysy</string>
   <string name="textSettingsDateSelectionTitle">Päiväyksen valinta</string>
   <string name="textSettingsDateSelectionMessage">Valitse päiväyksen oletusvalinta.</string>
   <string name="textSettingsTabletColumnsTitle">Listausten sarakemäärä</string>
@@ -61,6 +87,8 @@
   <string name="textSettingsBackupExportDescription">Vie tietosi tiedostoon varmuuskopioidaksesi tai siirtääksesi ne uuteen laitteeseen.</string>
   <string name="textSettingsBackupImportTitle">Tuonti</string>
   <string name="textSettingsBackupImportDescription">Palauta tietosi tälle laitteelle tuomalla aiemmin luotu varmuuskopio.</string>
+  <string name="textSettingsShowlyImportTitle">Tuo Showlysta</string>
+  <string name="textSettingsShowlyImportDescription">Siirrä kirjastosi Showlyn varmuuskopiosta.</string>
   <string name="textSettingsSpoilers">Juonipaljastukset</string>
   <string name="textSettingsSpoilersShows">Sarjat</string>
   <string name="textSettingsSpoilersShowsSummary">Hallitse sarjojen jounipaljastusasetuksia.</string>
@@ -102,4 +130,5 @@
   <string name="textNextEpisodeOldest">Vanhin katsomaton jakso</string>
   <string name="textDateSelectionAsk">Kysy aina</string>
   <string name="textDateSelectionNow">Valitse \"Nyt\"</string>
+  <string name="errorMdbListRevoke">Olet kirjautunut ulos tällä laitteella. Käyttöoikeuden perumista ei voitu vahvistaa. Tarkista yhdistetyt sovellukset MDBListissä.</string>
 </resources>

@@ -2,5 +2,8 @@
 <resources>
   <string name="textSeasonEpisodeDate">T.%1$02d E.%2$02d | %3$s</string>
   <string name="textLoadCommentsCount">Comentarios (%d)</string>
-  <string name="textVotes">%.1f (%d votos)</string>
+  <plurals name="textVotes">
+    <item quantity="one">%1$.1f (%2$,d voto)</item>
+    <item quantity="other">%1$.1f (%2$,d votos)</item>
+  </plurals>
 </resources>

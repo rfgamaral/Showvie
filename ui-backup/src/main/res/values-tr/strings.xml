@@ -8,4 +8,23 @@
   <string name="textBackupExportSuccess">Veriler başarıyla dışa aktarıldı.</string>
   <string name="textBackupImportSuccess">Veriler başarıyla içe aktarıldı.</string>
   <string name="errorImportCancelled">Veri içe aktarma iptal edildi.</string>
+  <string name="textBackupImporting">İçe aktarılıyor…</string>
+  <string name="textBackupImportingTitle">İçe aktarılıyor…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Showvie yedek dosyası geçersiz veya desteklenmiyor.</string>
+  <string name="errorBackupImport">Yedek içe aktarılamadı. Dosyayı ve bağlantınızı kontrol edip tekrar deneyin.</string>
+  <string name="errorBackupExport">Yedek kaydedilemedi. Dosya konumunu kontrol edip tekrar deneyin.</string>
+  <string name="errorBackupValidation">Dışa aktarılan dosya doğrulanamadı. Tekrar deneyin veya sorun devam ederse bizimle iletişime geçin.</string>
+  <string name="textBackupExportSchedule">Zamanlama</string>
+  <string name="textBackupExportOptionOff">Kapalı</string>
+  <string name="textBackupExportOption6Hours">6 saatte bir</string>
+  <string name="textBackupExportOptionDaily">Her gün</string>
+  <string name="textBackupExportOption3Day">3 günde bir</string>
+  <string name="textBackupExportOptionWeekly">Her hafta</string>
+  <string name="textBackupExportOptionOffMessage">Otomatik yedekleme yapılmayacak.</string>
+  <string name="textBackupExportOptionConfirmMessage">Otomatik yedekleme planlandı.</string>
+  <string name="textBackupExportOption6HoursButton">6 saatte bir çalışacak</string>
+  <string name="textBackupExportOptionDailyButton">Her gün çalışacak</string>
+  <string name="textBackupExportOption3DayButton">3 günde bir çalışacak</string>
+  <string name="textBackupExportOptionWeeklyButton">Her hafta çalışacak</string>
+  <string name="textBackupExportLastTimestamp">Son yedekleme: %s</string>
 </resources>

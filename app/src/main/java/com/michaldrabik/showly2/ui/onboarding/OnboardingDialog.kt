@@ -160,7 +160,7 @@ class OnboardingDialog : DialogFragment(R.layout.dialog_onboarding) {
         params.marginEnd = size / 2
         steps.addView(dot, params)
       }
-      val locale = Locale(viewModel.language.code)
+      val locale = Locale.forLanguageTag(viewModel.language.code)
       next.text = when (step) {
         Step.WELCOME -> context.getLocaleStringResource(locale, R.string.textDisclaimerConfirmText)
         Step.SPOILERS -> getString(if (step == lastStep) R.string.onboardingDone else R.string.onboardingContinue)

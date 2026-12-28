@@ -105,7 +105,7 @@ internal class HistoryItemView : ShowView<HistoryListItem.Episode> {
   }
 
   private fun loadTranslation() {
-    if (item.translations?.show == null) {
+    if (item.translations?.isMissing(item.episode) == true) {
       missingTranslationListener?.invoke(item)
     }
   }

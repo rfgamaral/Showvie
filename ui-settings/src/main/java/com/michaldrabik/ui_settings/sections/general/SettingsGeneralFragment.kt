@@ -27,6 +27,7 @@ import com.michaldrabik.ui_settings.databinding.FragmentSettingsGeneralBinding
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import com.michaldrabik.ui_settings.helpers.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
+import java.text.Collator
 
 @AndroidEntryPoint
 class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.fragment_settings_general) {
@@ -203,7 +204,7 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
   }
 
   private fun showCountryDialog(country: AppCountry) {
-    val options = AppCountry.values()
+    val options = AppCountry.entries.sortedWith(compareBy(Collator.getInstance()) { it.displayName })
     val selected = options.indexOf(country)
 
     MaterialAlertDialogBuilder(requireContext(), R.style.AlertDialog)

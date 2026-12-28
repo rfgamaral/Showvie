@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textStatistics">Estatísticas</string>
+  <string name="textStatisticsEmpty">Adiciona pelo menos uma série à lista <b>As minhas séries</b>\npara veres as estatísticas.</string>
+  <string name="textStatisticsMostWatchedShows">Séries mais vistas</string>
+  <string name="textStatisticsTotalTimeSpent">Tempo total de visualização</string>
+  <string name="textStatisticsTotalTimeItIs">o que corresponde a</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d hora</item>
+    <item quantity="other">%1$,d horas</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuto</item>
+    <item quantity="other">%1$,d minutos</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">cerca de %1$,d dia.</item>
+    <item quantity="other">cerca de %1$,d dias.</item>
+  </plurals>
+  <string name="textStatisticsTotalEpisodes">Total de episódios vistos</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d episódio</item>
+    <item quantity="other">%1$,d episódios</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">de %1$,d série.</item>
+    <item quantity="other">de %1$,d séries.</item>
+  </plurals>
+  <string name="textStatisticsTopGenre">Géneros preferidos</string>
+  <string name="textStatisticsTopGenreSubValue">parecem ser os teus géneros preferidos. Toca para ver mais.</string>
+  <string name="textStatisticsTopGenreSubValue2">parecem ser os teus géneros preferidos.</string>
+  <string name="textStatisticsShowMore">Mostrar mais</string>
+  <string name="textStatisticsRatings">Classificações recentes</string>
+  <string name="textStatisticsHours">Horas</string>
+  <string name="textStatisticsEpisodes">Episódios</string>
+  <string name="textStatisticsSeasons">Temporadas</string>
+</resources>

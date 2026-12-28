@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Ține evidența a ceea ce vezi. Descoperă ce să urmărești în continuare.</string>
+  <string name="onboardingSkip">Omite</string>
+  <string name="onboardingContinue">Continuă</string>
+  <string name="onboardingDone">Gata</string>
+  <string name="onboardingBack">Înapoi</string>
+  <string name="onboardingStep">Pasul %1$d din %2$d</string>
+  <string name="onboardingMdbListHint">Sincronizează istoricul vizionărilor, lista de urmărire, evaluările și listele pe toate dispozitivele</string>
+  <string name="onboardingMdbListError">Conectarea la MDBList a eșuat. Încearcă din nou sau omite acest pas.</string>
+  <string name="onboardingTrackingHint">Alege ce urmărești și ce apare mai întâi</string>
+  <string name="onboardingTrackingModeHint">Alege ce poți explora și urmări</string>
+  <string name="onboardingDisplayOrder">Ordinea afișării</string>
+  <string name="onboardingDisplayOrderHint">Alege dacă apar mai întâi serialele sau filmele</string>
+  <string name="onboardingRatings">Evaluări</string>
+  <string name="onboardingRatingsHint">Alege când să ți se ceară o evaluare</string>
+  <string name="onboardingQuickHint">Evaluează imediat ce marchezi ceva ca vizionat</string>
+  <string name="onboardingReminderHint">Primește mementouri pentru ce marchezi ca vizionat în alte servicii</string>
+  <string name="onboardingSpoilersHint">Alege ce detalii să ascunzi</string>
+  <string name="onboardingShowsHint">În toată aplicația Showvie</string>
+  <string name="onboardingMoviesHint">În afara istoricului</string>
+  <string name="onboardingEpisodesHint">Doar pentru episoadele nevizionate</string>
+  <string name="onboardingImages">Imagini</string>
+  <string name="onboardingTitles">Titluri</string>
+  <string name="onboardingDescriptions">Descrieri</string>
+  <string name="onboardingTap">Atinge pentru a afișa</string>
+  <string name="onboardingTapHint">Atinge detaliile ascunse pentru a le vedea</string>
+  <string name="onboardingOff">Oprit</string>
+  <string name="onboardingOn">Pornit</string>
+  <string name="onboardingSaveError">Nu s-au putut salva opțiunile. Încearcă din nou.</string>
+</resources>

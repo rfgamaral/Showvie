@@ -1,16 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatistics">Statystyki</string>
-  <string name="textStatisticsEmpty">Dodaj przynajmniej jeden serial do <b>Kolekcji</b> aby zobaczyć statystyki</string>
+  <string name="textStatisticsEmpty">Dodaj przynajmniej jeden serial do <b>Moich seriali</b>,\naby zobaczyć statystyki.</string>
   <string name="textStatisticsMostWatchedShows">Najwięcej Obejrzanych</string>
   <string name="textStatisticsTotalTimeSpent">Całkowity Czas</string>
   <string name="textStatisticsTotalTimeItIs">czyli</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s godzin</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s minut</string>
-  <string name="textStatisticsTotalTimeSpentDays">co daje około %s dni.</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d godzina</item>
+    <item quantity="few">%1$,d godziny</item>
+    <item quantity="many">%1$,d godzin</item>
+    <item quantity="other">%1$,d godziny</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuta</item>
+    <item quantity="few">%1$,d minuty</item>
+    <item quantity="many">%1$,d minut</item>
+    <item quantity="other">%1$,d minuty</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">czyli około %1$,d dnia.</item>
+    <item quantity="few">czyli około %1$,d dni.</item>
+    <item quantity="many">czyli około %1$,d dni.</item>
+    <item quantity="other">czyli około %1$,d dnia.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">Całkowita Ilość Odcinków</string>
-  <string name="textStatisticsTotalEpisodesCount">%s odcinków</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">w %s serialach.</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d odcinek</item>
+    <item quantity="few">%1$,d odcinki</item>
+    <item quantity="many">%1$,d odcinków</item>
+    <item quantity="other">%1$,d odcinka</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">w %1$,d serialu.</item>
+    <item quantity="few">w %1$,d serialach.</item>
+    <item quantity="many">w %1$,d serialach.</item>
+    <item quantity="other">w %1$,d serialu.</item>
+  </plurals>
   <string name="textStatisticsTopGenre">Ulubione Gatunki</string>
   <string name="textStatisticsTopGenreSubValue">zdają się być ulubionymi. Kliknij po więcej.</string>
   <string name="textStatisticsTopGenreSubValue2">zdają się być ulubionymi.</string>

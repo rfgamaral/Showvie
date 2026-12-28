@@ -141,7 +141,7 @@ class SettingsTrackingFragment : BaseFragment<SettingsTrackingViewModel>(R.layou
   private fun renderProgressUpcoming(progressUpcomingDays: Long) {
     with(binding) {
       settingsUpcomingValue.text = if (progressUpcomingDays > 0L) {
-        getString(R.string.textDays, progressUpcomingDays)
+        resources.getQuantityString(R.plurals.textDays, progressUpcomingDays.toInt(), progressUpcomingDays)
       } else {
         getString(R.string.textDisabled)
       }
@@ -207,7 +207,7 @@ class SettingsTrackingFragment : BaseFragment<SettingsTrackingViewModel>(R.layou
                 R.string.textDisabled,
               )
             } else {
-              getString(R.string.textDays, it)
+              resources.getQuantityString(R.plurals.textDays, it, it)
             }
           }.toTypedArray(),
         selected,

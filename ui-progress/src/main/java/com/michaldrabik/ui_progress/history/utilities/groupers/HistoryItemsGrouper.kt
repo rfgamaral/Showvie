@@ -9,10 +9,7 @@ import javax.inject.Inject
 
 internal class HistoryItemsGrouper @Inject constructor() {
 
-  fun groupByDay(
-    items: List<Episode>,
-    language: String,
-  ): List<HistoryListItem> {
+  fun groupByDay(items: List<Episode>): List<HistoryListItem> {
     val itemsMap = items
       .groupBy {
         it.episode.lastWatchedAt!!
@@ -23,12 +20,7 @@ internal class HistoryItemsGrouper @Inject constructor() {
     return itemsMap.entries.fold(mutableListOf()) { acc, entry ->
       acc.apply {
         if (entry.value.isNotEmpty()) {
-          add(
-            HistoryListItem.Header(
-              date = entry.key.toLocalDateTime(),
-              language = language,
-            ),
-          )
+          add(HistoryListItem.Header(entry.key.toLocalDateTime()))
           addAll(
             entry.value.sortedWith(
               compareByDescending<Episode> { it.episode.lastWatchedAt?.toMillis() }

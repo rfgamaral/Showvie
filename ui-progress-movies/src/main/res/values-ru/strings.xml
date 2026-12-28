@@ -2,7 +2,7 @@
 <resources>
   <string name="tabMoviesCalendar">Календарь</string>
   <string name="tabMoviesProgress">Прогресс</string>
-  <string name="textMoviesCalendarEmpty">Нет новых фильмов.</string>
+  <string name="textMoviesCalendarEmpty">В ближайшее время новых фильмов нет.</string>
   <string name="textMoviesCalendarRecentsEmpty">Недавно вышедших фильмов нет.</string>
   <string name="textDiscoverMovies">Найти фильмы</string>
   <string name="textMoviesMdbListSynchronize">Импортировать из MDBList</string>

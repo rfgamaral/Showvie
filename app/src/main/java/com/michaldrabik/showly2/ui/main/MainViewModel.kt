@@ -26,6 +26,7 @@ import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_model.Tip
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralMainCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -48,6 +49,7 @@ class MainViewModel @Inject constructor(
   private val announcementsCase: MainAnnouncementsCase,
   private val linksCase: MainDeepLinksCase,
   private val settingsRepository: SettingsRepository,
+  private val generalSettings: SettingsGeneralMainCase,
   private val ratingPrompts: RatingPromptsRepository,
 ) : ViewModel() {
 
@@ -67,11 +69,15 @@ class MainViewModel @Inject constructor(
 
   fun initialize() {
     viewModelScope.launch {
+      val language = generalSettings.getLanguage()
       val isInitialRun = checkInitialRun()
       with(initCase) {
         saveInstallTimestamp()
       }
-      checkApi13Locale(isInitialRun)
+      if (!isInitialRun && !settingsRepository.isLocaleInitialised) {
+        settingsRepository.isLocaleInitialised = true
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language.code))
+      }
     }
   }
 
@@ -97,14 +103,6 @@ class MainViewModel @Inject constructor(
     if (initialLanguage != AppLanguage.ENGLISH) {
       initialLanguageEvent.value = Event(initialLanguage)
       maskState.value = true
-    }
-  }
-
-  private fun checkApi13Locale(isInitialRun: Boolean) {
-    if (!isInitialRun && !settingsRepository.isLocaleInitialised) {
-      settingsRepository.isLocaleInitialised = true
-      val locale = LocaleListCompat.forLanguageTags(settingsRepository.language)
-      AppCompatDelegate.setApplicationLocales(locale)
     }
   }
 

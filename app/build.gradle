@@ -43,7 +43,7 @@ android {
         mdblistVerify: !rootProject.mdblistLoopback
     ]
 
-    resourceConfigurations += ['en', 'ar', 'de', 'da', 'es', 'fi', 'fr', 'it', 'pl', 'pt', 'ro', 'ru', 'tr', 'zh', 'uk']
+    resourceConfigurations += ['en', 'ar', 'de', 'da', 'es', 'fi', 'fr', 'it', 'pl', 'pt', 'pt-rPT', 'ro', 'ru', 'tr', 'zh', 'uk']
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
   }
 

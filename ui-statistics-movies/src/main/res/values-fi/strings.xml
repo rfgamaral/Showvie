@@ -3,12 +3,24 @@
   <string name="textStatisticsMovies">Tilastot</string>
   <string name="textStatisticsMoviesEmpty"><b>Historiassa</b> on oltava ainakin yksi\nelokuva ennen kuin tilastoja voidaan näyttää.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Kokonaiskatseluaika on</string>
-  <string name="textStatisticsMoviesTotalTimeItIs">joka on</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s tuntia</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s minuuttia</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">eli noin %s päivää.</string>
+  <string name="textStatisticsMoviesTotalTimeItIs">eli</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d tunti</item>
+    <item quantity="other">%1$,d tuntia</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuutti</item>
+    <item quantity="other">%1$,d minuuttia</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">eli noin %1$,d päivä.</item>
+    <item quantity="other">eli noin %1$,d päivää.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Elokuvia katsottu</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s elokuvaa</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d elokuva</item>
+    <item quantity="other">%1$,d elokuvaa</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">Suosituimmat tyylilajit</string>
   <string name="textStatisticsMoviesTopGenreSubValue">näyttävät olevan juttusi. Napauta nähdäksesi lisää.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">näyttävät olevan juttusi.</string>

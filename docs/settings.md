@@ -40,6 +40,12 @@ The choice controls navigation, search results, announcements and rating prompts
 
 Changing what to track or which tab comes first requires a restart to refresh the open screens. Both dialogs let people review their selection before choosing **Apply and restart**. Dismissing the dialog keeps the current setting.
 
+### Language and region
+
+**General & UX → Language** controls the interface and the [catalog translations](catalog.md). Android’s app language setting selects the same language. When Android follows the system language, Showvie uses the first supported language in the device preferences, falling back to English.
+
+**Português (Brasil)** and **Português (Portugal)** are separate choices. A saved Portuguese preference without a country keeps Brazilian Portuguese so an update preserves the user's choice. **Region** controls where Showvie looks for streaming services, independently of the language.
+
 ### Theme
 
 **General & UX → Theme** offers System, Light and Dark. **System** is the default so Showvie follows Android's light and dark modes. Choosing Light or Dark keeps that theme until the user changes it. The change applies at once, without a restart, and the splash screen matches it on Android 12 and newer. [Widgets](widgets.md) have a theme setting of their own.

@@ -8,6 +8,9 @@
   <string name="textHistoryEmpty">No hay nada en tu historial.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">En Espera</string>
   <string name="textDiscoverShows">Descubrir Series</string>
+  <string name="textDropped">Abandonadas</string>
+  <string name="textResumeShow">Retomar</string>
+  <string name="textNoNextEpisode">No hay otro episodio disponible</string>
   <string name="textEpisodeInfo">Detalles</string>
   <string name="textMdbListSynchronize">Importar desde MDBList</string>
   <string name="textProgressEmpty">Tu <b>Progreso</b> actualmente está vacío.\n\nVisita la pestaña <b>Descubrir</b> para añadir series o importar tu colección de MDBList.</string>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Behalte den Überblick und entdecke, was du als Nächstes sehen möchtest.</string>
+  <string name="onboardingSkip">Überspringen</string>
+  <string name="onboardingContinue">Weiter</string>
+  <string name="onboardingDone">Fertig</string>
+  <string name="onboardingBack">Zurück</string>
+  <string name="onboardingStep">Schritt %1$d von %2$d</string>
+  <string name="onboardingMdbListHint">Halte deinen Verlauf, deine Watchlist, Bewertungen und Listen auf allen Geräten synchron</string>
+  <string name="onboardingMdbListError">Keine Verbindung zu MDBList. Versuche es erneut oder überspringe diesen Schritt.</string>
+  <string name="onboardingTrackingHint">Wähle, was du verfolgen möchtest und was zuerst erscheint</string>
+  <string name="onboardingTrackingModeHint">Lege fest, was du entdecken und verfolgen kannst</string>
+  <string name="onboardingDisplayOrder">Anzeigereihenfolge</string>
+  <string name="onboardingDisplayOrderHint">Sollen Serien oder Filme zuerst erscheinen?</string>
+  <string name="onboardingRatings">Bewertungen</string>
+  <string name="onboardingRatingsHint">Wähle, wann du um eine Bewertung gebeten wirst</string>
+  <string name="onboardingQuickHint">Bewerte Titel, sobald du sie als gesehen markierst</string>
+  <string name="onboardingReminderHint">Lass dich an Bewertungen für anderswo erfasste Titel erinnern</string>
+  <string name="onboardingSpoilersHint">Lege fest, welche Details du ausblenden möchtest</string>
+  <string name="onboardingShowsHint">Überall in Showvie</string>
+  <string name="onboardingMoviesHint">Außerhalb des Verlaufs</string>
+  <string name="onboardingEpisodesHint">Nur bei noch nicht gesehenen Folgen</string>
+  <string name="onboardingImages">Bilder</string>
+  <string name="onboardingTitles">Titel</string>
+  <string name="onboardingDescriptions">Beschreibungen</string>
+  <string name="onboardingTap">Zum Anzeigen tippen</string>
+  <string name="onboardingTapHint">Tippe auf ausgeblendete Details, um sie zu sehen</string>
+  <string name="onboardingOff">Aus</string>
+  <string name="onboardingOn">Ein</string>
+  <string name="onboardingSaveError">Deine Auswahl konnte nicht gespeichert werden. Versuche es erneut.</string>
+</resources>

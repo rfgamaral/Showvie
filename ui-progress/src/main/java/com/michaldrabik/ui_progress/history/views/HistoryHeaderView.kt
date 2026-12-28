@@ -15,7 +15,6 @@ import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.databinding.ViewHistoryHeaderBinding
 import com.michaldrabik.ui_progress.history.entities.HistoryListItem
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 internal class HistoryHeaderView : FrameLayout {
 
@@ -26,7 +25,7 @@ internal class HistoryHeaderView : FrameLayout {
   private val binding = ViewHistoryHeaderBinding.inflate(LayoutInflater.from(context), this)
 
   private val now = nowUtc().toLocalZone()
-  private lateinit var dateFormat: DateTimeFormatter
+  private val dateFormat = DateTimeFormatter.ofPattern("EEEE, dd MMM yyyy", resources.configuration.locales[0])
 
   init {
     layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
@@ -38,12 +37,6 @@ internal class HistoryHeaderView : FrameLayout {
     )
   }
 
-  private fun initDateFormat(language: String) {
-    if (!::dateFormat.isInitialized) {
-      dateFormat = DateTimeFormatter.ofPattern("EEEE, dd MMM yyyy", Locale(language))
-    }
-  }
-
   fun bind(
     item: HistoryListItem.Header,
     position: Int,
@@ -52,7 +45,6 @@ internal class HistoryHeaderView : FrameLayout {
       text.text = if (now.dayOfYear == item.date.dayOfYear) {
         context.getString(R.string.textToday)
       } else {
-        initDateFormat(item.language)
         item.date.format(dateFormat).capitalizeWords()
       }
       updatePadding(

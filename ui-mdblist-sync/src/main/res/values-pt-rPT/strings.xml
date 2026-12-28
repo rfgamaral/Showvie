@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStarted">Sincronização iniciada. Vai continuar em segundo plano.</string>
+  <string name="textMdbListSyncStart">Sincronizar agora</string>
+  <string name="textMdbListSyncDescription">Liga a tua conta para sincronizar o histórico de visualizações, a lista «Para ver», as classificações, as séries abandonadas e em pausa e as listas personalizadas.</string>
+  <string name="textMdbListCurrent">Não há envios pendentes.</string>
+  <string name="textMdbListWaiting">A aguardar a primeira sincronização.</string>
+  <string name="textMdbListPending">A aguardar o envio das tuas alterações.</string>
+  <string name="textMdbListOffline">Estás sem ligação à Internet. A sincronização será retomada quando voltares a ter ligação.</string>
+  <string name="textMdbListLocal">Parte da tua atividade só está guardada neste dispositivo. Revê-a antes de a enviares para o MDBList.</string>
+  <string name="textMdbListUploadExisting">Enviar dados existentes</string>
+  <string name="textMdbListSyncLastTimestamp">Última sincronização: %s</string>
+</resources>

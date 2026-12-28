@@ -8,4 +8,23 @@
   <string name="textBackupExportSuccess">Данные успешно экспортированы.</string>
   <string name="textBackupImportSuccess">Данные успешно импортированы.</string>
   <string name="errorImportCancelled">Импорт данных был отменен.</string>
+  <string name="textBackupImporting">Импорт…</string>
+  <string name="textBackupImportingTitle">Импорт…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Файл резервной копии Showvie повреждён или не поддерживается.</string>
+  <string name="errorBackupImport">Не удалось импортировать резервную копию. Проверьте файл и подключение, затем повторите попытку.</string>
+  <string name="errorBackupExport">Не удалось сохранить резервную копию. Проверьте расположение файла и повторите попытку.</string>
+  <string name="errorBackupValidation">Не удалось проверить экспортированный файл. Повторите попытку или свяжитесь с нами, если ошибка повторится.</string>
+  <string name="textBackupExportSchedule">Расписание</string>
+  <string name="textBackupExportOptionOff">Выкл.</string>
+  <string name="textBackupExportOption6Hours">Каждые 6 часов</string>
+  <string name="textBackupExportOptionDaily">Каждый день</string>
+  <string name="textBackupExportOption3Day">Раз в 3 дня</string>
+  <string name="textBackupExportOptionWeekly">Каждую неделю</string>
+  <string name="textBackupExportOptionOffMessage">Резервные копии не будут создаваться автоматически.</string>
+  <string name="textBackupExportOptionConfirmMessage">Автоматическое резервное копирование запланировано.</string>
+  <string name="textBackupExportOption6HoursButton">По расписанию каждые 6 часов</string>
+  <string name="textBackupExportOptionDailyButton">По расписанию каждый день</string>
+  <string name="textBackupExportOption3DayButton">По расписанию раз в 3 дня</string>
+  <string name="textBackupExportOptionWeeklyButton">По расписанию каждую неделю</string>
+  <string name="textBackupExportLastTimestamp">Последняя резервная копия: %s</string>
 </resources>

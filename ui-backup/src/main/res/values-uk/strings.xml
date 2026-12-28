@@ -8,6 +8,12 @@
   <string name="textBackupExportSuccess">Дані успішно експортовано.</string>
   <string name="textBackupImportSuccess">Дані успішно імпортовано.</string>
   <string name="errorImportCancelled">Імпорт даних скасовано.</string>
+  <string name="textBackupImporting">Імпорт…</string>
+  <string name="textBackupImportingTitle">Імпорт…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Файл резервної копії Showvie пошкоджений або не підтримується.</string>
+  <string name="errorBackupImport">Не вдалося імпортувати резервну копію. Перевірте файл і з’єднання, а потім спробуйте ще раз.</string>
+  <string name="errorBackupExport">Не вдалося зберегти резервну копію. Перевірте розташування файлу та спробуйте ще раз.</string>
+  <string name="errorBackupValidation">Не вдалося перевірити експортований файл. Спробуйте ще раз або зв’яжіться з нами, якщо проблема повториться.</string>
   <string name="textBackupExportSchedule">Розклад</string>
   <string name="textBackupExportOptionOff">Вимкнено</string>
   <string name="textBackupExportOption6Hours">Кожні 6 годин</string>

@@ -1,16 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatistics">Estadísticas</string>
-  <string name="textStatisticsEmpty">Al menos una serie debe estar presente en <b>Mis Series</b>\nantes de que se pueda mostrar las estadísticas.</string>
+  <string name="textStatisticsEmpty">Añade al menos una serie a <b>Mis Series</b>\npara ver las estadísticas.</string>
   <string name="textStatisticsMostWatchedShows">Series Más Vistas</string>
   <string name="textStatisticsTotalTimeSpent">Tiempo Total Utilizado Viendo</string>
-  <string name="textStatisticsTotalTimeItIs">y es</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s horas</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s minutos</string>
-  <string name="textStatisticsTotalTimeSpentDays">que es alrededor de %s días.</string>
+  <string name="textStatisticsTotalTimeItIs">equivalentes a</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d hora</item>
+    <item quantity="other">%1$,d horas</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuto</item>
+    <item quantity="other">%1$,d minutos</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">aproximadamente %1$,d día.</item>
+    <item quantity="other">aproximadamente %1$,d días.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">Episodios Totales Vistos</string>
-  <string name="textStatisticsTotalEpisodesCount">%s episodios</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">distribuidos en %s series.</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d episodio</item>
+    <item quantity="other">%1$,d episodios</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">de %1$,d serie.</item>
+    <item quantity="other">de %1$,d series.</item>
+  </plurals>
   <string name="textStatisticsTopGenre">Géneros Principales</string>
   <string name="textStatisticsTopGenreSubValue">parece ser santo de tu devoción. Toca para ver más.</string>
   <string name="textStatisticsTopGenreSubValue2">parece ser santo de tu devoción.</string>

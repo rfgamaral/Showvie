@@ -135,7 +135,7 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
   }
 
   private fun loadTranslation() {
-    if (item.translations?.show == null) {
+    if (item.translations?.isMissing(item.episode) == true) {
       missingTranslationListener?.invoke(item)
     }
   }

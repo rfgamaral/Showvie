@@ -2,13 +2,19 @@
 <resources>
   <string name="textBackupAndRestore">备份 &amp; 还原</string>
   <string name="textBackupExport">导出数据</string>
-  <string name="textBackupExportDescription">将您的节目和电影数据导出至文件，方便建立备份或传输到新设备。</string>
+  <string name="textBackupExportDescription">将剧集和电影数据导出为文件，以便备份或转移到新设备。</string>
   <string name="textBackupImport">导入数据</string>
-  <string name="textBackupImportDescription">从备份文件导入节目和电影数据。\n\n您当前的收藏将保留，系统会添加缺失的项目。</string>
+  <string name="textBackupImportDescription">从备份文件导入剧集和电影数据。\n\n现有合集会保留，只会添加缺少的条目。</string>
   <string name="textBackupExportSuccess">数据成功导出。</string>
   <string name="textBackupImportSuccess">数据成功导入。</string>
   <string name="errorImportCancelled">数据导入已取消。</string>
-  <string name="textBackupExportSchedule">定时同步时间</string>
+  <string name="textBackupImporting">正在导入…</string>
+  <string name="textBackupImportingTitle">正在导入…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Showvie 备份文件无效或格式不受支持。</string>
+  <string name="errorBackupImport">无法导入备份。请检查文件和网络连接后重试。</string>
+  <string name="errorBackupExport">无法保存备份。请检查文件位置后重试。</string>
+  <string name="errorBackupValidation">无法验证导出的文件。请重试。如果问题仍然存在，请联系我们。</string>
+  <string name="textBackupExportSchedule">自动备份计划</string>
   <string name="textBackupExportOptionOff">关闭</string>
   <string name="textBackupExportOption6Hours">每隔 6 小时</string>
   <string name="textBackupExportOptionDaily">每隔 1 天</string>
@@ -20,5 +26,5 @@
   <string name="textBackupExportOptionDailyButton">已设置每隔 1 天运行</string>
   <string name="textBackupExportOption3DayButton">已设置每隔 3 天运行</string>
   <string name="textBackupExportOptionWeeklyButton">已设置每隔 1 周运行</string>
-  <string name="textBackupExportLastTimestamp">上次备份: %s</string>
+  <string name="textBackupExportLastTimestamp">上次备份：%s</string>
 </resources>

@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textMdbListLogoutSuccess">تم تسجيل خروجك.</string>
+  <string name="textMdbListLogoutSuccess">تم تسجيل الخروج من MDBList.</string>
   <string name="textImagesCacheCleared">تم مسح ذاكرة التخزين المؤقتة للصور.</string>
   <string name="textTurnOff">إيقاف التشغيل</string>
   <string name="textSettings">الإعدادات</string>
+  <string name="textSettingsMdbListAccount">حساب MDBList</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignIn">انقر لتسجيل الدخول إلى MDBList وتفعيل المزامنة التلقائية والتقييمات المجمّعة والنقاشات.</string>
   <string name="textSettingsMdbListAuthorizeSummarySignOut">تم تسجيل الدخول. انقر لتسجيل الخروج.</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">تم تسجيل الدخول ك %1$s. إضغط لتسجيل الخروج.</string>
-  <string name="textSettingsMdbListQuickSyncTitle">الرفع الفوري ل MDBList</string>
-  <string name="textSettingsMdbListQuickRemoveTitle">الحذف الفوري في MDBList</string>
-  <string name="textSettingsMdbListQuickRemoveSummary">حذف فوري لبيانات المسلسلات والأفلام في MDBList بعد أن تحذفهم في Showvie.</string>
-  <string name="textSettingsGeneral">عام و واجهة المستخدم</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">تم تسجيل الدخول باسم %1$s. انقر لتسجيل الخروج.</string>
+  <string name="textSettingsMdbListImportTitle">الاستيراد التلقائي</string>
+  <string name="textSettingsMdbListImportSummary">تحقّق من التغييرات في MDBList في الخلفية وعند فتح Showvie.</string>
+  <string name="textSettingsMdbListQuickSyncTitle">الرفع الفوري</string>
+  <string name="textSettingsMdbListQuickSyncSummary">ارفع التغييرات تلقائيًا إلى MDBList فور إجرائها في Showvie.</string>
+  <string name="textSettingsMdbListQuickRemoveTitle">مزامنة عمليات الإزالة</string>
+  <string name="textSettingsMdbListQuickRemoveSummary">اسأل عن إزالة العناصر من MDBList أيضًا. عند تفعيل الرفع الفوري، تتم تلقائيًا مزامنة عمليات الإزالة من القوائم المخصّصة ومستوى التقدم السريع.</string>
+  <string name="textSettingsGeneral">عام وواجهة المستخدم</string>
+  <string name="textSettingsTracking">التتبّع</string>
   <string name="textSettingsRecentShowsTitle">عدد المحتويات الأخيرة</string>
-  <string name="textSettingsRecentShowsSummary">عدد المسلسلات والأفلام الأخيرة التي تابعتها التي سيتم عرضها في صفحة \'المجموعة\'.</string>
+  <string name="textSettingsRecentShowsSummary">عدد العناوين المضافة مؤخرًا التي تظهر في «المجموعة».</string>
   <string name="textSettingsUpcomingSectionTitle">المحتويات القادمة</string>
   <string name="textSettingsUpcomingSectionSummary">تفعيل/إلغاء تفعيل \"المحتويات القادمة\" في صفحة \"مستوى التقدم\".</string>
   <string name="textSettingsThemeTitle">المظهر</string>
@@ -23,6 +29,14 @@
   <string name="textSettingsDateFormatTitle">تنسيق التاريخ والوقت</string>
   <string name="textSettingsIncludeSpecialsTitle">الحلقات الخاصة</string>
   <string name="textSettingsIncludeSpecialsSummary">عرض \'الحلقات الخاصة\' في صفحة تفاصيل المسلسل</string>
+  <string name="textSettingsQuickRatingsTitle">التقييم السريع</string>
+  <string name="textSettingsQuickRatingsMessage">اطلب تقييمًا عند وضع علامة «تمت المشاهدة» على أي عنصر.</string>
+  <string name="textSettingsRatingRemindersTitle">تذكيرات التقييم</string>
+  <string name="textSettingsRatingRemindersMessage">اعرض تذكيرًا بما شاهدته في مكان آخر ولم تقيّمه بعد.</string>
+  <string name="textSettingsRatingSeasons">المواسم</string>
+  <string name="textSettingsRatingEpisodes">الحلقات</string>
+  <string name="textSettingsRatingOff">إيقاف</string>
+  <string name="textSettingsRatingEverything">الكل</string>
   <string name="textSettingsNotifications">الإشعارات</string>
   <string name="textSettingsPushNotificationsTitle">ضبط الإشعارات</string>
   <string name="textSettingsShowsNotificationsSummary">تلقي إشعارات للأفلام والحلقات والمواسم الجديدة للمحتويات التي تتابعها.</string>
@@ -35,7 +49,15 @@
   <string name="textSettingsContactDeveloperTitle">التواصل مع المطوّر</string>
   <string name="textSettingsDeleteCacheTitle">مسح بيانات الصور في الذاكرة المؤقتة</string>
   <string name="textSettingsDeleteCacheSummary">إضغط لتنفيذ الإجراء، إذا واجهتك مشكلة في تحميل الصور، جرب الضغط هنا.</string>
-  <string name="textSettingsLogoutTitle">تسجيل الخروج من MDBList</string>
+  <string name="textSettingsLogoutTitle">هل تريد تسجيل الخروج من MDBList؟</string>
+  <string name="textSettingsLogoutMessage">ستبقى مجموعتك على هذا الجهاز. ستُلغى عمليات الرفع المعلّقة.</string>
+  <string name="textSettingsTrackingMode">ما تريد تتبّعه</string>
+  <string name="textSettingsFirstTab">علامة التبويب الأولى</string>
+  <string name="textSettingsTrackingRestart">سيُعاد تشغيل Showvie عند تغيير هذا الإعداد.</string>
+  <string name="textSettingsApplyRestart">تطبيق وإعادة التشغيل</string>
+  <string name="textTrackBoth">المسلسلات والأفلام</string>
+  <string name="textTrackShowsOnly">المسلسلات فقط</string>
+  <string name="textTrackMoviesOnly">الأفلام فقط</string>
   <string name="textSettingsWidgets">التطبيقات المصغّرة</string>
   <string name="textSettingsThemeWidgetsTitle">المظهر</string>
   <string name="textSettingsThemeWidgetsSummary">إختر مظهر التطبيقات المصغّرة.</string>
@@ -52,6 +74,10 @@
   <string name="textSettingsStreamingServicesMessage">إظهار بيانات خدمات البث.</string>
   <string name="textSettingsProgressNextEpisodeTitle">الحلقة التالية</string>
   <string name="textSettingsProgressNextEpisodeMessage">حساب الحلقة التالية باِستخدام:</string>
+  <string name="textWatchlistAdditionTitle">إضافة إلى قائمة المشاهدة أيضًا</string>
+  <string name="textSettingsWatchlistAdditionMessage">عند إضافة مسلسل لم تشاهده إلى «مسلسلاتي».</string>
+  <string name="textAlways">دائمًا</string>
+  <string name="textAsk">اسألني</string>
   <string name="textSettingsDateSelectionTitle">تحديد التاريخ</string>
   <string name="textSettingsDateSelectionMessage">حدد خِيار تحديد التاريخ الافتراضي.</string>
   <string name="textSettingsTabletColumnsTitle">عدد أعمدة القوائم</string>
@@ -61,7 +87,9 @@
   <string name="textSettingsBackupExportDescription">قم بتصدير بياناتك لإنشاء نسخة احتياطية أو نقلها إلى جهاز جديد.</string>
   <string name="textSettingsBackupImportTitle">استيراد</string>
   <string name="textSettingsBackupImportDescription">استيراد ملف النسخة الاحتياطية لاستعادة البيانات على هذا الجهاز.</string>
-  <string name="textSettingsSpoilers">الحرق</string>
+  <string name="textSettingsShowlyImportTitle">استيراد من Showly</string>
+  <string name="textSettingsShowlyImportDescription">انقل مكتبتك من نسخة احتياطية من Showly.</string>
+  <string name="textSettingsSpoilers">حرق الأحداث</string>
   <string name="textSettingsSpoilersShows">مسلسلات</string>
   <string name="textSettingsSpoilersShowsSummary">إدارة إعدادات الحرق للمسلسلات.</string>
   <string name="textSettingsSpoilersShowsOverviewsMyTitle">مسلسلاتي</string>
@@ -78,7 +106,7 @@
   <string name="textSettingsSpoilersShowsRatingsNotCollectedDescription">إخفاء <b>تقييم</b> المسلسلات التي ليست في مجموعتك</string>
   <string name="textSettingsSpoilersMovies">أفلام</string>
   <string name="textSettingsSpoilersMoviesSummary">إدارة إعدادات الحرق للأفلام.</string>
-  <string name="textSettingsSpoilersMoviesOverviewsMyTitle">تاريخ</string>
+  <string name="textSettingsSpoilersMoviesOverviewsMyTitle">السجل</string>
   <string name="textSettingsSpoilersMoviesOverviewsMyDescription">إخفاء <b>وصف</b> الأفلام المضافة إلى السجل</string>
   <string name="textSettingsSpoilersMoviesRatingsMyDescription">إخفاء <b>تقييم</b> الأفلام المضافة إلى السجل</string>
   <string name="textSettingsSpoilersMoviesOverviewsWatchlistTitle">قائمة المشاهدة</string>
@@ -102,4 +130,5 @@
   <string name="textNextEpisodeOldest">أقدم حلقة لم تشاهدها</string>
   <string name="textDateSelectionAsk">اسأل دائماً</string>
   <string name="textDateSelectionNow">دائماً \"الآن\"</string>
+  <string name="errorMdbListRevoke">تم تسجيل الخروج على هذا الجهاز. تعذّر تأكيد إلغاء صلاحية الوصول. تحقّق من التطبيقات المتصلة في MDBList.</string>
 </resources>

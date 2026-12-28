@@ -122,10 +122,7 @@ internal class GetHistoryItemsCase @Inject constructor(
 
       val filtersItem = listOf(HistoryListItem.Filters(periodFilter))
       val searchItems = filterByQuery(searchQuery, dateFormat, items)
-      val groupedItems = grouper.groupByDay(
-        items = searchItems,
-        language = language,
-      )
+      val groupedItems = grouper.groupByDay(searchItems)
       filtersItem + groupedItems
     }
 

@@ -5,9 +5,15 @@
   <string name="textNo">Nie</string>
   <string name="textApply">Zastosuj</string>
   <string name="textCancel">Anuluj</string>
-  <string name="textContinue">Dalej</string>
   <string name="textClose">Zamknij</string>
+  <string name="textBackToTop">Wróć na górę</string>
   <string name="textShare">Prześlij</string>
+  <string name="textShareTitle">Udostępnij %1$s</string>
+  <string name="layoutDetailedList">Lista szczegółowa</string>
+  <string name="layoutCompactList">Lista kompaktowa</string>
+  <string name="layoutTitledGrid">Plakaty z tytułami</string>
+  <string name="layoutPosterGrid">Tylko plakaty</string>
+  <string name="layoutSwitch">%1$s. Przełącz na %2$s</string>
   <string name="textNow">Teraz</string>
   <string name="textNotNow">Nie Teraz</string>
   <string name="textReleaseDay">Dzień premiery</string>
@@ -22,13 +28,14 @@
   <string name="textSeason">Sezon %1$d</string>
   <string name="textSpecials">Specjalne</string>
   <string name="textEpisode">Odcinek %1$d</string>
-  <string name="textSeasonEpisode">S.%02d E.%02d</string>
+  <string name="textSeasonEpisode">S.%1$02d O.%2$02d</string>
   <string name="textSortBy">Sortuj:</string>
-  <string name="textSpoilersWarning">Opinia zawiera spoilery.\nKliknij aby przeczytać.</string>
+  <string name="textSpoilersWarning">Ten komentarz zawiera spoilery.\nDotknij, aby przeczytać.</string>
   <string name="textCommentedOn">Komentarz od %s</string>
   <string name="textNetwork">%1$s (%2$s)</string>
   <string name="textNetworks" comment="TV network like HBO, AMC, Showtime, Disney etc.">Sieć:</string>
   <string name="textGenres">Gatunki:</string>
+  <string name="textTba">Do ustalenia</string>
   <string name="textShows">Seriale</string>
   <string name="textMovies">Filmy</string>
   <string name="textLists">Listy</string>
@@ -40,7 +47,28 @@
   <string name="textDisabled">Wyłączone</string>
   <string name="textRateSaved">Ocena została zapisana.</string>
   <string name="textRateRemoved">Ocena została usunięta.</string>
-  <string name="textDays">%1$d dni</string>
+  <string name="textRatingsSaved">Zapisano Twoje oceny.</string>
+  <string name="textRateMovie">Oceń film</string>
+  <string name="textRateShow">Oceń serial</string>
+  <string name="textRateItem">Oceń %s</string>
+  <plurals name="textRateItems">
+    <item quantity="one">Oceń %d pozycję</item>
+    <item quantity="few">Oceń %d pozycje</item>
+    <item quantity="many">Oceń %d pozycji</item>
+    <item quantity="other">Oceń %d pozycji</item>
+  </plurals>
+  <string name="textRateList">Oceń obejrzane tytuły</string>
+  <string name="textRateCount">Oceń (%d)</string>
+  <string name="textRateDismiss">Nie pytaj ponownie</string>
+  <string name="textRatingMovie">Film</string>
+  <string name="textRatingShow">Serial</string>
+  <string name="textCopiedToClipboard">Skopiowano do schowka</string>
+  <plurals name="textDays">
+    <item quantity="one">%1$,d dzień</item>
+    <item quantity="few">%1$,d dni</item>
+    <item quantity="many">%1$,d dni</item>
+    <item quantity="other">%1$,d dnia</item>
+  </plurals>
   <string name="textSelectDate">Wybierz datę</string>
   <string name="textDateSelectionTitle">Wybór daty</string>
   <string name="textDateSelectionDescription">Kiedy skończyłeś/łaś oglądać?</string>
@@ -55,7 +83,7 @@
   </plurals>
   <string name="textPeople">Obsada i twórcy</string>
   <string name="textDirecting">Reżyseria</string>
-  <string name="textDirector">Reżyseria</string>
+  <string name="textDirector">Reżyser</string>
   <string name="textWriting">Scenariusz</string>
   <string name="textScreenplay">Scenariusz</string>
   <string name="textSound">Dźwięk</string>
@@ -71,15 +99,15 @@
   </plurals>
   <plurals name="textHoursToAir">
     <item quantity="one">Premiera za godzinę</item>
-    <item quantity="few">Premiera za %d godzin</item>
+    <item quantity="few">Premiera za %d godziny</item>
     <item quantity="many">Premiera za %d godzin</item>
-    <item quantity="other">Premiera za %d godzin</item>
+    <item quantity="other">Premiera za %d godziny</item>
   </plurals>
   <plurals name="textMinutesToAir">
     <item quantity="one">Premiera teraz</item>
-    <item quantity="few">Premiera za %d minut</item>
+    <item quantity="few">Premiera za %d minuty</item>
     <item quantity="many">Premiera za %d minut</item>
-    <item quantity="other">Premiera za %d minut</item>
+    <item quantity="other">Premiera za %d minuty</item>
   </plurals>
   <plurals name="textMdbListQuickSyncComplete">
     <item quantity="one">Zsynchronizowano 1 element.</item>
@@ -105,14 +133,38 @@
   <string name="textNewSeasonAvailable">Nowy sezon jest już dostępny!</string>
   <string name="textNewSeasonAvailableSoon">Nowy sezon będzie wkrótce dostępny!</string>
   <string name="textNewMovieAvailable">Nowy film jest już dostępny!</string>
+  <string name="channelGeneral">Informacje ogólne</string>
+  <string name="channelGeneralDescription">Informacje ogólne i ogłoszenia</string>
+  <string name="channelShows">Informacje o serialach</string>
+  <string name="channelShowsDescription">Wiadomości o serialach</string>
+  <string name="channelEpisodes">Zapowiedzi odcinków</string>
+  <string name="channelEpisodesDescription">Zapowiedzi odcinków i sezonów</string>
+  <string name="channelMovies">Zapowiedzi filmów</string>
+  <string name="channelMoviesDescription">Zapowiedzi premier filmowych</string>
   <string name="textMdbListSync">Synchronizacja MDBList</string>
+  <string name="textMdbListUploadTitle">Wysłać istniejące dane do MDBList?</string>
+  <string name="textMdbListUploadMessage">Showvie znalazło na tym urządzeniu dane do wysłania.\n\n%1$s\n\nMożesz je też wysłać później w sekcji Synchronizacja MDBList.</string>
+  <string name="textMdbListUploadMovies">Obejrzane filmy · %1$d</string>
+  <string name="textMdbListUploadEpisodes">Obejrzane odcinki · %1$d</string>
+  <string name="textMdbListUploadWatchlist">Pozycje na liście Na później · %1$d</string>
+  <string name="textMdbListUploadRatings">Oceny · %1$d</string>
+  <string name="textMdbListUploadStatuses">Porzucone i wstrzymane seriale · %1$d</string>
+  <string name="textMdbListUploadLists">Własne listy · %1$d</string>
+  <string name="textMdbListUploadItems">Pozycje na listach · %1$d</string>
+  <string name="textMdbListUpload">Wyślij</string>
+  <string name="textMdbListUploading">Wysyłanie istniejących danych…</string>
+  <string name="textMdbListUploadChanged">Dane uległy zmianie. Sprawdź je ponownie przed wysłaniem.</string>
   <string name="textMdbListSyncComplete">Synchronizacja zakończona.</string>
   <string name="textMdbListSyncRunning">Przetwarzanie…</string>
   <string name="textMdbListSyncError">Błąd synchronizacji MDBList.</string>
-  <string name="textMdbListSyncErrorFull">Błąd synchronizacji MDBList. Sprawdź połączenie z internetem lub skontaktuj się z nami jeżeli błąd się powtarza.</string>
+  <string name="textMdbListSyncErrorFull">Nie udało się dokończyć synchronizacji z MDBList. Sprawdź połączenie i konto, a następnie spróbuj ponownie.</string>
   <string name="textRemoveFromMdbList">Usunąć z MDBList?</string>
-  <string name="textRemoveFromMdbListWatchlist">Czy chcesz usunąć ten element z sekcji \'Na Później\' na twoim koncie MDBList?</string>
-  <string name="textRemoveFromMdbListProgress">Czy chcesz usunąć ten element z sekcji \'Postęp\' na twoim koncie MDBList?</string>
+  <string name="textRemoveFromMdbListHidden">Usunąć ten serial z listy Porzucone w MDBList?</string>
+  <string name="textRemoveFromMdbListWatchlist">Usunąć ten tytuł z listy Na później w MDBList?</string>
+  <string name="textRemoveFromMdbListProgress">Usunąć tę historię oglądania z MDBList?</string>
+  <string name="textAlsoAddToWatchlist">Dodać ten serial również do listy Na później?</string>
+  <string name="textAddToBoth">Dodaj do obu</string>
+  <string name="textMyShowsOnly">Tylko Moje seriale</string>
   <string name="textAddToMyShows">Dodaj do moich seriali</string>
   <string name="textAddToMyMovies">Dodaj do historii</string>
   <string name="textAddToWatchlist">Dodaj do \'Na Później\'</string>
@@ -130,17 +182,27 @@
   <string name="textNewAlwaysAtTop">Nowe odcinki zawsze u góry</string>
   <string name="menuPin">Przypnij u góry</string>
   <string name="menuUnpin">Odepnij z góry</string>
-  <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Przypnij do wstrzymanych</string>
-  <string name="menuRemoveOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Odepnij ze wstrzymanych</string>
+  <string name="menuAddOnHold">Wstrzymaj</string>
+  <string name="menuRemoveOnHold">Wznów oglądanie</string>
   <string name="errorGeneral">Oj… Coś poszło nie tak.\nSkontaktuj się z nami jeżeli błąd się powtarza.</string>
-  <string name="errorMdbListAuthorization">Błąd autoryzacji MDBList.\nZaloguj się i spróbuj ponownie.</string>
+  <string name="errorMdbListAuthorization">Nie udało się połączyć z MDBList. Zaloguj się ponownie w ustawieniach.</string>
   <string name="errorSeasonsNotLoaded">Proszę poczekać na dane o sezonach.</string>
   <string name="errorEpisodeNotAired">Ten odcinek nie miał jeszcze premiery.</string>
   <string name="errorCouldNotLoadDiscover">W tej chwili nie można załadować świeżych danych.\nSkontaktuj się z nami jeżeli błąd się powtarza.</string>
-  <string name="errorMalformedShow">Wygląda na to, że ten program nie istnieje już w bazie danych TMDB lub jest duplikatem.\n\nNaciśnij \"OK\", aby usunąć go z aplikacji.</string>
-  <string name="errorMalformedMovie">Wygląda na to, że ten film nie istnieje już w bazie danych TMDB lub jest duplikatem.\n\nNaciśnij \"OK\", aby usunąć go z aplikacji.</string>
+  <string name="errorMalformedShow">Ten serial nie jest już dostępny w TMDB. Dotknij OK, aby usunąć go z Showvie.</string>
+  <string name="errorMalformedMovie">Ten film nie jest już dostępny w TMDB. Dotknij OK, aby usunąć go z Showvie.</string>
   <string name="errorCouldNotLoadShow">W tej chwili nie można załadować informacji o serialu.\nSkontaktuj się z nami jeżeli błąd się powtarza.</string>
   <string name="errorCouldNotLoadMovie">W tej chwili nie można załadować informacji o filmie.\nSkontaktuj się z nami jeżeli błąd się powtarza.</string>
   <string name="errorCouldNotLoadSearchResults">W tej chwili nie można załadować wyników wyszukiwania.\nSkontaktuj się z nami jeżeli błąd się powtarza.</string>
   <string name="errorNoInternetConnection">Brak Internetu. Sprawdź swoje połączenie.</string>
+  <string name="errorCouldNotFindApp">Żadna aplikacja na tym urządzeniu nie może otworzyć tego linku.</string>
+  <string name="textMdbListLoginSuccess">Zalogowano do MDBList.</string>
+  <string name="textSettingsMdbListAuthorizeTitle">Połącz z MDBList</string>
+  <string name="textSyncWatched">Synchronizowanie historii oglądania…</string>
+  <string name="textSyncRatings">Synchronizowanie ocen…</string>
+  <string name="textSyncWatchlist">Synchronizowanie listy Na później…</string>
+  <string name="textSyncDropped">Synchronizowanie porzuconych i wstrzymanych seriali…</string>
+  <string name="textSyncLists">Synchronizowanie list…</string>
+  <string name="textMdbListStatusLocal">Zapisano na tym urządzeniu. Do synchronizacji stanu serialu MDBList wymaga historii oglądania.</string>
+  <string name="errorMdbListRequestLimit">Osiągnięto limit żądań w MDBList. Spróbuj ponownie później.</string>
 </resources>

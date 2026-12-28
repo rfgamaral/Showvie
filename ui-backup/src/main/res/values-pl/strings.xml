@@ -8,6 +8,12 @@
   <string name="textBackupExportSuccess">Dane zostały wyeksportowane.</string>
   <string name="textBackupImportSuccess">Dane zostały zaimportowane.</string>
   <string name="errorImportCancelled">Import danych został anulowany.</string>
+  <string name="textBackupImporting">Importowanie…</string>
+  <string name="textBackupImportingTitle">Importowanie…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Plik kopii zapasowej Showvie jest nieprawidłowy lub nieobsługiwany.</string>
+  <string name="errorBackupImport">Nie udało się zaimportować kopii zapasowej. Sprawdź plik i połączenie, a następnie spróbuj ponownie.</string>
+  <string name="errorBackupExport">Nie udało się zapisać kopii zapasowej. Sprawdź lokalizację pliku i spróbuj ponownie.</string>
+  <string name="errorBackupValidation">Nie udało się zweryfikować wyeksportowanego pliku. Spróbuj ponownie lub skontaktuj się z nami, jeśli problem będzie się powtarzał.</string>
   <string name="textBackupExportSchedule">Zaplanuj</string>
   <string name="textBackupExportOptionOff">Wyłączone</string>
   <string name="textBackupExportOption6Hours">Co 6 Godzin</string>

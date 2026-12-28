@@ -19,7 +19,7 @@
   <string name="textManageLists">إدارة القوائم</string>
   <string name="textManageListsShows">إدارة قوائمك المتعلقة بهذا المسلسل.</string>
   <string name="textManageListsMovies">إدارة قوائمك المتعلقة بهذا الفيلم.</string>
-  <string name="errorCouldNotCreateList">تعذر إنشاء قائمة جديدة في حسابك على موقع MDBList.\nالرجاء التأكد من اتصالك بالإنترنت وحاول مرة أخرى.</string>
-  <string name="errorCouldNotUpdateList">تعذر تحديث القائمة في حسابك على موقع MDBList.\nالرجاء التأكد من اتصالك بالإنترنت وحاول مرة أخرى.</string>
-  <string name="errorCouldNotDeleteList">تعذر حذف القائمة من حسابك على موقع MDBList.\nالرجاء التأكد من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+  <string name="errorCouldNotCreateList">تعذّر إنشاء القائمة على MDBList. تحقّق من اتصالك وحدود حسابك.</string>
+  <string name="errorCouldNotUpdateList">تعذّر تحديث القائمة على MDBList. تحقّق من اتصالك وحاول مجددًا.</string>
+  <string name="errorCouldNotDeleteList">تعذّر حذف القائمة من MDBList. تحقّق من اتصالك وحاول مجددًا.</string>
 </resources>

@@ -4,13 +4,18 @@
   <string name="menuDiscover">发现</string>
   <string name="menuCollection">合集</string>
   <string name="menuNews">新闻</string>
-  <string name="textDisclaimerTitle">欢迎!</string>
-  <string name="textDisclaimerText">请注意您<b>不能</b>使用此应用观看或下载剧集和电影。\n\n请使用 <b>Netflix</b> 等应用观看。</string>
-  <string name="textDisclaimerConfirmText">好的，我已了解</string>
+  <string name="textDisclaimerTitle">欢迎使用 Showvie</string>
+  <string name="textDisclaimerText">Showvie 不提供剧集或电影的观看、在线播放或下载服务。</string>
+  <string name="textDisclaimerConfirmText">我知道了</string>
+  <string name="textLanguagesChoose">要在 Showvie 中使用%1$s吗？</string>
+  <string name="textLanguagesChoose2">你随时可以在设置中更改语言。</string>
+  <string name="textLeaveEnglish">不用，我更喜欢英语</string>
   <string name="textWhatsNewTitle">更新内容</string>
   <string name="textWhatsNewSubtitle">版本：%s</string>
   <string name="shortcutDiscover">发现</string>
   <string name="shortcutCollection">合集</string>
   <string name="shortcutSearch">搜索</string>
   <string name="shortcutProgress">进度</string>
+  <string name="textUpdateDownloaded">有可用的更新。</string>
+  <string name="textUpdateInstall">安装</string>
 </resources>

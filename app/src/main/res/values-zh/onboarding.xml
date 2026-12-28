@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">记录看过的影视作品，发现下一部想看的好片。</string>
+  <string name="onboardingSkip">跳过</string>
+  <string name="onboardingContinue">继续</string>
+  <string name="onboardingDone">完成</string>
+  <string name="onboardingBack">返回</string>
+  <string name="onboardingStep">第 %1$d 步，共 %2$d 步</string>
+  <string name="onboardingMdbListHint">在各设备间同步观看历史、待看列表、评分和自定义列表</string>
+  <string name="onboardingMdbListError">无法连接到 MDBList。请重试或跳过此步骤。</string>
+  <string name="onboardingTrackingHint">选择要追踪的内容和首先显示的类别</string>
+  <string name="onboardingTrackingModeHint">选择可以浏览和追踪的内容</string>
+  <string name="onboardingDisplayOrder">显示顺序</string>
+  <string name="onboardingDisplayOrderHint">选择先显示剧集还是电影</string>
+  <string name="onboardingRatings">评分</string>
+  <string name="onboardingRatingsHint">选择何时收到评分提示</string>
+  <string name="onboardingQuickHint">标记为已看后立即评分</string>
+  <string name="onboardingReminderHint">为你在其他平台标记为已看的内容发送评分提醒</string>
+  <string name="onboardingSpoilersHint">选择要隐藏的详情</string>
+  <string name="onboardingShowsHint">整个 Showvie</string>
+  <string name="onboardingMoviesHint">观看历史以外的页面</string>
+  <string name="onboardingEpisodesHint">仅限未看的单集</string>
+  <string name="onboardingImages">图片</string>
+  <string name="onboardingTitles">标题</string>
+  <string name="onboardingDescriptions">简介</string>
+  <string name="onboardingTap">点按显示</string>
+  <string name="onboardingTapHint">点按即可查看隐藏的详情</string>
+  <string name="onboardingOff">关闭</string>
+  <string name="onboardingOn">开启</string>
+  <string name="onboardingSaveError">无法保存你的选择。请重试。</string>
+</resources>

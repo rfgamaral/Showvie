@@ -19,7 +19,7 @@
   <string name="textManageLists">Hallitse listoja</string>
   <string name="textManageListsShows">Hallitse sarjan listoja.</string>
   <string name="textManageListsMovies">Hallitse elokuvan listoja.</string>
-  <string name="errorCouldNotCreateList">Listan luonti MDBList-kokoelmaasi ei juuri nyt onnistunut.\nTarkista Internet-yhteytesi ja yritä uudelleen.</string>
-  <string name="errorCouldNotUpdateList">Listan päivitys MDBList-kokoelmaasi ei juuri nyt onnistunut.\nTarkista Internet-yhteytesi ja yritä uudelleen.</string>
-  <string name="errorCouldNotDeleteList">Listan poisto MDBList-kokoelmastasi ei juuri nyt onnistunut.\nTarkista Internet-yhteytesi ja yritä uudelleen.</string>
+  <string name="errorCouldNotCreateList">Listaa ei voitu luoda MDBListiin. Tarkista yhteytesi ja tilisi rajoitukset.</string>
+  <string name="errorCouldNotUpdateList">Listaa ei voitu päivittää MDBListissä. Tarkista yhteytesi ja yritä uudelleen.</string>
+  <string name="errorCouldNotDeleteList">Listaa ei voitu poistaa MDBLististä. Tarkista yhteytesi ja yritä uudelleen.</string>
 </resources>

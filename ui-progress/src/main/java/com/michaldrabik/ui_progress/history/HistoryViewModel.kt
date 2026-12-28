@@ -2,16 +2,13 @@ package com.michaldrabik.ui_progress.history
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.michaldrabik.common.Config
-import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import com.michaldrabik.ui_base.utilities.extensions.findReplace
 import com.michaldrabik.ui_model.HistoryPeriod
-import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Image
+import com.michaldrabik.ui_progress.helpers.ProgressTranslations
 import com.michaldrabik.ui_progress.history.entities.HistoryListItem
 import com.michaldrabik.ui_progress.history.usecases.GetHistoryItemsCase
 import com.michaldrabik.ui_progress.main.ProgressMainUiState
@@ -24,14 +21,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 internal class HistoryViewModel @Inject constructor(
   private val getHistoryItemsCase: GetHistoryItemsCase,
   private val settingsRepository: SettingsRepository,
-  private val translationsRepository: TranslationsRepository,
+  private val translations: ProgressTranslations,
   private val imagesProvider: ShowImagesProvider,
 ) : ViewModel() {
 
@@ -42,7 +38,6 @@ internal class HistoryViewModel @Inject constructor(
   private val resetScrollEvent = MutableStateFlow(initialState.resetScrollEvent)
 
   private var itemsJob: Job? = null
-  private var translationJobs: MutableSet<IdTmdb> = mutableSetOf()
 
   private var searchQuery: String? = null
   private var timestamp = 0L
@@ -89,45 +84,32 @@ internal class HistoryViewModel @Inject constructor(
   ) {
     check(item is HistoryListItem.Episode)
     viewModelScope.launch {
-      updateItem(item.copy(isLoading = true))
+      updateItem(item) { it.copy(isLoading = true) }
       try {
         val image = imagesProvider.loadRemoteImage(item.show, item.image.type, force)
-        updateItem(item.copy(image = image, isLoading = false))
+        updateItem(item) { it.copy(image = image, isLoading = false) }
       } catch (t: Throwable) {
         val unavailable = Image.createUnavailable(item.image.type)
-        updateItem(item.copy(image = unavailable, isLoading = false))
+        updateItem(item) { it.copy(image = unavailable, isLoading = false) }
       }
     }
   }
 
   fun findMissingTranslation(item: HistoryListItem) {
     check(item is HistoryListItem.Episode)
-    val showId = item.show.ids.tmdb
-    val language = translationsRepository.getLanguage()
-    if (item.translations?.show != null ||
-      language == Config.DEFAULT_LANGUAGE ||
-      translationJobs.contains(showId)
-    ) {
-      return
-    }
     viewModelScope.launch {
-      try {
-        val translation = translationsRepository.loadTranslation(item.show, language)
-        val translations = item.translations?.copy(show = translation)
-        updateItem(item.copy(translations = translations))
-      } catch (error: Throwable) {
-        Timber.e(error)
-      } finally {
-        translationJobs.remove(showId)
-      }
+      val result = translations.load(item.show, item.episode, item.translations) ?: return@launch
+      updateItem(item) { it.copy(translations = result) }
     }
-    translationJobs.add(showId)
   }
 
-  private fun updateItem(newItem: HistoryListItem.Episode) {
-    itemsState.update { value ->
-      value.toMutableList().apply {
-        findReplace(newItem) { it.isSameAs(newItem) }
+  private fun updateItem(
+    item: HistoryListItem.Episode,
+    update: (HistoryListItem.Episode) -> HistoryListItem.Episode,
+  ) {
+    itemsState.update { items ->
+      items.map {
+        if (it is HistoryListItem.Episode && it.isSameAs(item)) update(it) else it
       }
     }
   }

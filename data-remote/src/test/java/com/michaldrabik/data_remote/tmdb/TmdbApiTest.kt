@@ -66,7 +66,9 @@ class TmdbApiTest {
           """
           {"translations":[
             {"iso_639_1":"fr","iso_3166_1":"CA","data":{"title":"Nom"}},
-            {"iso_639_1":"fr","iso_3166_1":"FR","data":{"title":"Titre"}}
+            {"iso_639_1":"fr","iso_3166_1":"FR","data":{"title":"Titre"}},
+            {"iso_639_1":"pt","iso_3166_1":"BR","data":{"title":"O trem"}},
+            {"iso_639_1":"pt","iso_3166_1":"PT","data":{"title":"O comboio"}}
           ]}
         """
         else -> error("Unexpected path ${url.encodedPath}")
@@ -131,6 +133,8 @@ class TmdbApiTest {
       assertEquals("La saga", collection.name)
       assertEquals("Test Movie", api.fetchMovieCollectionItems(collection.id).single().title)
       assertEquals("Titre", api.fetchTranslation("movie", 13, "fr")?.data?.title)
+      assertEquals("O trem", api.fetchTranslation("movie", 13, "pt-BR")?.data?.title)
+      assertEquals("O comboio", api.fetchTranslation("movie", 13, "pt-PT")?.data?.title)
       assertNull(api.fetchTranslation("movie", 13, "es"))
     }
 }

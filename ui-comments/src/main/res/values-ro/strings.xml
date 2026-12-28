@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="textComment">Comentariu</string>
-    <string name="textComments2">Comentarii</string>
+    <string name="textComments2">Discuție</string>
     <string name="textNoComments">Fără comentarii.</string>
+  <string name="textCommentDisclaimer">Comentariul va fi public pe MDBList. Marchează spoilerele și păstrează un ton respectuos.</string>
     <string name="textSpoilers">Spoilere</string>
     <string name="textCommentPosted">Comentariul dvs. a fost trimis.</string>
     <string name="textCommentDeleted">Comentariul dvs. a fost șters.</string>
     <string name="textCommentConfirmDeleteTitle">Ștergeți comentariul</string>
     <string name="textCommentConfirmDelete">Ești sigur că vrei să ștergi acest comentariu?</string>
+  <string name="errorCommentFormat">Scrie un comentariu de cel mult 5.000 de caractere.</string>
+  <string name="textReply">Răspunde</string>
+  <string name="textShowReplies">Afișează răspunsurile</string>
 </resources>

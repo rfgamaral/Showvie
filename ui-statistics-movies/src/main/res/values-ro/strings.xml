@@ -3,12 +3,28 @@
     <string name="textStatisticsMovies">Statistici</string>
     <string name="textStatisticsMoviesEmpty">Cel puțin un film trebuie să fie prezent în <b>Istoric</b>\nînainte ca statisticile să poată fi afișate.</string>
     <string name="textStatisticsMoviesTotalTimeSpent">Timpul total petrecut vizionând</string>
-    <string name="textStatisticsMoviesTotalTimeItIs">și este</string>
-    <string name="textStatisticsMoviesTotalTimeSpentHours">%s ore</string>
-    <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s minute</string>
-    <string name="textStatisticsMoviesTotalTimeSpentDays">care este de aproximativ %s zile.</string>
+    <string name="textStatisticsMoviesTotalTimeItIs">echivalentul a</string>
+    <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+      <item quantity="one">%1$,d oră</item>
+      <item quantity="few">%1$,d ore</item>
+      <item quantity="other">%1$,d de ore</item>
+    </plurals>
+    <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+      <item quantity="one">%1$,d minut</item>
+      <item quantity="few">%1$,d minute</item>
+      <item quantity="other">%1$,d de minute</item>
+    </plurals>
+    <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+      <item quantity="one">adică aproximativ %1$,d zi.</item>
+      <item quantity="few">adică aproximativ %1$,d zile.</item>
+      <item quantity="other">adică aproximativ %1$,d de zile.</item>
+    </plurals>
     <string name="textStatisticsMoviesTotalMovies">Total filme vizionate</string>
-    <string name="textStatisticsMoviesTotalMoviesCount">%s Filme</string>
+    <plurals name="textStatisticsMoviesTotalMoviesCount">
+      <item quantity="one">%1$,d film</item>
+      <item quantity="few">%1$,d filme</item>
+      <item quantity="other">%1$,d de filme</item>
+    </plurals>
     <string name="textStatisticsMoviesTopGenre">Genuri populare</string>
     <string name="textStatisticsMoviesTopGenreSubValue">par să fie pe gustul tău. Apasă pentru a vedea mai multe.</string>
     <string name="textStatisticsMoviesTopGenreSubValue2">pare să fie pe gustul tău.</string>

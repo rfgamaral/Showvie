@@ -1,22 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatistics">الإحصائيات</string>
-  <string name="textStatisticsEmpty">أضف مسلسل واحد على الأقل في قائمة <b>مسلسلاتي</b>\nلعرض قائمة الإحصائيات.</string>
+  <string name="textStatisticsEmpty">أضف مسلسلًا واحدًا على الأقل إلى <b>مسلسلاتي</b>\nلعرض الإحصاءات.</string>
   <string name="textStatisticsMostWatchedShows">المسلسلات الأكثر مشاهدة</string>
   <string name="textStatisticsTotalTimeSpent">إجمالي الوقت المنقضي في المشاهدة</string>
-  <string name="textStatisticsTotalTimeItIs">يساوي</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s ساعات</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s دقائق</string>
-  <string name="textStatisticsTotalTimeSpentDays">وهو حوالي %s أيام.</string>
+  <string name="textStatisticsTotalTimeItIs">أي ما يعادل</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="zero">%1$,d ساعة</item>
+    <item quantity="one">ساعة واحدة</item>
+    <item quantity="two">ساعتان</item>
+    <item quantity="few">%1$,d ساعات</item>
+    <item quantity="many">%1$,d ساعة</item>
+    <item quantity="other">%1$,d ساعة</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="zero">%1$,d دقيقة</item>
+    <item quantity="one">دقيقة واحدة</item>
+    <item quantity="two">دقيقتان</item>
+    <item quantity="few">%1$,d دقائق</item>
+    <item quantity="many">%1$,d دقيقة</item>
+    <item quantity="other">%1$,d دقيقة</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="zero">أي أقل من يوم.</item>
+    <item quantity="one">أي نحو يوم واحد.</item>
+    <item quantity="two">أي نحو يومين.</item>
+    <item quantity="few">أي نحو %1$,d أيام.</item>
+    <item quantity="many">أي نحو %1$,d يومًا.</item>
+    <item quantity="other">أي نحو %1$,d يوم.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">إجمالي الحلقات التي تمت مشاهدتها</string>
-  <string name="textStatisticsTotalEpisodesCount">%s حلقة</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">مقسمة على %s مسلسلات</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="zero">%1$,d حلقة</item>
+    <item quantity="one">حلقة واحدة</item>
+    <item quantity="two">حلقتان</item>
+    <item quantity="few">%1$,d حلقات</item>
+    <item quantity="many">%1$,d حلقة</item>
+    <item quantity="other">%1$,d حلقة</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="zero">من %1$,d مسلسل.</item>
+    <item quantity="one">من مسلسل واحد.</item>
+    <item quantity="two">من مسلسلين.</item>
+    <item quantity="few">من %1$,d مسلسلات.</item>
+    <item quantity="many">من %1$,d مسلسلًا.</item>
+    <item quantity="other">من %1$,d مسلسل.</item>
+  </plurals>
   <string name="textStatisticsTopGenre">أعلى التصنيفات</string>
   <string name="textStatisticsTopGenreSubValue">يبدو أنهم تصنيفاتك المفضلة. انقر للمزيد.</string>
   <string name="textStatisticsTopGenreSubValue2">يبدو أنهم تصنيفاتك المفضلة.</string>
   <string name="textStatisticsShowMore">عرض المزيد</string>
   <string name="textStatisticsRatings">تم تقييمه مؤخراً</string>
   <string name="textStatisticsHours">ساعات</string>
-  <string name="textStatisticsEpisodes">حلقات</string>
-  <string name="textStatisticsSeasons">مواسم</string>
+  <string name="textStatisticsEpisodes">الحلقات</string>
+  <string name="textStatisticsSeasons">المواسم</string>
 </resources>

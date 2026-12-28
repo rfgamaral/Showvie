@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textPoster">Cartaz</string>
+  <string name="textFanart">Imagem de fundo</string>
+  <string name="textGalleryEmpty">Não há imagens disponíveis</string>
+  <string name="textUrlDialogTitle">Transferir imagem</string>
+  <string name="textUrlDialogHint">URL da imagem</string>
+  <string name="textUrlDialogInvalidUrl">Formato de URL da imagem inválido.\nExemplo: https://test.com/image.jpg</string>
+  <string name="textUrlDialogInvalidImage">Não foi possível carregar esta imagem.</string>
+</resources>

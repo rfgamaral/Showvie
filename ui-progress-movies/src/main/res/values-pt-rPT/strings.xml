@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tabMoviesCalendar">Calendário</string>
+  <string name="tabMoviesProgress">Progresso</string>
+  <string name="textMoviesCalendarEmpty">Não há estreias de filmes previstas.</string>
+  <string name="textMoviesCalendarRecentsEmpty">Não há filmes que tenham estreado recentemente.</string>
+  <string name="textDiscoverMovies">Descobrir filmes</string>
+  <string name="textMoviesMdbListSynchronize">Importar do MDBList</string>
+  <string name="textMoviesProgressEmpty">Ainda não há nada em <b>Progresso</b>.\n\nAbre o separador <b>Descobrir</b> para adicionar filmes ou importa a tua coleção do MDBList.</string>
+</resources>

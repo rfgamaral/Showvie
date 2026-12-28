@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuProgress">İlerleme</string>
+  <string name="menuCalendar">Takvim</string>
+  <string name="widgetShowsProgress">Dizi İlerlemesi</string>
+  <string name="widgetMoviesProgress">Film İlerlemesi</string>
+  <string name="widgetShowsCalendar">Dizi Takvimi</string>
+  <string name="widgetMoviesCalendar">Film Takvimi</string>
+</resources>

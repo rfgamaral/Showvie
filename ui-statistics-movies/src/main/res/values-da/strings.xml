@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatisticsMovies">Statistik</string>
-  <string name="textStatisticsMoviesEmpty">Der skal være mindst én film i historikken, før statistik kan vises.</string>
+  <string name="textStatisticsMoviesEmpty">Der skal være mindst én film i <b>Historik</b>,\nfør der kan vises statistik.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Samlet tid brugt på at se</string>
-  <string name="textStatisticsMoviesTotalTimeItIs">og det er</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s timer</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s minutter</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">hvilket svarer til %s dage.</string>
+  <string name="textStatisticsMoviesTotalTimeItIs">Det svarer til</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d time</item>
+    <item quantity="other">%1$,d timer</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minut</item>
+    <item quantity="other">%1$,d minutter</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">svarende til ca. %1$,d dag.</item>
+    <item quantity="other">svarende til ca. %1$,d dage.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Film Set i Alt</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s Film</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d film</item>
+    <item quantity="other">%1$,d film</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">Top Genrer</string>
   <string name="textStatisticsMoviesTopGenreSubValue">lader til at være din kop te. Tryk for at se flere.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">lader til at være din kop te.</string>

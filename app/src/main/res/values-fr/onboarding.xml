@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Suivez ce que vous regardez. Trouvez votre prochain coup de cœur.</string>
+  <string name="onboardingSkip">Passer</string>
+  <string name="onboardingContinue">Continuer</string>
+  <string name="onboardingDone">Terminer</string>
+  <string name="onboardingBack">Retour</string>
+  <string name="onboardingStep">Étape %1$d sur %2$d</string>
+  <string name="onboardingMdbListHint">Synchronisez votre historique, vos titres à voir, vos notes et vos listes sur tous vos appareils</string>
+  <string name="onboardingMdbListError">Connexion à MDBList impossible. Réessayez ou passez cette étape.</string>
+  <string name="onboardingTrackingHint">Choisissez quoi suivre et quoi afficher en premier</string>
+  <string name="onboardingTrackingModeHint">Choisissez les contenus à découvrir et à suivre</string>
+  <string name="onboardingDisplayOrder">Ordre d’affichage</string>
+  <string name="onboardingDisplayOrderHint">Choisissez d’afficher les séries ou les films en premier</string>
+  <string name="onboardingRatings">Notes</string>
+  <string name="onboardingRatingsHint">Choisissez quand Showvie vous proposera de donner une note</string>
+  <string name="onboardingQuickHint">Notez les titres dès que vous les marquez comme vus</string>
+  <string name="onboardingReminderHint">Recevez des rappels pour les titres enregistrés ailleurs</string>
+  <string name="onboardingSpoilersHint">Choisissez les détails à masquer</string>
+  <string name="onboardingShowsHint">Dans tout Showvie</string>
+  <string name="onboardingMoviesHint">Hors de l’historique</string>
+  <string name="onboardingEpisodesHint">Uniquement pour les épisodes que vous n’avez pas vus</string>
+  <string name="onboardingImages">Images</string>
+  <string name="onboardingTitles">Titres</string>
+  <string name="onboardingDescriptions">Descriptions</string>
+  <string name="onboardingTap">Appuyer pour révéler</string>
+  <string name="onboardingTapHint">Appuyez sur les détails masqués pour les afficher</string>
+  <string name="onboardingOff">Désactivé</string>
+  <string name="onboardingOn">Activé</string>
+  <string name="onboardingSaveError">Impossible d’enregistrer vos choix. Veuillez réessayer.</string>
+</resources>

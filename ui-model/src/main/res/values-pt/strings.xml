@@ -1,16 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textSortRank">Rank</string>
+  <string name="textSortRank">Posição</string>
   <string name="textSortName">Título</string>
   <string name="textSortNewest">Mais recentes</string>
   <string name="textSortRated">Melhor avaliação</string>
   <string name="textSortRatedUser">Minha avaliação</string>
-  <string name="textSortDateAdded">Adicionado recentemente</string>
-  <string name="textSortDateUpdated">Atualizadas recentemente</string>
+  <string name="textSortDateAdded">Adicionados recentemente</string>
+  <string name="textSortDateUpdated">Atualizados recentemente</string>
   <string name="textSortRecentlyWatched">Assistidos recentemente</string>
   <string name="textSortEpisodesLeft">Episódios restantes</string>
+  <string name="textSortRuntime">Duração</string>
   <string name="textSortRandom">Aleatório</string>
-  <string name="textHeaderRecentlyAdded">Adicionado recentemente</string>
+  <string name="textPeriodThisWeek">Esta semana</string>
+  <string name="textPeriodLastWeek">Semana passada</string>
+  <string name="textPeriodThisMonth">Este mês</string>
+  <string name="textPeriodLastMonth">Mês passado</string>
+  <string name="textPeriodLast30Days">Últimos 30 dias</string>
+  <string name="textPeriodLast90Days">Últimos 90 dias</string>
+  <string name="textPeriodLast365Days">Últimos 365 dias</string>
+  <string name="textPeriodAllTime">Todo o período</string>
+  <string name="textHeaderRecentlyAdded">Adicionados recentemente</string>
   <string name="textHeaderWatching">Assistindo</string>
   <string name="textHeaderFinished">Finalizado</string>
   <string name="textHeaderReturning">Aguardando lançamento</string>
@@ -33,6 +42,7 @@
   <string name="textTipWatchlistPinItem">Toque e segure o item da lista para fixá-lo no topo.</string>
   <string name="textTipBottomModeMenu">Deslize para a esquerda ou para a direita para alterar o modo rapidamente.</string>
   <string name="textTipListSwipeToDelete">Passe os itens para removê-los da lista.</string>
+  <string name="textTipDefaultOption">Você pode mudar a opção padrão nas Configurações</string>
   <string name="textGenreAction">Ação</string>
   <string name="textGenreAdventure">Aventura</string>
   <string name="textGenreAnimation">Animação</string>
@@ -42,7 +52,7 @@
   <string name="textGenreDocumentary">Documentário</string>
   <string name="textGenreDrama">Drama</string>
   <string name="textGenreFantasy">Fantasia</string>
-  <string name="textGenreHistory">Histórico</string>
+  <string name="textGenreHistory">História</string>
   <string name="textGenreHorror">Terror</string>
   <string name="textGenreScienceFiction">Ficção científica</string>
   <string name="textGenreRomance">Romance</string>
@@ -61,7 +71,7 @@
   <string name="textMovieStatusPlanned">Planejada</string>
   <string name="textMovieStatusCanceled">Cancelada</string>
   <string name="textMovieStatusRumored">Apenas rumor</string>
-  <string name="textStreamingStream">Stream</string>
+  <string name="textStreamingStream">Streaming</string>
   <string name="textStreamingAds">Anúncios</string>
   <string name="textStreamingBuy">Comprar</string>
   <string name="textStreamingRent">Aluguel</string>

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
+import androidx.annotation.StringRes
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
@@ -90,7 +91,7 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
     readBackupJsonFromFileUseCase(requireContext(), uri).fold(
       onSuccess = { viewModel.runImport(it) },
       onFailure = {
-        showErrorSnack(it)
+        if (it !is CancellationException) showErrorSnack(R.string.errorBackupImport)
         Timber.e(it)
       },
     )
@@ -103,14 +104,11 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
     )
   }
 
-  private fun showErrorSnack(error: Throwable) {
-    if (error is CancellationException) {
-      return
-    }
+  private fun showErrorSnack(
+    @StringRes message: Int,
+  ) {
     val host = (requireActivity() as SnackbarHost).provideSnackbarLayout()
-    snackbar = host.showErrorSnackbar(
-      message = error.localizedMessage ?: getString(R.string.errorGeneral),
-    )
+    snackbar = host.showErrorSnackbar(message = getString(message))
   }
 
   override fun onDestroyView() {
@@ -139,8 +137,8 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
         viewModel.clearState()
       }
 
-      if (isError != null) {
-        showErrorSnack(isError)
+      if (error != null) {
+        showErrorSnack(error)
         viewModel.clearState()
       }
     }
@@ -151,8 +149,8 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
       statusText.visibleIf(uiState.isImporting != Idle)
       statusText.text = when (uiState.isImporting) {
         is Idle -> ""
-        is Initializing -> "Importing..."
-        is Importing -> "Importing...\n\n\"${uiState.isImporting.title}\""
+        is Initializing -> getString(R.string.textBackupImporting)
+        is Importing -> getString(R.string.textBackupImportingTitle, uiState.isImporting.title)
       }
     }
   }

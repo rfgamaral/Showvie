@@ -17,7 +17,6 @@ import com.michaldrabik.ui_settings.helpers.AppLanguage
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.scopes.ViewModelScoped
 import timber.log.Timber
-import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -75,41 +74,7 @@ class MainInitialsCase @Inject constructor(
     AppCompatDelegate.setApplicationLocales(locales)
   }
 
-  fun checkInitialLanguage(): AppLanguage {
-    val locales = LocaleListCompat.getAdjustedDefault()
-    val appLanguages = AppLanguage.values()
-
-    if (locales.size() == 1 && !locales[0]?.language.equals(Locale("en").language)) {
-      appLanguages.forEach { appLanguage ->
-        if (appLanguage.code.equals(locales[0]?.language, ignoreCase = true)) {
-          return appLanguage
-        }
-      }
-    }
-
-    if (locales.size() > 1) {
-      val languagesCodes = arrayOf(locales[0], locales[1])
-        .filterNotNull()
-        .map { it.language.lowercase() }
-      if (languagesCodes.any { it != Locale(Config.DEFAULT_LANGUAGE).language }) {
-        val languageCodes = appLanguages.map { it.code }
-        languagesCodes.forEach { language ->
-          if (language in languageCodes) {
-            return appLanguages.first { it.code == language }
-          }
-        }
-        appLanguages
-          .filter { it.code != Config.DEFAULT_LANGUAGE }
-          .forEach { appLanguage ->
-            if (appLanguage.code in languagesCodes) {
-              return appLanguage
-            }
-          }
-      }
-    }
-
-    return AppLanguage.ENGLISH
-  }
+  fun checkInitialLanguage() = AppLanguage.deviceLanguage()
 
   fun showWhatsNew(isInitialRun: Boolean): Boolean {
     val keyAppVersion = "APP_VERSION"

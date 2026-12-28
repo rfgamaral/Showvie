@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textMdbListLogoutSuccess">Du er blevet logget ud.</string>
+  <string name="textMdbListLogoutSuccess">Du er logget ud af MDBList.</string>
   <string name="textImagesCacheCleared">Billede cachen er blevet ryddet.</string>
   <string name="textTurnOff">Slå Fra</string>
   <string name="textSettings">Indstillinger</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOut">Logget ind. Klik for at logge ud.</string>
-  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Logget ind som %1$s. Klik for at logge ud.</string>
-  <string name="textSettingsMdbListQuickSyncTitle">MDBList Øjeblikkelig Upload</string>
-  <string name="textSettingsMdbListQuickRemoveTitle">MDBList Data Fjernelse</string>
-  <string name="textSettingsMdbListQuickRemoveSummary">Tilbyd at fjerne data fra din MDBList konto efter du fjerner det i appen.</string>
-  <string name="textSettingsGeneral">General &amp; UX</string>
+  <string name="textSettingsMdbListAccount">MDBList-konto</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignIn">Tryk for at logge ind på MDBList og få automatisk synkronisering, samlede bedømmelser og diskussioner.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOut">Du er logget ind. Tryk for at logge ud.</string>
+  <string name="textSettingsMdbListAuthorizeSummarySignOutUser">Du er logget ind som %1$s. Tryk for at logge ud.</string>
+  <string name="textSettingsMdbListImportTitle">Automatisk import</string>
+  <string name="textSettingsMdbListImportSummary">Se efter ændringer på MDBList i baggrunden, og når du åbner Showvie.</string>
+  <string name="textSettingsMdbListQuickSyncTitle">Upload med det samme</string>
+  <string name="textSettingsMdbListQuickSyncSummary">Upload automatisk ændringer til MDBList, så snart du foretager dem i Showvie.</string>
+  <string name="textSettingsMdbListQuickRemoveTitle">Synkroniser fjernelser</string>
+  <string name="textSettingsMdbListQuickRemoveSummary">Spørg, om elementer også skal fjernes fra MDBList. Når Upload med det samme er slået til, synkroniseres fjernelser fra egne lister og Hurtigt fremskridt automatisk.</string>
+  <string name="textSettingsGeneral">Generelt og udseende</string>
+  <string name="textSettingsTracking">Sporing</string>
   <string name="textSettingsRecentShowsTitle">Senest Tilføjet Antal</string>
   <string name="textSettingsRecentShowsSummary">Antallet af senest tilføjede elementer der vises i \'Samling\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Kommende Sektion</string>
@@ -22,7 +28,15 @@
   <string name="textSettingsMyShowsLanguageSummary">Beskrivelser og titler vil blive oversat når de er tilgængelige. Appen vil genstarte.</string>
   <string name="textSettingsDateFormatTitle">Dato / Tid Format</string>
   <string name="textSettingsIncludeSpecialsTitle">Special Sæsoner</string>
-  <string name="textSettingsIncludeSpecialsSummary">Vis \'Special\' sæsoner i seriers detaljer skærm.</string>
+  <string name="textSettingsIncludeSpecialsSummary">Vis specials på seriens infoside.</string>
+  <string name="textSettingsQuickRatingsTitle">Hurtig bedømmelse</string>
+  <string name="textSettingsQuickRatingsMessage">Bed om en bedømmelse, når du markerer noget som set.</string>
+  <string name="textSettingsRatingRemindersTitle">Påmindelser om bedømmelse</string>
+  <string name="textSettingsRatingRemindersMessage">Vis en påmindelse om det, du har set andre steder og ikke har bedømt.</string>
+  <string name="textSettingsRatingSeasons">Sæsoner</string>
+  <string name="textSettingsRatingEpisodes">Afsnit</string>
+  <string name="textSettingsRatingOff">Fra</string>
+  <string name="textSettingsRatingEverything">Alt</string>
   <string name="textSettingsNotifications">Notifikationer</string>
   <string name="textSettingsPushNotificationsTitle">Push-notifikationer</string>
   <string name="textSettingsShowsNotificationsSummary">Modtag notifikationer om nye film, afsnit, sæsoner for serier du følger.</string>
@@ -35,9 +49,15 @@
   <string name="textSettingsContactDeveloperTitle">Kontakt udvikleren</string>
   <string name="textSettingsDeleteCacheTitle">Ryd Billede Cache</string>
   <string name="textSettingsDeleteCacheSummary">Klik for at rydde den lokale cache for billeder. Dette kan hjælpe hvis billeder ikke bliver indlæst korrekt.</string>
-  <string name="textSettingsLogoutTitle">MDBList Log Ud</string>
-  <string name="textSettingsNewsEnabledTitle">Nyheder</string>
-  <string name="textSettingsNewsEnabledSummary">Aktiver/deaktiver nyhedssektionen. Appen vil genstarte.</string>
+  <string name="textSettingsLogoutTitle">Log ud af MDBList?</string>
+  <string name="textSettingsLogoutMessage">Din samling bliver på denne enhed. Afventende uploads annulleres.</string>
+  <string name="textSettingsTrackingMode">Hvad vil du følge?</string>
+  <string name="textSettingsFirstTab">Første fane</string>
+  <string name="textSettingsTrackingRestart">Showvie genstarter, når du ændrer denne indstilling.</string>
+  <string name="textSettingsApplyRestart">Anvend og genstart</string>
+  <string name="textTrackBoth">Serier og film</string>
+  <string name="textTrackShowsOnly">Kun serier</string>
+  <string name="textTrackMoviesOnly">Kun film</string>
   <string name="textSettingsWidgets">Widgets</string>
   <string name="textSettingsThemeWidgetsTitle">Tema</string>
   <string name="textSettingsThemeWidgetsSummary">Vælg widget tema.</string>
@@ -54,6 +74,10 @@
   <string name="textSettingsStreamingServicesMessage">Vis data for streamingtjenester.</string>
   <string name="textSettingsProgressNextEpisodeTitle">Næste Afsnit</string>
   <string name="textSettingsProgressNextEpisodeMessage">Beregn næste afsnit med:</string>
+  <string name="textWatchlistAdditionTitle">Føj også til Se senere</string>
+  <string name="textSettingsWatchlistAdditionMessage">Når du føjer en serie, du ikke har set, til Mine serier.</string>
+  <string name="textAlways">Altid</string>
+  <string name="textAsk">Spørg</string>
   <string name="textSettingsDateSelectionTitle">Datovalg</string>
   <string name="textSettingsDateSelectionMessage">Vælg standardindstilling for datovalg.</string>
   <string name="textSettingsTabletColumnsTitle">Antal Kolonner i Lister</string>
@@ -63,6 +87,8 @@
   <string name="textSettingsBackupExportDescription">Eksportér dine data for at lave en backup eller overføre dem til en ny enhed.</string>
   <string name="textSettingsBackupImportTitle">Import</string>
   <string name="textSettingsBackupImportDescription">Importer din backupfil for at gendanne data på denne enhed.</string>
+  <string name="textSettingsShowlyImportTitle">Importér fra Showly</string>
+  <string name="textSettingsShowlyImportDescription">Flyt dit bibliotek fra en Showly-sikkerhedskopi.</string>
   <string name="textSettingsSpoilers">Spoilere</string>
   <string name="textSettingsSpoilersShows">Serier</string>
   <string name="textSettingsSpoilersShowsSummary">Administrer spoiler indstillinger for serier.</string>
@@ -80,7 +106,7 @@
   <string name="textSettingsSpoilersShowsRatingsNotCollectedDescription">Skjul <b>bedømmelse</b> af serier, der ikke er i din Samling</string>
   <string name="textSettingsSpoilersMovies">Film</string>
   <string name="textSettingsSpoilersMoviesSummary">Administrer spoiler indstillinger for film.</string>
-  <string name="textSettingsSpoilersMoviesOverviewsMyTitle">Historie</string>
+  <string name="textSettingsSpoilersMoviesOverviewsMyTitle">Historik</string>
   <string name="textSettingsSpoilersMoviesOverviewsMyDescription">Skjul <b>beskrivelse</b> af film tilføjet til historik</string>
   <string name="textSettingsSpoilersMoviesRatingsMyDescription">Skjul <b>bedømmelse</b> af film tilføjet til historik</string>
   <string name="textSettingsSpoilersMoviesOverviewsWatchlistTitle">Se Senere</string>
@@ -104,4 +130,5 @@
   <string name="textNextEpisodeOldest">Ældste usete afsnit</string>
   <string name="textDateSelectionAsk">Spørg altid</string>
   <string name="textDateSelectionNow">Altid \"Nu\"</string>
+  <string name="errorMdbListRevoke">Du er logget ud lokalt. Det kunne ikke bekræftes, at adgangen er tilbagekaldt. Tjek tilknyttede apps på MDBList.</string>
 </resources>

@@ -1,14 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatisticsMovies">Statystyki</string>
-  <string name="textStatisticsMoviesEmpty">Dodaj przynajmniej jeden film do <b>Historii</b>\naby zobaczyć statystyki.</string>
+  <string name="textStatisticsMoviesEmpty">Dodaj przynajmniej jeden film do <b>Historii</b>,\naby zobaczyć statystyki.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Całkowity Czas</string>
   <string name="textStatisticsMoviesTotalTimeItIs">czyli</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s godzin</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s minut</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">co daje około %s dni.</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d godzina</item>
+    <item quantity="few">%1$,d godziny</item>
+    <item quantity="many">%1$,d godzin</item>
+    <item quantity="other">%1$,d godziny</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuta</item>
+    <item quantity="few">%1$,d minuty</item>
+    <item quantity="many">%1$,d minut</item>
+    <item quantity="other">%1$,d minuty</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">czyli około %1$,d dnia.</item>
+    <item quantity="few">czyli około %1$,d dni.</item>
+    <item quantity="many">czyli około %1$,d dni.</item>
+    <item quantity="other">czyli około %1$,d dnia.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Całkowita Ilość Filmów</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s Filmów</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d film</item>
+    <item quantity="few">%1$,d filmy</item>
+    <item quantity="many">%1$,d filmów</item>
+    <item quantity="other">%1$,d filmu</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">Ulubione Gatunki</string>
   <string name="textStatisticsMoviesTopGenreSubValue">zdają się być ulubionymi. Kliknij po więcej.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">zdają się być ulubionymi.</string>

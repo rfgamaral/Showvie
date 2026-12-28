@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Śledź, co oglądasz. Znajdź coś na później.</string>
+  <string name="onboardingSkip">Pomiń</string>
+  <string name="onboardingContinue">Dalej</string>
+  <string name="onboardingDone">Gotowe</string>
+  <string name="onboardingBack">Wstecz</string>
+  <string name="onboardingStep">Krok %1$d z %2$d</string>
+  <string name="onboardingMdbListHint">Synchronizuj historię oglądania, listę Na później, oceny i listy między urządzeniami</string>
+  <string name="onboardingMdbListError">Nie udało się połączyć z MDBList. Spróbuj ponownie lub pomiń ten krok.</string>
+  <string name="onboardingTrackingHint">Wybierz, co chcesz śledzić i co ma się wyświetlać najpierw</string>
+  <string name="onboardingTrackingModeHint">Wybierz, co możesz przeglądać i śledzić</string>
+  <string name="onboardingDisplayOrder">Kolejność wyświetlania</string>
+  <string name="onboardingDisplayOrderHint">Zdecyduj, czy najpierw mają się wyświetlać seriale, czy filmy</string>
+  <string name="onboardingRatings">Oceny</string>
+  <string name="onboardingRatingsHint">Wybierz, kiedy aplikacja ma prosić o ocenę</string>
+  <string name="onboardingQuickHint">Oceniaj od razu po oznaczeniu jako obejrzane</string>
+  <string name="onboardingReminderHint">Otrzymuj przypomnienia o tytułach oznaczonych jako obejrzane w innych usługach</string>
+  <string name="onboardingSpoilersHint">Wybierz, które szczegóły ukryć</string>
+  <string name="onboardingShowsHint">W całej aplikacji Showvie</string>
+  <string name="onboardingMoviesHint">Poza historią</string>
+  <string name="onboardingEpisodesHint">Tylko w nieobejrzanych odcinkach</string>
+  <string name="onboardingImages">Obrazy</string>
+  <string name="onboardingTitles">Tytuły</string>
+  <string name="onboardingDescriptions">Opisy</string>
+  <string name="onboardingTap">Dotknij, aby odsłonić</string>
+  <string name="onboardingTapHint">Dotknij ukrytych informacji, aby je zobaczyć</string>
+  <string name="onboardingOff">Wyłączone</string>
+  <string name="onboardingOn">Włączone</string>
+  <string name="onboardingSaveError">Nie udało się zapisać ustawień. Spróbuj ponownie.</string>
+</resources>

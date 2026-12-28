@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textNextEpisode">Próximo episódio:</string>
+  <string name="textMyShows">As minhas séries</string>
+  <string name="textInMyShows">Adicionada a «As minhas séries»</string>
+  <string name="textInWatchlist">Adicionada a «Para ver»</string>
+  <string name="textInHidden">Ocultos</string>
+  <string name="textShowQuickProgressTitle">Progresso rápido</string>
+  <string name="textShowQuickProgressSubTitle">Seleciona o último episódio que viste para atualizar rapidamente o teu progresso.</string>
+  <string name="textShowQuickProgressDone">O teu progresso foi atualizado.</string>
+  <string name="textEpisodeDate">Episódio %1$d | %2$s</string>
+  <string name="textEpisodeTitle">T.%1$02d E.%2$02d – «%3$s»</string>
+  <string name="textActorsEmpty">Elenco indisponível</string>
+  <string name="textSeasons">Temporadas:</string>
+  <string name="textSeasonsEmpty">Temporadas indisponíveis.</string>
+  <string name="textTrailer">Trailer</string>
+  <string name="textYouMayAlsoLike">Também poderás gostar de</string>
+  <string name="textRuntimeLeftHours">Faltam cerca de %1$s h e %2$s min</string>
+  <string name="textRuntimeLeftMinutes">Faltam cerca de %s min</string>
+  <string name="textShowManageLists">Gerir listas</string>
+  <string name="textShowManageListsCount">Gerir listas (%d)</string>
+</resources>

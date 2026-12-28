@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Pidä kirjaa katsomastasi. Löydä seuraava suosikkisi.</string>
+  <string name="onboardingSkip">Ohita</string>
+  <string name="onboardingContinue">Jatka</string>
+  <string name="onboardingDone">Valmis</string>
+  <string name="onboardingBack">Takaisin</string>
+  <string name="onboardingStep">Vaihe %1$d/%2$d</string>
+  <string name="onboardingMdbListHint">Pidä katseluhistoria, katselulista, arviot ja listat ajan tasalla kaikilla laitteillasi</string>
+  <string name="onboardingMdbListError">Yhteyttä MDBListiin ei voitu muodostaa. Yritä uudelleen tai ohita tämä vaihe.</string>
+  <string name="onboardingTrackingHint">Valitse, mitä seuraat ja mikä näkyy ensin</string>
+  <string name="onboardingTrackingModeHint">Valitse, mitä voit selata ja seurata</string>
+  <string name="onboardingDisplayOrder">Näyttöjärjestys</string>
+  <string name="onboardingDisplayOrderHint">Valitse, näkyvätkö ensin sarjat vai elokuvat</string>
+  <string name="onboardingRatings">Arviot</string>
+  <string name="onboardingRatingsHint">Valitse, milloin sinulta pyydetään arviota</string>
+  <string name="onboardingQuickHint">Anna arvio heti, kun merkitset kohteen katsotuksi</string>
+  <string name="onboardingReminderHint">Saat muistutuksia muualla katsotuiksi merkitsemistäsi kohteista</string>
+  <string name="onboardingSpoilersHint">Valitse piilotettavat tiedot</string>
+  <string name="onboardingShowsHint">Kaikkialla Showviessa</string>
+  <string name="onboardingMoviesHint">Kaikkialla paitsi historiassa</string>
+  <string name="onboardingEpisodesHint">Vain katsomattomista jaksoista</string>
+  <string name="onboardingImages">Kuvat</string>
+  <string name="onboardingTitles">Nimet</string>
+  <string name="onboardingDescriptions">Kuvaukset</string>
+  <string name="onboardingTap">Näytä napauttamalla</string>
+  <string name="onboardingTapHint">Näet piilotetut tiedot napauttamalla niitä</string>
+  <string name="onboardingOff">Ei käytössä</string>
+  <string name="onboardingOn">Käytössä</string>
+  <string name="onboardingSaveError">Valintojen tallennus epäonnistui. Yritä uudelleen.</string>
+</resources>

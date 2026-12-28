@@ -4,11 +4,31 @@
   <string name="textStatisticsMoviesEmpty">Принаймні один фільм має бути присутній в <b>Історії</b>\nдля показу статистики.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Загальний час, витрачений на перегляд</string>
   <string name="textStatisticsMoviesTotalTimeItIs">тобто</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s годин</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s хвилин</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">це приблизно %s днів.</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d година</item>
+    <item quantity="few">%1$,d години</item>
+    <item quantity="many">%1$,d годин</item>
+    <item quantity="other">%1$,d години</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d хвилина</item>
+    <item quantity="few">%1$,d хвилини</item>
+    <item quantity="many">%1$,d хвилин</item>
+    <item quantity="other">%1$,d хвилини</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">або приблизно %1$,d день.</item>
+    <item quantity="few">або приблизно %1$,d дні.</item>
+    <item quantity="many">або приблизно %1$,d днів.</item>
+    <item quantity="other">або приблизно %1$,d дня.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Загалом переглянуто фільмів</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s Фільмів</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d фільм</item>
+    <item quantity="few">%1$,d фільми</item>
+    <item quantity="many">%1$,d фільмів</item>
+    <item quantity="other">%1$,d фільму</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">Топ жанрів</string>
   <string name="textStatisticsMoviesTopGenreSubValue">здається це ваші фаворити. Торкніться, щоб переглянути більше.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">здається це ваші фаворити.</string>

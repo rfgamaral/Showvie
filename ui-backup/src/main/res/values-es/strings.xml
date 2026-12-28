@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textBackupAndRestore">Copia de Seguridad&amp; Restaurar</string>
+  <string name="textBackupAndRestore">Copia de seguridad y restauración</string>
   <string name="textBackupExport">Exportar datos</string>
   <string name="textBackupExportDescription">Exporta los datos de tus series y películas a un archivo para crear una copia de seguridad o transferirla a un nuevo dispositivo.</string>
   <string name="textBackupImport">Importar datos</string>
@@ -8,6 +8,12 @@
   <string name="textBackupExportSuccess">Datos exportados con éxito.</string>
   <string name="textBackupImportSuccess">Datos importados con éxito.</string>
   <string name="errorImportCancelled">La importación de datos ha sido cancelada.</string>
+  <string name="textBackupImporting">Importando…</string>
+  <string name="textBackupImportingTitle">Importando…\n\n«%1$s»</string>
+  <string name="errorBackupInvalid">El archivo de copia de seguridad de Showvie no es válido o es incompatible.</string>
+  <string name="errorBackupImport">No se ha podido importar la copia. Comprueba el archivo y la conexión e inténtalo de nuevo.</string>
+  <string name="errorBackupExport">No se ha podido guardar la copia. Comprueba la ubicación del archivo e inténtalo de nuevo.</string>
+  <string name="errorBackupValidation">No se ha podido verificar el archivo exportado. Inténtalo de nuevo o contacta con nosotros si el problema persiste.</string>
   <string name="textBackupExportSchedule">Programar</string>
   <string name="textBackupExportOptionOff">Apagado</string>
   <string name="textBackupExportOption6Hours">Cada 6 Horas</string>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Отмечайте просмотренное. Находите, что посмотреть дальше.</string>
+  <string name="onboardingSkip">Пропустить</string>
+  <string name="onboardingContinue">Далее</string>
+  <string name="onboardingDone">Готово</string>
+  <string name="onboardingBack">Назад</string>
+  <string name="onboardingStep">Шаг %1$d из %2$d</string>
+  <string name="onboardingMdbListHint">Синхронизируйте историю просмотров, «Буду смотреть», оценки и списки на всех устройствах</string>
+  <string name="onboardingMdbListError">Не удалось подключиться к MDBList. Повторите попытку или пропустите этот шаг.</string>
+  <string name="onboardingTrackingHint">Выберите, что отслеживать и что показывать первым</string>
+  <string name="onboardingTrackingModeHint">Выберите, что можно искать и отслеживать</string>
+  <string name="onboardingDisplayOrder">Порядок отображения</string>
+  <string name="onboardingDisplayOrderHint">Выберите, что показывать сначала — сериалы или фильмы</string>
+  <string name="onboardingRatings">Оценки</string>
+  <string name="onboardingRatingsHint">Выберите, когда предлагать поставить оценку</string>
+  <string name="onboardingQuickHint">Оценивайте сразу после отметки о просмотре</string>
+  <string name="onboardingReminderHint">Получайте напоминания о том, что отметили как просмотренное в других сервисах</string>
+  <string name="onboardingSpoilersHint">Выберите, какие сведения скрывать</string>
+  <string name="onboardingShowsHint">Во всём приложении Showvie</string>
+  <string name="onboardingMoviesHint">Везде, кроме истории</string>
+  <string name="onboardingEpisodesHint">Только для непросмотренных серий</string>
+  <string name="onboardingImages">Изображения</string>
+  <string name="onboardingTitles">Названия</string>
+  <string name="onboardingDescriptions">Описания</string>
+  <string name="onboardingTap">Показ по нажатию</string>
+  <string name="onboardingTapHint">Нажмите на скрытые сведения, чтобы увидеть их</string>
+  <string name="onboardingOff">Выкл.</string>
+  <string name="onboardingOn">Вкл.</string>
+  <string name="onboardingSaveError">Не удалось сохранить настройки. Повторите попытку.</string>
+</resources>

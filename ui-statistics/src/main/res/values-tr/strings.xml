@@ -4,13 +4,28 @@
   <string name="textStatisticsEmpty">İstatistiklerin görüntülenebilmesi için <b>Dizilerim</b>\nbölümünde en az bir dizinin bulunması gerekir.</string>
   <string name="textStatisticsMostWatchedShows">En Çok Görüntülenen Diziler</string>
   <string name="textStatisticsTotalTimeSpent">Harcanan Toplam Süre</string>
-  <string name="textStatisticsTotalTimeItIs">ve</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s saat</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s dakika</string>
-  <string name="textStatisticsTotalTimeSpentDays">yaklaşık %s güne karşılık gelmektedir.</string>
+  <string name="textStatisticsTotalTimeItIs">yani</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d saat</item>
+    <item quantity="other">%1$,d saat</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d dakika</item>
+    <item quantity="other">%1$,d dakika</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">yaklaşık %1$,d gün eder.</item>
+    <item quantity="other">yaklaşık %1$,d gün eder.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">İzlenen Toplam Bölüm Sayısı</string>
-  <string name="textStatisticsTotalEpisodesCount">%s bölüm</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">%s diziye yayılmıştır.</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d bölüm</item>
+    <item quantity="other">%1$,d bölüm</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">Toplam %1$,d dizi.</item>
+    <item quantity="other">Toplam %1$,d dizi.</item>
+  </plurals>
   <string name="textStatisticsTopGenre">En Popüler Türler</string>
   <string name="textStatisticsTopGenreSubValue">tam sizin zevkinize uygun görünüyor. Daha fazlasını görmek için dokunun.</string>
   <string name="textStatisticsTopGenreSubValue2">tam sizin zevkinize uygun görünüyor.</string>

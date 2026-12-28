@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuProgress">Progresso</string>
+  <string name="menuDiscover">Descobrir</string>
+  <string name="menuCollection">Coleção</string>
+  <string name="menuNews">Notícias</string>
+  <string name="textDisclaimerTitle">Boas-vindas ao Showvie</string>
+  <string name="textDisclaimerText">No Showvie não podes ver séries ou filmes, reproduzi-los em streaming nem transferi-los.</string>
+  <string name="textDisclaimerConfirmText">Compreendi</string>
+  <string name="textLanguagesChoose">Queres usar o Showvie em %1$s?</string>
+  <string name="textLanguagesChoose2">Podes alterar o idioma mais tarde nas Definições.</string>
+  <string name="textLeaveEnglish">Não, prefiro inglês</string>
+  <string name="textWhatsNewTitle">Novidades</string>
+  <string name="textWhatsNewSubtitle">Versão %s</string>
+  <string name="shortcutDiscover">Descobrir</string>
+  <string name="shortcutCollection">Coleção</string>
+  <string name="shortcutSearch">Pesquisar</string>
+  <string name="shortcutProgress">Progresso</string>
+  <string name="textUpdateDownloaded">Já está disponível uma atualização.</string>
+  <string name="textUpdateInstall">Instalar</string>
+</resources>

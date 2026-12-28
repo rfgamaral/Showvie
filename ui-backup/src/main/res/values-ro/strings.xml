@@ -8,6 +8,12 @@
     <string name="textBackupExportSuccess">Datele au fost exportate cu succes.</string>
     <string name="textBackupImportSuccess">Datele au fost importate cu succes.</string>
     <string name="errorImportCancelled">Importul datelor a fost anulat.</string>
+  <string name="textBackupImporting">Se importă…</string>
+  <string name="textBackupImportingTitle">Se importă…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Fișierul de rezervă Showvie nu este valid sau nu este acceptat.</string>
+  <string name="errorBackupImport">Nu s-a putut importa copia de rezervă. Verifică fișierul și conexiunea, apoi încearcă din nou.</string>
+  <string name="errorBackupExport">Nu s-a putut salva copia de rezervă. Verifică locația fișierului și încearcă din nou.</string>
+  <string name="errorBackupValidation">Fișierul exportat nu a putut fi verificat. Încearcă din nou sau contactează-ne dacă problema persistă.</string>
     <string name="textBackupExportSchedule">Program</string>
     <string name="textBackupExportOptionOff">Oprit</string>
     <string name="textBackupExportOption6Hours">La fiecare 6 ore</string>

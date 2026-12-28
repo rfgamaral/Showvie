@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="menuProgress">مستوى التقدم</string>
-  <string name="menuCalendar">تقويم الأفلام</string>
+  <string name="menuCalendar">التقويم</string>
+  <string name="widgetShowsProgress">تقدّم مشاهدة المسلسلات</string>
+  <string name="widgetMoviesProgress">تقدّم مشاهدة الأفلام</string>
+  <string name="widgetShowsCalendar">تقويم المسلسلات</string>
+  <string name="widgetMoviesCalendar">تقويم الأفلام</string>
 </resources>

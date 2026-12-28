@@ -2,5 +2,12 @@
 <resources>
   <string name="textMdbListSyncStarted">Sincronização iniciada. Ela continuará sendo executada em segundo plano.</string>
   <string name="textMdbListSyncStart">Sincronizar agora</string>
+  <string name="textMdbListSyncDescription">Conecte sua conta para sincronizar o histórico de visualizações, a lista Quero ver, as avaliações, as séries abandonadas e em pausa e as listas personalizadas.</string>
+  <string name="textMdbListCurrent">Não há envios pendentes.</string>
+  <string name="textMdbListWaiting">Aguardando a primeira sincronização.</string>
+  <string name="textMdbListPending">Aguardando o envio das alterações.</string>
+  <string name="textMdbListOffline">Você está off-line. A sincronização será retomada quando a conexão voltar.</string>
+  <string name="textMdbListLocal">Parte da sua atividade está salva apenas neste dispositivo. Revise-a antes de enviá-la ao MDBList.</string>
+  <string name="textMdbListUploadExisting">Enviar dados existentes</string>
   <string name="textMdbListSyncLastTimestamp">Última sincronização: %s</string>
 </resources>

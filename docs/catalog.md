@@ -10,6 +10,10 @@ The catalog, discovery feeds and local tracking must work without connecting an 
 
 When TMDB has no episode length for a show, its page shows the median length of the first season's episodes. The latest episode is often a longer finale, so it's used only when the first season has no lengths. The first season comes with the show's details, in the same request.
 
+Showvie uses the [app language](settings.md#language-and-region) for titles, descriptions and biographies. TMDB can supply different text for Brazil and Portugal, so each has its own translations. Posters can be shared because TMDB identifies their language without a country.
+
+Progress, Calendar and History load missing episode translations as rows appear. One request covers a season, so later episodes can reuse the same data.
+
 Recent searches show each exact query once. Repeating a search moves it to the top so other queries stay within reach.
 
 Discovery uses weekly trending titles, popular titles, recent premieres and anticipated titles. Recent covers the last three months. Anticipated ranks future show premieres and primary movie releases by popularity. Using TMDB for these feeds gives everyone the same catalog without spending an account's sync allowance.

@@ -5,9 +5,15 @@
     <string name="textNo">Nu</string>
     <string name="textApply">Aplică</string>
     <string name="textCancel">Anulează</string>
-    <string name="textContinue">Continuă</string>
     <string name="textClose">Închide</string>
+  <string name="textBackToTop">Înapoi sus</string>
     <string name="textShare">Distribuie</string>
+  <string name="textShareTitle">Distribuie %1$s</string>
+  <string name="layoutDetailedList">Listă detaliată</string>
+  <string name="layoutCompactList">Listă compactă</string>
+  <string name="layoutTitledGrid">Afișe cu titluri</string>
+  <string name="layoutPosterGrid">Doar afișe</string>
+  <string name="layoutSwitch">%1$s. Comută la %2$s</string>
     <string name="textNow">Acum</string>
     <string name="textNotNow">Nu acum</string>
     <string name="textReleaseDay">Ziua lansării</string>
@@ -22,13 +28,14 @@
     <string name="textSeason">Sezon %1$d</string>
     <string name="textSpecials">Speciale</string>
     <string name="textEpisode">Episod %1$d</string>
-    <string name="textSeasonEpisode">S.%02d E.%02d</string>
+    <string name="textSeasonEpisode">S.%1$02d E.%2$02d</string>
     <string name="textSortBy">Sortează după:</string>
     <string name="textSpoilersWarning">Acest comentariu conține spoilere.\nApasă pentru a citi.</string>
     <string name="textCommentedOn">Comentat de %s</string>
     <string name="textNetwork">%1$s (%2$s)</string>
     <string name="textNetworks" comment="TV network like HBO, AMC, Showtime, Disney etc.">Rețea:</string>
     <string name="textGenres">Genuri:</string>
+  <string name="textTba">De anunțat</string>
     <string name="textShows">Seriale</string>
     <string name="textMovies">Filme</string>
     <string name="textLists">Liste</string>
@@ -39,8 +46,27 @@
     <string name="textLink">Link</string>
     <string name="textDisabled">Dezactivat</string>
     <string name="textRateSaved">Evaluarea ta a fost salvată.</string>
-    <string name="textRateRemoved">Evaluarea ta a fost salvată.</string>
-    <string name="textDays">%1$d zile</string>
+    <string name="textRateRemoved">Evaluarea ta a fost eliminată.</string>
+  <string name="textRatingsSaved">Evaluările tale au fost salvate.</string>
+  <string name="textRateMovie">Evaluează filmul</string>
+  <string name="textRateShow">Evaluează serialul</string>
+  <string name="textRateItem">Evaluează %s</string>
+  <plurals name="textRateItems">
+    <item quantity="one">Evaluează %d element</item>
+    <item quantity="few">Evaluează %d elemente</item>
+    <item quantity="other">Evaluează %d de elemente</item>
+  </plurals>
+  <string name="textRateList">Evaluează ce ai vizionat</string>
+  <string name="textRateCount">Evaluează (%d)</string>
+  <string name="textRateDismiss">Nu mai întreba</string>
+  <string name="textRatingMovie">Film</string>
+  <string name="textRatingShow">Serial</string>
+  <string name="textCopiedToClipboard">Copiat în clipboard</string>
+    <plurals name="textDays">
+      <item quantity="one">%1$,d zi</item>
+      <item quantity="few">%1$,d zile</item>
+      <item quantity="other">%1$,d de zile</item>
+    </plurals>
     <string name="textSelectDate">Selectează data</string>
     <string name="textDateSelectionTitle">Selectarea datei</string>
     <string name="textDateSelectionDescription">Când l-ai vizionat?</string>
@@ -54,36 +80,34 @@
     </plurals>
     <string name="textPeople">Distribuție &amp; Echipa</string>
     <string name="textDirecting">Regie</string>
-    <string name="textDirector">Director</string>
+    <string name="textDirector">Regizor</string>
     <string name="textWriting">Scriere</string>
     <string name="textScreenplay">Scenariu</string>
     <string name="textSound">Sunet</string>
     <string name="textMusic">Muzică</string>
     <string name="textActing">Actorie</string>
-    <string name="textSetCustomImages">Imagini personalizate</string>
-    <string name="textSetCustomImagesDescription">Alege propriul poster și artă creată de fani care vor fi folosite în toată aplicația.</string>
     <string name="textAiredAlready">Difuzat</string>
     <string name="textAirsNow">Se difuzează acum</string>
     <plurals name="textDaysToAir">
-        <item quantity="one">Se va difuza mâine</item>
-        <item quantity="few">Se va difuza în %d zile</item>
-        <item quantity="other">Se va difuza în %d zile</item>
-    </plurals>
+    <item quantity="one">Se va difuza mâine</item>
+    <item quantity="few">Se va difuza în %d zile</item>
+    <item quantity="other">Se va difuza în %d de zile</item>
+  </plurals>
     <plurals name="textHoursToAir">
-        <item quantity="one">Se difuzează într-o oră</item>
-        <item quantity="few">Se difuzează în %d ore</item>
-        <item quantity="other">Se difuzează în %d ore</item>
-    </plurals>
+    <item quantity="one">Se difuzează într-o oră</item>
+    <item quantity="few">Se difuzează în %d ore</item>
+    <item quantity="other">Se difuzează în %d de ore</item>
+  </plurals>
     <plurals name="textMinutesToAir">
-        <item quantity="one">Se difuzează acum</item>
-        <item quantity="few">Se difuzează în %d minute</item>
-        <item quantity="other">Se difuzează în %d minute</item>
-    </plurals>
+    <item quantity="one">Se difuzează acum</item>
+    <item quantity="few">Se difuzează în %d minute</item>
+    <item quantity="other">Se difuzează în %d de minute</item>
+  </plurals>
     <plurals name="textMdbListQuickSyncComplete">
-        <item quantity="one">Un element sincronizat cu succes.</item>
-        <item quantity="few">%d elemente sincronizate cu succes.</item>
-        <item quantity="other">%d elemente sincronizate cu succes.</item>
-    </plurals>
+    <item quantity="one">S-a sincronizat un element.</item>
+    <item quantity="few">S-au sincronizat %d elemente.</item>
+    <item quantity="other">S-au sincronizat %d de elemente.</item>
+  </plurals>
     <string name="textToday">Astăzi</string>
     <string name="textTomorrow">Mâine</string>
     <string name="textThisWeek">Săptămâna aceasta</string>
@@ -102,14 +126,38 @@
     <string name="textNewSeasonAvailable">Noul sezon este disponibil acum!</string>
     <string name="textNewSeasonAvailableSoon">Un Nou sezon va fi disponibil în curând!</string>
     <string name="textNewMovieAvailable">Filmul a fost lansat!</string>
+  <string name="channelGeneral">Informații generale</string>
+  <string name="channelGeneralDescription">Informații și anunțuri generale</string>
+  <string name="channelShows">Informații despre seriale</string>
+  <string name="channelShowsDescription">Detalii despre seriale</string>
+  <string name="channelEpisodes">Anunțuri despre episoade</string>
+  <string name="channelEpisodesDescription">Anunțuri despre episoade și sezoane</string>
+  <string name="channelMovies">Anunțuri despre filme</string>
+  <string name="channelMoviesDescription">Noutăți despre filme</string>
     <string name="textMdbListSync">Sincronizare MDBList</string>
+  <string name="textMdbListUploadTitle">Încarci datele existente în MDBList?</string>
+  <string name="textMdbListUploadMessage">Showvie a găsit pe acest dispozitiv date care pot fi încărcate.\n\n%1$s\n\nLe poți încărca și mai târziu din secțiunea Sincronizare MDBList.</string>
+  <string name="textMdbListUploadMovies">Filme vizionate · %1$d</string>
+  <string name="textMdbListUploadEpisodes">Episoade vizionate · %1$d</string>
+  <string name="textMdbListUploadWatchlist">Titluri din lista de urmărire · %1$d</string>
+  <string name="textMdbListUploadRatings">Evaluări · %1$d</string>
+  <string name="textMdbListUploadStatuses">Seriale abandonate și în așteptare · %1$d</string>
+  <string name="textMdbListUploadLists">Liste personalizate · %1$d</string>
+  <string name="textMdbListUploadItems">Elemente din liste · %1$d</string>
+  <string name="textMdbListUpload">Încarcă</string>
+  <string name="textMdbListUploading">Se încarcă datele existente…</string>
+  <string name="textMdbListUploadChanged">Datele s-au schimbat. Verifică-le din nou înainte de încărcare.</string>
     <string name="textMdbListSyncComplete">Sincronizarea s-a finalizat cu succes.</string>
     <string name="textMdbListSyncRunning">Rulează…</string>
     <string name="textMdbListSyncError">Sincronizarea MDBList a eșuat.</string>
-    <string name="textMdbListSyncErrorFull">Sincronizarea MDBList a eșuat. Te rugăm să verifici conexiunea la internet și să încerci din nou sau să ne contactezi dacă acest lucru se întâmplă.</string>
+    <string name="textMdbListSyncErrorFull">Sincronizarea cu MDBList nu a putut fi finalizată. Verifică conexiunea și contul, apoi încearcă din nou.</string>
     <string name="textRemoveFromMdbList">Elimină din MDBList?</string>
-    <string name="textRemoveFromMdbListWatchlist">Dorești să elimini acest element din lista „De urmărit” a contului MDBList?</string>
-    <string name="textRemoveFromMdbListProgress">Dorești să elimini acest element din contul MDBList „Progres”?</string>
+  <string name="textRemoveFromMdbListHidden">Elimini acest serial din lista Abandonate din MDBList?</string>
+    <string name="textRemoveFromMdbListWatchlist">Elimini acest titlu din lista de urmărire din MDBList?</string>
+    <string name="textRemoveFromMdbListProgress">Elimini acest istoric de vizionare din MDBList?</string>
+  <string name="textAlsoAddToWatchlist">Adaugi serialul și în lista de urmărire?</string>
+  <string name="textAddToBoth">Adaugă în ambele</string>
+  <string name="textMyShowsOnly">Doar în Serialele mele</string>
     <string name="textAddToMyShows">Adaugă la emisiunile mele</string>
     <string name="textAddToMyMovies">Adaugă la Istoric</string>
     <string name="textAddToWatchlist">Adaugă la lista de urmărire</string>
@@ -127,17 +175,27 @@
     <string name="textNewAlwaysAtTop">Episoadele noi întotdeauna primele</string>
     <string name="menuPin">Fixează în partea de sus</string>
     <string name="menuUnpin">Anulează fixarea din partea de sus</string>
-    <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Fixează la „În așteptare”</string>
-    <string name="menuRemoveOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Anulează fixarea de la „În așteptare”</string>
+    <string name="menuAddOnHold">Pune în așteptare</string>
+    <string name="menuRemoveOnHold">Reia serialul</string>
     <string name="errorGeneral">Oops… S-a produs o eroare.\nTe rugăm să ne contactezi dacă problema persistă.</string>
-    <string name="errorMdbListAuthorization">Autorizarea contului MDBList a eșuat.\nTe rugăm să ne contactezi dacă problema persistă.</string>
+    <string name="errorMdbListAuthorization">Conectarea la MDBList a eșuat. Autentifică-te din nou din Setări.</string>
     <string name="errorSeasonsNotLoaded">Te rugăm să aștepți încărcarea datelor privind anotimpurile.</string>
     <string name="errorEpisodeNotAired">Acest episod nu a fost încă difuzat.</string>
     <string name="errorCouldNotLoadDiscover">Nu am putut încărca pagina Discover în acest moment.\nTe rugăm să ne contactezi dacă problema persistă.</string>
-    <string name="errorMalformedShow">Se pare că acest program nu mai există în baza de date TMDB sau este un duplicat.\n\nApasă „OK” pentru a-l elimina din aplicație.</string>
-    <string name="errorMalformedMovie">Se pare că acest film nu mai există în baza de date TMDB sau este un duplicat.\n\nApasă „OK” pentru a-l elimina din aplicație.</string>
+    <string name="errorMalformedShow">Acest serial nu mai este disponibil în TMDB. Atinge OK pentru a-l elimina din Showvie.</string>
+    <string name="errorMalformedMovie">Acest film nu mai este disponibil în TMDB. Atinge OK pentru a-l elimina din Showvie.</string>
     <string name="errorCouldNotLoadShow">Nu am putut încărca detaliile acestui spectacol în acest moment.\nTe rugăm să ne contactezi dacă problema persistă.</string>
     <string name="errorCouldNotLoadMovie">Nu am putut încărca detaliile acestui film în acest moment.\nVă rugăm să ne contactați dacă această problemă persistă.</string>
     <string name="errorCouldNotLoadSearchResults">Nu am putut încărca rezultatele căutării în acest moment.\nVă rugăm să ne contactați dacă această problemă persistă.</string>
     <string name="errorNoInternetConnection">Nu există conexiune la Internet. Vă rugăm să verificați conexiunea.</string>
+  <string name="errorCouldNotFindApp">Nicio aplicație de pe acest dispozitiv nu poate deschide linkul.</string>
+  <string name="textMdbListLoginSuccess">Te-ai conectat la MDBList.</string>
+  <string name="textSettingsMdbListAuthorizeTitle">Conectează-te la MDBList</string>
+  <string name="textSyncWatched">Se sincronizează istoricul vizionărilor…</string>
+  <string name="textSyncRatings">Se sincronizează evaluările…</string>
+  <string name="textSyncWatchlist">Se sincronizează lista de urmărire…</string>
+  <string name="textSyncDropped">Se sincronizează serialele abandonate și cele în așteptare…</string>
+  <string name="textSyncLists">Se sincronizează listele…</string>
+  <string name="textMdbListStatusLocal">Salvat pe acest dispozitiv. MDBList are nevoie de istoricul vizionărilor pentru a sincroniza starea serialului.</string>
+  <string name="errorMdbListRequestLimit">S-a atins limita de solicitări pentru MDBList. Încearcă mai târziu.</string>
 </resources>

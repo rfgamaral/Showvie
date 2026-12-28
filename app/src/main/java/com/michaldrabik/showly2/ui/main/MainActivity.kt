@@ -56,6 +56,7 @@ import com.michaldrabik.ui_base.events.MdbListSyncError
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.events.ShowsMoviesSyncComplete
+import com.michaldrabik.ui_base.fcm.NotificationChannel
 import com.michaldrabik.ui_base.mdblist.MdbListUploads
 import com.michaldrabik.ui_base.mdblist.showUploadReview
 import com.michaldrabik.ui_base.network.NetworkStatusProvider
@@ -120,6 +121,9 @@ class MainActivity :
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    if (savedInstanceState != null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+      NotificationChannel.register(this)
+    }
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.auto(TRANSPARENT, TRANSPARENT),
       navigationBarStyle = SystemBarStyle.auto(

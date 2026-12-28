@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textComment">تعليق</string>
-  <string name="textComments2">التعليقات</string>
+  <string name="textComments2">النقاش</string>
   <string name="textNoComments">لا توجد تعليقات.</string>
-  <string name="textSpoilers">حرق</string>
+  <string name="textCommentDisclaimer">سيُنشر تعليقك علنًا على MDBList. ضع علامة على ما يحرق الأحداث والتزم بأسلوب محترم.</string>
+  <string name="textSpoilers">حرق الأحداث</string>
   <string name="textCommentPosted">تم إرسال تعليقك.</string>
   <string name="textCommentDeleted">تم حذف تعليقك.</string>
   <string name="textCommentConfirmDeleteTitle">حذف التعليق</string>
   <string name="textCommentConfirmDelete">أمتأكد أنك تريد حذف هذا التعليق؟</string>
+  <string name="errorCommentFormat">اكتب تعليقًا لا يتجاوز ٥٬٠٠٠ حرف.</string>
+  <string name="textReply">رد</string>
+  <string name="textShowReplies">عرض الردود</string>
 </resources>

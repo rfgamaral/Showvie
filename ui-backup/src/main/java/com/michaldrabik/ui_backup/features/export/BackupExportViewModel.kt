@@ -81,21 +81,14 @@ class BackupExportViewModel @Inject constructor(
    * Validates the provided JSON input string and attempts to create a [BackupScheme] from it.
    *
    * @param jsonInput The JSON string to validate.
-   * @return A [Result] object containing the parsed [BackupScheme] on success, or an [Error] on failure.
+   * @return A [Result] containing the parsed [BackupScheme] or the validation failure.
    */
-  fun validateExportData(jsonInput: String): Result<BackupScheme> {
-    val jsonError = Error("Failed to validate export file. Please try again or contact us if this keeps happening.")
-    return createBackupSchemeFromJsonUseCase(jsonInput).fold(
-      onSuccess = { Result.success(it) },
-      onFailure = { exception ->
-        rethrowCancellation(exception) {
-          errorState.update { jsonError }
-          Logger.record(it, "BackupExportViewModel::validateExportData()")
-        }
-        return Result.failure(jsonError)
-      },
-    )
-  }
+  fun validateExportData(jsonInput: String): Result<BackupScheme> =
+    createBackupSchemeFromJsonUseCase(jsonInput).onFailure { exception ->
+      rethrowCancellation(exception) {
+        Logger.record(it, "BackupExportViewModel::validateExportData()")
+      }
+    }
 
   /**
    * Called when export validation is successful.

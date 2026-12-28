@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textComment">Kommentar</string>
-  <string name="textComments2">Kommentare</string>
+  <string name="textComments2">Diskussion</string>
   <string name="textNoComments">Keine Kommentare.</string>
+  <string name="textCommentDisclaimer">Dein Kommentar ist auf MDBList öffentlich. Markiere Spoiler und bleib respektvoll.</string>
   <string name="textSpoilers">Spoiler</string>
   <string name="textCommentPosted">Ihr Kommentar wurde abgeschickt.</string>
   <string name="textCommentDeleted">Dein Kommentar wurde gelöscht.</string>
   <string name="textCommentConfirmDeleteTitle">Kommentar löschen</string>
   <string name="textCommentConfirmDelete">Möchtest du diesen Kommentar wirklich löschen?</string>
+  <string name="errorCommentFormat">Gib einen Kommentar mit bis zu 5.000 Zeichen ein.</string>
+  <string name="textReply">Antworten</string>
+  <string name="textShowReplies">Antworten anzeigen</string>
 </resources>

@@ -1,16 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="textStatistics">Statistici</string>
-    <string name="textStatisticsEmpty">Cel puțin un film trebuie să fie prezent în <b>Istoric</b>\nînainte ca statisticile să poată fi afișate.</string>
+    <string name="textStatisticsEmpty">Adaugă cel puțin un serial în <b>Serialele mele</b>\npentru a vedea statisticile.</string>
     <string name="textStatisticsMostWatchedShows">Cele mai vizionate seriale</string>
     <string name="textStatisticsTotalTimeSpent">Timpul total petrecut vizionând</string>
-    <string name="textStatisticsTotalTimeItIs">și este</string>
-    <string name="textStatisticsTotalTimeSpentHours">%s ore</string>
-    <string name="textStatisticsTotalTimeSpentMinutes">%s minute</string>
-    <string name="textStatisticsTotalTimeSpentDays">care este de aproximativ %s zile.</string>
+    <string name="textStatisticsTotalTimeItIs">echivalentul a</string>
+    <plurals name="textStatisticsTotalTimeSpentHours">
+      <item quantity="one">%1$,d oră</item>
+      <item quantity="few">%1$,d ore</item>
+      <item quantity="other">%1$,d de ore</item>
+    </plurals>
+    <plurals name="textStatisticsTotalTimeSpentMinutes">
+      <item quantity="one">%1$,d minut</item>
+      <item quantity="few">%1$,d minute</item>
+      <item quantity="other">%1$,d de minute</item>
+    </plurals>
+    <plurals name="textStatisticsTotalTimeSpentDays">
+      <item quantity="one">adică aproximativ %1$,d zi.</item>
+      <item quantity="few">adică aproximativ %1$,d zile.</item>
+      <item quantity="other">adică aproximativ %1$,d de zile.</item>
+    </plurals>
     <string name="textStatisticsTotalEpisodes">Total episoade vizionate</string>
-    <string name="textStatisticsTotalEpisodesCount">%s episoade</string>
-    <string name="textStatisticsTotalEpisodesShowsCount">împărțite între %s seriale.</string>
+    <plurals name="textStatisticsTotalEpisodesCount">
+      <item quantity="one">%1$,d episod</item>
+      <item quantity="few">%1$,d episoade</item>
+      <item quantity="other">%1$,d de episoade</item>
+    </plurals>
+    <plurals name="textStatisticsTotalEpisodesShowsCount">
+      <item quantity="one">din %1$,d serial.</item>
+      <item quantity="few">din %1$,d seriale.</item>
+      <item quantity="other">din %1$,d de seriale.</item>
+    </plurals>
     <string name="textStatisticsTopGenre">Genuri populare</string>
     <string name="textStatisticsTopGenreSubValue">par să fie pe gustul tău. Apasă pentru a vedea mai multe.</string>
     <string name="textStatisticsTopGenreSubValue2">pare să fie pe gustul tău.</string>
@@ -18,5 +38,5 @@
     <string name="textStatisticsRatings">Evaluate recent</string>
     <string name="textStatisticsHours">Ore</string>
     <string name="textStatisticsEpisodes">Episoade</string>
-    <string name="textStatisticsSeasons">Anotimpuri</string>
+    <string name="textStatisticsSeasons">Sezoane</string>
 </resources>

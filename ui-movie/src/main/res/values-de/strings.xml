@@ -4,7 +4,7 @@
   <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nNur diese Wiedergabe wird aus deinem Verlauf entfernt.</string>
   <string name="textMoviePlayError">Die Änderung konnte nicht bestätigt werden. Synchronisiere mit MDBList, um deinen Verlauf zu aktualisieren.</string>
   <string name="textInMyMovies">Zum Verlauf hinzufügen</string>
-  <string name="textInMoviesWatchlist">Auf der Watchlist</string>
+  <string name="textInMoviesWatchlist">Zur Watchlist hinzugefügt</string>
   <string name="textInHidden">Versteckt</string>
   <string name="textMovieActorsEmpty">Schauspieler sind nicht verfügbar.</string>
   <string name="textMovieTrailer">Trailer</string>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Acompanhe o que você assiste. Descubra o que ver a seguir.</string>
+  <string name="onboardingSkip">Pular</string>
+  <string name="onboardingContinue">Continuar</string>
+  <string name="onboardingDone">Concluir</string>
+  <string name="onboardingBack">Voltar</string>
+  <string name="onboardingStep">Etapa %1$d de %2$d</string>
+  <string name="onboardingMdbListHint">Sincronize o histórico, a lista Quero ver, as avaliações e as listas entre seus dispositivos</string>
+  <string name="onboardingMdbListError">Não foi possível conectar ao MDBList. Tente de novo ou pule esta etapa.</string>
+  <string name="onboardingTrackingHint">Escolha o que acompanhar e o que aparece primeiro</string>
+  <string name="onboardingTrackingModeHint">Escolha o que você pode explorar e acompanhar</string>
+  <string name="onboardingDisplayOrder">Ordem de exibição</string>
+  <string name="onboardingDisplayOrderHint">Escolha se as séries ou os filmes aparecem primeiro</string>
+  <string name="onboardingRatings">Avaliações</string>
+  <string name="onboardingRatingsHint">Escolha quando receber pedidos de avaliação</string>
+  <string name="onboardingQuickHint">Avalie os títulos assim que marcá-los como assistidos</string>
+  <string name="onboardingReminderHint">Receba lembretes para avaliar o que você registra em outros apps</string>
+  <string name="onboardingSpoilersHint">Escolha quais detalhes ocultar</string>
+  <string name="onboardingShowsHint">Em todo o Showvie</string>
+  <string name="onboardingMoviesHint">Fora do histórico</string>
+  <string name="onboardingEpisodesHint">Só para episódios que você ainda não assistiu</string>
+  <string name="onboardingImages">Imagens</string>
+  <string name="onboardingTitles">Títulos</string>
+  <string name="onboardingDescriptions">Descrições</string>
+  <string name="onboardingTap">Toque para revelar</string>
+  <string name="onboardingTapHint">Toque nos detalhes ocultos para vê-los</string>
+  <string name="onboardingOff">Desativado</string>
+  <string name="onboardingOn">Ativado</string>
+  <string name="onboardingSaveError">Não foi possível salvar suas escolhas. Tente novamente.</string>
+</resources>

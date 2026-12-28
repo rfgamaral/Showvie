@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="showlyImportTitle">Importă din Showly</string>
+  <string name="showlyInstructions">În Showly pentru Android, accesează Setări → Copie de rezervă &amp; Restaurare → Export. Salvează fișierul JSON, apoi selectează-l aici.\n\nPoți verifica copia de rezervă înainte de import. Showly salvează o singură dată de vizionare pentru fiecare film și episod.</string>
+  <string name="showlySelectFile">Alege copia de rezervă</string>
+  <string name="showlyInvalid">Fișierul nu a putut fi citit. Alege o copie de rezervă în format JSON, versiunea 2, exportată din Showly pentru Android.</string>
+  <string name="showlyReading">Se verifică copia de rezervă…</string>
+  <string name="showlyReview">Verifică datele de importat</string>
+  <string name="showlyNothing">Nimic de importat</string>
+  <string name="showlyEmpty">Această copie de rezervă este goală.</string>
+  <string name="showlyConfirm">Showvie va verifica aceste elemente în TMDB și va adăuga datele lipsă pe acest dispozitiv. Înregistrările existente rămân neschimbate. Nu se încarcă nimic în MDBList.</string>
+  <string name="showlyImporting">Import din Showly</string>
+  <string name="showlyPreparing">Se pregătește importul…</string>
+  <string name="showlyProgress">Se verifică titlurile și sezoanele în TMDB…\n%1$,d din %2$,d</string>
+  <string name="showlySaving">Se salvează biblioteca…</string>
+  <string name="showlyComplete">Import finalizat</string>
+  <string name="showlyDone">Gata</string>
+  <string name="showlyFailed">Importul nu a putut fi finalizat. Verifică conexiunea și încearcă din nou.</string>
+  <string name="showlyShows">Serialele mele · %1$,d</string>
+  <string name="showlyMovies">Istoricul filmelor · %1$,d</string>
+  <string name="showlyWatches">Episoade vizionate · %1$,d</string>
+  <string name="showlyWatchlist">Lista de urmărire · %1$,d</string>
+  <string name="showlyHidden">Ascuns · %1$,d</string>
+  <string name="showlyPinned">Fixate · %1$,d</string>
+  <string name="showlyOnHold">În așteptare · %1$,d</string>
+  <string name="showlyRatings">Evaluări · %1$,d</string>
+  <string name="showlyLists">Liste personalizate · %1$,d</string>
+  <string name="showlyItems">Elemente din liste · %1$,d</string>
+  <string name="showlyExisting">Înregistrări existente sau duplicate · %1$,d</string>
+  <string name="showlySkipped">Omise · %1$,d</string>
+  <string name="showlyUnmatched">%1$s — ID-ul TMDB lipsește sau este ambiguu</string>
+  <string name="showlyUnavailable">%1$s — nicio înregistrare corespunzătoare în TMDB</string>
+  <string name="showlyShowId">Serial Showly %1$s</string>
+  <string name="showlyEpisode">%1$s S%2$02dE%3$02d</string>
+  <string name="showlySeason">%1$s S%2$02d</string>
+  <string name="showlyShowRating">Evaluare serial (ID Showly %1$s)</string>
+  <string name="showlyMovieRating">Evaluare film (ID Showly %1$s)</string>
+  <string name="showlyMissingShowRating">Evaluare serial (ID TMDB %1$s)</string>
+  <string name="showlyMissingMovieRating">Evaluare film (ID TMDB %1$s)</string>
+  <string name="showlyFlag">Starea progresului (ID Showly %1$s)</string>
+  <string name="showlyListItem">%1$s, elementul %2$d</string>
+</resources>

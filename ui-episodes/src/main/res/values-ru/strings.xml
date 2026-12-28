@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textSeasonEpisodeDate">S.%1$02d Е.%2$02d | %3$s</string>
+  <string name="textSeasonEpisodeDate">С.%1$02d Э.%2$02d | %3$s</string>
   <string name="textLoadCommentsCount">Мнения (%d)</string>
-  <string name="textVotes">%.1f (%d голосов)</string>
+  <plurals name="textVotes">
+    <item quantity="one">%1$.1f (%2$,d голос)</item>
+    <item quantity="few">%1$.1f (%2$,d голоса)</item>
+    <item quantity="many">%1$.1f (%2$,d голосов)</item>
+    <item quantity="other">%1$.1f (%2$,d голоса)</item>
+  </plurals>
 </resources>

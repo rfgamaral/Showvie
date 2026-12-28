@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textStatisticsMovies">Estatísticas</string>
+  <string name="textStatisticsMoviesEmpty">Adiciona pelo menos um filme ao <b>Histórico</b>\npara veres as estatísticas.</string>
+  <string name="textStatisticsMoviesTotalTimeSpent">Tempo total de visualização</string>
+  <string name="textStatisticsMoviesTotalTimeItIs">o que corresponde a</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d hora</item>
+    <item quantity="other">%1$,d horas</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuto</item>
+    <item quantity="other">%1$,d minutos</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">cerca de %1$,d dia.</item>
+    <item quantity="other">cerca de %1$,d dias.</item>
+  </plurals>
+  <string name="textStatisticsMoviesTotalMovies">Total de filmes vistos</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d filme</item>
+    <item quantity="other">%1$,d filmes</item>
+  </plurals>
+  <string name="textStatisticsMoviesTopGenre">Géneros preferidos</string>
+  <string name="textStatisticsMoviesTopGenreSubValue">parecem ser os teus géneros preferidos. Toca para ver mais.</string>
+  <string name="textStatisticsMoviesTopGenreSubValue2">parecem ser os teus géneros preferidos.</string>
+  <string name="textStatisticsMoviesRatings">Classificações recentes</string>
+</resources>

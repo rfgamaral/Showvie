@@ -12,6 +12,12 @@
   <string name="textBackupImportSuccess">Data imported successfully.</string>
 
   <string name="errorImportCancelled">Data import has been cancelled.</string>
+  <string name="textBackupImporting">Importing…</string>
+  <string name="textBackupImportingTitle">Importing…\n\n“%1$s”</string>
+  <string name="errorBackupInvalid">Invalid or unsupported Showvie backup file.</string>
+  <string name="errorBackupImport">Couldn’t import the backup. Check the file and your connection, then try again.</string>
+  <string name="errorBackupExport">Couldn’t save the backup. Check the file location and try again.</string>
+  <string name="errorBackupValidation">Couldn’t verify the exported file. Try again or contact us if this keeps happening.</string>
 
   <string name="textBackupExportSchedule">Schedule</string>
   <string name="textBackupExportOptionOff">Off</string>

@@ -4,11 +4,23 @@
   <string name="textStatisticsMoviesEmpty">At least one movie must be present in <b>History</b>\nbefore statistics can be displayed.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Total Time Spent Watching</string>
   <string name="textStatisticsMoviesTotalTimeItIs">and it is</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s hours</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s minutes</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">which is about %s days.</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d hour</item>
+    <item quantity="other">%1$,d hours</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minute</item>
+    <item quantity="other">%1$,d minutes</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">which is about %1$,d day.</item>
+    <item quantity="other">which is about %1$,d days.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Total Movies Watched</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s Movies</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d movie</item>
+    <item quantity="other">%1$,d movies</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">Top Genres</string>
   <string name="textStatisticsMoviesTopGenreSubValue">seem to be your cup of tea. Tap to see more.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">seem to be your cup of tea.</string>

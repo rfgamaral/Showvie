@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textComment">Kommentoi</string>
-  <string name="textComments2">Kommentit</string>
+  <string name="textComments2">Keskustelu</string>
   <string name="textNoComments">Ei kommentteja.</string>
+  <string name="textCommentDisclaimer">Kommentti julkaistaan MDBListissä. Merkitse juonipaljastukset ja keskustele asiallisesti.</string>
   <string name="textSpoilers">Juonipaljastukset</string>
   <string name="textCommentPosted">Kommenttisi julkaistiin.</string>
   <string name="textCommentDeleted">Kommenttisi poistettiin.</string>
   <string name="textCommentConfirmDeleteTitle">Poista kommentti</string>
   <string name="textCommentConfirmDelete">Haluatko varmasti poistaa kommentin?</string>
+  <string name="errorCommentFormat">Kirjoita enintään 5 000 merkin kommentti.</string>
+  <string name="textReply">Vastaa</string>
+  <string name="textShowReplies">Näytä vastaukset</string>
 </resources>

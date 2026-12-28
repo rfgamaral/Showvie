@@ -4,13 +4,18 @@
     <string name="menuDiscover">Descoperă</string>
     <string name="menuCollection">Colecție</string>
     <string name="menuNews">Știri</string>
-    <string name="textDisclaimerTitle">Bine ai venit!</string>
-    <string name="textDisclaimerText">Te rugăm să reții că <b>NU POȚI</b> viziona, transmite în flux sau descărca seriale și filme cu această aplicație.\n\nUtilizează aplicații precum <b>Netflix</b> pentru a transmite în flux și viziona conținut.</string>
-    <string name="textDisclaimerConfirmText">Bine, înțeleg</string>
+    <string name="textDisclaimerTitle">Bun venit în Showvie</string>
+    <string name="textDisclaimerText">În Showvie nu poți viziona, reda în flux sau descărca seriale ori filme.</string>
+    <string name="textDisclaimerConfirmText">Am înțeles</string>
+  <string name="textLanguagesChoose">Vrei să folosești Showvie în limba %1$s?</string>
+  <string name="textLanguagesChoose2">Poți schimba oricând limba din Setări.</string>
+  <string name="textLeaveEnglish">Nu, prefer engleza</string>
     <string name="textWhatsNewTitle">Ce e nou</string>
     <string name="textWhatsNewSubtitle">Versiunea %s</string>
     <string name="shortcutDiscover">Descoperă</string>
     <string name="shortcutCollection">Colecție</string>
     <string name="shortcutSearch">Căutare</string>
     <string name="shortcutProgress">Progres</string>
+  <string name="textUpdateDownloaded">Este disponibilă o actualizare.</string>
+  <string name="textUpdateInstall">Instalează</string>
 </resources>

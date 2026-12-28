@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tabCalendar">Calendário</string>
+  <string name="tabProgress">Progresso</string>
+  <string name="tabHistory">Histórico</string>
+  <string name="textCalendarEmpty">Não há novos episódios previstos.</string>
+  <string name="textRecentsEmpty">Não há episódios transmitidos recentemente.</string>
+  <string name="textHistoryEmpty">O teu histórico está vazio.</string>
+  <string name="textOnHold">Em pausa</string>
+  <string name="textDiscoverShows">Descobrir séries</string>
+  <string name="textDropped">Abandonadas</string>
+  <string name="textResumeShow">Retomar</string>
+  <string name="textNoNextEpisode">Não há um próximo episódio disponível</string>
+  <string name="textEpisodeInfo">Detalhes</string>
+  <string name="textMdbListSynchronize">Importar do MDBList</string>
+  <string name="textProgressEmpty">Ainda não há nada em <b>Progresso</b>.\n\nAbre o separador <b>Descobrir</b> para adicionar séries ou importa a tua coleção do MDBList.</string>
+  <string name="textNewSeason">Estreia da temporada</string>
+  <string name="textPremieres">Estreias</string>
+</resources>

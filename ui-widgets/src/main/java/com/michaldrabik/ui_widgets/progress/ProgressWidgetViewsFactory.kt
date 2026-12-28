@@ -77,7 +77,7 @@ class ProgressWidgetViewsFactory @Inject constructor(
       }
 
     val subtitle = String
-      .format(ENGLISH, "S.%02d E.%02d", item.episode?.season, item.episode?.number)
+      .format(ENGLISH, context.getString(R.string.textSeasonEpisode), item.episode?.season, item.episode?.number)
       .plus(item.episode?.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "")
 
     var percent = 0

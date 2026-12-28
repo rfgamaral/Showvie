@@ -72,29 +72,27 @@ class SettingsGeneralMainCase @Inject constructor(
   }
 
   suspend fun getLanguage(): AppLanguage {
-    if (Build.VERSION.SDK_INT >= TIRAMISU) {
-      val locales = AppCompatDelegate.getApplicationLocales()
-      if (!locales.isEmpty) {
-        val locale = locales.get(0)!!.language
-        val language = AppLanguage.fromCode(locale)
-        if (settingsRepository.language != locale) {
-          setLanguage(language)
-        }
-        return language
-      }
+    val locale = AppCompatDelegate.getApplicationLocales()[0]
+    val language = when {
+      locale != null -> AppLanguage.fromLocale(locale) ?: AppLanguage.ENGLISH
+      Build.VERSION.SDK_INT >= TIRAMISU && settingsRepository.isLocaleInitialised -> AppLanguage.deviceLanguage()
+      else -> AppLanguage.fromCode(settingsRepository.language)
     }
-    return AppLanguage.fromCode(settingsRepository.language)
+    if (settingsRepository.language != language.code) {
+      setLanguage(language)
+    }
+    return language
   }
 
   suspend fun setLanguage(language: AppLanguage) {
     settingsRepository.run {
       this.language = language.code
+      clearLanguageLogs()
       val unused = AppLanguage.entries
         .filter { it.code != Config.DEFAULT_LANGUAGE && it != language }
         .map { it.code }
-      clearUnusedTranslations(unused)
+      clearUnusedTranslations(unused + "pt")
       collections.clearCollections()
-      clearLanguageLogs()
     }
   }
 

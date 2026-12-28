@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuProgress">Progression</string>
+  <string name="menuCalendar">Calendrier</string>
+  <string name="widgetShowsProgress">Progression des séries</string>
+  <string name="widgetMoviesProgress">Progression des films</string>
+  <string name="widgetShowsCalendar">Calendrier des séries</string>
+  <string name="widgetMoviesCalendar">Calendrier des films</string>
+</resources>

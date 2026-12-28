@@ -4,13 +4,18 @@
   <string name="menuDiscover">Explorar</string>
   <string name="menuCollection">Coleção</string>
   <string name="menuNews">Notícias</string>
-  <string name="textDisclaimerTitle">Bem-vindo!</string>
-  <string name="textDisclaimerText">Observe que você não pode assistir, transmitir ou baixar programas e filmes com este aplicativo.\n\nUse aplicativos como o Netflix para transmitir e assistir conteúdo.</string>
-  <string name="textDisclaimerConfirmText">OK, eu entendo</string>
+  <string name="textDisclaimerTitle">Boas-vindas ao Showvie</string>
+  <string name="textDisclaimerText">O Showvie não permite assistir a séries ou filmes, reproduzi-los por streaming nem baixá-los.</string>
+  <string name="textDisclaimerConfirmText">Entendi</string>
+  <string name="textLanguagesChoose">Quer usar o Showvie em %1$s?</string>
+  <string name="textLanguagesChoose2">Você pode mudar o idioma depois nas Configurações.</string>
+  <string name="textLeaveEnglish">Não, prefiro inglês</string>
   <string name="textWhatsNewTitle">O que há de novo</string>
   <string name="textWhatsNewSubtitle">Versão %s</string>
   <string name="shortcutDiscover">Explorar</string>
   <string name="shortcutCollection">Coleção</string>
   <string name="shortcutSearch">Pesquisar</string>
   <string name="shortcutProgress">Progresso</string>
+  <string name="textUpdateDownloaded">Uma atualização está disponível.</string>
+  <string name="textUpdateInstall">Instalar</string>
 </resources>

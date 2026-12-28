@@ -19,7 +19,7 @@
   <string name="textManageLists">Administrer lister</string>
   <string name="textManageListsShows">Administrer dine lister for denne serie.</string>
   <string name="textManageListsMovies">Administrer dine lister for denne film.</string>
-  <string name="errorCouldNotCreateList">Vi kunne ikke oprette en ny liste på din MDBList konto i øjeblikket.\nTjek venligst internetforbindelsen og prøv igen.</string>
-  <string name="errorCouldNotUpdateList">Vi kunne ikke opdatere denne liste på din MDBList konto i øjeblikket.\nTjek venligst internetforbindelsen og prøv igen.</string>
-  <string name="errorCouldNotDeleteList">Vi kunne ikke slette denne liste på din MDBList konto i øjeblikket.\nTjek venligst internetforbindelsen og prøv igen.</string>
+  <string name="errorCouldNotCreateList">Listen kunne ikke oprettes på MDBList. Tjek din forbindelse og grænserne for din konto.</string>
+  <string name="errorCouldNotUpdateList">Listen kunne ikke opdateres på MDBList. Tjek din forbindelse, og prøv igen.</string>
+  <string name="errorCouldNotDeleteList">Listen kunne ikke slettes fra MDBList. Tjek din forbindelse, og prøv igen.</string>
 </resources>

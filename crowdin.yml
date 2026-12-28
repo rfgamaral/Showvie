@@ -1,5 +1,22 @@
 files:
   - source: /**/values/strings.xml
     translation: /**/values-%two_letters_code%/%original_file_name%
+    languages_mapping:
+      two_letters_code:
+        pt-PT: pt-rPT
+    translate_attributes: 0
+    content_segmentation: 0
+  - source: /**/values/onboarding.xml
+    translation: /**/values-%two_letters_code%/%original_file_name%
+    languages_mapping:
+      two_letters_code:
+        pt-PT: pt-rPT
+    translate_attributes: 0
+    content_segmentation: 0
+  - source: /**/values/showly_import.xml
+    translation: /**/values-%two_letters_code%/%original_file_name%
+    languages_mapping:
+      two_letters_code:
+        pt-PT: pt-rPT
     translate_attributes: 0
     content_segmentation: 0

@@ -1,21 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatistics">Statistiche</string>
-  <string name="textStatisticsEmpty">Deve essere presente almeno uno show nella pagina <b>I miei show</b>\nper visualizzare le statistiche.</string>
-  <string name="textStatisticsMostWatchedShows">Show più visti</string>
+  <string name="textStatisticsEmpty">Aggiungi almeno una serie a <b>Le mie serie</b>\nper visualizzare le statistiche.</string>
+  <string name="textStatisticsMostWatchedShows">Serie più viste</string>
   <string name="textStatisticsTotalTimeSpent">Tempo Totale Serie TV</string>
   <string name="textStatisticsTotalTimeItIs">ovvero</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s ore</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s minuti</string>
-  <string name="textStatisticsTotalTimeSpentDays">che sono approssimativamente %s giorni.</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d ora</item>
+    <item quantity="other">%1$,d ore</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuto</item>
+    <item quantity="other">%1$,d minuti</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">circa %1$,d giorno.</item>
+    <item quantity="other">circa %1$,d giorni.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">Episodi visti in totale</string>
-  <string name="textStatisticsTotalEpisodesCount">%s episodi</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">suddivisi fra %s show.</string>
-  <string name="textStatisticsTopGenre">Generi di Punta</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d episodio</item>
+    <item quantity="other">%1$,d episodi</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">di %1$,d serie.</item>
+    <item quantity="other">di %1$,d serie.</item>
+  </plurals>
+  <string name="textStatisticsTopGenre">Generi preferiti</string>
   <string name="textStatisticsTopGenreSubValue">sembrano fatti apposta per te. Tocca per vederne altri.</string>
   <string name="textStatisticsTopGenreSubValue2">sembrano fatti apposta per te.</string>
   <string name="textStatisticsShowMore">Mostra di più</string>
-  <string name="textStatisticsRatings">Valutati di Recente</string>
+  <string name="textStatisticsRatings">Valutati di recente</string>
   <string name="textStatisticsHours">Ore</string>
   <string name="textStatisticsEpisodes">Episodi</string>
   <string name="textStatisticsSeasons">Stagioni</string>

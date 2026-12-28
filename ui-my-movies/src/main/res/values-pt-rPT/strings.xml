@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuMyMovies">Histórico</string>
+  <string name="menuWatchlistMovies">Para ver</string>
+  <string name="menuHidden">Ocultos</string>
+  <string name="textMyMoviesEmpty">Ainda não tens filmes na tua coleção.\n\nAbre o separador <b>Descobrir</b> para adicionar o primeiro filme.</string>
+  <string name="textWatchlistMoviesEmpty">A lista <b>Para ver</b> está vazia.\n\nAbre o separador <b>Descobrir</b> para adicionar filmes que queres ver mais tarde.</string>
+  <string name="textHiddenEmpty">A lista <b>Ocultos</b> está vazia.\n\nGuarda em <b>Ocultos</b> os títulos que não te interessam.\n\nOs títulos ocultos deixam de aparecer em <b>Progresso</b>, <b>Descobrir</b> e noutras secções.</string>
+</resources>

@@ -4,13 +4,18 @@
   <string name="menuDiscover">Огляд</string>
   <string name="menuCollection">Колекція</string>
   <string name="menuNews">Новини</string>
-  <string name="textDisclaimerTitle">Вітаємо!</string>
-  <string name="textDisclaimerText">Будь ласка, зверніть увагу, що ви <b>НЕ МОЖЕТЕ</b> дивитися або завантажувати серіали та фільми з цим додатком.\n\nВикористовуйте додатки, такі як <b>Netflix</b> для завантаження та перегляду вмісту.</string>
-  <string name="textDisclaimerConfirmText">ОК, зрозуміло</string>
+  <string name="textDisclaimerTitle">Вітаємо в Showvie</string>
+  <string name="textDisclaimerText">У Showvie не можна дивитися, транслювати чи завантажувати серіали й фільми.</string>
+  <string name="textDisclaimerConfirmText">Зрозуміло</string>
+  <string name="textLanguagesChoose">Використовувати в Showvie мову «%1$s»?</string>
+  <string name="textLanguagesChoose2">Мову завжди можна змінити в налаштуваннях.</string>
+  <string name="textLeaveEnglish">Ні, віддаю перевагу англійській</string>
   <string name="textWhatsNewTitle">Що нового</string>
   <string name="textWhatsNewSubtitle">Версія: %s</string>
   <string name="shortcutDiscover">Огляд</string>
   <string name="shortcutCollection">Колекція</string>
   <string name="shortcutSearch">Пошук</string>
   <string name="shortcutProgress">Прогрес</string>
+  <string name="textUpdateDownloaded">Доступне оновлення.</string>
+  <string name="textUpdateInstall">Установити</string>
 </resources>

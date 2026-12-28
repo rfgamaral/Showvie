@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="showlyImportTitle">Импорт из Showly</string>
+  <string name="showlyInstructions">В Showly для Android откройте «Настройки» → «Резервное копирование и восстановление» → «Экспорт». Сохраните файл JSON и выберите его здесь.\n\nПеред импортом можно проверить резервную копию. Showly хранит только одну дату просмотра для каждого фильма и каждой серии.</string>
+  <string name="showlySelectFile">Выбрать копию</string>
+  <string name="showlyInvalid">Не удалось прочитать файл. Выберите резервную копию в формате JSON версии 2, экспортированную из Showly для Android.</string>
+  <string name="showlyReading">Проверка резервной копии…</string>
+  <string name="showlyReview">Проверка перед импортом</string>
+  <string name="showlyNothing">Нечего импортировать</string>
+  <string name="showlyEmpty">Резервная копия пуста.</string>
+  <string name="showlyConfirm">Showvie сверит эти записи с TMDB и добавит недостающие данные на это устройство. Существующие записи останутся без изменений. В MDBList ничего не отправится.</string>
+  <string name="showlyImporting">Импорт из Showly</string>
+  <string name="showlyPreparing">Подготовка к импорту…</string>
+  <string name="showlyProgress">Проверка названий и сезонов в TMDB…\n%1$,d из %2$,d</string>
+  <string name="showlySaving">Сохранение коллекции…</string>
+  <string name="showlyComplete">Импорт завершён</string>
+  <string name="showlyDone">Готово</string>
+  <string name="showlyFailed">Не удалось завершить импорт. Проверьте подключение и повторите попытку.</string>
+  <string name="showlyShows">Мои сериалы · %1$,d</string>
+  <string name="showlyMovies">История просмотра фильмов · %1$,d</string>
+  <string name="showlyWatches">Просмотренные серии · %1$,d</string>
+  <string name="showlyWatchlist">Буду смотреть · %1$,d</string>
+  <string name="showlyHidden">Скрытое · %1$,d</string>
+  <string name="showlyPinned">Закреплённые · %1$,d</string>
+  <string name="showlyOnHold">На паузе · %1$,d</string>
+  <string name="showlyRatings">Оценки · %1$,d</string>
+  <string name="showlyLists">Свои списки · %1$,d</string>
+  <string name="showlyItems">Элементы списков · %1$,d</string>
+  <string name="showlyExisting">Существующие или повторяющиеся записи · %1$,d</string>
+  <string name="showlySkipped">Пропущено · %1$,d</string>
+  <string name="showlyUnmatched">%1$s — нет однозначного идентификатора TMDB</string>
+  <string name="showlyUnavailable">%1$s — в TMDB нет подходящей записи</string>
+  <string name="showlyShowId">Сериал Showly %1$s</string>
+  <string name="showlyEpisode">%1$s С%2$02dЭ%3$02d</string>
+  <string name="showlySeason">%1$s С%2$02d</string>
+  <string name="showlyShowRating">Оценка сериала (ID Showly %1$s)</string>
+  <string name="showlyMovieRating">Оценка фильма (ID Showly %1$s)</string>
+  <string name="showlyMissingShowRating">Оценка сериала (ID TMDB %1$s)</string>
+  <string name="showlyMissingMovieRating">Оценка фильма (ID TMDB %1$s)</string>
+  <string name="showlyFlag">Статус просмотра (ID Showly %1$s)</string>
+  <string name="showlyListItem">%1$s, элемент %2$d</string>
+</resources>

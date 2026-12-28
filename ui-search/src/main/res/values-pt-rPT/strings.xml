@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textSearchInitial1">O que procuras?</string>
+  <string name="textSearchInitial2">Pesquisa fornecida pelo TMDB</string>
+  <string name="textClear">Limpar pesquisas recentes</string>
+</resources>

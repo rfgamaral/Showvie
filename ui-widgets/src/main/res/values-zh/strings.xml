@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuProgress">进度</string>
+  <string name="menuCalendar">时间表</string>
+  <string name="widgetShowsProgress">剧集进度</string>
+  <string name="widgetMoviesProgress">电影进度</string>
+  <string name="widgetShowsCalendar">剧集时间表</string>
+  <string name="widgetMoviesCalendar">电影时间表</string>
+</resources>

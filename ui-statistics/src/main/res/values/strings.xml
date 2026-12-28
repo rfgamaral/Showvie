@@ -6,12 +6,27 @@
   <string name="textStatisticsMostWatchedShows">Most Viewed Shows</string>
   <string name="textStatisticsTotalTimeSpent">Total Time Spent Watching</string>
   <string name="textStatisticsTotalTimeItIs">and it is</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s hours</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s minutes</string>
-  <string name="textStatisticsTotalTimeSpentDays">which is about %s days.</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d hour</item>
+    <item quantity="other">%1$,d hours</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minute</item>
+    <item quantity="other">%1$,d minutes</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">which is about %1$,d day.</item>
+    <item quantity="other">which is about %1$,d days.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">Total Episodes Watched</string>
-  <string name="textStatisticsTotalEpisodesCount">%s episodes</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">spread across %s shows.</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d episode</item>
+    <item quantity="other">%1$,d episodes</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">across %1$,d show.</item>
+    <item quantity="other">across %1$,d shows.</item>
+  </plurals>
   <string name="textStatisticsTopGenre">Top Genres</string>
   <string name="textStatisticsTopGenreSubValue">seem to be your cup of tea. Tap to see more.</string>
   <string name="textStatisticsTopGenreSubValue2">seem to be your cup of tea.</string>

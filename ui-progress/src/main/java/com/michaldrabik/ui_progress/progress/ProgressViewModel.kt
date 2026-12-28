@@ -3,10 +3,8 @@ package com.michaldrabik.ui_progress.progress
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkManager
-import com.michaldrabik.common.Config
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.SyncCatalog
-import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.shows.ShowMembershipCase
@@ -15,7 +13,6 @@ import com.michaldrabik.ui_base.network.NetworkStatusProvider
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import com.michaldrabik.ui_base.utilities.extensions.findReplace
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_model.EpisodeBundle
@@ -24,6 +21,7 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_progress.R
+import com.michaldrabik.ui_progress.helpers.ProgressTranslations
 import com.michaldrabik.ui_progress.main.EpisodeCheckActionUiEvent
 import com.michaldrabik.ui_progress.main.ProgressMainUiState
 import com.michaldrabik.ui_progress.main.RequestWidgetsUpdate
@@ -56,7 +54,7 @@ class ProgressViewModel @Inject constructor(
   private val imagesProvider: ShowImagesProvider,
   private val session: MdbListSession,
   private val workManager: WorkManager,
-  private val translationsRepository: TranslationsRepository,
+  private val translations: ProgressTranslations,
   private val settingsRepository: SettingsRepository,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
@@ -144,29 +142,22 @@ class ProgressViewModel @Inject constructor(
   ) {
     check(item is ProgressListItem.Episode)
     viewModelScope.launch {
-      updateItem(item.copy(isLoading = true))
+      updateItem(item) { it.copy(isLoading = true) }
       try {
         val image = imagesProvider.loadRemoteImage(item.show, item.image.type, force)
-        updateItem(item.copy(image = image, isLoading = false))
+        updateItem(item) { it.copy(image = image, isLoading = false) }
       } catch (t: Throwable) {
         val unavailable = Image.createUnavailable(item.image.type)
-        updateItem(item.copy(image = unavailable, isLoading = false))
+        updateItem(item) { it.copy(image = unavailable, isLoading = false) }
       }
     }
   }
 
   fun findMissingTranslation(item: ProgressListItem) {
     check(item is ProgressListItem.Episode)
-    val language = translationsRepository.getLanguage()
-    if (item.translations?.show != null || language == Config.DEFAULT_LANGUAGE) return
     viewModelScope.launch {
-      try {
-        val translation = translationsRepository.loadTranslation(item.show, language)
-        val translations = item.translations?.copy(show = translation)
-        updateItem(item.copy(translations = translations))
-      } catch (error: Throwable) {
-        Timber.e(error)
-      }
+      val result = translations.load(item.show, item.episode, item.translations) ?: return@launch
+      updateItem(item) { it.copy(translations = result) }
     }
   }
 
@@ -207,10 +198,13 @@ class ProgressViewModel @Inject constructor(
     MdbListSyncWorker.scheduleOneOff(workManager)
   }
 
-  private fun updateItem(newItem: ProgressListItem) {
-    itemsState.update { value ->
-      value?.toMutableList()?.apply {
-        findReplace(newItem) { it.isSameAs(newItem) }
+  private fun updateItem(
+    item: ProgressListItem.Episode,
+    update: (ProgressListItem.Episode) -> ProgressListItem.Episode,
+  ) {
+    itemsState.update { items ->
+      items?.map {
+        if (it is ProgressListItem.Episode && it.isSameAs(item) && it.episode == item.episode) update(it) else it
       }
     }
     scrollState.update { Event(false) }

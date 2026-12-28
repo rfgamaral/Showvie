@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textBackupAndRestore">Backup &amp; Ripristino</string>
+  <string name="textBackupAndRestore">Backup e ripristino</string>
   <string name="textBackupExport">Esporta dati</string>
   <string name="textBackupExportDescription">Esporta le tue serie e i tuoi film in un file per creare un backup o trasferirlo su un nuovo dispositivo.</string>
   <string name="textBackupImport">Importa dati</string>
@@ -8,6 +8,12 @@
   <string name="textBackupExportSuccess">Dati esportati con successo.</string>
   <string name="textBackupImportSuccess">Dati importati con successo.</string>
   <string name="errorImportCancelled">Importazione dati annullata.</string>
+  <string name="textBackupImporting">Importazione…</string>
+  <string name="textBackupImportingTitle">Importazione…\n\n«%1$s»</string>
+  <string name="errorBackupInvalid">File di backup di Showvie non valido o non supportato.</string>
+  <string name="errorBackupImport">Impossibile importare il backup. Controlla il file e la connessione, poi riprova.</string>
+  <string name="errorBackupExport">Impossibile salvare il backup. Controlla la posizione del file e riprova.</string>
+  <string name="errorBackupValidation">Impossibile verificare il file esportato. Riprova o contattaci se il problema persiste.</string>
   <string name="textBackupExportSchedule">Programma</string>
   <string name="textBackupExportOptionOff">Disattivo</string>
   <string name="textBackupExportOption6Hours">Ogni 6 ore</string>

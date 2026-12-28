@@ -1,14 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatisticsMovies">الإحصائيات</string>
-  <string name="textStatisticsMoviesEmpty">يجب أن يكون هناك فيلم واحد على الأقل في <b>السجل</b>\nقبل أن يمكن عرض الإحصائيات.</string>
+  <string name="textStatisticsMoviesEmpty">يجب أن يتضمّن <b>السجل</b> فيلمًا واحدًا على الأقل\nلعرض الإحصاءات.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">إجمالي الوقت المنقضي في المشاهدة</string>
-  <string name="textStatisticsMoviesTotalTimeItIs">يساوي</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s ساعات</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s دقائق</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">وهو حوالي %s أيام.</string>
+  <string name="textStatisticsMoviesTotalTimeItIs">أي ما يعادل</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="zero">%1$,d ساعة</item>
+    <item quantity="one">ساعة واحدة</item>
+    <item quantity="two">ساعتان</item>
+    <item quantity="few">%1$,d ساعات</item>
+    <item quantity="many">%1$,d ساعة</item>
+    <item quantity="other">%1$,d ساعة</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="zero">%1$,d دقيقة</item>
+    <item quantity="one">دقيقة واحدة</item>
+    <item quantity="two">دقيقتان</item>
+    <item quantity="few">%1$,d دقائق</item>
+    <item quantity="many">%1$,d دقيقة</item>
+    <item quantity="other">%1$,d دقيقة</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="zero">أي أقل من يوم.</item>
+    <item quantity="one">أي نحو يوم واحد.</item>
+    <item quantity="two">أي نحو يومين.</item>
+    <item quantity="few">أي نحو %1$,d أيام.</item>
+    <item quantity="many">أي نحو %1$,d يومًا.</item>
+    <item quantity="other">أي نحو %1$,d يوم.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">إجمالي الأفلام التي تمت مشاهدتها</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s أفلام</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="zero">%1$,d فيلم</item>
+    <item quantity="one">فيلم واحد</item>
+    <item quantity="two">فيلمان</item>
+    <item quantity="few">%1$,d أفلام</item>
+    <item quantity="many">%1$,d فيلمًا</item>
+    <item quantity="other">%1$,d فيلم</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">أعلى التصنيفات</string>
   <string name="textStatisticsMoviesTopGenreSubValue">يبدو أنهم تصنيفاتك المفضلة. انقر للمزيد.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">يبدو أنهم تصنيفاتك المفضلة.</string>

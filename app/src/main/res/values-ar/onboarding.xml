@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">تتبّع ما تشاهده واكتشف ما ستشاهده لاحقًا.</string>
+  <string name="onboardingSkip">تخطّي</string>
+  <string name="onboardingContinue">متابعة</string>
+  <string name="onboardingDone">تم</string>
+  <string name="onboardingBack">رجوع</string>
+  <string name="onboardingStep">الخطوة %1$d من %2$d</string>
+  <string name="onboardingMdbListHint">زامن سجل المشاهدة وقائمة المشاهدة والتقييمات والقوائم على جميع أجهزتك</string>
+  <string name="onboardingMdbListError">تعذّر الاتصال بـ MDBList. حاول مجددًا أو تخطَّ هذه الخطوة.</string>
+  <string name="onboardingTrackingHint">اختر ما تريد تتبّعه وما يظهر أولًا</string>
+  <string name="onboardingTrackingModeHint">اختر ما يمكنك تصفّحه وتتبّعه</string>
+  <string name="onboardingDisplayOrder">ترتيب العرض</string>
+  <string name="onboardingDisplayOrderHint">اختر ما يظهر أولًا، المسلسلات أم الأفلام</string>
+  <string name="onboardingRatings">التقييمات</string>
+  <string name="onboardingRatingsHint">اختر متى يُطلب منك التقييم</string>
+  <string name="onboardingQuickHint">قيّم ما شاهدته فور وضع علامة «تمت المشاهدة» عليه</string>
+  <string name="onboardingReminderHint">تلقَّ تذكيرات بما سجّلت مشاهدته في خدمات أخرى</string>
+  <string name="onboardingSpoilersHint">اختر التفاصيل التي تريد إخفاءها</string>
+  <string name="onboardingShowsHint">في كل أقسام Showvie</string>
+  <string name="onboardingMoviesHint">خارج سجل المشاهدة</string>
+  <string name="onboardingEpisodesHint">للحلقات التي لم تشاهدها فقط</string>
+  <string name="onboardingImages">الصور</string>
+  <string name="onboardingTitles">العناوين</string>
+  <string name="onboardingDescriptions">الأوصاف</string>
+  <string name="onboardingTap">إظهار عند النقر</string>
+  <string name="onboardingTapHint">انقر على التفاصيل المخفية لعرضها</string>
+  <string name="onboardingOff">إيقاف</string>
+  <string name="onboardingOn">تشغيل</string>
+  <string name="onboardingSaveError">تعذّر حفظ اختياراتك. حاول مجددًا.</string>
+</resources>

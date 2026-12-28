@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Tieni traccia di ciò che guardi. Scopri cosa vedere dopo.</string>
+  <string name="onboardingSkip">Salta</string>
+  <string name="onboardingContinue">Continua</string>
+  <string name="onboardingDone">Fine</string>
+  <string name="onboardingBack">Indietro</string>
+  <string name="onboardingStep">Passaggio %1$d di %2$d</string>
+  <string name="onboardingMdbListHint">Sincronizza cronologia, titoli da vedere, valutazioni e liste su tutti i tuoi dispositivi</string>
+  <string name="onboardingMdbListError">Impossibile connettersi a MDBList. Riprova o salta questo passaggio.</string>
+  <string name="onboardingTrackingHint">Scegli cosa seguire e cosa mostrare per primo</string>
+  <string name="onboardingTrackingModeHint">Scegli quali contenuti esplorare e seguire</string>
+  <string name="onboardingDisplayOrder">Ordine di visualizzazione</string>
+  <string name="onboardingDisplayOrderHint">Scegli se mostrare prima le serie o i film</string>
+  <string name="onboardingRatings">Valutazioni</string>
+  <string name="onboardingRatingsHint">Scegli quando ricevere richieste di valutazione</string>
+  <string name="onboardingQuickHint">Valuta i titoli appena li contrassegni come visti</string>
+  <string name="onboardingReminderHint">Ricevi promemoria per i titoli che registri altrove</string>
+  <string name="onboardingSpoilersHint">Scegli quali dettagli nascondere</string>
+  <string name="onboardingShowsHint">In tutta l’app</string>
+  <string name="onboardingMoviesHint">Fuori dalla cronologia</string>
+  <string name="onboardingEpisodesHint">Solo per gli episodi che non hai ancora visto</string>
+  <string name="onboardingImages">Immagini</string>
+  <string name="onboardingTitles">Titoli</string>
+  <string name="onboardingDescriptions">Descrizioni</string>
+  <string name="onboardingTap">Tocca per mostrare</string>
+  <string name="onboardingTapHint">Tocca i dettagli nascosti per visualizzarli</string>
+  <string name="onboardingOff">Disattivato</string>
+  <string name="onboardingOn">Attivato</string>
+  <string name="onboardingSaveError">Impossibile salvare le preferenze. Riprova.</string>
+</resources>

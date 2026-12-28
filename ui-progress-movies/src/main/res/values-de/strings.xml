@@ -2,7 +2,7 @@
 <resources>
   <string name="tabMoviesCalendar">Kalender</string>
   <string name="tabMoviesProgress">Fortschritt</string>
-  <string name="textMoviesCalendarEmpty">Es sind keine neuen Filme vorhanden.</string>
+  <string name="textMoviesCalendarEmpty">Es stehen keine neuen Filme an.</string>
   <string name="textMoviesCalendarRecentsEmpty">Es gibt keine kürzlich ausgestrahlten Filme.</string>
   <string name="textDiscoverMovies">Filme entdecken</string>
   <string name="textMoviesMdbListSynchronize">Von MDBList importieren</string>

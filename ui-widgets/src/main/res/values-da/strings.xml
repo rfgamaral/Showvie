@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="menuProgress">Fremskridt</string>
+  <string name="menuCalendar">Kalender</string>
+  <string name="widgetShowsProgress">Fremskridt for serier</string>
+  <string name="widgetMoviesProgress">Fremskridt for film</string>
+  <string name="widgetShowsCalendar">Seriekalender</string>
+  <string name="widgetMoviesCalendar">Filmkalender</string>
+</resources>

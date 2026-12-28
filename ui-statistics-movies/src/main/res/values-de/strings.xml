@@ -1,16 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatisticsMovies">Statistik</string>
-  <string name="textStatisticsMoviesEmpty">Es muss mindestens ein Film im <b>Verlauf</b>\n vorhanden sein, bevor deine Statistik angezeigt werden kann.</string>
+  <string name="textStatisticsMoviesEmpty">Füge mindestens einen Film zum <b>Verlauf</b> hinzu,\num die Statistik zu sehen.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Gesamtzeit</string>
-  <string name="textStatisticsMoviesTotalTimeItIs">und das sind</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s Stunden</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s Minuten</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">das sind ca. %s Tage.</string>
+  <string name="textStatisticsMoviesTotalTimeItIs">Das entspricht</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d Stunde</item>
+    <item quantity="other">%1$,d Stunden</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d Minute</item>
+    <item quantity="other">%1$,d Minuten</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">also etwa %1$,d Tag.</item>
+    <item quantity="other">also etwa %1$,d Tage.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Insgesamt geschaute Filme</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s Filme</string>
-  <string name="textStatisticsMoviesTopGenre">Top Genre</string>
-  <string name="textStatisticsMoviesTopGenreSubValue">scheinen deine Sache zu sein. Tippe hier, um mehr anzuzeigen.</string>
-  <string name="textStatisticsMoviesTopGenreSubValue2">scheinen deine Sache zu sein.</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d Film</item>
+    <item quantity="other">%1$,d Filme</item>
+  </plurals>
+  <string name="textStatisticsMoviesTopGenre">Top-Genres</string>
+  <string name="textStatisticsMoviesTopGenreSubValue">sind wohl deine Lieblingsgenres. Tippe für mehr Details.</string>
+  <string name="textStatisticsMoviesTopGenreSubValue2">sind wohl deine Lieblingsgenres.</string>
   <string name="textStatisticsMoviesRatings">Zuletzt Bewertet</string>
 </resources>

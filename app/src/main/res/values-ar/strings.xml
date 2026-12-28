@@ -4,13 +4,18 @@
   <string name="menuDiscover">اكتشف</string>
   <string name="menuCollection">المجموعة</string>
   <string name="menuNews">الأخبار</string>
-  <string name="textDisclaimerTitle">أهلًا بك!</string>
-  <string name="textDisclaimerText">يرجى مُلاحظة أن هذا التطبيق <b>غير مُخصص</b> لِمُشاهدة أو تحميل الأفلام والمُسلسلات.\n\nيُمكنك اِستخدام تطبيقات مثل <b>Netflix</b> لهذه الأمور.</string>
-  <string name="textDisclaimerConfirmText">حسنًا، فهمت</string>
+  <string name="textDisclaimerTitle">مرحبًا بك في Showvie</string>
+  <string name="textDisclaimerText">لا يمكنك مشاهدة المسلسلات أو الأفلام أو بثّها أو تنزيلها في Showvie.</string>
+  <string name="textDisclaimerConfirmText">فهمت</string>
+  <string name="textLanguagesChoose">هل تريد استخدام %1$s في Showvie؟</string>
+  <string name="textLanguagesChoose2">يمكنك تغيير اللغة في أي وقت من الإعدادات.</string>
+  <string name="textLeaveEnglish">لا، أفضّل الإنجليزية</string>
   <string name="textWhatsNewTitle">ما الجديد</string>
   <string name="textWhatsNewSubtitle">الإصدار %s</string>
-  <string name="shortcutDiscover">إكتشف</string>
+  <string name="shortcutDiscover">اكتشف</string>
   <string name="shortcutCollection">المجموعة</string>
   <string name="shortcutSearch">البحث</string>
   <string name="shortcutProgress">مستوى التقدم</string>
+  <string name="textUpdateDownloaded">يتوفر تحديث الآن.</string>
+  <string name="textUpdateInstall">تثبيت</string>
 </resources>

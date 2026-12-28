@@ -1,19 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="textStatistics">Statistik</string>
-  <string name="textStatisticsEmpty">Es muss mindestens eine <b>Serie</b>\n vorhanden sein, bevor deine Statistik angezeigt werden kann.</string>
+  <string name="textStatisticsEmpty">Füge mindestens eine Serie zu <b>Meine Serien</b> hinzu,\num die Statistik zu sehen.</string>
   <string name="textStatisticsMostWatchedShows">Meistgeschaute Serien</string>
   <string name="textStatisticsTotalTimeSpent">Gesamtzeit</string>
-  <string name="textStatisticsTotalTimeItIs">und es ist</string>
-  <string name="textStatisticsTotalTimeSpentHours">%s Stunden</string>
-  <string name="textStatisticsTotalTimeSpentMinutes">%s Minuten</string>
-  <string name="textStatisticsTotalTimeSpentDays">welches ist etwa %s Tage.</string>
+  <string name="textStatisticsTotalTimeItIs">Das entspricht</string>
+  <plurals name="textStatisticsTotalTimeSpentHours">
+    <item quantity="one">%1$,d Stunde</item>
+    <item quantity="other">%1$,d Stunden</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d Minute</item>
+    <item quantity="other">%1$,d Minuten</item>
+  </plurals>
+  <plurals name="textStatisticsTotalTimeSpentDays">
+    <item quantity="one">also etwa %1$,d Tag.</item>
+    <item quantity="other">also etwa %1$,d Tage.</item>
+  </plurals>
   <string name="textStatisticsTotalEpisodes">Insgesamt geschaute Folgen</string>
-  <string name="textStatisticsTotalEpisodesCount">%s Folgen</string>
-  <string name="textStatisticsTotalEpisodesShowsCount">über %s Serien verteilt.</string>
-  <string name="textStatisticsTopGenre">Top Genre</string>
-  <string name="textStatisticsTopGenreSubValue">Scheint eine Tasse Tee zu sein. Tippe hier für mehr Informationen.</string>
-  <string name="textStatisticsTopGenreSubValue2">Scheint eine Tasse Tee zu sein.</string>
+  <plurals name="textStatisticsTotalEpisodesCount">
+    <item quantity="one">%1$,d Folge</item>
+    <item quantity="other">%1$,d Folgen</item>
+  </plurals>
+  <plurals name="textStatisticsTotalEpisodesShowsCount">
+    <item quantity="one">aus %1$,d Serie.</item>
+    <item quantity="other">aus %1$,d Serien.</item>
+  </plurals>
+  <string name="textStatisticsTopGenre">Top-Genres</string>
+  <string name="textStatisticsTopGenreSubValue">sind wohl deine Lieblingsgenres. Tippe für mehr Details.</string>
+  <string name="textStatisticsTopGenreSubValue2">sind wohl deine Lieblingsgenres.</string>
   <string name="textStatisticsShowMore">Mehr</string>
   <string name="textStatisticsRatings">Zuletzt Bewertet</string>
   <string name="textStatisticsHours">Stunden</string>

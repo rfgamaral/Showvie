@@ -64,7 +64,7 @@ internal class OnboardingContent(
   }
 
   private fun welcome() {
-    val locale = Locale(model.language.code)
+    val locale = Locale.forLanguageTag(model.language.code)
     val frame = artwork(R.drawable.onboarding_frames, largeArtHeight)
     val logo = ImageView(context).apply { setImageResource(R.mipmap.ic_launcher_round) }
     val size = largeArtSize * 7 / 10

@@ -7,10 +7,13 @@
   <string name="textRecentsEmpty">Non sono stati trasmessi episodi di recente.</string>
   <string name="textHistoryEmpty">Non c\'è nulla nella tua cronologia.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">In pausa</string>
-  <string name="textDiscoverShows">Scopri show</string>
+  <string name="textDiscoverShows">Scopri serie TV</string>
+  <string name="textDropped">Abbandonate</string>
+  <string name="textResumeShow">Riprendi</string>
+  <string name="textNoNextEpisode">Nessun altro episodio disponibile</string>
   <string name="textEpisodeInfo">Dettagli</string>
   <string name="textMdbListSynchronize">Importa da MDBList</string>
-  <string name="textProgressEmpty">La tua pagina <b>Progressi</b> è vuota.\n\nVisita la pagina <b>Scopri</b> per aggiungere uno show o importa la tua raccolta MDBList.</string>
+  <string name="textProgressEmpty">La sezione <b>Progressi</b> è vuota.\n\nApri la scheda <b>Scopri</b> per aggiungere serie o importa la raccolta da MDBList.</string>
   <string name="textNewSeason">Primo episodio</string>
   <string name="textPremieres">Anteprime</string>
 </resources>

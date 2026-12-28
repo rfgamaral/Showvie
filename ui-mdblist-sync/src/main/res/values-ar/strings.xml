@@ -2,5 +2,12 @@
 <resources>
   <string name="textMdbListSyncStarted">بدأت المزامنة، ستستمر المزامنة في الخلفية.</string>
   <string name="textMdbListSyncStart">المزامنة الآن</string>
+  <string name="textMdbListSyncDescription">اتصل لمزامنة سجل المشاهدة وقائمة المشاهدة والتقييمات والمسلسلات المتروكة والمعلّقة والقوائم المخصّصة.</string>
+  <string name="textMdbListCurrent">لا توجد عمليات رفع معلّقة.</string>
+  <string name="textMdbListWaiting">في انتظار المزامنة الأولى.</string>
+  <string name="textMdbListPending">في انتظار رفع تغييراتك.</string>
+  <string name="textMdbListOffline">أنت غير متصل بالإنترنت. ستُستأنف المزامنة عند عودة الاتصال.</string>
+  <string name="textMdbListLocal">بعض أنشطتك محفوظة على هذا الجهاز فقط. راجعها قبل رفعها إلى MDBList.</string>
+  <string name="textMdbListUploadExisting">رفع البيانات الحالية</string>
   <string name="textMdbListSyncLastTimestamp">وقت آخر مزامنة: %s</string>
 </resources>

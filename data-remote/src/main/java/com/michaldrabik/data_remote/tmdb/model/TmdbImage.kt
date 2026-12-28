@@ -13,7 +13,7 @@ data class TmdbImage(
 
   fun isEnglish() = iso_639_1 == "en"
 
-  fun isLanguage(language: String) = iso_639_1 == language
+  fun isLanguage(language: String) = iso_639_1 == language.substringBefore('-')
 
   fun getVoteScore(): Double {
     // Calculate the Wilson score interval lower bound: https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval

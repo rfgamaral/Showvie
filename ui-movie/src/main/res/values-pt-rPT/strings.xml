@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textInMyMovies">Adicionado ao histórico</string>
+  <string name="textMovieHistory">Histórico (%d)</string>
+  <string name="textRemoveMoviePlay">%1$s\n%2$s\n\nSó esta visualização será removida do histórico.</string>
+  <string name="textMoviePlayError">Não foi possível verificar a alteração. Sincroniza com o MDBList para atualizar o histórico.</string>
+  <string name="textInMoviesWatchlist">Adicionado a «Para ver»</string>
+  <string name="textInHidden">Ocultos</string>
+  <string name="textMovieActorsEmpty">Elenco indisponível</string>
+  <string name="textMovieTrailer">Trailer</string>
+  <string name="textMovieRate">Classificar</string>
+  <string name="textMovieYouMayAlsoLike">Também poderás gostar de</string>
+  <string name="textMovieCollections">Coleções</string>
+  <string name="textMovieManageLists">Gerir listas</string>
+  <string name="textMovieManageListsCount">Gerir listas (%d)</string>
+</resources>

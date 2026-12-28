@@ -19,7 +19,7 @@
   <string name="textManageLists">Listeleri yönet</string>
   <string name="textManageListsShows">Bu dizi için listelerinizi yönetin.</string>
   <string name="textManageListsMovies">Bu film için listelerinizi yönetin.</string>
-  <string name="errorCouldNotCreateList">Şu anda MDBList hesabınızda yeni liste oluşturamıyoruz.\nLütfen internet bağlantısını kontrol edin ve tekrar deneyin.</string>
-  <string name="errorCouldNotUpdateList">Şu anda MDBList hesabınızdaki bu listeyi güncelleyemiyoruz.\nLütfen internet bağlantısını kontrol edin ve tekrar deneyin.</string>
-  <string name="errorCouldNotDeleteList">Şu anda MDBList hesabınızdaki bu listeyi silemiyoruz.\nLütfen internet bağlantısını kontrol edin ve tekrar deneyin.</string>
+  <string name="errorCouldNotCreateList">Liste MDBList’te oluşturulamadı. Bağlantınızı ve hesap sınırlarınızı kontrol edin.</string>
+  <string name="errorCouldNotUpdateList">Liste MDBList’te güncellenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+  <string name="errorCouldNotDeleteList">Liste MDBList’ten silinemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
 </resources>

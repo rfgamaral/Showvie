@@ -3,12 +3,24 @@
   <string name="textStatisticsMovies">Estatísticas</string>
   <string name="textStatisticsMoviesEmpty">Pelo menos um filme deve estar presente no <b>Histórico</b>\nantes que as estatísticas possam ser exibidas.</string>
   <string name="textStatisticsMoviesTotalTimeSpent">Tempo total gasto assistindo</string>
-  <string name="textStatisticsMoviesTotalTimeItIs">e é</string>
-  <string name="textStatisticsMoviesTotalTimeSpentHours">%s horas</string>
-  <string name="textStatisticsMoviesTotalTimeSpentMinutes">%s minutos</string>
-  <string name="textStatisticsMoviesTotalTimeSpentDays">que é aproximadamente %s dias.</string>
+  <string name="textStatisticsMoviesTotalTimeItIs">o que equivale a</string>
+  <plurals name="textStatisticsMoviesTotalTimeSpentHours">
+    <item quantity="one">%1$,d hora</item>
+    <item quantity="other">%1$,d horas</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentMinutes">
+    <item quantity="one">%1$,d minuto</item>
+    <item quantity="other">%1$,d minutos</item>
+  </plurals>
+  <plurals name="textStatisticsMoviesTotalTimeSpentDays">
+    <item quantity="one">cerca de %1$,d dia.</item>
+    <item quantity="other">cerca de %1$,d dias.</item>
+  </plurals>
   <string name="textStatisticsMoviesTotalMovies">Total de filmes assistidos</string>
-  <string name="textStatisticsMoviesTotalMoviesCount">%s Filmes</string>
+  <plurals name="textStatisticsMoviesTotalMoviesCount">
+    <item quantity="one">%1$,d filme</item>
+    <item quantity="other">%1$,d filmes</item>
+  </plurals>
   <string name="textStatisticsMoviesTopGenre">Top Gêneros</string>
   <string name="textStatisticsMoviesTopGenreSubValue">Seus favoritos. Toque para ver mais.</string>
   <string name="textStatisticsMoviesTopGenreSubValue2">Seus favoritos</string>

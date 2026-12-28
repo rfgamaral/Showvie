@@ -2,6 +2,7 @@ package com.michaldrabik.ui_backup.features.import_
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.michaldrabik.ui_backup.R
 import com.michaldrabik.ui_backup.features.export.cases.CreateBackupSchemeFromJsonUseCase
 import com.michaldrabik.ui_backup.features.import_.model.BackupImportStatus.Idle
 import com.michaldrabik.ui_backup.features.import_.model.BackupImportStatus.Initializing
@@ -32,7 +33,7 @@ class BackupImportViewModel @Inject constructor(
 
   private val importingState = MutableStateFlow(initialState.isImporting)
   private val successState = MutableStateFlow(initialState.isSuccess)
-  private val errorState = MutableStateFlow(initialState.isError)
+  private val errorState = MutableStateFlow(initialState.error)
 
   init {
     backupImportWorker.statusListener = { status ->
@@ -54,7 +55,8 @@ class BackupImportViewModel @Inject constructor(
         }
       } catch (error: Throwable) {
         rethrowCancellation(error) {
-          errorState.update { error }
+          errorState.update { R.string.errorBackupImport }
+          Timber.e(error)
         }
       } finally {
         importingState.update { Idle }
@@ -67,7 +69,7 @@ class BackupImportViewModel @Inject constructor(
       return parseBackup(jsonInput).getOrThrow()
     } catch (error: Throwable) {
       rethrowCancellation(error) {
-        errorState.update { Error("Invalid Showvie backup file.\n${error.localizedMessage}") }
+        errorState.update { R.string.errorBackupInvalid }
         Logger.record(error, "BackupImportViewModel::createImportData()")
       }
       return null
@@ -88,7 +90,7 @@ class BackupImportViewModel @Inject constructor(
     BackupImportUiState(
       isImporting = s1,
       isSuccess = s2,
-      isError = s3,
+      error = s3,
     )
   }.stateIn(
     scope = viewModelScope,

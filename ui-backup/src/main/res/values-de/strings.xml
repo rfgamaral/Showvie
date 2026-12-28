@@ -8,6 +8,12 @@
   <string name="textBackupExportSuccess">Daten erfolgreich exportiert.</string>
   <string name="textBackupImportSuccess">Daten erfolgreich importiert.</string>
   <string name="errorImportCancelled">Datenimport wurde abgebrochen.</string>
+  <string name="textBackupImporting">Import läuft…</string>
+  <string name="textBackupImportingTitle">Import läuft…\n\n„%1$s“</string>
+  <string name="errorBackupInvalid">Diese Showvie-Sicherungsdatei ist ungültig oder wird nicht unterstützt.</string>
+  <string name="errorBackupImport">Import fehlgeschlagen. Prüfe die Datei und deine Verbindung und versuche es erneut.</string>
+  <string name="errorBackupExport">Die Sicherung konnte nicht gespeichert werden. Prüfe den Speicherort und versuche es erneut.</string>
+  <string name="errorBackupValidation">Die exportierte Datei konnte nicht überprüft werden. Versuche es erneut oder kontaktiere uns, falls das Problem weiterhin besteht.</string>
   <string name="textBackupExportSchedule">Zeitplan</string>
   <string name="textBackupExportOptionOff">Aus</string>
   <string name="textBackupExportOption6Hours">Alle 6 Stunden</string>
@@ -18,7 +24,7 @@
   <string name="textBackupExportOptionConfirmMessage">Automatisches Backup wurde geplant.</string>
   <string name="textBackupExportOption6HoursButton">Geplant für alle 6 Stunden</string>
   <string name="textBackupExportOptionDailyButton">Geplant für jeden Tag</string>
-  <string name="textBackupExportOption3DayButton">Geplant für alle 3 Tage.</string>
+  <string name="textBackupExportOption3DayButton">Geplant für alle 3 Tage</string>
   <string name="textBackupExportOptionWeeklyButton">Geplant für jede Woche</string>
   <string name="textBackupExportLastTimestamp">Letztes Backup: %s</string>
 </resources>
