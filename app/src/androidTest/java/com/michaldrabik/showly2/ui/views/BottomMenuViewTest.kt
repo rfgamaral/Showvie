@@ -5,6 +5,7 @@ import android.graphics.Outline
 import android.view.ContextThemeWrapper
 import android.view.View.MeasureSpec
 import androidx.test.platform.app.InstrumentationRegistry
+import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.showly2.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -29,6 +30,25 @@ class BottomMenuViewTest {
         menu.measuredWidth
       }
       assertEquals(1, widths.distinct().size)
+    }
+  }
+
+  @Test
+  fun modeSwitcherUsesTabSizingAndShowsBothIconsInEitherOrder() {
+    instrumentation.runOnMainSync {
+      val menu = createMenu(Configuration.UI_MODE_NIGHT_YES)
+      val modes = with(menu.binding) { listOf(bottomMenuFirstMode, bottomMenuSecondMode) }
+      val labels = listOf(R.string.textShows, R.string.textMovies).map { menu.context.getString(it) }
+      for (order in listOf(TrackingMode.SHOWS_FIRST, TrackingMode.MOVIES_FIRST)) {
+        menu.trackingMode = order
+        val expected = if (order == TrackingMode.SHOWS_FIRST) labels else labels.reversed()
+        assertEquals(expected, modes.map { it.text.toString() })
+        for (mode in modes) {
+          assertTrue(mode.icon != null)
+          assertEquals(menu.binding.menuProgress.iconSize, mode.iconSize)
+          assertEquals(menu.binding.menuProgress.textSize, mode.textSize, 0F)
+        }
+      }
     }
   }
 

@@ -18,6 +18,7 @@ import android.widget.FrameLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import com.google.android.material.button.MaterialButton
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.TrackingMode
 import com.michaldrabik.showly2.R
@@ -45,9 +46,8 @@ class BottomMenuView : FrameLayout {
   var trackingMode = TrackingMode.SHOWS_FIRST
     set(value) {
       field = value
-      val moviesFirst = value.first == Mode.MOVIES
-      binding.bottomMenuModeShows.setText(if (moviesFirst) R.string.textMovies else R.string.textShows)
-      binding.bottomMenuModeMovies.setText(if (moviesFirst) R.string.textShows else R.string.textMovies)
+      binding.bottomMenuFirstMode.bindMode(value.first)
+      binding.bottomMenuSecondMode.bindMode(value.tabs.last())
       updateModeActions()
     }
 
@@ -116,7 +116,13 @@ class BottomMenuView : FrameLayout {
   override fun performClick(): Boolean {
     val handled = super.performClick()
     if (!binding.bottomMenuModeLayout.isVisible) return handled
-    return selectMode(if (binding.bottomMenuModeShows.isSelected) trackingMode.first else trackingMode.tabs.last())
+    return selectMode(if (binding.bottomMenuFirstMode.isSelected) trackingMode.first else trackingMode.tabs.last())
+  }
+
+  private fun MaterialButton.bindMode(mode: Mode) {
+    val shows = mode == Mode.SHOWS
+    setText(if (shows) R.string.textShows else R.string.textMovies)
+    setIconResource(if (shows) R.drawable.onboarding_show else R.drawable.onboarding_movie)
   }
 
   private fun updateModeActions(previousId: Int = selectedItemId) {
@@ -141,8 +147,8 @@ class BottomMenuView : FrameLayout {
   private fun isFirstMode(x: Float) = (x < width / 2F) != (layoutDirection == LAYOUT_DIRECTION_RTL)
 
   private fun highlightMode(x: Float) {
-    binding.bottomMenuModeShows.isSelected = isFirstMode(x)
-    binding.bottomMenuModeMovies.isSelected = !binding.bottomMenuModeShows.isSelected
+    binding.bottomMenuFirstMode.isSelected = isFirstMode(x)
+    binding.bottomMenuSecondMode.isSelected = !binding.bottomMenuFirstMode.isSelected
   }
 
   private fun showModes(show: Boolean) {

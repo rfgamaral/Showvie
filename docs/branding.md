@@ -43,7 +43,9 @@ Third-party logos keep their colors. Logos with white or pale lettering have a l
 
 The floating navigation bar shows all three labels. Only the selected tab shows an icon beside its label, with both in white on blue. The bar fits the three labels and one icon, so its width stays the same when switching tabs.
 
-The selected tab takes its full width immediately so the label stays readable as the tap ripple fades. Swiping across the bar switches between Shows and Movies when both are enabled.
+The selected tab takes its full width immediately so the label stays readable as the tap ripple fades.
+
+Swiping across the bar switches between Shows and Movies when both are enabled. During the swipe, both labels use the same text size as the tabs. The TV and clapperboard icons stay beside their labels in either display order so both choices are easy to recognize before lifting a finger.
 
 A subtle shadow separates the bar from the content beneath it. The shadow is half as opaque in the light theme because it stands out more against pale backgrounds. The blue-gray border is 30% opaque in the dark theme and 45% in the light theme to keep the edge visible on white.
 

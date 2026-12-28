@@ -46,22 +46,24 @@
     android:id="@+id/bottomMenuModeLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:baselineAligned="false"
     android:orientation="horizontal"
-    android:padding="@dimen/bottomMenuInset"
+    android:paddingStart="@dimen/bottomMenuInset"
+    android:paddingEnd="@dimen/bottomMenuInset"
     android:visibility="gone"
     tools:visibility="gone"
     >
 
-    <TextView
-      android:id="@+id/bottomMenuModeShows"
+    <com.google.android.material.button.MaterialButton
+      android:id="@+id/bottomMenuFirstMode"
       style="@style/ShowvieBottomMenuMode"
-      android:text="@string/textShows"
+      tools:text="@string/textShows"
       />
 
-    <TextView
-      android:id="@+id/bottomMenuModeMovies"
+    <com.google.android.material.button.MaterialButton
+      android:id="@+id/bottomMenuSecondMode"
       style="@style/ShowvieBottomMenuMode"
-      android:text="@string/textMovies"
+      tools:text="@string/textMovies"
       />
 
   </LinearLayout>
