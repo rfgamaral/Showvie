@@ -10,6 +10,28 @@ The category filter belongs to the current Settings screen. Returning to that sc
 
 **General & UX** covers how the app looks and what it shows. **Tracking** covers what happens when someone watches, rates or follows something. Each section has its own header and category, so none of them needs dividers.
 
+### First launch
+
+The welcome screen introduces tracking and discovery. A separate notice asks people to acknowledge that they can’t watch, stream or download shows and movies in Showvie. A violet outline and a light tint distinguish the notice from the page and the blue action button in both themes.
+
+Setup then offers tracking and display preferences, Quick Ratings and Rating Reminders, and spoiler controls. These settings affect everyday use and can be hard to find after setup.
+
+Tracking, Ratings and Spoilers each open with a short introduction. Each card explains one setting next to its choices so people can see what their selection affects. Selected options use a blue fill and outline. Android also exposes the selection state to screen readers.
+
+Welcome centers its content above the button. The landscapes behind the logo use the same blue gradient as the other illustrations. The gradient sits between the outline and the fill in brightness in both themes so all three shades stay distinct. Thinner lines and smaller sparkles keep the logo prominent at this larger size.
+
+Tracking, Ratings and Spoilers use equally sized illustrations and start at the same distance below the navigation bar so the artwork and headings stay in place between steps. Longer screens scroll while the navigation controls stay in place.
+
+**What to Track** controls what people can browse and track. When both shows and movies are enabled, **Display Order** lets people choose which appears first. Tracking reserves that space when only one is enabled so the choices stay in place as people switch modes.
+
+Side-by-side options share the available width and size their height to fit their content. This keeps them visible when labels wrap. Android balances centered text across lines to avoid leaving a single word on its own. In Movies only mode, each rating preference has a single switch. Both icons use the same size so the artwork doesn’t stretch either row.
+
+The last step offers [Connect to MDBList](mdblist.md) so people can bring in their watch history before they start browsing. Sign-in opens in the browser. Returning without signing in keeps the choices available to review, retry or skip. A successful connection saves the choices, opens Discover and starts the [first import](sync.md#when-to-sync). If an account is already connected or the build has no MDBList client ID, setup ends with **Done** on Spoilers.
+
+**Back** keeps the choices made so far. **Skip** and **Done** save them and open Discover. Closing the app before saving leaves setup incomplete. Existing installs keep their settings and go straight to the app.
+
+Spoilers groups choices by media type so people can hide different details for shows, episodes and movies without going through every list. The cards use labels alone because a real example could give away the story. Show choices apply to all shows. Movie choices apply to Watchlist, Hidden and movies outside the collection. Episode choices apply to unwatched episodes. **Tap to Reveal** lets people uncover individual details. Setup preserves movie History preferences and any list choices people leave untouched.
+
 ### What to track
 
 **General & UX → What to Track** offers Shows only, Movies only, or both. With both enabled, **First Tab** sets the order in Progress, Discover and Collection. Showvie starts on the first tab. Switching tabs carries over between screens for the current session without changing the startup preference. Collection keeps Lists available in every mode.
@@ -22,7 +44,7 @@ Changing what to track or which tab comes first requires a restart to refresh th
 
 **General & UX → Theme** offers System, Light and Dark. **System** is the default so Showvie follows Android's light and dark modes. Choosing Light or Dark keeps that theme until the user changes it. The change applies at once, without a restart, and the splash screen matches it on Android 12 and newer. [Widgets](widgets.md) have a theme setting of their own.
 
-In the light theme, status bar icons turn white while the Welcome message or a tip dims the screen. Before Android 11 they stay dark, because changing them there can leave screens blank.
+In the light theme, status bar icons turn white while the language prompt or a tip dims the screen. Before Android 11 they stay dark, because changing them there can leave screens blank.
 
 ### Adding shows
 
@@ -74,6 +96,8 @@ Sync Removals also enables individual play removal in movie History while online
 ### Developer
 
 The **Developer** section has tools for testing the app. It starts visible in debug builds and hidden in release builds, where most people don't need it. Tapping the app version or the ID below it seven times shows the section, with a countdown for the last three taps. **Hide This Section** hides it again. The choice survives a restart. Its text is in English only.
+
+**Run Onboarding** opens setup with the current settings so developers can try the flow without clearing their library. The system Back button on the welcome screen cancels this replay.
 
 Tips start hidden in debug builds so they don't get in the way of everyday work. **Show All Tips** brings back every tip as on a new release install, and opening a tip dismisses only that one. **Hide All Tips** dismisses them all.
 

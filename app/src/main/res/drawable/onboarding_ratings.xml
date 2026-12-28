@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt"
+  android:width="260dp"
+  android:height="130dp"
+  android:viewportWidth="260"
+  android:viewportHeight="130"
+  >
+  <path
+    android:fillColor="@color/onboardingSoft"
+    android:strokeColor="@color/onboardingInk"
+    android:strokeWidth="3"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M58 44h45v40H78L63 97V84h-5q-7 0-7-8V52q0-8 7-8ZM160 35h34q9 0 9 9v32q0 8-8 8h-7v12l-15-12h-13Z"
+    />
+  <path
+    android:strokeColor="@color/colorPrimary"
+    android:strokeWidth="5"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M130 14L146 46 181 51 155 76 162 111 130 94 98 111 104 76 79 51 114 46Z"
+    >
+    <aapt:attr name="android:fillColor">
+      <gradient
+        android:startX="79"
+        android:startY="14"
+        android:endX="177"
+        android:endY="111"
+        android:startColor="@color/onboardingGradientStart"
+        android:endColor="@color/onboardingGradientEnd"
+        />
+    </aapt:attr>
+  </path>
+  <path
+    android:strokeColor="@color/colorWhite"
+    android:strokeWidth="3"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:strokeAlpha=".8"
+    android:pathData="M120 50l9-19"
+    />
+</vector>

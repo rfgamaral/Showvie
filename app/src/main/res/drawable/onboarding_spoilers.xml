@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt"
+  android:width="260dp"
+  android:height="130dp"
+  android:viewportWidth="260"
+  android:viewportHeight="130"
+  >
+  <path
+    android:fillColor="@color/onboardingSoft"
+    android:strokeColor="@color/onboardingInk"
+    android:strokeWidth="3"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M53 65q75-90 154 0-79 90-154 0Z"
+    />
+  <path
+    android:fillColor="@color/colorPrimary"
+    android:strokeColor="@color/onboardingInk"
+    android:strokeWidth="3"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M101,65a29,29 0,1 0,58,0a29,29 0,1 0,-58,0"
+    />
+  <path
+    android:pathData="M106,65a24,24 0,1 0,48,0a24,24 0,1 0,-48,0"
+    >
+    <aapt:attr name="android:fillColor">
+      <gradient
+        android:startX="106"
+        android:startY="41"
+        android:endX="154"
+        android:endY="89"
+        android:startColor="@color/onboardingGradientStart"
+        android:endColor="@color/onboardingGradientEnd"
+        />
+    </aapt:attr>
+  </path>
+  <path
+    android:strokeColor="@color/colorBackground"
+    android:strokeWidth="15"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M87 17l86 96"
+    />
+  <path
+    android:strokeColor="@color/onboardingInk"
+    android:strokeWidth="6"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M87 17l86 96"
+    />
+</vector>

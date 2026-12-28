@@ -78,7 +78,6 @@ class MainViewModel @Inject constructor(
   private suspend fun checkInitialRun(): Boolean {
     val isInitialRun = initCase.isInitialRun()
     if (isInitialRun) {
-      initCase.setInitialRun(false)
       initCase.setInitialNotifications()
       initCase.setInitialCountry()
     }
@@ -94,8 +93,8 @@ class MainViewModel @Inject constructor(
   fun setLanguage(appLanguage: AppLanguage) = initCase.setLanguage(appLanguage)
 
   fun checkInitialLanguage() {
-    viewModelScope.launch {
-      val initialLanguage = initCase.checkInitialLanguage()
+    val initialLanguage = initCase.checkInitialLanguage()
+    if (initialLanguage != AppLanguage.ENGLISH) {
       initialLanguageEvent.value = Event(initialLanguage)
       maskState.value = true
     }

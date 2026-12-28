@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="onboardingIntro">Track what you watch. Find what’s next.</string>
+  <string name="onboardingSkip">Skip</string>
+  <string name="onboardingContinue">Continue</string>
+  <string name="onboardingDone">Done</string>
+  <string name="onboardingBack">Back</string>
+  <string name="onboardingStep">Step %1$d of %2$d</string>
+  <string name="onboardingMdbListHint">Keep your watch history, watchlist, ratings and lists in sync across devices</string>
+  <string name="onboardingMdbListError">Couldn’t connect to MDBList. Try again or skip this step.</string>
+
+  <string name="onboardingTrackingHint">Choose what to track and what appears first</string>
+  <string name="onboardingTrackingModeHint">Choose what you can browse and track</string>
+  <string name="onboardingDisplayOrder">Display Order</string>
+  <string name="onboardingDisplayOrderHint">Choose whether shows or movies appear first</string>
+
+  <string name="onboardingRatings">Ratings</string>
+  <string name="onboardingRatingsHint">Choose when to receive rating prompts</string>
+  <string name="onboardingQuickHint">Rate items as soon as you mark them as watched</string>
+  <string name="onboardingReminderHint">Get reminders for items you log elsewhere</string>
+
+  <string name="onboardingSpoilersHint">Choose which details to hide</string>
+  <string name="onboardingShowsHint">Across Showvie</string>
+  <string name="onboardingMoviesHint">Outside History</string>
+  <string name="onboardingEpisodesHint">Only for episodes you haven’t watched</string>
+  <string name="onboardingImages">Images</string>
+  <string name="onboardingTitles">Titles</string>
+  <string name="onboardingDescriptions">Descriptions</string>
+  <string name="onboardingTap">Tap to Reveal</string>
+  <string name="onboardingTapHint">Tap hidden details to see them</string>
+  <string name="onboardingOff">Off</string>
+  <string name="onboardingOn">On</string>
+  <string name="onboardingSaveError">Couldn’t save your choices. Please try again.</string>
+</resources>

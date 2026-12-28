@@ -15,6 +15,10 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class SettingsDeveloperFragment : BaseFragment<SettingsDeveloperViewModel>(R.layout.fragment_settings_developer) {
 
+  companion object {
+    const val REQUEST_ONBOARDING = "requestOnboarding"
+  }
+
   private val parentViewModel by viewModels<SettingsViewModel>({ requireParentFragment() })
   override val viewModel by viewModels<SettingsDeveloperViewModel>()
   private val binding by viewBinding(FragmentSettingsDeveloperBinding::bind)
@@ -32,6 +36,9 @@ class SettingsDeveloperFragment : BaseFragment<SettingsDeveloperViewModel>(R.lay
 
   private fun setupView() {
     with(binding) {
+      settingsDeveloperOnboarding.onClick {
+        requireActivity().supportFragmentManager.setFragmentResult(REQUEST_ONBOARDING, Bundle.EMPTY)
+      }
       settingsDeveloperShowTips.onClick { viewModel.showTips() }
       settingsDeveloperHideTips.onClick { viewModel.hideTips() }
       settingsDeveloperHide.onClick { parentViewModel.hideDeveloper() }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="260dp"
+  android:height="130dp"
+  android:viewportWidth="260"
+  android:viewportHeight="130"
+  >
+  <path
+    android:fillColor="@color/onboardingInk"
+    android:pathData="M37 20q.5 7.2 7.2 8-6.8 .8-7.2 8-.8-7.2-7.2-8 6.4-.8 7.2-8M224 75q.5 7.2 7.2 8-6.8 .8-7.2 8-.8-7.2-7.2-8 6.4-.8 7.2-8M188 7.4q.3 4.8 4.8 5.6-4.4 .8-4.8 5.6-.5-4.8-4.8-5.6 4.3-.8 4.8-5.6M57.6,110a2.4,2.4 0,1 0,4.8,0a2.4,2.4 0,1 0,-4.8,0M236.4,43a1.6,1.6 0,1 0,3.2,0a1.6,1.6 0,1 0,-3.2,0M17.4,83a1.6,1.6 0,1 0,3.2,0a1.6,1.6 0,1 0,-3.2,0"
+    />
+</vector>

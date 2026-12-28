@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="onboardingGradientStart">#7FCEFF</color>
+  <color name="onboardingGradientEnd">#3591E4</color>
+  <color name="onboardingInk">#1865AE</color>
+  <color name="onboardingSoft">#E0EEFE</color>
+  <color name="onboardingWarning">#EFECFF</color>
+  <color name="onboardingWarningOutline">#8880BE</color>
+  <color name="onboardingLine">#D5DAE3</color>
+  <color name="onboardingButton">#186FC2</color>
+  <color name="onboardingTop">#D8E4F2</color>
+</resources>

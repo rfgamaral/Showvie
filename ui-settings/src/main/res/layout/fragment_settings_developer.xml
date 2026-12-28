@@ -16,6 +16,24 @@
     />
 
   <LinearLayout
+    android:id="@+id/settingsDeveloperOnboarding"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsDeveloperOnboardingTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsDeveloperOnboardingSummary"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
     android:id="@+id/settingsDeveloperShowTips"
     style="@style/Settings.ItemLayout"
     android:layout_width="match_parent"

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt"
+  android:width="260dp"
+  android:height="130dp"
+  android:viewportWidth="260"
+  android:viewportHeight="130"
+  >
+  <group android:pivotX="88" android:pivotY="64" android:rotation="-13">
+    <path
+      android:fillColor="@color/onboardingSoft"
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="1.5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M53,34h64q9,0 9,9v42q0,9 -9,9h-64q-9,0 -9,-9v-42q0,-9 9,-9Z"
+      />
+    <path
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="1.5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M45 47h80M45 81h80M56 40h6m10 0h6m10 0h6m10 0h6M56 87h6m10 0h6m10 0h6m10 0h6"
+      />
+    <path
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="1.5"
+      android:strokeLineJoin="round"
+      android:pathData="M50 75L58 66 61 69 70 59 79 67 87 58 104 75Z"
+      >
+      <aapt:attr name="android:fillColor">
+        <gradient
+          android:startX="57"
+          android:startY="59"
+          android:endX="72"
+          android:endY="75"
+          android:startColor="@color/onboardingGradientStart"
+          android:endColor="@color/onboardingGradientEnd"
+          />
+      </aapt:attr>
+    </path>
+  </group>
+  <group android:pivotX="174" android:pivotY="60" android:rotation="13">
+    <path
+      android:fillColor="@color/onboardingSoft"
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="1.5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M144,28h62q8,0 8,8v40q0,8 -8,8h-62q-8,0 -8,-8v-40q0,-8 8,-8Z"
+      />
+    <path
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="1.5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M146 91h57"
+      />
+    <path
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="1.5"
+      android:strokeLineJoin="round"
+      android:pathData="M158 77L175 60 184 68 195 56 207 77Z"
+      >
+      <aapt:attr name="android:fillColor">
+        <gradient
+          android:startX="181"
+          android:startY="56"
+          android:endX="201"
+          android:endY="77"
+          android:startColor="@color/onboardingGradientStart"
+          android:endColor="@color/onboardingGradientEnd"
+          />
+      </aapt:attr>
+    </path>
+    <path
+      android:fillColor="@color/onboardingInk"
+      android:pathData="M186,45a4,4 0,1 0,8,0a4,4 0,1 0,-8,0"
+      />
+  </group>
+</vector>

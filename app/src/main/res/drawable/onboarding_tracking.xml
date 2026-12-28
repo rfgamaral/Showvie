@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt"
+  android:width="260dp"
+  android:height="130dp"
+  android:viewportWidth="260"
+  android:viewportHeight="130"
+  >
+  <path
+    android:fillColor="@color/onboardingSoft"
+    android:strokeColor="@color/onboardingInk"
+    android:strokeWidth="3"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M65,20h110q9,0 9,9v64q0,9 -9,9h-110q-9,0 -9,-9v-64q0,-9 9,-9Z"
+    />
+  <path
+    android:strokeColor="@color/colorPrimary"
+    android:strokeWidth="2"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M68,28h104q4,0 4,4v58q0,4 -4,4h-104q-4,0 -4,-4v-58q0,-4 4,-4Z"
+    >
+    <aapt:attr name="android:fillColor">
+      <gradient
+        android:startX="64"
+        android:startY="28"
+        android:endX="176"
+        android:endY="94"
+        android:startColor="@color/onboardingGradientStart"
+        android:endColor="@color/onboardingGradientEnd"
+        />
+    </aapt:attr>
+  </path>
+  <path
+    android:strokeColor="@color/colorWhite"
+    android:strokeWidth="5"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M92 61l12 12 23-25"
+    />
+  <path
+    android:strokeColor="@color/onboardingInk"
+    android:strokeWidth="3"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M103 112h35m-18-9v8"
+    />
+  <group android:pivotX="173" android:pivotY="83" android:rotation="9">
+    <path
+      android:fillColor="@color/colorPrimary"
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="3"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M145,62h54q6,0 6,6v36q0,6 -6,6h-54q-6,0 -6,-6v-36q0,-6 6,-6Z"
+      />
+    <path
+      android:fillColor="@color/onboardingSoft"
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="2.4"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M139 63l-5-13 62-18 4 14-61 17Zm0 0h66v14h-66Z"
+      />
+    <path
+      android:strokeColor="@color/onboardingInk"
+      android:strokeWidth="3"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:pathData="M150 46l12 9m4-14 12 9m4-14 12 9m-29 19-9 12m26-12-9 12m26-12-9 12m-36 12h33m-33 9h20"
+      />
+  </group>
+</vector>

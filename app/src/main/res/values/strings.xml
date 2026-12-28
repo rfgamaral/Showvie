@@ -7,9 +7,9 @@
   <string name="menuNews">News</string>
 
 
-  <string name="textDisclaimerTitle">Welcome!</string>
-  <string name="textDisclaimerText">Please note that you <b>CAN\'T</b> watch, stream or download shows and movies with this app.\n\nUse apps like <b>Netflix</b> to stream and watch content.</string>
-  <string name="textDisclaimerConfirmText">OK, I understand</string>
+  <string name="textDisclaimerTitle">Welcome to Showvie</string>
+  <string name="textDisclaimerText">You can’t watch, stream, or download TV shows or movies in Showvie.</string>
+  <string name="textDisclaimerConfirmText">I understand</string>
   <string name="textLanguagesChoose2" translatable="false">Language can always be changed later via Settings.</string>
   <string name="textLeaveEnglish" translatable="false">No, I prefer English</string>
   <string name="textChangeLanguage" translatable="false">Yes</string>

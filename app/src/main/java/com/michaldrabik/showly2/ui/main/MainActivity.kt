@@ -15,6 +15,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
+import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -38,6 +39,7 @@ import com.michaldrabik.showly2.databinding.ActivityMainBinding
 import com.michaldrabik.showly2.ui.BaseActivity
 import com.michaldrabik.showly2.ui.main.delegates.MainTipsDelegate
 import com.michaldrabik.showly2.ui.main.delegates.TipsDelegate
+import com.michaldrabik.showly2.ui.onboarding.OnboardingDialog
 import com.michaldrabik.showly2.ui.views.WhatsNewView
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
 import com.michaldrabik.ui_base.common.OnShowsMoviesSyncedListener
@@ -75,6 +77,7 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.sections.developer.SettingsDeveloperFragment
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
@@ -129,6 +132,7 @@ class MainActivity :
 
     registerTipsDelegate(viewModel, binding)
 
+    setupOnboarding()
     setupViewModel()
     setupNavigation()
     setupView()
@@ -447,7 +451,7 @@ class MainActivity :
         }
         isInitialRun?.let {
           if (it.consume() == true) {
-            viewModel.checkInitialLanguage()
+            showOnboarding(initial = true)
           }
         }
         showWhatsNew?.let {
@@ -455,13 +459,16 @@ class MainActivity :
         }
         initialLanguage?.let { event ->
           event.consume()?.let {
-            showWelcomeDialog(it)
+            showWelcomeLanguageDialog(it)
           }
         }
-        connection?.consume()?.let { connected ->
+        val onboarding = supportFragmentManager.findFragmentByTag(OnboardingDialog.TAG) as? OnboardingDialog
+        val result = connection?.consume()
+        onboarding?.onMdbListState(isLoading, result)
+        result?.let { connected ->
           if (connected) {
             provideSnackbarLayout().showInfoSnackbar(getString(R.string.textMdbListLoginSuccess))
-          } else {
+          } else if (onboarding == null) {
             provideSnackbarLayout().showErrorSnackbar(getString(R.string.errorMdbListAuthorization))
           }
         }
@@ -478,20 +485,26 @@ class MainActivity :
     }
   }
 
-  private fun showWelcomeDialog(language: AppLanguage) {
-    navigateToDiscover()
-    with(binding.welcomeView) {
-      setLanguage(language)
-      fadeIn()
-      onOkClickListener = {
-        fadeOut()
-        showMask(false)
-        if (language != AppLanguage.ENGLISH) {
-          showWelcomeLanguageDialog(language)
-        }
-      }
+  private fun setupOnboarding() {
+    supportFragmentManager.setFragmentResultListener(SettingsDeveloperFragment.REQUEST_ONBOARDING, this) { _, _ ->
+      showOnboarding(initial = false)
     }
-    showMask(true)
+    supportFragmentManager.setFragmentResultListener(OnboardingDialog.COMPLETE, this) { _, result ->
+      viewModel.mode = trackingMode.first
+      binding.bottomMenuView.trackingMode = trackingMode
+      val menu = binding.bottomMenuView.binding.bottomNavigationView.menu
+      menu.findItem(R.id.menuProgress).isChecked = true
+      setupNavigation()
+      navigateToDiscover()
+      if (result.getBoolean(OnboardingDialog.INITIAL)) viewModel.checkInitialLanguage()
+    }
+  }
+
+  private fun showOnboarding(initial: Boolean) {
+    if (supportFragmentManager.findFragmentByTag(OnboardingDialog.TAG) != null) return
+    val dialog = OnboardingDialog()
+    dialog.arguments = bundleOf(OnboardingDialog.INITIAL to initial)
+    dialog.show(supportFragmentManager, OnboardingDialog.TAG)
   }
 
   private fun showWelcomeLanguageDialog(language: AppLanguage) {
