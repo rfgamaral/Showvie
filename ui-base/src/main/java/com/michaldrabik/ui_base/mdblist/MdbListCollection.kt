@@ -88,7 +88,7 @@ class MdbListCollection @Inject constructor(
     for ((tmdb, paused) in statuses) {
       if (tmdb in unavailable) continue
       val id = IdTmdb(tmdb)
-      if (previous[tmdb] == paused || paused && tmdb in held || !paused && tmdb in hidden) continue
+      if (previous[tmdb] == paused || (paused && tmdb in held) || (!paused && tmdb in hidden)) continue
       if (tmdb !in previous && (tmdb in held || tmdb in hidden)) continue
       if (paused) {
         if (!follow(id)) {

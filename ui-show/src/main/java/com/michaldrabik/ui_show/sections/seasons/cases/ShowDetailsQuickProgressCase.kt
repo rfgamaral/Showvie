@@ -30,7 +30,7 @@ class ShowDetailsQuickProgressCase @Inject constructor(
     val selected = selectedItem.season.number
     val current = seasons.find { it.number == selected } ?: return@withContext
     val remaining = seasons.flatMap { it.episodes }.filter {
-      it.season > selected || it.season == selected && it.number > selectedItem.episode.number
+      it.season > selected || (it.season == selected && it.number > selectedItem.episode.number)
     }
     val removed = remaining.map { it.ids.tmdb.id }.filter { it in watched }
     if (removed.isNotEmpty()) {

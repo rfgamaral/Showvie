@@ -25,7 +25,7 @@ sealed class DeepLinkSource {
     val episode: Int?,
   ) : DeepLinkSource()
 
-  val requiresAccount get() = this is MdbListSource || this is SeasonSource && show is MdbListSource
+  val requiresAccount get() = this is MdbListSource || (this is SeasonSource && show is MdbListSource)
 
   companion object {
     fun parse(
