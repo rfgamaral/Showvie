@@ -6,13 +6,9 @@ Keep track of what you've watched, pick up where you left off, and see when new 
 
 **Free for Android. No ads. No account required.**
 
-<a href="https://github.com/rfgamaral/Showvie/releases/latest">
-  <img src=".github/readme/github-releases.svg" alt="Get Showvie on GitHub Releases" height="48">
-</a>
+<a href="https://github.com/rfgamaral/Showvie/releases/latest"><img src=".github/readme/github-releases.svg" alt="Get Showvie on GitHub Releases" height="48"></a>
 &nbsp;
-<a href="https://rookieenough.github.io/Orion-Data/app/?id=showvie">
-  <img src=".github/readme/orion-badge.png" alt="Get Showvie on Orion Store" height="48">
-</a>
+<a href="https://rookieenough.github.io/Orion-Data/app/?id=showvie"><img src=".github/readme/orion-badge.png" alt="Get Showvie on Orion Store" height="48"></a>
 
 ## Screenshots
 
