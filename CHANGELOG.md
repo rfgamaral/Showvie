@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 - 2026-12-28
 
 The first release of Showvie, based on [Showly](https://github.com/trakt/showly). It syncs with MDBList instead of Trakt and has no Premium tier.
 
