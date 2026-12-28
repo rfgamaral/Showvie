@@ -3,7 +3,6 @@
   <string name="menuProgress">İlerleme</string>
   <string name="menuDiscover">Keşfet</string>
   <string name="menuCollection">Koleksiyon</string>
-  <string name="menuNews">Haberler</string>
   <string name="textDisclaimerTitle">Showvie’ye hoş geldiniz</string>
   <string name="textDisclaimerText">Showvie’de dizi veya film izleyemez, yayın akışı başlatamaz ya da içerik indiremezsiniz.</string>
   <string name="textDisclaimerConfirmText">Anladım</string>
@@ -16,6 +15,4 @@
   <string name="shortcutCollection">Koleksiyon</string>
   <string name="shortcutSearch">Ara</string>
   <string name="shortcutProgress">İlerleme</string>
-  <string name="textUpdateDownloaded">Yeni bir güncelleme var.</string>
-  <string name="textUpdateInstall">Yükle</string>
 </resources>

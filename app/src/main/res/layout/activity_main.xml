@@ -6,7 +6,6 @@
   android:id="@+id/rootLayout"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:background="?android:windowBackground"
   android:clipChildren="false"
   tools:context=".ui.main.MainActivity"
   >
@@ -65,7 +64,6 @@
         android:layout_height="@dimen/ratingReminderHeight"
         android:layout_marginBottom="@dimen/spaceSmall"
         android:background="@drawable/bg_rating_reminder"
-        android:clipToOutline="true"
         android:elevation="2dp"
         android:visibility="gone"
         app:elevation="2dp"

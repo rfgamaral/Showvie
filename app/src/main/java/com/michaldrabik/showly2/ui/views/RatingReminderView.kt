@@ -24,6 +24,7 @@ class RatingReminderView : FrameLayout {
   var onDismissClick: (() -> Unit)? = null
 
   init {
+    clipToOutline = true
     with(binding) {
       ratingReminderContent.onClick { onRateClick?.invoke() }
       ratingReminderDismiss.onClick { onDismissClick?.invoke() }

@@ -15,6 +15,7 @@ import android.view.MotionEvent.ACTION_UP
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
+import androidx.core.view.ViewCompat
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import com.michaldrabik.common.Mode
@@ -36,6 +37,7 @@ class BottomMenuView : FrameLayout {
   private val minTabWidth = binding.menuProgress.minWidth
   private val swipeThreshold = 40 * resources.displayMetrics.density
   private var touchX = 0F
+  private val modeActions = mutableListOf<Int>()
 
   var onItemSelected: ((Int) -> Unit)? = null
   var onModeSelected: ((Mode) -> Unit)? = null
@@ -46,17 +48,20 @@ class BottomMenuView : FrameLayout {
       val moviesFirst = value.first == Mode.MOVIES
       binding.bottomMenuModeShows.setText(if (moviesFirst) R.string.textMovies else R.string.textShows)
       binding.bottomMenuModeMovies.setText(if (moviesFirst) R.string.textShows else R.string.textMovies)
+      updateModeActions()
     }
 
   var selectedItemId = NO_ID
     set(value) {
       if (field == value) return
+      val previousId = field
       field = value
       itemIcons.forEach { (item, icon) ->
         item.isSelected = item.id == value
         item.icon = if (item.isSelected) icon else null
         item.minWidth = minTabWidth + if (item.isSelected) item.iconSize + item.iconPadding else 0
       }
+      updateModeActions(previousId)
     }
 
   init {
@@ -98,13 +103,38 @@ class BottomMenuView : FrameLayout {
     if (!binding.bottomMenuModeLayout.isVisible) return super.onTouchEvent(event)
     when (event.actionMasked) {
       ACTION_MOVE -> highlightMode(event.x)
-      ACTION_UP, ACTION_CANCEL -> {
+      ACTION_UP -> {
+        highlightMode(event.x)
+        performClick()
         showModes(false)
-        if (event.actionMasked == ACTION_UP && isEnabled) {
-          onModeSelected?.invoke(if (isFirstMode(event.x)) trackingMode.first else trackingMode.tabs.last())
-        }
       }
+      ACTION_CANCEL -> showModes(false)
     }
+    return true
+  }
+
+  override fun performClick(): Boolean {
+    val handled = super.performClick()
+    if (!binding.bottomMenuModeLayout.isVisible) return handled
+    return selectMode(if (binding.bottomMenuModeShows.isSelected) trackingMode.first else trackingMode.tabs.last())
+  }
+
+  private fun updateModeActions(previousId: Int = selectedItemId) {
+    itemIcons.keys.firstOrNull { it.id == previousId }?.let { previous ->
+      modeActions.forEach { ViewCompat.removeAccessibilityAction(previous, it) }
+    }
+    modeActions.clear()
+    if (!trackingMode.both) return
+    val item = itemIcons.keys.firstOrNull { it.id == selectedItemId } ?: return
+    for (mode in trackingMode.tabs) {
+      val label = if (mode == Mode.SHOWS) R.string.textShows else R.string.textMovies
+      modeActions += ViewCompat.addAccessibilityAction(item, context.getString(label)) { _, _ -> selectMode(mode) }
+    }
+  }
+
+  private fun selectMode(mode: Mode): Boolean {
+    if (!isEnabled || !trackingMode.both) return false
+    onModeSelected?.invoke(mode)
     return true
   }
 

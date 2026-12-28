@@ -63,6 +63,9 @@ class DateSelectionBottomSheet : BaseBottomSheetFragment(R.layout.view_date_sele
 
   private fun setupView() {
     with(binding) {
+      dateNowButton.clipToOutline = true
+      dateReleaseButton.clipToOutline = true
+      dateCustomButton.clipToOutline = true
       cancelButton.onClick { closeSheet() }
       dateNowButton.onClick {
         closeSheet()

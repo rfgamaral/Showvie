@@ -3,7 +3,6 @@
   <string name="menuProgress">مستوى التقدم</string>
   <string name="menuDiscover">اكتشف</string>
   <string name="menuCollection">المجموعة</string>
-  <string name="menuNews">الأخبار</string>
   <string name="textDisclaimerTitle">مرحبًا بك في Showvie</string>
   <string name="textDisclaimerText">لا يمكنك مشاهدة المسلسلات أو الأفلام أو بثّها أو تنزيلها في Showvie.</string>
   <string name="textDisclaimerConfirmText">فهمت</string>
@@ -16,6 +15,4 @@
   <string name="shortcutCollection">المجموعة</string>
   <string name="shortcutSearch">البحث</string>
   <string name="shortcutProgress">مستوى التقدم</string>
-  <string name="textUpdateDownloaded">يتوفر تحديث الآن.</string>
-  <string name="textUpdateInstall">تثبيت</string>
 </resources>

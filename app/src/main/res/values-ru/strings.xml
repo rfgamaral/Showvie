@@ -3,7 +3,6 @@
   <string name="menuProgress">Прогресс</string>
   <string name="menuDiscover">Открытия</string>
   <string name="menuCollection">Коллекция</string>
-  <string name="menuNews">Новости</string>
   <string name="textDisclaimerTitle">Добро пожаловать в Showvie</string>
   <string name="textDisclaimerText">В Showvie нельзя смотреть, транслировать или скачивать сериалы и фильмы.</string>
   <string name="textDisclaimerConfirmText">Понятно</string>
@@ -16,6 +15,4 @@
   <string name="shortcutCollection">Коллекция</string>
   <string name="shortcutSearch">Поиск</string>
   <string name="shortcutProgress">Прогресс</string>
-  <string name="textUpdateDownloaded">Доступно обновление.</string>
-  <string name="textUpdateInstall">Установить</string>
 </resources>

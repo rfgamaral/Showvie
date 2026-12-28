@@ -3,7 +3,6 @@
     <string name="menuProgress">Progres</string>
     <string name="menuDiscover">Descoperă</string>
     <string name="menuCollection">Colecție</string>
-    <string name="menuNews">Știri</string>
     <string name="textDisclaimerTitle">Bun venit în Showvie</string>
     <string name="textDisclaimerText">În Showvie nu poți viziona, reda în flux sau descărca seriale ori filme.</string>
     <string name="textDisclaimerConfirmText">Am înțeles</string>
@@ -16,6 +15,4 @@
     <string name="shortcutCollection">Colecție</string>
     <string name="shortcutSearch">Căutare</string>
     <string name="shortcutProgress">Progres</string>
-  <string name="textUpdateDownloaded">Este disponibilă o actualizare.</string>
-  <string name="textUpdateInstall">Instalează</string>
 </resources>

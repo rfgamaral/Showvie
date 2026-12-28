@@ -3,7 +3,6 @@
   <string name="menuProgress">进度</string>
   <string name="menuDiscover">发现</string>
   <string name="menuCollection">合集</string>
-  <string name="menuNews">新闻</string>
   <string name="textDisclaimerTitle">欢迎使用 Showvie</string>
   <string name="textDisclaimerText">Showvie 不提供剧集或电影的观看、在线播放或下载服务。</string>
   <string name="textDisclaimerConfirmText">我知道了</string>
@@ -16,6 +15,4 @@
   <string name="shortcutCollection">合集</string>
   <string name="shortcutSearch">搜索</string>
   <string name="shortcutProgress">进度</string>
-  <string name="textUpdateDownloaded">有可用的更新。</string>
-  <string name="textUpdateInstall">安装</string>
 </resources>

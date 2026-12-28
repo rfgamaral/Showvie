@@ -4,8 +4,6 @@
   <string name="menuProgress">Progress</string>
   <string name="menuDiscover">Discover</string>
   <string name="menuCollection">Collection</string>
-  <string name="menuNews">News</string>
-
 
   <string name="textDisclaimerTitle">Welcome to Showvie</string>
   <string name="textDisclaimerText">You can’t watch, stream, or download TV shows or movies in Showvie.</string>
@@ -21,7 +19,4 @@
   <string name="shortcutCollection">Collection</string>
   <string name="shortcutSearch">Search</string>
   <string name="shortcutProgress">Progress</string>
-
-  <string name="textUpdateDownloaded">Update is now available.</string>
-  <string name="textUpdateInstall">Install</string>
 </resources>

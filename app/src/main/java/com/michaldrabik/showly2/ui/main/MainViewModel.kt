@@ -195,7 +195,6 @@ class MainViewModel @Inject constructor(
 
   override fun onCleared() {
     clearingCase.clear()
-    super.onCleared()
   }
 
   val uiState = combine(

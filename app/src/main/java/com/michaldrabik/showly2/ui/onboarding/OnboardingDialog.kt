@@ -170,7 +170,7 @@ class OnboardingDialog : DialogFragment(R.layout.dialog_onboarding) {
       val top = context.getColor(R.color.onboardingTop)
       val bottom = context.getColor(R.color.colorBackground)
       val colors = if (centered) intArrayOf(top, bottom, bottom) else intArrayOf(top, bottom, bottom, bottom, bottom)
-      root.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors)
+      requireDialog().window?.setBackgroundDrawable(GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors))
       OnboardingContent(content, viewModel).render()
     }
   }

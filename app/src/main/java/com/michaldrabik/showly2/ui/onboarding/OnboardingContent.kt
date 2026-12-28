@@ -16,10 +16,12 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.isInvisible
+import androidx.core.view.isNotEmpty
 import androidx.core.view.setPadding
 import androidx.core.view.updateLayoutParams
 import com.google.android.material.imageview.ShapeableImageView
@@ -214,7 +216,7 @@ internal class OnboardingContent(
         model.toggleRating(RatingType.MOVIE, quick)
       }
       val icon = if (quick) R.drawable.ic_star_small else R.drawable.ic_notification_bell
-      val drawable = context.getDrawable(icon)?.mutate()
+      val drawable = AppCompatResources.getDrawable(context, icon)?.mutate()
       drawable?.setBounds(0, 0, 21.dp, 21.dp)
       drawable?.setTint(ink)
       toggle.setCompoundDrawablesRelative(drawable, null, null, null)
@@ -261,7 +263,7 @@ internal class OnboardingContent(
       val title = if (show) R.string.textShows else R.string.textMovies
       val hint = if (show) R.string.onboardingShowsHint else R.string.onboardingMoviesHint
       val section = if (both) {
-        if (panels.childCount > 0) panels.addView(Space(context), 10.dp, 1)
+        if (panels.isNotEmpty()) panels.addView(Space(context), 10.dp, 1)
         panel().also { panels.addView(it, half()) }
       } else {
         addPanel()
@@ -331,7 +333,7 @@ internal class OnboardingContent(
       if (row == null) {
         addView(box, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = 10.dp })
       } else {
-        if (row.childCount > 0) row.addView(Space(context), 10.dp, 1)
+        if (row.isNotEmpty()) row.addView(Space(context), 10.dp, 1)
         row.addView(box, half())
       }
     }

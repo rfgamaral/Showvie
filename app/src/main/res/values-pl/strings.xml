@@ -3,7 +3,6 @@
   <string name="menuProgress">Postęp</string>
   <string name="menuDiscover">Odkrywaj</string>
   <string name="menuCollection">Kolekcja</string>
-  <string name="menuNews">Newsy</string>
   <string name="textDisclaimerTitle">Witaj w Showvie</string>
   <string name="textDisclaimerText">Showvie nie umożliwia oglądania, przesyłania strumieniowego ani pobierania seriali i filmów.</string>
   <string name="textDisclaimerConfirmText">Rozumiem</string>
@@ -16,6 +15,4 @@
   <string name="shortcutCollection">Kolekcja</string>
   <string name="shortcutSearch">Szukaj</string>
   <string name="shortcutProgress">Postęp</string>
-  <string name="textUpdateDownloaded">Dostępna jest aktualizacja.</string>
-  <string name="textUpdateInstall">Zainstaluj</string>
 </resources>
