@@ -32,9 +32,17 @@ Keep track of what you've watched, pick up where you left off, and see when new 
 
 No. Showvie helps you discover and keep track of what you watch. It doesn't provide streaming or playback.
 
+**How is Showvie different from Showly?**
+
+Showvie is based on Showly, but it connects to MDBList instead of Trakt and has no Premium tier. It also adds rating reminders, lets you resume dropped shows from Progress, and can keep a show in My Shows and on your Watchlist at the same time. Showly's custom images and news section aren't included.
+
 **What do I get by connecting MDBList?**
 
 You can sync your watch history, watchlist, ratings, and custom lists across devices. Connecting also gives you access to ratings from additional sources and community discussions.
+
+**Do I need a paid MDBList account?**
+
+No. Every Showvie feature works with a free account. MDBList [sets limits for each account tier](https://docs.mdblist.com/docs/supporter), so a paid account lets you sync more custom lists and lets Showvie check for changes more often in the background.
 
 **Will connecting MDBList upload my existing library?**
 
@@ -45,6 +53,10 @@ No. You choose whether to export your existing library. New changes sync automat
 Yes. In Showly for Android, go to **Settings → Backup & Restore → Export**. Then, in Showvie, go to **Settings → Backup & Restore → Import from Showly** and select the exported file.
 
 You can review your data before importing. Existing entries are preserved. Showly exports only one watch date per movie and episode, so previous rewatches cannot be recovered.
+
+**Can I use my Trakt account?**
+
+No, but you can bring your data over. Export it from Trakt, [import it into MDBList](https://docs.mdblist.com/docs/import_export) under **Preferences → Third-Party Imports**, then connect MDBList in Showvie. This includes your watch history, ratings, watchlist, and lists.
 
 **Can I transfer my library to another device without an MDBList account?**
 
