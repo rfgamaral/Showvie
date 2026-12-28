@@ -8,7 +8,7 @@ import com.michaldrabik.ui_settings.helpers.AppLanguage
 data class MainUiState(
   val isLoading: Boolean = false,
   val isInitialRun: Event<Boolean>? = null,
-  val showWhatsNew: Event<Boolean>? = null,
+  val showWhatsNew: Event<Int>? = null,
   val initialLanguage: Event<AppLanguage>? = null,
   val showMask: Boolean = false,
   val connection: Event<Boolean>? = null,

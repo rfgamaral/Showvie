@@ -29,7 +29,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.work.WorkManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.Mode.MOVIES
 import com.michaldrabik.common.Mode.SHOWS
@@ -41,7 +40,7 @@ import com.michaldrabik.showly2.ui.BaseActivity
 import com.michaldrabik.showly2.ui.main.delegates.MainTipsDelegate
 import com.michaldrabik.showly2.ui.main.delegates.TipsDelegate
 import com.michaldrabik.showly2.ui.onboarding.OnboardingDialog
-import com.michaldrabik.showly2.ui.views.WhatsNewView
+import com.michaldrabik.showly2.ui.whatsnew.WhatsNewBottomSheet
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
 import com.michaldrabik.ui_base.common.OnShowsMoviesSyncedListener
 import com.michaldrabik.ui_base.common.OnTabReselectedListener
@@ -448,8 +447,10 @@ class MainActivity :
             showOnboarding(initial = true)
           }
         }
-        showWhatsNew?.let {
-          if (it.consume() == true) showWhatsNewDialog()
+        showWhatsNew?.let { event ->
+          event.consume()?.let {
+            WhatsNewBottomSheet.create(it).show(supportFragmentManager, WhatsNewBottomSheet.TAG)
+          }
         }
         initialLanguage?.let { event ->
           event.consume()?.let {
@@ -599,17 +600,6 @@ class MainActivity :
         openSearch()
       }
     }
-  }
-
-  private fun showWhatsNewDialog() {
-    MaterialAlertDialogBuilder(
-      this,
-      R.style.AlertDialog,
-    ).setBackground(ContextCompat.getDrawable(this, R.drawable.bg_dialog))
-      .setView(WhatsNewView(this))
-      .setCancelable(false)
-      .setPositiveButton(R.string.textClose) { _, _ -> }
-      .show()
   }
 
   private fun getMenuAction(itemId: Int) =

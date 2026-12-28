@@ -43,7 +43,7 @@ Debug builds need `tmdbApiKey` in `local.properties` and use the included `app/d
 ### Making a change
 
 1. Read the documents in [docs/](docs/AGENTS.md) that apply first.
-2. Once the user says a change is done, write its tests and update its documents, then commit it all together.
+2. Once the user says a change is done, write its tests, update its documents and add what users will notice to `CHANGELOG.md`, then commit it all together.
 3. Keep Showly's changes easy to merge, as [docs/upstream.md](docs/upstream.md) describes.
 4. Leave no dead code: what only served a removed feature goes with it.
 5. New UI reuses the layout, views and styles of existing screens.

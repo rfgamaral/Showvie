@@ -6,11 +6,11 @@ import android.telephony.TelephonyManager
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
-import com.michaldrabik.common.Config
 import com.michaldrabik.common.extensions.nowUtc
 import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.showly2.BuildConfig
+import com.michaldrabik.showly2.ui.whatsnew.Changelog
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.utilities.extensions.withApiAtLeast
 import com.michaldrabik.ui_settings.helpers.AppLanguage
@@ -24,6 +24,7 @@ import javax.inject.Named
 class MainInitialsCase @Inject constructor(
   @ApplicationContext private val context: Context,
   private val settingsRepository: SettingsRepository,
+  private val changelog: Changelog,
   @Named("miscPreferences") private var miscPreferences: SharedPreferences,
 ) {
 
@@ -76,41 +77,18 @@ class MainInitialsCase @Inject constructor(
 
   fun checkInitialLanguage() = AppLanguage.deviceLanguage()
 
-  fun showWhatsNew(isInitialRun: Boolean): Boolean {
-    val keyAppVersion = "APP_VERSION"
-    val keyAppVersionName = "APP_VERSION_NAME"
+  fun checkWhatsNew(isInitialRun: Boolean): Int? {
+    val key = "APP_VERSION"
+    val version = BuildConfig.VERSION_CODE
+    val lastSeen = miscPreferences.getInt(key, 0)
 
-    val version = miscPreferences.getInt(keyAppVersion, 0)
-    val name = miscPreferences.getString(keyAppVersionName, "")
+    val isPatchUpdate = version / 100 == lastSeen / 100
+    if (isPatchUpdate) return null
 
-    fun isPatchUpdate(): Boolean {
-      if (name.isNullOrBlank()) return false
+    miscPreferences.edit { putInt(key, version) }
 
-      val major = name.split(".").getOrNull(0)?.toIntOrNull()
-      val minor = name.split(".").getOrNull(1)?.toIntOrNull()
-
-      val currentMajor = BuildConfig.VERSION_NAME
-        .split(".")
-        .getOrNull(0)
-        ?.toIntOrNull()
-      val currentMinor = BuildConfig.VERSION_NAME
-        .split(".")
-        .getOrNull(1)
-        ?.toIntOrNull()
-
-      return (major == currentMajor) && (minor == currentMinor)
-    }
-
-    miscPreferences.edit {
-      putInt(keyAppVersion, BuildConfig.VERSION_CODE).apply()
-      putString(keyAppVersionName, BuildConfig.VERSION_NAME).apply()
-    }
-
-    return Config.SHOW_WHATS_NEW &&
-      BuildConfig.VERSION_CODE > version &&
-      BuildConfig.VERSION_NAME != name &&
-      !isInitialRun &&
-      !isPatchUpdate()
+    if (isInitialRun || lastSeen == 0 || lastSeen > version) return null
+    return lastSeen.takeIf { changelog.loadNewerThan(it).isNotEmpty() }
   }
 
   fun saveInstallTimestamp() {

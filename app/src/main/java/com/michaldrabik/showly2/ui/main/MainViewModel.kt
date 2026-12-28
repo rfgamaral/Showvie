@@ -57,7 +57,7 @@ class MainViewModel @Inject constructor(
   private val maskState = MutableStateFlow(false)
   private val initialRunEvent = MutableStateFlow<Event<Boolean>?>(null)
   private val initialLanguageEvent = MutableStateFlow<Event<AppLanguage>?>(null)
-  private val whatsNewEvent = MutableStateFlow<Event<Boolean>?>(null)
+  private val whatsNewEvent = MutableStateFlow<Event<Int>?>(null)
   private val connection = MutableStateFlow<Event<Boolean>?>(null)
   private val openLinkEvent = MutableStateFlow<Event<DeepLinkBundle>?>(null)
 
@@ -88,10 +88,10 @@ class MainViewModel @Inject constructor(
       initCase.setInitialCountry()
     }
 
-    val showWhatsNew = initCase.showWhatsNew(isInitialRun)
+    val lastSeenVersion = initCase.checkWhatsNew(isInitialRun)
 
     initialRunEvent.value = Event(isInitialRun)
-    whatsNewEvent.value = Event(showWhatsNew)
+    whatsNewEvent.value = lastSeenVersion?.let { Event(it) }
 
     return isInitialRun
   }

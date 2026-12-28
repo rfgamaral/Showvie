@@ -22,7 +22,7 @@ When a rebase conflicts:
 - In `versions.gradle`, Showvie's are kept.
 - In database migrations, the incoming migration isn't kept. Its schema change is applied the way [database.md](database.md) describes for any schema change.
 
-When a rebase changes the release notes, with or without a conflict, upstream's entries that apply to Showvie are added to Showvie's, written for Showvie.
+When a rebase changes upstream's release notes, the entries that apply to Showvie are added to `CHANGELOG.md`, written for Showvie. Upstream's own file isn't kept.
 
 ## Consequences
 

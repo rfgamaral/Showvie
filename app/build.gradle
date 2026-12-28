@@ -105,8 +105,27 @@ android {
   namespace 'com.michaldrabik.showly2'
 }
 
+abstract class CopyChangelog extends DefaultTask {
+  @InputFile
+  abstract RegularFileProperty getChangelog()
+
+  @OutputDirectory
+  abstract DirectoryProperty getAssets()
+
+  @TaskAction
+  void copy() {
+    assets.file('CHANGELOG.md').get().asFile.bytes = changelog.get().asFile.bytes
+  }
+}
+
+def copyChangelog = tasks.register('copyChangelog', CopyChangelog) {
+  changelog = rootProject.layout.projectDirectory.file('CHANGELOG.md')
+}
+
 androidComponents {
   onVariants(selector().all()) { variant ->
+    variant.sources.assets.addGeneratedSourceDirectory(copyChangelog) { it.assets }
+
     def port = rootProject.mdblistRedirectUri.port
     def redirect = port == -1 ? 'mdblist' : 'mdblistWithPort'
     if (port != -1) variant.manifestPlaceholders.put('mdblistPort', port.toString())

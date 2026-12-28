@@ -13,6 +13,7 @@
 
     <item name="android:textColorPrimary">@color/colorTextPrimary</item>
     <item name="android:textColorSecondary">@color/colorTextSecondary</item>
+    <item name="android:textColorLink">?attr/colorAccent</item>
     <item name="textColorOnSurface">@color/colorWhite</item>
     <item name="textColorGridTitle">@color/colorWhite</item>
     <item name="textColorTab">@color/colorTab</item>

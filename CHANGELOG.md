@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+
+The first release of Showvie, based on [Showly](https://github.com/trakt/showly). It syncs with MDBList instead of Trakt and has no Premium tier.
+
+### New
+
+- Sync your watch history, watchlist, ratings and lists with MDBList.
+- Get more ratings and discussions with MDBList.
+- Import your library from a Showly backup.
+- Rate what you watch with quick ratings and reminders.
+- Pick up dropped shows where you left off.
