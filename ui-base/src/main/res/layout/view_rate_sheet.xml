@@ -13,168 +13,53 @@
   android:padding="@dimen/spaceNormal"
   >
 
-  <include
-    android:id="@+id/viewRateSheetPrompt"
-    layout="@layout/view_rating_prompt"
+  <androidx.core.widget.NestedScrollView
+    android:id="@+id/viewRateSheetScroll"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/spaceNormal"
-    android:visibility="gone"
-    app:layout_constraintBottom_toTopOf="@id/viewRateSheetRating"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintVertical_bias="0"
-    app:layout_constraintVertical_chainStyle="packed"
-    tools:visibility="visible"
-    />
-
-  <com.michaldrabik.ui_base.common.views.RateValueView
-    android:id="@+id/viewRateSheetRating"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/spaceNormal"
-    app:layout_constraintBottom_toTopOf="@id/viewRateSheetStarsLayout"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/viewRateSheetPrompt"
-    app:layout_constraintVertical_bias="0"
-    app:layout_constraintVertical_chainStyle="packed"
-    />
-
-  <LinearLayout
-    android:id="@+id/viewRateSheetStarsLayout"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:visibility="gone"
+    android:overScrollMode="ifContentScrolls"
+    app:layout_constrainedHeight="true"
     app:layout_constraintBottom_toTopOf="@id/viewRateSheetSaveButton"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/viewRateSheetRating"
-    tools:visibility="visible"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintVertical_chainStyle="packed"
     >
 
-    <ImageView
-      android:id="@+id/star1"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="1"
-      app:tint="?android:attr/textColorPrimary"
-      />
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      >
 
-    <ImageView
-      android:id="@+id/star2"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="2"
-      app:tint="?android:attr/textColorPrimary"
-      />
+      <include
+        android:id="@+id/viewRateSheetPrompt"
+        layout="@layout/view_rating_prompt"
+        android:visibility="gone"
+        tools:visibility="visible"
+        />
 
-    <ImageView
-      android:id="@+id/star3"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="3"
-      app:tint="?android:attr/textColorPrimary"
-      />
+      <com.michaldrabik.ui_base.common.views.RateValueView
+        android:id="@+id/viewRateSheetRating"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spaceSmall"
+        android:layout_marginBottom="@dimen/spaceSmall"
+        />
 
-    <ImageView
-      android:id="@+id/star4"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="4"
-      app:tint="?android:attr/textColorPrimary"
-      />
+      <com.michaldrabik.ui_base.common.sheets.ratings.RatingStarsView
+        android:id="@+id/viewRateSheetStarsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        />
 
-    <ImageView
-      android:id="@+id/star5"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="5"
-      app:tint="?android:attr/textColorPrimary"
-      />
+      <include
+        android:id="@+id/viewRateSheetComment"
+        layout="@layout/view_rating_comment"
+        android:visibility="gone"
+        />
 
-    <ImageView
-      android:id="@+id/star6"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="6"
-      app:tint="?android:attr/textColorPrimary"
-      />
+    </LinearLayout>
 
-    <ImageView
-      android:id="@+id/star7"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="7"
-      app:tint="?android:attr/textColorPrimary"
-      />
-
-    <ImageView
-      android:id="@+id/star8"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="8"
-      app:tint="?android:attr/textColorPrimary"
-      />
-
-    <ImageView
-      android:id="@+id/star9"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_marginEnd="2dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="9"
-      app:tint="?android:attr/textColorPrimary"
-      />
-
-    <ImageView
-      android:id="@+id/star10"
-      android:layout_width="25dp"
-      android:layout_height="30dp"
-      android:layout_weight="1"
-      android:adjustViewBounds="true"
-      android:src="@drawable/ic_star_empty"
-      android:tag="10"
-      app:tint="?android:attr/textColorPrimary"
-      />
-
-  </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
 
   <com.google.android.material.button.MaterialButton
     android:id="@+id/viewRateSheetSaveButton"
@@ -182,7 +67,7 @@
     android:layout_width="0dp"
     android:layout_height="wrap_content"
     android:layout_marginStart="@dimen/spaceSmall"
-    android:layout_marginTop="@dimen/spaceNormal"
+    android:layout_marginTop="@dimen/spaceMedium"
     android:backgroundTint="@color/selector_main_button"
     android:enabled="false"
     android:gravity="center"
@@ -191,7 +76,7 @@
     app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toEndOf="@id/viewRateSheetRemoveButton"
-    app:layout_constraintTop_toBottomOf="@id/viewRateSheetStarsLayout"
+    app:layout_constraintTop_toBottomOf="@id/viewRateSheetScroll"
     app:layout_goneMarginStart="0dp"
     app:rippleColor="?android:attr/textColorPrimary"
     />
@@ -201,7 +86,7 @@
     style="@style/DeclineOutlinedButton"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/spaceNormal"
+    android:layout_marginTop="@dimen/spaceMedium"
     android:layout_marginEnd="@dimen/spaceSmall"
     android:gravity="center"
     android:text="@string/textRemove"
@@ -210,7 +95,7 @@
     app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toStartOf="@id/viewRateSheetSaveButton"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/viewRateSheetStarsLayout"
+    app:layout_constraintTop_toBottomOf="@id/viewRateSheetScroll"
     app:rippleColor="?android:attr/textColorPrimary"
     tools:visibility="visible"
     />

@@ -6,7 +6,7 @@
   <solid android:color="?attr/colorPlaceholderBackground" />
   <stroke
     android:width="@dimen/spaceMicro"
-    android:color="?attr/colorBottomMenuBackground"
+    android:color="@color/bottomMenuSurface"
     />
-  <corners android:radius="6dp" />
+  <corners android:radius="10dp" />
 </shape>

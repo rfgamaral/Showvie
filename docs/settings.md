@@ -70,8 +70,11 @@ Two options in **Tracking** ask for a rating. **Quick Ratings** opens the rating
 
 - A movie or an episode qualifies once it's watched. A season qualifies once all its episodes are watched. A show qualifies only when it has ended or been canceled and every regular episode has been watched. Specials only count as episodes.
 - Neither option asks about anything already rated or watched more than seven days ago. Marking a whole season skips its episodes, and Quick Progress never asks because it changes many episodes at once.
-- Several items share one list so they take one interruption. The list shows the 100 latest. Rating some of them leaves the rest in the bar.
-- Dismissing the bar stops reminders for the items in it. Closing the rating sheet keeps the bar and leaves the item watched.
+- For one reminder, tapping the poster or title opens the details page and keeps the bar visible. The outlined star opens the rating sheet. This lets people check what they watched before choosing a score.
+- Several reminders share one bar. Tapping the titles or star opens a list of the 100 latest items. Opening a title from the list keeps draft scores and comments for when the user returns. Rating some items leaves the remaining reminders in the bar.
+- Dismissing the bar stops reminders for the items in it. **Undo** brings them back. Closing the rating sheet without saving keeps the bar and leaves the item watched.
+
+With an MDBList account, an internet connection and Instant Upload on, people can add a public comment to a movie, show or episode rating and mark it as a spoiler. A single rating has a one-line field. In a list, each field opens on request so several ratings fit on screen.
 
 ### Collection search
 

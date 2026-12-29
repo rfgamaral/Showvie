@@ -1,87 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
+  android:orientation="vertical"
   android:paddingStart="@dimen/spaceNormal"
   android:paddingTop="@dimen/spaceSmall"
   android:paddingEnd="@dimen/spaceNormal"
   android:paddingBottom="@dimen/spaceSmall"
   >
 
-  <ImageView
-    android:id="@+id/rateListItemPoster"
-    android:layout_width="52dp"
-    android:layout_height="78dp"
-    android:background="@drawable/bg_media_view_placeholder"
-    android:importantForAccessibility="no"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
-    />
-
-  <TextView
-    android:id="@+id/rateListItemTitle"
-    android:layout_width="0dp"
+  <LinearLayout
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/spaceMedium"
-    android:ellipsize="end"
-    android:fontFamily="sans-serif-medium"
-    android:maxLines="1"
-    android:textAlignment="viewStart"
-    android:textColor="?android:attr/textColorPrimary"
-    android:textSize="16sp"
-    app:layout_constraintBottom_toTopOf="@id/rateListItemSubtitle"
-    app:layout_constraintEnd_toStartOf="@id/rateListItemValue"
-    app:layout_constraintStart_toEndOf="@id/rateListItemPoster"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintVertical_chainStyle="packed"
-    tools:text="Breaking Bad"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    >
+
+    <ImageView
+      android:id="@+id/rateListItemPoster"
+      android:layout_width="52dp"
+      android:layout_height="78dp"
+      android:layout_marginEnd="@dimen/spaceMedium"
+      android:background="@drawable/bg_media_view_placeholder"
+      android:importantForAccessibility="no"
+      />
+
+    <LinearLayout
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:orientation="vertical"
+      >
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        >
+
+        <LinearLayout
+          android:id="@+id/rateListItemName"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:background="?attr/selectableItemBackground"
+          android:gravity="center_vertical"
+          android:minHeight="@dimen/spaceHuge"
+          android:orientation="vertical"
+          >
+
+          <TextView
+            android:id="@+id/rateListItemTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:breakStrategy="simple"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:hyphenationFrequency="none"
+            android:maxLines="2"
+            android:textAlignment="viewStart"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="16sp"
+            tools:text="Breaking Bad"
+            />
+
+          <TextView
+            android:id="@+id/rateListItemSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            tools:text="S.02 E.03 · Bit by a Dead Bee"
+            />
+
+        </LinearLayout>
+
+        <TextView
+          android:id="@+id/rateListItemValue"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="@dimen/spaceTiny"
+          android:accessibilityLiveRegion="polite"
+          android:gravity="end"
+          android:minWidth="32dp"
+          android:textColor="?android:attr/textColorPrimary"
+          android:textSize="20sp"
+          android:textStyle="bold"
+          tools:text="8.5"
+          />
+
+        <ImageView
+          android:id="@+id/rateListItemAddComment"
+          android:layout_width="@dimen/spaceHuge"
+          android:layout_height="@dimen/spaceHuge"
+          android:layout_marginEnd="-8dp"
+          android:background="?attr/selectableItemBackgroundBorderless"
+          android:padding="13dp"
+          android:scaleType="fitCenter"
+          app:srcCompat="@drawable/ic_rating_comment"
+          tools:ignore="ContentDescription"
+          />
+
+      </LinearLayout>
+
+      <com.michaldrabik.ui_base.common.sheets.ratings.RatingStarsView
+        android:id="@+id/rateListItemStars"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        />
+
+    </LinearLayout>
+
+  </LinearLayout>
+
+  <include
+    android:id="@+id/rateListItemComment"
+    layout="@layout/view_rating_comment"
+    android:visibility="gone"
     />
 
-  <TextView
-    android:id="@+id/rateListItemSubtitle"
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    android:ellipsize="end"
-    android:maxLines="1"
-    android:textAlignment="viewStart"
-    android:textColor="?android:attr/textColorSecondary"
-    android:textSize="12sp"
-    app:layout_constraintBottom_toTopOf="@id/rateListItemStars"
-    app:layout_constraintEnd_toEndOf="@id/rateListItemTitle"
-    app:layout_constraintStart_toStartOf="@id/rateListItemTitle"
-    app:layout_constraintTop_toBottomOf="@id/rateListItemTitle"
-    tools:text="S.02 E.03 · Bit by a Dead Bee"
-    />
-
-  <TextView
-    android:id="@+id/rateListItemValue"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/spaceSmall"
-    android:accessibilityLiveRegion="polite"
-    android:gravity="end"
-    android:minWidth="34dp"
-    android:textColor="?android:attr/textColorPrimary"
-    android:textSize="20sp"
-    android:textStyle="bold"
-    app:layout_constraintBottom_toBottomOf="@id/rateListItemSubtitle"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintTop_toTopOf="@id/rateListItemTitle"
-    tools:text="8.5"
-    />
-
-  <com.michaldrabik.ui_base.common.sheets.ratings.RatingStarsView
-    android:id="@+id/rateListItemStars"
-    android:layout_width="0dp"
-    android:layout_height="40dp"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="@id/rateListItemTitle"
-    app:layout_constraintTop_toBottomOf="@id/rateListItemSubtitle"
-    />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

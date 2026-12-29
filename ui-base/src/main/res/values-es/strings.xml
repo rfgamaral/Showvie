@@ -48,8 +48,6 @@
   <string name="textRateSaved">Se ha guardado tu valoración.</string>
   <string name="textRateRemoved">Se ha eliminado tu valoración.</string>
   <string name="textRatingsSaved">Se han guardado tus valoraciones.</string>
-  <string name="textRateMovie">Valorar película</string>
-  <string name="textRateShow">Valorar serie</string>
   <string name="textRateItem">Valorar %s</string>
   <plurals name="textRateItems">
     <item quantity="one">Valorar %d elemento</item>
@@ -58,8 +56,16 @@
   <string name="textRateList">Valora lo que has visto</string>
   <string name="textRateCount">Valorar (%d)</string>
   <string name="textRateDismiss">No volver a preguntar</string>
-  <string name="textRatingMovie">Película</string>
-  <string name="textRatingShow">Serie</string>
+  <string name="textRatingDismissed">Recordatorio de puntuación descartado</string>
+  <string name="textRatingUndo">Deshacer</string>
+  <string name="textRatingCommentHint">Añade un comentario público…</string>
+  <string name="textRatingCommentOn">Comentar %s</string>
+  <string name="textRatingSpoiler">Spoiler</string>
+  <string name="textRatingPublic">Público en MDBList</string>
+  <string name="textRateAndPost">Puntuar y publicar</string>
+  <string name="textRateAndPostCount">Puntuar y publicar (%d)</string>
+  <string name="textRateBeforePosting">Puntúa antes de publicar</string>
+  <string name="errorRatingComment">Puntuaciones guardadas. Comprueba en MDBList si se han publicado tus comentarios antes de volver a enviarlos.</string>
   <string name="textCopiedToClipboard">Copiado al portapapeles</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d día</item>

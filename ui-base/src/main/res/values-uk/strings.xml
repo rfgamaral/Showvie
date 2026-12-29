@@ -48,8 +48,6 @@
   <string name="textRateSaved">Ваша оцінка була збережена.</string>
   <string name="textRateRemoved">Ваша оцінка була видалена.</string>
   <string name="textRatingsSaved">Ваші оцінки збережено.</string>
-  <string name="textRateMovie">Оцінити фільм</string>
-  <string name="textRateShow">Оцінити серіал</string>
   <string name="textRateItem">Оцінити «%s»</string>
   <plurals name="textRateItems">
     <item quantity="one">Оцінити %d елемент</item>
@@ -60,8 +58,16 @@
   <string name="textRateList">Оцініть переглянуте</string>
   <string name="textRateCount">Оцінити (%d)</string>
   <string name="textRateDismiss">Більше не запитувати</string>
-  <string name="textRatingMovie">Фільм</string>
-  <string name="textRatingShow">Серіал</string>
+  <string name="textRatingDismissed">Нагадування про оцінку приховано</string>
+  <string name="textRatingUndo">Скасувати</string>
+  <string name="textRatingCommentHint">Додайте публічний коментар…</string>
+  <string name="textRatingCommentOn">Коментувати «%s»</string>
+  <string name="textRatingSpoiler">Спойлер</string>
+  <string name="textRatingPublic">Видно всім на MDBList</string>
+  <string name="textRateAndPost">Оцінити й надіслати</string>
+  <string name="textRateAndPostCount">Оцінити й надіслати (%d)</string>
+  <string name="textRateBeforePosting">Спочатку поставте оцінку</string>
+  <string name="errorRatingComment">Оцінки збережено. Перевірте коментарі на MDBList перед повторним надсиланням.</string>
   <string name="textCopiedToClipboard">Скопійовано в буфер обміну</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d день</item>

@@ -48,8 +48,6 @@
   <string name="textRateSaved">A tua classificação foi guardada.</string>
   <string name="textRateRemoved">A tua classificação foi removida.</string>
   <string name="textRatingsSaved">As tuas classificações foram guardadas.</string>
-  <string name="textRateMovie">Classificar o filme</string>
-  <string name="textRateShow">Classificar a série</string>
   <string name="textRateItem">Classificar %s</string>
   <plurals name="textRateItems">
     <item quantity="one">Classificar %d item</item>
@@ -58,8 +56,16 @@
   <string name="textRateList">Classifica o que viste</string>
   <string name="textRateCount">Classificar (%d)</string>
   <string name="textRateDismiss">Não voltar a perguntar</string>
-  <string name="textRatingMovie">Filme</string>
-  <string name="textRatingShow">Série</string>
+  <string name="textRatingDismissed">Lembrete de classificação dispensado</string>
+  <string name="textRatingUndo">Anular</string>
+  <string name="textRatingCommentHint">Adicionar um comentário público…</string>
+  <string name="textRatingCommentOn">Comentar %s</string>
+  <string name="textRatingSpoiler">Spoiler</string>
+  <string name="textRatingPublic">Público no MDBList</string>
+  <string name="textRateAndPost">Classificar e publicar</string>
+  <string name="textRateAndPostCount">Classificar e publicar (%d)</string>
+  <string name="textRateBeforePosting">Classifica antes de publicar</string>
+  <string name="errorRatingComment">Classificações guardadas. Confirma os comentários no MDBList antes de os voltares a enviar.</string>
   <string name="textCopiedToClipboard">Copiado para a área de transferência</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d dia</item>

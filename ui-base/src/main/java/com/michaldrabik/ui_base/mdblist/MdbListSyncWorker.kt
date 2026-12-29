@@ -28,6 +28,7 @@ import com.michaldrabik.ui_base.events.MdbListSyncError
 import com.michaldrabik.ui_base.events.MdbListSyncProgress
 import com.michaldrabik.ui_base.events.MdbListSyncStart
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
+import com.michaldrabik.ui_base.events.RatingRemindersChanged
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncRunner
 import com.michaldrabik.ui_base.utilities.extensions.notificationManager
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
@@ -157,15 +158,28 @@ class MdbListSyncWorker @AssistedInject constructor(
           run()
           preferences.edit().putString(key, version).apply()
         }
+
+        suspend fun releaseReminders() {
+          if ("ratings" !in pending.rejected) {
+            ratingPrompts.releaseImported()
+            events.sendEvent(RatingRemindersChanged())
+          }
+        }
+
         sync("history", R.string.textSyncWatched, force = refreshDates) {
           history.sync(refreshDates, firstImport = lastDates == null)
           preferences.edit().putString(HISTORY_DATES, dateVersion).apply()
         }
+        val earlyRatings = foreground && ratingPrompts.remindersEnabled
+        if (earlyRatings) {
+          sync("ratings", R.string.textSyncRatings, run = ratings::sync)
+          releaseReminders()
+        }
         sync("watchlist", R.string.textSyncWatchlist, run = collection::watchlist)
         sync("dropped", R.string.textSyncDropped, run = collection::status)
-        sync("ratings", R.string.textSyncRatings, run = ratings::sync)
+        if (!earlyRatings) sync("ratings", R.string.textSyncRatings, run = ratings::sync)
         sync("lists", R.string.textSyncLists, run = lists::sync)
-        if ("ratings" !in pending.rejected) ratingPrompts.releaseImported()
+        if (!earlyRatings) releaseReminders()
         if (pending.rejected.isNotEmpty()) throw RejectedItemsException()
         if (confirmation != null) {
           events.sendEvent(MdbListSyncProgress(context.getString(R.string.textMdbListUploading)))

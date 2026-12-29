@@ -13,4 +13,6 @@ data class RatingPrompt(
   val seasonNumber: Int? = null,
   val episodeNumber: Int? = null,
   val episodeTitle: String? = null,
-) : Parcelable
+) : Parcelable {
+  fun matches(other: RatingPrompt) = type == other.type && id == other.id
+}

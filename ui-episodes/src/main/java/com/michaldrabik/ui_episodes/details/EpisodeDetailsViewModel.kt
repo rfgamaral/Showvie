@@ -8,6 +8,8 @@ import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.repository.images.EpisodeImagesProvider
 import com.michaldrabik.repository.settings.SettingsSpoilersRepository
 import com.michaldrabik.ui_base.dates.DateFormatProvider
+import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
@@ -40,6 +42,7 @@ class EpisodeDetailsViewModel @Inject constructor(
   dateFormatProvider: DateFormatProvider,
   private val ratingsRepository: RatingsRepository,
   private val translationsRepository: TranslationsRepository,
+  private val eventsManager: EventsManager,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
@@ -115,6 +118,10 @@ class EpisodeDetailsViewModel @Inject constructor(
         Timber.e(error)
       }
     }
+  }
+
+  suspend fun observeRatings(episode: Episode) {
+    eventsManager.events.collect { if (it is ReloadData) loadRatings(episode) }
   }
 
   fun loadRatings(episode: Episode) {

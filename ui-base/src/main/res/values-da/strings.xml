@@ -48,8 +48,6 @@
   <string name="textRateSaved">Din bedømmelse er blevet gemt.</string>
   <string name="textRateRemoved">Din bedømmelse er blevet fjernet.</string>
   <string name="textRatingsSaved">Dine bedømmelser er gemt.</string>
-  <string name="textRateMovie">Bedøm film</string>
-  <string name="textRateShow">Bedøm serie</string>
   <string name="textRateItem">Bedøm %s</string>
   <plurals name="textRateItems">
     <item quantity="one">Bedøm %d element</item>
@@ -58,8 +56,16 @@
   <string name="textRateList">Bedøm det, du har set</string>
   <string name="textRateCount">Bedøm (%d)</string>
   <string name="textRateDismiss">Spørg ikke igen</string>
-  <string name="textRatingMovie">Film</string>
-  <string name="textRatingShow">Serie</string>
+  <string name="textRatingDismissed">Påmindelse om bedømmelse afvist</string>
+  <string name="textRatingUndo">Fortryd</string>
+  <string name="textRatingCommentHint">Tilføj en offentlig kommentar…</string>
+  <string name="textRatingCommentOn">Kommenter %s</string>
+  <string name="textRatingSpoiler">Spoiler</string>
+  <string name="textRatingPublic">Offentlig på MDBList</string>
+  <string name="textRateAndPost">Bedøm og udgiv</string>
+  <string name="textRateAndPostCount">Bedøm og udgiv (%d)</string>
+  <string name="textRateBeforePosting">Bedøm før udgivelse</string>
+  <string name="errorRatingComment">Bedømmelser gemt. Tjek MDBList, før du prøver at sende ubekræftede kommentarer igen.</string>
   <string name="textCopiedToClipboard">Kopieret til udklipsholderen</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d dag</item>

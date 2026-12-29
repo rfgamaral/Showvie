@@ -117,6 +117,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
     with(viewModel) {
       launchAndRepeatStarted(
         { uiState.collect { render(it) } },
+        { observeRatings(options.episode) },
         { discussion.uiState.collect { renderDiscussion(it) } },
         { discussion.messageFlow.collect { renderSnackbar(it) } },
         { messageFlow.collect { renderSnackbar(it) } },

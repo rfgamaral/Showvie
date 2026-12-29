@@ -16,7 +16,6 @@ import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
-import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -24,12 +23,13 @@ import dagger.hilt.android.AndroidEntryPoint
 class RatingsListBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_list_sheet) {
 
   companion object {
+    const val REQUEST_OPEN_TITLE = "ratings.open_title"
     private const val MAX_ITEMS = 100
 
-    fun create(prompts: List<RatingPrompt>) =
+    fun create(items: List<RatingsListItem>) =
       RatingsListBottomSheet().apply {
         arguments = Bundle().apply {
-          putParcelableArrayList(NavigationArgs.ARG_OPTIONS, ArrayList(prompts.take(MAX_ITEMS)))
+          putParcelableArrayList(NavigationArgs.ARG_OPTIONS, ArrayList(items.take(MAX_ITEMS)))
         }
       }
   }
@@ -44,7 +44,14 @@ class RatingsListBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_list_s
     savedInstanceState: Bundle?,
   ) {
     super.onViewCreated(view, savedInstanceState)
-    val adapter = RatingsListAdapter(viewModel::setRating)
+    val adapter = RatingsListAdapter(viewModel::edit) { prompt ->
+      val result = Bundle().apply {
+        putParcelable(NavigationArgs.ARG_OPTIONS, prompt)
+        putParcelableArrayList(NavigationArgs.ARG_LIST, ArrayList(viewModel.uiState.value.items))
+      }
+      setFragmentResult(REQUEST_OPEN_TITLE, result)
+      dismiss()
+    }
     with(binding) {
       viewRateListRecycler.layoutManager = LinearLayoutManager(requireContext())
       viewRateListRecycler.itemAnimator = null
@@ -63,14 +70,19 @@ class RatingsListBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_list_s
     uiState: RatingsListUiState,
     adapter: RatingsListAdapter,
   ) {
-    adapter.submitList(uiState.items)
-    val count = uiState.items.count { it.rating > 0 }
+    isCancelable = !uiState.isLoading
+    adapter.render(uiState)
+    val count = uiState.count
     with(binding) {
       viewRateListProgress.visibleIf(uiState.isLoading)
       viewRateListButton.visibleIf(!uiState.isLoading, gone = false)
-      viewRateListButton.isEnabled = count > 0
-      viewRateListButton.text =
-        if (count > 0) getString(R.string.textRateCount, count) else getString(R.string.textRate)
+      viewRateListButton.isEnabled = count > 0 && !uiState.requiresRating
+      viewRateListButton.text = when {
+        uiState.requiresRating -> getString(R.string.textRateBeforePosting)
+        uiState.hasComments -> getString(R.string.textRateAndPostCount, count)
+        count > 0 -> getString(R.string.textRateCount, count)
+        else -> getString(R.string.textRate)
+      }
     }
   }
 

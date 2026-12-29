@@ -4,7 +4,7 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:layout_width="match_parent"
-  android:layout_height="@dimen/ratingReminderHeight"
+  android:layout_height="wrap_content"
   tools:background="@drawable/bg_rating_reminder"
   tools:parentTag="android.widget.FrameLayout"
   >
@@ -13,12 +13,14 @@
     android:id="@+id/ratingReminderContent"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginEnd="44dp"
+    android:layout_marginEnd="100dp"
     android:background="?attr/selectableItemBackground"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="10dp"
-    android:paddingEnd="@dimen/spaceSmall"
+    android:paddingStart="6dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="@dimen/spaceTiny"
+    android:paddingBottom="6dp"
     >
 
     <ImageView
@@ -36,7 +38,7 @@
       android:id="@+id/ratingReminderPoster2"
       android:layout_width="36dp"
       android:layout_height="52dp"
-      android:layout_marginStart="-24dp"
+      android:layout_marginStart="-23dp"
       android:background="@drawable/bg_rating_reminder_poster"
       android:elevation="2dp"
       android:importantForAccessibility="no"
@@ -48,7 +50,7 @@
       android:id="@+id/ratingReminderPoster3"
       android:layout_width="36dp"
       android:layout_height="52dp"
-      android:layout_marginStart="-24dp"
+      android:layout_marginStart="-23dp"
       android:background="@drawable/bg_rating_reminder_poster"
       android:elevation="1dp"
       android:importantForAccessibility="no"
@@ -60,60 +62,67 @@
       android:layout_width="0dp"
       android:layout_height="wrap_content"
       android:layout_marginStart="10dp"
-      android:layout_marginEnd="@dimen/spaceSmall"
       android:layout_weight="1"
       android:orientation="vertical"
       >
 
       <TextView
-        android:id="@+id/ratingReminderAction"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textAlignment="viewStart"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="12sp"
-        tools:text="Rate S.01 E.01"
-        />
-
-      <TextView
         android:id="@+id/ratingReminderTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:breakStrategy="simple"
         android:ellipsize="end"
         android:fontFamily="sans-serif-medium"
-        android:maxLines="1"
+        android:hyphenationFrequency="none"
+        android:maxLines="2"
         android:textAlignment="viewStart"
         android:textColor="?android:attr/textColorPrimary"
         android:textSize="16sp"
         tools:text="Severance"
         />
 
-    </LinearLayout>
+      <TextView
+        android:id="@+id/ratingReminderSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAlignment="viewStart"
+        android:textColor="@color/bottomMenuItem"
+        android:textSize="14sp"
+        tools:text="S.01 E.01"
+        />
 
-    <ImageView
-      android:layout_width="26dp"
-      android:layout_height="26dp"
-      android:importantForAccessibility="no"
-      app:srcCompat="@drawable/ic_star"
-      app:tint="?attr/colorAccent"
-      />
+    </LinearLayout>
 
   </LinearLayout>
 
   <ImageView
+    android:id="@+id/ratingReminderRate"
+    android:layout_width="48dp"
+    android:layout_height="52dp"
+    android:layout_gravity="end|center_vertical"
+    android:layout_marginEnd="52dp"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:contentDescription="@string/textRate"
+    android:padding="10dp"
+    android:scaleType="fitCenter"
+    app:srcCompat="@drawable/ic_rating_star"
+    app:tint="@color/bottomMenuItem"
+    />
+
+  <ImageView
     android:id="@+id/ratingReminderDismiss"
-    android:layout_width="44dp"
-    android:layout_height="match_parent"
-    android:layout_gravity="end"
+    android:layout_width="48dp"
+    android:layout_height="52dp"
+    android:layout_gravity="end|center_vertical"
+    android:layout_marginEnd="@dimen/spaceTiny"
     android:background="?attr/selectableItemBackgroundBorderless"
     android:contentDescription="@string/textRateDismiss"
+    android:padding="@dimen/spaceMedium"
     android:scaleType="fitCenter"
-    android:paddingStart="6dp"
-    android:paddingEnd="12dp"
     app:srcCompat="@drawable/ic_close"
-    app:tint="?android:attr/textColorSecondary"
+    app:tint="@color/bottomMenuItem"
     />
 
 </merge>

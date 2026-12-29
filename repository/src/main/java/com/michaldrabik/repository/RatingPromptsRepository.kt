@@ -51,6 +51,8 @@ class RatingPromptsRepository @Inject constructor(
     private val MAX_AGE_MS = TimeUnit.DAYS.toMillis(7)
   }
 
+  val remindersEnabled get() = ratingsSettings.reminders.isNotEmpty()
+
   suspend fun loadQuickRatings(
     type: RatingType,
     ids: List<Long>,
@@ -62,7 +64,7 @@ class RatingPromptsRepository @Inject constructor(
     return createPrompts(candidates.filter { it.type in types })
   }
 
-  suspend fun loadReminders(): List<RatingPrompt> {
+  suspend fun loadReminders(onReady: (List<RatingPrompt>) -> Unit = {}): List<RatingPrompt> {
     val candidates = ratingsSettings.reminders.flatMap { type ->
       val dismissed = local.mdbListSyncLog
         .get(DISMISSED + type.name)
@@ -74,7 +76,7 @@ class RatingPromptsRepository @Inject constructor(
         .associate { it.id to it.version }
       find(type, watched.keys).map { it.copy(watchedAt = watched.getValue(it.id)) }
     }
-    return createPrompts(candidates)
+    return createPrompts(candidates, onReady)
   }
 
   suspend fun addReminders(
@@ -98,6 +100,12 @@ class RatingPromptsRepository @Inject constructor(
   suspend fun dismiss(prompts: List<RatingPrompt>) {
     val now = nowUtcMillis()
     local.mdbListSyncLog.record(prompts.map { MdbListSyncLog(DISMISSED + it.type.name, it.id.id, now) })
+  }
+
+  suspend fun undoDismiss(prompts: List<RatingPrompt>) {
+    prompts.groupBy { it.type }.forEach { (type, items) ->
+      forget(DISMISSED + type.name, items.map { it.id.id })
+    }
   }
 
   private suspend fun saveWatched(
@@ -191,10 +199,14 @@ class RatingPromptsRepository @Inject constructor(
           .thenBy { it.episode?.episodeNumber },
       )
 
-  private suspend fun createPrompts(candidates: List<Candidate>): List<RatingPrompt> =
+  private suspend fun createPrompts(
+    candidates: List<Candidate>,
+    onReady: (List<RatingPrompt>) -> Unit = {},
+  ): List<RatingPrompt> =
     coroutineScope {
-      val language = translations.getLanguage()
       val unrated = findUnrated(candidates)
+      if (unrated.isEmpty()) return@coroutineScope emptyList()
+      val language = translations.getLanguage()
       val titles = unrated
         .map { (it.type == MOVIE) to it.titleId }
         .distinct()
@@ -203,18 +215,27 @@ class RatingPromptsRepository @Inject constructor(
           async { key to if (isMovie) loadMovie(id, language) else loadShow(id, language) }
         }.awaitAll()
         .toMap()
-      unrated.mapNotNull { item ->
+      val prompts = unrated.mapNotNull { item ->
         val title = titles[(item.type == MOVIE) to item.titleId] ?: return@mapNotNull null
         RatingPrompt(
           type = item.type,
           id = IdTmdb(item.id),
           title = title.name,
-          posterUrl = title.posterUrl,
+          posterUrl = title.cachedPoster,
           showId = item.seasonNumber?.let { IdTmdb(item.titleId) },
           seasonNumber = item.seasonNumber,
           episodeNumber = item.episode?.episodeNumber,
           episodeTitle = item.episode?.let { loadEpisodeTitle(it, language) },
         )
+      }
+      if (prompts.none { it.posterUrl == null }) return@coroutineScope prompts
+      onReady(prompts)
+      val posters = titles.mapValues { (_, title) ->
+        if (title == null || title.cachedPoster != null) null else async { loadPoster(title.loadPoster) }
+      }
+      prompts.map { prompt ->
+        val key = (prompt.type == MOVIE) to (prompt.showId ?: prompt.id).id
+        posters[key]?.await()?.let { prompt.copy(posterUrl = it) } ?: prompt
       }
     }
 
@@ -226,7 +247,8 @@ class RatingPromptsRepository @Inject constructor(
     val translation = translations.loadTranslation(show, language, onlyLocal = true)
     return Title(
       name = translation?.title?.takeIf { it.isNotBlank() } ?: show.title,
-      posterUrl = loadPoster { showImages.loadRemoteImage(show, ImageType.POSTER) },
+      cachedPoster = loadPoster { showImages.findCachedImage(show, ImageType.POSTER) },
+      loadPoster = { showImages.loadRemoteImage(show, ImageType.POSTER) },
     )
   }
 
@@ -238,7 +260,8 @@ class RatingPromptsRepository @Inject constructor(
     val translation = translations.loadTranslation(movie, language, onlyLocal = true)
     return Title(
       name = translation?.title?.takeIf { it.isNotBlank() } ?: movie.title,
-      posterUrl = loadPoster { movieImages.loadRemoteImage(movie, ImageType.POSTER) },
+      cachedPoster = loadPoster { movieImages.findCachedImage(movie, ImageType.POSTER) },
+      loadPoster = { movieImages.loadRemoteImage(movie, ImageType.POSTER) },
     )
   }
 
@@ -280,6 +303,7 @@ class RatingPromptsRepository @Inject constructor(
 
   private data class Title(
     val name: String,
-    val posterUrl: String?,
+    val cachedPoster: String?,
+    val loadPoster: suspend () -> Image,
   )
 }

@@ -48,8 +48,6 @@
   <string name="textRateSaved">Arviosi tallennettiin.</string>
   <string name="textRateRemoved">Arviosi poistettiin.</string>
   <string name="textRatingsSaved">Arviot on tallennettu.</string>
-  <string name="textRateMovie">Arvioi elokuva</string>
-  <string name="textRateShow">Arvioi sarja</string>
   <string name="textRateItem">Arvioi %s</string>
   <plurals name="textRateItems">
     <item quantity="one">Arvioi %d kohde</item>
@@ -58,8 +56,16 @@
   <string name="textRateList">Arvioi katsomasi</string>
   <string name="textRateCount">Arvioi (%d)</string>
   <string name="textRateDismiss">Älä kysy uudelleen</string>
-  <string name="textRatingMovie">Elokuva</string>
-  <string name="textRatingShow">Sarja</string>
+  <string name="textRatingDismissed">Arviointimuistutus hylätty</string>
+  <string name="textRatingUndo">Kumoa</string>
+  <string name="textRatingCommentHint">Lisää julkinen kommentti…</string>
+  <string name="textRatingCommentOn">Kommentoi nimikettä %s</string>
+  <string name="textRatingSpoiler">Juonipaljastus</string>
+  <string name="textRatingPublic">Julkinen MDBListissä</string>
+  <string name="textRateAndPost">Arvioi ja julkaise</string>
+  <string name="textRateAndPostCount">Arvioi ja julkaise (%d)</string>
+  <string name="textRateBeforePosting">Arvioi ennen julkaisua</string>
+  <string name="errorRatingComment">Arviot tallennettiin. Tarkista kommentit MDBLististä ennen uutta yritystä.</string>
   <string name="textCopiedToClipboard">Kopioitu leikepöydälle</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d päivä</item>

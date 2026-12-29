@@ -21,8 +21,6 @@ import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.IdTmdb
-import com.michaldrabik.ui_model.RatingPrompt
-import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_model.ratingText
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
@@ -43,27 +41,18 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
       return bundleOf(NavigationArgs.ARG_OPTIONS to options)
     }
 
-    fun create(prompt: RatingPrompt): RatingsBottomSheet {
-      val options = with(prompt) {
-        Options(id, Options.Type.valueOf(type.name), seasonNumber, episodeNumber, showId, prompt)
+    fun create(item: RatingsListItem): RatingsBottomSheet {
+      val options = with(item.prompt) {
+        Options(id, Options.Type.valueOf(type.name), seasonNumber, episodeNumber, showId, item)
       }
       return RatingsBottomSheet().apply { arguments = bundleOf(NavigationArgs.ARG_OPTIONS to options) }
     }
-
-    private const val INITIAL_RATING = 5F
   }
 
   private val viewModel by viewModels<RatingsSheetViewModel>()
   private val binding by viewBinding(ViewRateSheetBinding::bind)
 
   private val options by lazy { requireParcelable<Options>(NavigationArgs.ARG_OPTIONS) }
-  private val id by lazy { options.id }
-  private val type by lazy { options.type }
-
-  private val starsViews by lazy {
-    with(binding) { listOf(star1, star2, star3, star4, star5, star6, star7, star8, star9, star10) }
-  }
-  private var selectedRating = INITIAL_RATING
 
   override fun getTheme(): Int = R.style.CustomBottomSheetDialog
 
@@ -72,71 +61,59 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
     savedInstanceState: Bundle?,
   ) {
     super.onViewCreated(view, savedInstanceState)
+    val editor = RatingCommentEditor(binding.viewRateSheetComment, inline = true)
     setupView()
 
     launchAndRepeatStarted(
-      { viewModel.uiState.collect { render(it) } },
+      { viewModel.uiState.collect { render(it, editor) } },
       { viewModel.messageFlow.collect { renderSnackbar(it) } },
       { viewModel.eventFlow.collect { handleEvent(it) } },
-      doAfterLaunch = { viewModel.loadRating(id, type) },
     )
   }
 
   private fun setupView() {
-    options.prompt?.let {
+    options.draft?.prompt?.let {
       with(binding.viewRateSheetPrompt) {
         root.visible()
         ratingPromptPoster.loadPoster(it)
         ratingPromptTitle.text = it.title
         ratingPromptSubtitle.text = it.subtitle(requireContext())
+        ratingPromptSubtitle.visibleIf(ratingPromptSubtitle.text.isNotEmpty())
       }
     }
-    renderRating(INITIAL_RATING)
-    starsViews.forEachIndexed { index, star ->
-      star.setOnClickListener {
-        val value = index + 1F
-        renderRating(if (selectedRating == value && value > 1) value - 0.5F else value, animate = true)
+    with(binding) {
+      viewRateSheetStarsLayout.onRatingSelected = { value ->
+        viewModel.edit { it.copy(rating = value) }
       }
-    }
-    binding.viewRateSheetSaveButton.onClick { viewModel.saveRating(options, selectedRating) }
-    binding.viewRateSheetRemoveButton.onClick { viewModel.saveRating(options, null) }
-  }
-
-  private fun render(uiState: RatingsUiState) {
-    with(uiState) {
-      with(binding) {
-        isLoading?.let {
-          viewRateSheetProgress.visibleIf(it)
-          viewRateSheetSaveButton.visibleIf(!it, gone = false)
-          viewRateSheetRemoveButton.visibleIf(!it, gone = false)
-          starsViews.forEach { view -> view.isEnabled = !it }
-        }
-        rating?.let {
-          viewRateSheetSaveButton.isEnabled = true
-          if (isLoading != true) {
-            viewRateSheetRemoveButton.visibleIf(it != UserRating.EMPTY)
-          }
-          viewRateSheetStarsLayout.visible()
-          if (it != UserRating.EMPTY && isLoading != true) {
-            renderRating(it.rating)
-          }
-        }
-      }
+      viewRateSheetSaveButton.onClick { viewModel.saveRating() }
+      viewRateSheetRemoveButton.onClick { viewModel.saveRating(remove = true) }
     }
   }
 
-  private fun renderRating(
-    rate: Float,
-    animate: Boolean = false,
+  private fun render(
+    state: RatingsUiState,
+    editor: RatingCommentEditor,
   ) {
-    val currentRating = selectedRating
-    selectedRating = rate.coerceIn(1F..10F)
-    starsViews.forEachIndexed { index, view -> view.setStar(index, selectedRating) }
-    if (animate && currentRating != selectedRating) {
-      val direction = if (currentRating > selectedRating) Direction.RIGHT else Direction.LEFT
-      binding.viewRateSheetRating.setValueAnimated(selectedRating.ratingText(), direction)
-    } else {
-      binding.viewRateSheetRating.setValue(selectedRating.ratingText())
+    isCancelable = !state.isLoading
+    val item = state.item ?: return
+    with(binding) {
+      viewRateSheetProgress.visibleIf(state.isLoading)
+      viewRateSheetSaveButton.visibleIf(!state.isLoading, gone = false)
+      viewRateSheetSaveButton.isEnabled = item.rating > 0
+      viewRateSheetSaveButton.setText(if (item.hasComment) R.string.textRateAndPost else R.string.textRate)
+      viewRateSheetRemoveButton.visibleIf(state.canRemove && !state.isLoading)
+      viewRateSheetStarsLayout.isEnabled = !state.isLoading
+      val previous = viewRateSheetStarsLayout.selectedRating
+      viewRateSheetStarsLayout.setRating(item.rating)
+      if (previous != item.rating && previous > 0) {
+        val direction = if (previous > item.rating) Direction.RIGHT else Direction.LEFT
+        viewRateSheetRating.setValueAnimated(item.rating.ratingText(), direction)
+      } else {
+        viewRateSheetRating.setValue(item.rating.ratingText())
+      }
+      editor.bind(item, state.canComment, !state.isLoading) { comment, spoiler ->
+        viewModel.edit { it.copy(comment = comment, spoiler = spoiler) }
+      }
     }
   }
 
@@ -166,7 +143,7 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
     val seasonNumber: Int?,
     val episodeNumber: Int?,
     val showId: IdTmdb?,
-    val prompt: RatingPrompt? = null,
+    val draft: RatingsListItem? = null,
   ) : Parcelable {
 
     enum class Type {

@@ -8,9 +8,14 @@ import com.michaldrabik.data_local.database.model.MdbListSyncLog
 import com.michaldrabik.data_local.database.model.Movie
 import com.michaldrabik.data_local.database.model.Season
 import com.michaldrabik.data_local.database.model.Show
+import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.repository.settings.SettingsRatingsRepository
 import com.michaldrabik.repository.settings.SettingsRepository
+import com.michaldrabik.ui_model.Image
+import com.michaldrabik.ui_model.ImageStatus
+import com.michaldrabik.ui_model.ImageType.POSTER
+import com.michaldrabik.ui_model.RatingPrompt
 import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.RatingType.EPISODE
 import com.michaldrabik.ui_model.RatingType.MOVIE
@@ -18,6 +23,7 @@ import com.michaldrabik.ui_model.RatingType.SEASON
 import com.michaldrabik.ui_model.RatingType.SHOW
 import com.michaldrabik.ui_model.ShowStatus
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
@@ -30,13 +36,14 @@ class RatingPromptsRepositoryTest {
   private val ratingsSettings = mockk<SettingsRatingsRepository>()
   private val settings = mockk<SettingsRepository>()
   private val mappers = mockk<Mappers>()
+  private val movieImages = mockk<MovieImagesProvider>(relaxed = true)
   private val repository = RatingPromptsRepository(
     local,
     ratingsSettings,
     settings,
     mockk(relaxed = true),
     mockk(relaxed = true),
-    mockk(relaxed = true),
+    movieImages,
     mappers,
   )
 
@@ -166,6 +173,25 @@ class RatingPromptsRepositoryTest {
     }
 
   @Test
+  fun `a reminder is ready before its missing poster downloads`() =
+    runBlocking {
+      repository.addReminders(MOVIE, mapOf(MOVIE_ID to now.toMillis()))
+      val poster = Image.createUnknown(POSTER).copy(fileUrl = "/poster.jpg", status = ImageStatus.AVAILABLE)
+      var first: RatingPrompt? = null
+      coEvery { movieImages.findCachedImage(any(), POSTER) } returns Image.createUnknown(POSTER)
+      coEvery { movieImages.loadRemoteImage(any(), POSTER) } returns poster
+
+      val loaded = repository
+        .loadReminders {
+          coVerify(exactly = 0) { movieImages.loadRemoteImage(any(), POSTER) }
+          first = it.single()
+        }.single()
+
+      assertEquals(loaded.copy(posterUrl = null), first)
+      assertEquals(poster.fullFileUrl, loaded.posterUrl)
+    }
+
+  @Test
   fun `imported watches wait for the ratings and stay gone after being dismissed`() =
     runBlocking {
       repository.holdImported(MOVIE, mapOf(MOVIE_ID to now.toMillis(), 6L to now.minusDays(8).toMillis()))
@@ -174,9 +200,13 @@ class RatingPromptsRepositoryTest {
       repository.releaseImported()
       assertEquals(listOf(MOVIE to MOVIE_ID), reminders())
 
-      repository.dismiss(repository.loadReminders())
+      val prompts = repository.loadReminders()
+      repository.dismiss(prompts)
       repository.addReminders(MOVIE, mapOf(MOVIE_ID to now.toMillis()))
       assertEquals(emptyList<Any>(), reminders())
+
+      repository.undoDismiss(prompts)
+      assertEquals(prompts, repository.loadReminders())
     }
 
   @Test

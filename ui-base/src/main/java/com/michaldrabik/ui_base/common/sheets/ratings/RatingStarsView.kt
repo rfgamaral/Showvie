@@ -19,7 +19,8 @@ class RatingStarsView : LinearLayout {
 
   var onRatingSelected: ((Float) -> Unit)? = null
 
-  private var rating = 0F
+  var selectedRating = 0F
+    private set
 
   init {
     orientation = HORIZONTAL
@@ -31,7 +32,8 @@ class RatingStarsView : LinearLayout {
         scaleType = ImageView.ScaleType.FIT_CENTER
         updatePadding(top = space, bottom = space)
         setOnClickListener {
-          onRatingSelected?.invoke(if (rating == value.toFloat() && value > 1) value - 0.5F else value.toFloat())
+          val score = if (selectedRating == value.toFloat() && value > 1) value - 0.5F else value.toFloat()
+          onRatingSelected?.invoke(score)
         }
       }
       addView(star, LayoutParams(0, LayoutParams.MATCH_PARENT, 1F))
@@ -39,8 +41,13 @@ class RatingStarsView : LinearLayout {
     setRating(0F)
   }
 
+  override fun setEnabled(enabled: Boolean) {
+    super.setEnabled(enabled)
+    children.forEach { it.isEnabled = enabled }
+  }
+
   fun setRating(rating: Float) {
-    this.rating = rating
+    selectedRating = rating
     children.forEachIndexed { index, view -> (view as ImageView).setStar(index, rating) }
   }
 }

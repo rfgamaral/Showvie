@@ -6,11 +6,12 @@ import android.view.LayoutInflater
 import android.widget.FrameLayout
 import com.michaldrabik.showly2.R
 import com.michaldrabik.showly2.databinding.ViewRatingReminderBinding
-import com.michaldrabik.ui_base.common.sheets.ratings.actionText
 import com.michaldrabik.ui_base.common.sheets.ratings.loadPoster
+import com.michaldrabik.ui_base.common.sheets.ratings.subtitle
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.RatingPrompt
+import com.michaldrabik.ui_model.RatingType
 
 class RatingReminderView : FrameLayout {
 
@@ -20,28 +21,36 @@ class RatingReminderView : FrameLayout {
 
   private val binding = ViewRatingReminderBinding.inflate(LayoutInflater.from(context), this)
 
+  var onTitleClick: (() -> Unit)? = null
   var onRateClick: (() -> Unit)? = null
   var onDismissClick: (() -> Unit)? = null
 
   init {
     clipToOutline = true
     with(binding) {
-      ratingReminderContent.onClick { onRateClick?.invoke() }
+      ratingReminderContent.onClick { onTitleClick?.invoke() }
+      ratingReminderRate.onClick { onRateClick?.invoke() }
       ratingReminderDismiss.onClick { onDismissClick?.invoke() }
     }
   }
 
   fun bind(prompts: List<RatingPrompt>) {
-    val titles = prompts.distinctBy { it.title to it.posterUrl }
+    val titles = prompts.distinctBy { (it.showId ?: it.id) to (it.type == RatingType.MOVIE) }
     with(binding) {
       listOf(ratingReminderPoster1, ratingReminderPoster2, ratingReminderPoster3).forEachIndexed { index, poster ->
         val prompt = titles.getOrNull(index)
         poster.visibleIf(prompt != null)
-        prompt?.let { poster.loadPoster(it) }
+        prompt?.let { poster.loadPoster(it, R.dimen.galleryImageCorner) }
       }
-      ratingReminderAction.text = prompts.singleOrNull()?.actionText(context)
+      val single = prompts.singleOrNull()
+      val subtitle = if (single == null) titles.joinToString { it.title } else single.subtitle(context)
+      ratingReminderTitle.text = single?.title
         ?: resources.getQuantityString(R.plurals.textRateItems, prompts.size, prompts.size)
-      ratingReminderTitle.text = titles.joinToString { it.title }
+      ratingReminderSubtitle.text = subtitle
+      ratingReminderSubtitle.visibleIf(subtitle != null)
+      ratingReminderRate.contentDescription = single?.let {
+        context.getString(R.string.textRateItem, listOfNotNull(it.title, subtitle).joinToString(", "))
+      } ?: ratingReminderTitle.text
     }
   }
 }

@@ -2,6 +2,7 @@
 <resources>
   <dimen name="welcomeDialogSpace">@dimen/spaceBig</dimen>
   <dimen name="onboardingWarningStroke">1.5dp</dimen>
-  <dimen name="bottomMenuHorizontalPadding">28dp</dimen>
-  <dimen name="ratingReminderHeight">66dp</dimen>
+  <dimen name="bottomMenuHorizontalPadding">@dimen/spaceNormal</dimen>
+  <dimen name="statusViewHorizontalMargin">28dp</dimen>
+  <dimen name="ratingReminderHeight">64dp</dimen>
 </resources>

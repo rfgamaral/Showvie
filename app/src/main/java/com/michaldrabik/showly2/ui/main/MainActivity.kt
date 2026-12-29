@@ -15,6 +15,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
+import androidx.core.os.BundleCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -22,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
@@ -47,6 +49,7 @@ import com.michaldrabik.ui_base.common.OnTabReselectedListener
 import com.michaldrabik.ui_base.common.sheets.ratings.QuickRatings
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsListBottomSheet
+import com.michaldrabik.ui_base.common.sheets.ratings.RatingsListItem
 import com.michaldrabik.ui_base.events.Event
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListQuickSyncSuccess
@@ -54,6 +57,7 @@ import com.michaldrabik.ui_base.events.MdbListStatusLocal
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.MdbListSyncError
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
+import com.michaldrabik.ui_base.events.RatingRemindersChanged
 import com.michaldrabik.ui_base.events.ReloadData
 import com.michaldrabik.ui_base.events.ShowsMoviesSyncComplete
 import com.michaldrabik.ui_base.fcm.NotificationChannel
@@ -71,11 +75,14 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
+import com.michaldrabik.ui_base.utilities.extensions.optionalParcelable
+import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.RatingPrompt
+import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import com.michaldrabik.ui_settings.sections.developer.SettingsDeveloperFragment
@@ -100,6 +107,8 @@ class MainActivity :
     private const val ARG_NAVIGATION_VISIBLE = "ARG_NAVIGATION_VISIBLE"
     private const val ARG_MENU_ITEM = "ARG_MENU_ITEM"
     private const val TAG_RATINGS = "TAG_RATINGS"
+    private const val RATING_TITLE = "rating_title"
+    private const val RETURN_TO_RATINGS = "return_to_ratings"
   }
 
   private val viewModel by viewModels<MainViewModel>()
@@ -108,7 +117,10 @@ class MainActivity :
 
   private val navigationHeight by lazy { dimenToPx(R.dimen.bottomNavigationHeight) }
   private val navigationPadding by lazy { dimenToPx(R.dimen.spaceMedium) }
-  private val ratingReminderHeight by lazy { dimenToPx(R.dimen.ratingReminderHeight) + dimenToPx(R.dimen.spaceSmall) }
+  private val reminderHeight
+    get() = with(binding.ratingReminderView) {
+      if (isVisible) height.coerceAtLeast(minimumHeight) + dimenToPx(R.dimen.spaceSmall) else 0
+    }
   private val decelerateInterpolator by lazy { DecelerateInterpolator(2F) }
 
   @Inject lateinit var workManager: WorkManager
@@ -149,6 +161,7 @@ class MainActivity :
 
   override fun onStart() {
     super.onStart()
+    viewModel.loadRatingReminders()
     viewModel.checkMdbListOnOpen()
     ShowsMoviesSyncWorker.schedule(workManager)
   }
@@ -223,11 +236,16 @@ class MainActivity :
   }
 
   private fun setupRatings() {
+    supportFragmentManager.setFragmentResultListener(RatingsListBottomSheet.REQUEST_OPEN_TITLE, this) { _, result ->
+      val items = BundleCompat.getParcelableArrayList(result, NavigationArgs.ARG_LIST, RatingsListItem::class.java)
+      viewModel.pendingRatings = items
+      findNavControl()?.currentBackStackEntry?.savedStateHandle?.set(RETURN_TO_RATINGS, true)
+      openRatingTitle(result.requireParcelable(NavigationArgs.ARG_OPTIONS))
+    }
     supportFragmentManager.setFragmentResultListener(NavigationArgs.REQUEST_RATING, this) { _, bundle ->
       val count = bundle.getInt(NavigationArgs.ARG_COUNT)
       val message = if (count > 1) R.string.textRatingsSaved else R.string.textRateSaved
       provideSnackbarLayout().showInfoSnackbar(getString(message))
-      viewModel.loadRatingReminders()
       lifecycleScope.launch { eventsManager.sendEvent(ReloadData) }
     }
     val callbacks = object : FragmentManager.FragmentLifecycleCallbacks() {
@@ -251,44 +269,104 @@ class MainActivity :
 
   private fun setupRatingReminder() {
     with(binding) {
-      ratingReminderView.onRateClick = { openRatings(viewModel.ratingReminders.value) }
-      ratingReminderView.onDismissClick = { viewModel.dismissRatingReminders() }
+      ratingReminderView.onTitleClick = {
+        val items = reminderItems()
+        val single = items.singleOrNull()
+        when {
+          single == null -> openRatings(items)
+          ratingTitle() == null -> openRatingTitle(single.prompt)
+          else -> {
+            val movie = single.prompt.type == RatingType.MOVIE
+            val scroll = if (movie) R.id.movieDetailsMainLayout else R.id.showDetailsMainLayout
+            navigationHost.findViewById<NestedScrollView>(scroll)?.smoothScrollTo(0, 0)
+          }
+        }
+      }
+      ratingReminderView.onRateClick = { openRatings(reminderItems()) }
+      ratingReminderView.onDismissClick = {
+        val undo = viewModel.dismissRatingReminders(reminderItems().map { it.prompt })
+        renderRatingReminder()
+        provideSnackbarLayout().showInfoSnackbar(
+          getString(R.string.textRatingDismissed),
+          actionText = R.string.textRatingUndo,
+          length = 5200,
+        ) {
+          undo()
+          renderRatingReminder()
+        }
+      }
+      ratingReminderView.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+        if (bottom - top != oldBottom - oldTop) updateReminderInsets()
+      }
       ViewCompat.setOnApplyWindowInsetsListener(navigationHost) { _, insets ->
         val bars = WindowInsetsCompat.Type.systemBars()
-        val extra = if (isRatingReminderShown()) ratingReminderHeight else 0
         WindowInsetsCompat
           .Builder(insets)
-          .setInsets(bars, Insets.add(insets.getInsets(bars), Insets.of(0, 0, 0, extra)))
+          .setInsets(bars, Insets.add(insets.getInsets(bars), Insets.of(0, 0, 0, reminderHeight)))
           .build()
       }
     }
+    findNavControl()?.addOnDestinationChangedListener { controller, _, _ ->
+      val entry = controller.currentBackStackEntry
+      if (entry?.savedStateHandle?.remove<Boolean>(RETURN_TO_RATINGS) == true) {
+        val items = viewModel.pendingRatings.orEmpty()
+        viewModel.pendingRatings = null
+        binding.root.post { openRatings(items) }
+      }
+      renderRatingReminder()
+    }
   }
 
-  private fun isRatingReminderShown() = binding.bottomMenuView.isEnabled && viewModel.ratingReminders.value.isNotEmpty()
+  private fun openRatingTitle(prompt: RatingPrompt) {
+    val movie = prompt.type == RatingType.MOVIE
+    val action = if (movie) R.id.actionNavigateMovieDetailsFragment else R.id.actionNavigateShowDetailsFragment
+    val key = if (movie) NavigationArgs.ARG_MOVIE_ID else NavigationArgs.ARG_SHOW_ID
+    val args = Bundle().apply {
+      putLong(key, (prompt.showId ?: prompt.id).id)
+      putParcelable(RATING_TITLE, prompt)
+    }
+    findNavControl()?.navigate(action, args)
+  }
+
+  private fun ratingTitle() =
+    findNavControl()?.currentBackStackEntry?.arguments?.optionalParcelable<RatingPrompt>(RATING_TITLE)
+
+  private fun reminderItems(): List<RatingsListItem> {
+    val title = ratingTitle()
+    if (title == null && !binding.bottomMenuView.isEnabled) return emptyList()
+    val all = viewModel.ratingReminders.value
+    if (title == null) return all.map { RatingsListItem(it) }
+    return viewModel.pendingRatings?.filter { it.prompt.matches(title) }
+      ?: all.filter { it.matches(title) }.map { RatingsListItem(it) }
+  }
 
   private fun renderRatingReminder() {
-    val isShown = isRatingReminderShown()
+    val items = reminderItems()
     with(binding) {
-      if (isShown) ratingReminderView.bind(viewModel.ratingReminders.value)
-      ratingReminderView.visibleIf(isShown)
-      if (bottomMenuView.isEnabled) {
-        val reminderHeight = if (isShown) ratingReminderHeight else 0
-        snackbarHost.translationY = -(navigationHeight + navigationPadding + reminderHeight).toFloat()
-      }
+      if (items.isNotEmpty()) ratingReminderView.bind(items.map { it.prompt })
+      ratingReminderView.visibleIf(items.isNotEmpty())
+      updateReminderInsets()
+    }
+  }
+
+  private fun updateReminderInsets() {
+    with(binding) {
+      val menuHeight = if (bottomMenuView.isEnabled) navigationHeight + navigationPadding else 0
+      snackbarHost.translationY = -(menuHeight + reminderHeight).toFloat()
       ViewCompat.requestApplyInsets(navigationHost)
     }
   }
 
   private fun openQuickRatings() {
     val isStarted = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
-    if (isStarted && !isRatingsOpen()) openRatings(quickRatings.takePending())
+    if (isStarted && !isRatingsOpen()) openRatings(quickRatings.takePending().map { RatingsListItem(it) })
   }
 
   private fun isRatingsOpen() = isOpeningRatings || supportFragmentManager.findFragmentByTag(TAG_RATINGS) != null
 
-  private fun openRatings(prompts: List<RatingPrompt>) {
-    if (prompts.isEmpty() || isRatingsOpen()) return
-    val sheet = prompts.singleOrNull()?.let { RatingsBottomSheet.create(it) } ?: RatingsListBottomSheet.create(prompts)
+  private fun openRatings(items: List<RatingsListItem>) {
+    if (items.isEmpty() || isRatingsOpen() || supportFragmentManager.isStateSaved) return
+    val sheet = items.singleOrNull()?.let { RatingsBottomSheet.create(it) } ?: RatingsListBottomSheet.create(items)
     isOpeningRatings = true
     sheet.show(supportFragmentManager, TAG_RATINGS)
   }
@@ -380,6 +458,14 @@ class MainActivity :
     with(binding) {
       hideAllTips()
       bottomMenuView.isEnabled = false
+      if (ratingTitle() != null) {
+        bottomNavigationWrapper.animate().cancel()
+        bottomNavigationWrapper.alpha = 1F
+        bottomNavigationWrapper.translationY = 0F
+        bottomMenuView.gone()
+        renderRatingReminder()
+        return
+      }
       snackbarHost.translationY = 0F
       bottomNavigationWrapper
         .animate()
@@ -390,6 +476,7 @@ class MainActivity :
         .withEndAction {
           bottomMenuView.gone()
           ratingReminderView.gone()
+          updateReminderInsets()
         }.start()
       ViewCompat.requestApplyInsets(navigationHost)
     }
@@ -527,7 +614,7 @@ class MainActivity :
   @SuppressLint("MissingSuperCall")
   override fun onSaveInstanceState(outState: Bundle) {
     outState.putInt(ARG_MENU_ITEM, binding.bottomMenuView.selectedItemId)
-    outState.putBoolean(ARG_NAVIGATION_VISIBLE, binding.bottomNavigationWrapper.translationY == 0F)
+    outState.putBoolean(ARG_NAVIGATION_VISIBLE, binding.bottomMenuView.isEnabled)
     super.onSaveInstanceState(outState)
   }
 
@@ -556,10 +643,12 @@ class MainActivity :
         }
         viewModel.refreshAnnouncements()
       }
-      MdbListSyncSuccess -> {
+      is RatingRemindersChanged -> {
+        viewModel.forgetRatings(event.rated)
+        renderRatingReminder()
         viewModel.loadRatingReminders()
-        offerExistingData()
       }
+      MdbListSyncSuccess -> offerExistingData()
       MdbListSyncError -> viewModel.loadRatingReminders()
       is MdbListStatusLocal -> {
         provideSnackbarLayout().showInfoSnackbar(getString(R.string.textMdbListStatusLocal))

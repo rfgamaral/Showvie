@@ -49,18 +49,24 @@
   <string name="textRateSaved">Your rating has been saved.</string>
   <string name="textRateRemoved">Your rating has been removed.</string>
   <string name="textRatingsSaved">Your ratings have been saved.</string>
-  <string name="textRateMovie">Rate movie</string>
-  <string name="textRateShow">Rate show</string>
-  <string name="textRateItem" comment="Season 1 or S.01 E.01">Rate %s</string>
+  <string name="textRateItem">Rate %s</string>
   <plurals name="textRateItems">
-    <item quantity="one">Rate %d item</item>
-    <item quantity="other">Rate %d items</item>
+    <item quantity="one">%d item to rate</item>
+    <item quantity="other">%d items to rate</item>
   </plurals>
   <string name="textRateList">Rate what you watched</string>
   <string name="textRateCount">Rate (%d)</string>
   <string name="textRateDismiss">Don\'t ask again</string>
-  <string name="textRatingMovie">Movie</string>
-  <string name="textRatingShow">Show</string>
+  <string name="textRatingDismissed">Rating reminder dismissed</string>
+  <string name="textRatingUndo">Undo</string>
+  <string name="textRatingCommentHint">Add a public comment…</string>
+  <string name="textRatingCommentOn">Comment on %s</string>
+  <string name="textRatingSpoiler">Spoiler</string>
+  <string name="textRatingPublic">Public on MDBList</string>
+  <string name="textRateAndPost">Rate &amp; post</string>
+  <string name="textRateAndPostCount">Rate &amp; post (%d)</string>
+  <string name="textRateBeforePosting">Rate before posting</string>
+  <string name="errorRatingComment">Ratings saved. Check MDBList before retrying unconfirmed comments.</string>
   <string name="textCopiedToClipboard">Copied to clipboard</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d day</item>

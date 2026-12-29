@@ -48,8 +48,6 @@
   <string name="textRateSaved">Sua avaliação foi salva.</string>
   <string name="textRateRemoved">Sua avaliação foi removida.</string>
   <string name="textRatingsSaved">Suas avaliações foram salvas.</string>
-  <string name="textRateMovie">Avaliar filme</string>
-  <string name="textRateShow">Avaliar série</string>
   <string name="textRateItem">Avaliar %s</string>
   <plurals name="textRateItems">
     <item quantity="one">Avaliar %d item</item>
@@ -58,8 +56,16 @@
   <string name="textRateList">Avalie o que você assistiu</string>
   <string name="textRateCount">Avaliar (%d)</string>
   <string name="textRateDismiss">Não perguntar novamente</string>
-  <string name="textRatingMovie">Filme</string>
-  <string name="textRatingShow">Série</string>
+  <string name="textRatingDismissed">Lembrete de avaliação dispensado</string>
+  <string name="textRatingUndo">Desfazer</string>
+  <string name="textRatingCommentHint">Adicionar um comentário público…</string>
+  <string name="textRatingCommentOn">Comentar %s</string>
+  <string name="textRatingSpoiler">Spoiler</string>
+  <string name="textRatingPublic">Público no MDBList</string>
+  <string name="textRateAndPost">Avaliar e publicar</string>
+  <string name="textRateAndPostCount">Avaliar e publicar (%d)</string>
+  <string name="textRateBeforePosting">Avalie antes de publicar</string>
+  <string name="errorRatingComment">Avaliações salvas. Confira os comentários no MDBList antes de enviá-los novamente.</string>
   <string name="textCopiedToClipboard">Copiado para a área de transferência</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d dia</item>

@@ -37,6 +37,8 @@ class RatingsRepository @Inject constructor(
       .firstOrNull()
       ?.let(mapper::fromDatabase) ?: UserRating.EMPTY
 
+  suspend fun canUpload() = session.isAuthorized() && settings.load().mdbListQuickSyncEnabled
+
   suspend fun setRating(
     id: IdTmdb,
     type: String,
@@ -58,7 +60,7 @@ class RatingsRepository @Inject constructor(
       updatedAt = now,
       idShowTmdb = showId?.id,
     )
-    val shouldUpload = session.isAuthorized() && settings.load().mdbListQuickSyncEnabled
+    val shouldUpload = canUpload()
     val action = Type.entries.single { it.ratingType == type }
     transactions.withTransaction {
       if (rating == null) local.ratings.deleteByType(id.id, type) else local.ratings.replace(entity)

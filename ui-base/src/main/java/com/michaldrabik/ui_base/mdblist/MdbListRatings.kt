@@ -7,6 +7,7 @@ import com.michaldrabik.data_local.database.model.Rating
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.data_remote.mdblist.MdbListApi
 import com.michaldrabik.repository.mappers.UserRatingsMapper
+import com.michaldrabik.ui_model.RatingPrompt
 import javax.inject.Inject
 
 class MdbListRatings @Inject constructor(
@@ -50,6 +51,32 @@ class MdbListRatings @Inject constructor(
         local.mdbListSyncLog.replace(key, incoming.mapValues { it.value.ratedAt.toMillis() })
       }
     }
+  }
+
+  suspend fun uploadForComments(scores: Map<RatingPrompt, Float>) {
+    val expected = scores.mapKeys { (prompt, _) -> prompt.type.name.lowercase() to prompt.id.id }
+    val queued = local.mdbListSyncQueue
+      .getAll()
+      .filter { it.type.ratingType != null }
+      .associateBy { it.type.ratingType to it.idTmdb }
+    val missing = expected.keys.filterNot { it in queued }
+    for ((type, keys) in missing.groupBy { it.first }) {
+      val confirmed = local.mdbListSyncLog.get("ratings:$type").associate { it.id to it.version }
+      val current = local.ratings.getAllByType(keys.map { it.second }, type)
+      check(current.size == keys.size)
+      for (rating in current) {
+        check(rating.rating == expected[type to rating.idTmdb])
+        check(confirmed[rating.idTmdb] == rating.ratedAt.toMillis())
+      }
+    }
+    val changes = expected.mapNotNull { (key, score) ->
+      val change = queued[key] ?: return@mapNotNull null
+      check(!change.remove && change.rating?.rating == score)
+      change
+    }
+    if (changes.isEmpty()) return
+    upload(changes.map { requireNotNull(it.rating) }, remove = false)
+    local.mdbListSyncQueue.delete(changes)
   }
 
   suspend fun upload(

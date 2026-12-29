@@ -48,8 +48,6 @@
   <string name="textRateSaved">Oyunuz kaydedildi.</string>
   <string name="textRateRemoved">Verdiğiniz oy kaldırıldı.</string>
   <string name="textRatingsSaved">Oylarınız kaydedildi.</string>
-  <string name="textRateMovie">Filme oy ver</string>
-  <string name="textRateShow">Diziye oy ver</string>
   <string name="textRateItem">%s için oy ver</string>
   <plurals name="textRateItems">
     <item quantity="one">%d öğeye oy ver</item>
@@ -58,8 +56,16 @@
   <string name="textRateList">İzlediklerinize oy verin</string>
   <string name="textRateCount">Oy ver (%d)</string>
   <string name="textRateDismiss">Bir daha sorma</string>
-  <string name="textRatingMovie">Film</string>
-  <string name="textRatingShow">Dizi</string>
+  <string name="textRatingDismissed">Puanlama hatırlatıcısı kapatıldı</string>
+  <string name="textRatingUndo">Geri al</string>
+  <string name="textRatingCommentHint">Herkese açık bir yorum ekle…</string>
+  <string name="textRatingCommentOn">%s için yorum yap</string>
+  <string name="textRatingSpoiler">Spoiler</string>
+  <string name="textRatingPublic">MDBList’te herkese açık</string>
+  <string name="textRateAndPost">Puanla ve paylaş</string>
+  <string name="textRateAndPostCount">Puanla ve paylaş (%d)</string>
+  <string name="textRateBeforePosting">Önce puan ver</string>
+  <string name="errorRatingComment">Puanlar kaydedildi. Yeniden göndermeden önce yorumları MDBList’te kontrol edin.</string>
   <string name="textCopiedToClipboard">Panoya kopyalandı</string>
   <plurals name="textDays">
     <item quantity="one">%1$,d gün</item>

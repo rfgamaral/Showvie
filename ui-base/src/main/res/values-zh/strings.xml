@@ -48,8 +48,6 @@
   <string name="textRateSaved">已保存你的评分。</string>
   <string name="textRateRemoved">已移除你的评分。</string>
   <string name="textRatingsSaved">已保存你的评分。</string>
-  <string name="textRateMovie">给电影评分</string>
-  <string name="textRateShow">给剧集评分</string>
   <string name="textRateItem">给《%s》评分</string>
   <plurals name="textRateItems">
     <item quantity="other">给 %d 项内容评分</item>
@@ -57,8 +55,16 @@
   <string name="textRateList">为看过的内容评分</string>
   <string name="textRateCount">评分（%d）</string>
   <string name="textRateDismiss">不再询问</string>
-  <string name="textRatingMovie">电影</string>
-  <string name="textRatingShow">剧集</string>
+  <string name="textRatingDismissed">已关闭评分提醒</string>
+  <string name="textRatingUndo">撤销</string>
+  <string name="textRatingCommentHint">添加公开评论…</string>
+  <string name="textRatingCommentOn">评论%s</string>
+  <string name="textRatingSpoiler">剧透</string>
+  <string name="textRatingPublic">在 MDBList 上公开</string>
+  <string name="textRateAndPost">评分并发布</string>
+  <string name="textRateAndPostCount">评分并发布 (%d)</string>
+  <string name="textRateBeforePosting">请先评分再发布</string>
+  <string name="errorRatingComment">评分已保存。请先在 MDBList 上查看评论是否已发布，再决定是否重试。</string>
   <string name="textCopiedToClipboard">已复制到剪贴板</string>
   <plurals name="textDays">
     <item quantity="other">%1$,d 天</item>

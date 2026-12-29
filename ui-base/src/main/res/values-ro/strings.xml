@@ -48,8 +48,6 @@
     <string name="textRateSaved">Evaluarea ta a fost salvată.</string>
     <string name="textRateRemoved">Evaluarea ta a fost eliminată.</string>
   <string name="textRatingsSaved">Evaluările tale au fost salvate.</string>
-  <string name="textRateMovie">Evaluează filmul</string>
-  <string name="textRateShow">Evaluează serialul</string>
   <string name="textRateItem">Evaluează %s</string>
   <plurals name="textRateItems">
     <item quantity="one">Evaluează %d element</item>
@@ -59,8 +57,16 @@
   <string name="textRateList">Evaluează ce ai vizionat</string>
   <string name="textRateCount">Evaluează (%d)</string>
   <string name="textRateDismiss">Nu mai întreba</string>
-  <string name="textRatingMovie">Film</string>
-  <string name="textRatingShow">Serial</string>
+  <string name="textRatingDismissed">Mementoul de evaluare a fost închis</string>
+  <string name="textRatingUndo">Anulează</string>
+  <string name="textRatingCommentHint">Adaugă un comentariu public…</string>
+  <string name="textRatingCommentOn">Comentează la %s</string>
+  <string name="textRatingSpoiler">Spoiler</string>
+  <string name="textRatingPublic">Public pe MDBList</string>
+  <string name="textRateAndPost">Evaluează și publică</string>
+  <string name="textRateAndPostCount">Evaluează și publică (%d)</string>
+  <string name="textRateBeforePosting">Evaluează înainte de publicare</string>
+  <string name="errorRatingComment">Evaluările au fost salvate. Verifică comentariile pe MDBList înainte de a le retrimite.</string>
   <string name="textCopiedToClipboard">Copiat în clipboard</string>
     <plurals name="textDays">
       <item quantity="one">%1$,d zi</item>

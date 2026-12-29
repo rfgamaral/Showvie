@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Improved
+
+- Rating reminders have a refreshed look inspired by the new toolbar, appear sooner, and let you open a title or rate it with an optional public comment.
+
 ### Fixed
 
 - Progress bars no longer appear full when there are episodes left to watch.

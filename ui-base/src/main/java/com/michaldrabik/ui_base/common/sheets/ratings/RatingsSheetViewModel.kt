@@ -1,67 +1,92 @@
 package com.michaldrabik.ui_base.common.sheets.ratings
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.work.WorkManager
 import com.michaldrabik.repository.RatingsRepository
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation
-import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
-import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncWorker
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
-import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
-import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingPrompt
+import com.michaldrabik.ui_model.RatingType
 import com.michaldrabik.ui_model.UserRating
+import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_OPTIONS
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class RatingsSheetViewModel @Inject constructor(
+  private val savedStateHandle: SavedStateHandle,
   private val ratings: RatingsRepository,
-  private val workManager: WorkManager,
+  private val submission: RatingSubmission,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
-  private val loadingState = MutableStateFlow(false)
-  private val ratingState = MutableStateFlow<UserRating?>(null)
+  private companion object {
+    const val INITIAL_RATING = 5F
+  }
 
-  fun loadRating(
-    idTmdb: IdTmdb,
-    type: Type,
-  ) {
+  private val state = MutableStateFlow(RatingsUiState())
+  val uiState = state.asStateFlow()
+
+  init {
+    val options = requireNotNull(savedStateHandle.get<Options>(ARG_OPTIONS))
     viewModelScope.launch {
       try {
-        ratingState.value = ratings.load(idTmdb, type.name.lowercase())
+        val prompt = with(options) {
+          draft?.prompt ?: RatingPrompt(
+            id = id,
+            type = RatingType.valueOf(type.name),
+            title = "",
+            seasonNumber = seasonNumber,
+            episodeNumber = episodeNumber,
+            showId = showId,
+          )
+        }
+        val rating = ratings.load(prompt.id, prompt.type.name.lowercase())
+        val draft = savedStateHandle.get<RatingsListItem>("draft") ?: options.draft ?: RatingsListItem(prompt)
+        val initial = if (rating == UserRating.EMPTY) INITIAL_RATING else rating.rating.coerceIn(1F..10F)
+        val item = if (draft.rating > 0) draft else draft.copy(rating = initial)
+        state.value = RatingsUiState(
+          item = item,
+          canRemove = rating != UserRating.EMPTY,
+          canComment = item.hasComment || (prompt.type != RatingType.SEASON && submission.canComment()),
+        )
       } catch (error: Throwable) {
         handleError(error)
       }
     }
   }
 
-  fun saveRating(
-    options: Options,
-    rating: Float?,
-  ) {
+  fun edit(change: (RatingsListItem) -> RatingsListItem) {
+    if (state.value.isLoading) return
+    val item = change(state.value.item ?: return)
+    savedStateHandle["draft"] = item
+    state.value = state.value.copy(item = item)
+  }
+
+  fun saveRating(remove: Boolean = false) {
+    val item = state.value.item ?: return
+    if (state.value.isLoading || (!remove && item.rating == 0F)) return
+    state.value = state.value.copy(isLoading = true)
     viewModelScope.launch {
-      if (loadingState.value) return@launch
       try {
-        loadingState.value = true
-        val queued = with(options) {
-          ratings.setRating(id, type.name.lowercase(), rating, showId, seasonNumber, episodeNumber)
+        if (remove) {
+          submission.remove(item.prompt)
+        } else if (!submission.save(listOf(item))) {
+          state.value = state.value.copy(isLoading = false, canRemove = true)
+          messageChannel.send(MessageEvent.Error(R.string.errorRatingComment))
+          return@launch
         }
-        if (queued) QuickSyncWorker.schedule(workManager)
-        eventChannel.send(FinishUiEvent(operation = if (rating == null) Operation.REMOVE else Operation.SAVE))
+        eventChannel.send(FinishUiEvent(operation = if (remove) Operation.REMOVE else Operation.SAVE))
       } catch (error: Throwable) {
-        loadingState.value = false
         handleError(error)
       }
     }
@@ -69,20 +94,7 @@ class RatingsSheetViewModel @Inject constructor(
 
   private suspend fun handleError(error: Throwable) {
     rethrowCancellation(error)
+    state.value = state.value.copy(isLoading = false)
     messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
   }
-
-  val uiState = combine(
-    loadingState,
-    ratingState,
-  ) { s1, s2 ->
-    RatingsUiState(
-      isLoading = s1,
-      rating = s2,
-    )
-  }.stateIn(
-    scope = viewModelScope,
-    started = SharingStarted.WhileSubscribed(SUBSCRIBE_STOP_TIMEOUT),
-    initialValue = RatingsUiState(),
-  )
 }

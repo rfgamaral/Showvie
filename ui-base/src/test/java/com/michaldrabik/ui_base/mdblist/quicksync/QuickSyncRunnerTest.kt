@@ -12,6 +12,9 @@ import com.michaldrabik.data_remote.mdblist.model.TmdbId
 import com.michaldrabik.repository.mappers.UserRatingsMapper
 import com.michaldrabik.ui_base.mdblist.MdbListCollection
 import com.michaldrabik.ui_base.mdblist.MdbListRatings
+import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.RatingPrompt
+import com.michaldrabik.ui_model.RatingType
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -56,6 +59,43 @@ class QuickSyncRunnerTest {
       coVerify { log.forget("ratings:season", listOf(42L)) }
       coVerify(exactly = 0) { remote.postSyncWatched(any()) }
     }
+
+  @Test
+  fun `comments only upload scores that quick sync has not already sent`() =
+    runBlocking {
+      val date = ZonedDateTime.parse("2026-03-15T10:00:00Z")
+      val movie = Rating(42, "movie", 8.5F, null, null, date, date, date)
+      val show = movie.copy(type = "show", rating = 7F)
+      val pending = MdbListSyncQueue(idTmdb = 42, type = Type.RATE_SHOW, rating = show)
+      val first = RatingPrompt(RatingType.MOVIE, IdTmdb(42), "Movie")
+      val second = RatingPrompt(RatingType.SHOW, IdTmdb(42), "Show")
+      coEvery { queue.getAll() } returns listOf(pending)
+      coEvery { local.ratings.getAllByType(listOf(42L), "movie") } returns listOf(movie)
+      val synced = MdbListSyncLog("ratings:movie", 42, date.toInstant().toEpochMilli())
+      coEvery { log.get("ratings:movie") } returns listOf(synced)
+
+      ratings.uploadForComments(mapOf(first to movie.rating))
+      ratings.uploadForComments(mapOf(first to movie.rating, second to show.rating))
+
+      coVerify(exactly = 1) { remote.postRatings(any()) }
+      coVerify { remote.postRatings(match { it.movies.isEmpty() && it.shows.single().rating == show.rating }) }
+      coVerify { queue.delete(listOf(pending)) }
+    }
+
+  @Test
+  fun `a cleared queue without a matching sync record cannot authorize a comment`() {
+    val date = ZonedDateTime.parse("2026-03-15T10:00:00Z")
+    val movie = Rating(42, "movie", 8.5F, null, null, date, date, date)
+    val prompt = RatingPrompt(RatingType.MOVIE, IdTmdb(42), "Movie")
+    coEvery { queue.getAll() } returns emptyList()
+    coEvery { local.ratings.getAllByType(listOf(42L), "movie") } returns listOf(movie)
+    coEvery { log.get("ratings:movie") } returns listOf(MdbListSyncLog("ratings:movie", 42, 0))
+
+    assertThrows(IllegalStateException::class.java) {
+      runBlocking { ratings.uploadForComments(mapOf(prompt to movie.rating)) }
+    }
+    coVerify(exactly = 0) { remote.postRatings(any()) }
+  }
 
   @Test
   fun `a watch keeps its exact saved date until the next import`() =

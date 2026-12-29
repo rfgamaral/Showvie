@@ -3,6 +3,7 @@ package com.michaldrabik.showly2.ui.main
 import android.annotation.SuppressLint
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Mode
@@ -17,6 +18,7 @@ import com.michaldrabik.showly2.ui.main.cases.MainTipsCase
 import com.michaldrabik.showly2.ui.main.cases.deeplink.MainDeepLinksCase
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkBundle
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
+import com.michaldrabik.ui_base.common.sheets.ratings.RatingsListItem
 import com.michaldrabik.ui_base.mdblist.MdbListAccount
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
@@ -51,6 +53,7 @@ class MainViewModel @Inject constructor(
   private val settingsRepository: SettingsRepository,
   private val generalSettings: SettingsGeneralMainCase,
   private val ratingPrompts: RatingPromptsRepository,
+  private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
   private val loadingState = MutableStateFlow(false)
@@ -63,6 +66,11 @@ class MainViewModel @Inject constructor(
 
   private val ratingRemindersState = MutableStateFlow(emptyList<RatingPrompt>())
   val ratingReminders = ratingRemindersState.asStateFlow()
+  var pendingRatings: ArrayList<RatingsListItem>?
+    get() = savedStateHandle["pendingRatings"]
+    set(value) {
+      savedStateHandle["pendingRatings"] = value
+    }
 
   private var loadRemindersJob: Job? = null
   private var dismissRemindersJob: Job? = null
@@ -129,15 +137,36 @@ class MainViewModel @Inject constructor(
     loadRemindersJob?.cancel()
     loadRemindersJob = viewModelScope.launch {
       dismissRemindersJob?.join()
-      ratingRemindersState.value = ratingPrompts.loadReminders()
+      ratingRemindersState.value = ratingPrompts.loadReminders { ratingRemindersState.value = it }
     }
   }
 
-  fun dismissRatingReminders() {
+  fun forgetRatings(prompts: List<RatingPrompt>) {
+    if (prompts.isEmpty()) return
+    pendingRatings = pendingRatings?.filterNotTo(ArrayList()) { item -> prompts.any(item.prompt::matches) }
+    ratingRemindersState.value = ratingRemindersState.value.filterNot { prompt -> prompts.any(prompt::matches) }
+  }
+
+  fun dismissRatingReminders(prompts: List<RatingPrompt>): () -> Unit {
     loadRemindersJob?.cancel()
-    val prompts = ratingRemindersState.value
-    ratingRemindersState.value = emptyList()
-    dismissRemindersJob = viewModelScope.launch { ratingPrompts.dismiss(prompts) }
+    val before = pendingRatings
+    val reminders = ratingRemindersState.value.filter { prompt -> prompts.any(prompt::matches) }
+    forgetRatings(prompts)
+    val remaining = pendingRatings
+    val previous = dismissRemindersJob
+    dismissRemindersJob = viewModelScope.launch {
+      previous?.join()
+      if (reminders.isNotEmpty()) ratingPrompts.dismiss(reminders)
+    }
+    return {
+      if (pendingRatings === remaining) pendingRatings = before
+      val dismissal = dismissRemindersJob
+      dismissRemindersJob = viewModelScope.launch {
+        dismissal?.join()
+        ratingPrompts.undoDismiss(reminders)
+      }
+      loadRatingReminders()
+    }
   }
 
   fun refreshBackupExportSchedule() {

@@ -48,8 +48,6 @@
   <string name="textRateSaved">حُفظ تقييمك.</string>
   <string name="textRateRemoved">تم حذف تقييمك.</string>
   <string name="textRatingsSaved">تم حفظ تقييماتك.</string>
-  <string name="textRateMovie">تقييم الفيلم</string>
-  <string name="textRateShow">تقييم المسلسل</string>
   <string name="textRateItem">تقييم %s</string>
   <plurals name="textRateItems">
     <item quantity="zero">لا توجد عناصر لتقييمها</item>
@@ -62,8 +60,16 @@
   <string name="textRateList">قيّم ما شاهدته</string>
   <string name="textRateCount">تقييم (%d)</string>
   <string name="textRateDismiss">عدم السؤال مجددًا</string>
-  <string name="textRatingMovie">فيلم</string>
-  <string name="textRatingShow">مسلسل</string>
+  <string name="textRatingDismissed">تم إخفاء تذكير التقييم</string>
+  <string name="textRatingUndo">تراجع</string>
+  <string name="textRatingCommentHint">أضف تعليقًا عامًا…</string>
+  <string name="textRatingCommentOn">تعليق على %s</string>
+  <string name="textRatingSpoiler">حرق للأحداث</string>
+  <string name="textRatingPublic">عام على MDBList</string>
+  <string name="textRateAndPost">تقييم ونشر</string>
+  <string name="textRateAndPostCount">تقييم ونشر (%d)</string>
+  <string name="textRateBeforePosting">قيّم قبل النشر</string>
+  <string name="errorRatingComment">تم حفظ التقييمات. تحقق من MDBList قبل إعادة نشر التعليقات غير المؤكدة.</string>
   <string name="textCopiedToClipboard">تم النسخ إلى الحافظة</string>
   <plurals name="textDays">
     <item quantity="zero">%1$,d يوم</item>

@@ -2,4 +2,5 @@
 <resources>
   <dimen name="welcomeDialogSpace">112dp</dimen>
   <dimen name="bottomMenuHorizontalPadding">96dp</dimen>
+  <dimen name="statusViewHorizontalMargin">@dimen/spaceNormal</dimen>
 </resources>
