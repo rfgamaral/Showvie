@@ -29,6 +29,7 @@ class EpisodeProgressIndicator(
   }
 
   private fun updateIndicator() {
+    if (width <= 0) return
     val filled = episodeProgressWidth(progress, max, width, trackThickness, indicatorTrackGapSize) ?: return
     progressDrawable?.apply {
       level = (10_000 * filled / width).roundToInt()
