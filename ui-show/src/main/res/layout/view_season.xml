@@ -76,7 +76,7 @@
       tools:text="20/20 (100%)"
       />
 
-    <com.google.android.material.progressindicator.LinearProgressIndicator
+    <com.michaldrabik.ui_base.common.views.EpisodeProgressIndicator
       android:id="@+id/seasonViewProgress"
       style="@style/Widget.MaterialComponents.LinearProgressIndicator"
       android:layout_width="0dp"

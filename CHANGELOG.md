@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Progress bars no longer appear full when there are episodes left to watch.
+
 ## 1.0.0 - 2026-12-28
 
 The first release of Showvie, based on [Showly](https://github.com/trakt/showly). It syncs with MDBList instead of Trakt and has no Premium tier.

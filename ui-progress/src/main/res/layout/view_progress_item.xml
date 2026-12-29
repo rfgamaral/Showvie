@@ -217,7 +217,7 @@
       tools:text="999/999"
       />
 
-    <com.google.android.material.progressindicator.LinearProgressIndicator
+    <com.michaldrabik.ui_base.common.views.EpisodeProgressIndicator
       android:id="@+id/progressItemProgress"
       style="@style/Widget.MaterialComponents.LinearProgressIndicator"
       android:layout_width="0dp"
