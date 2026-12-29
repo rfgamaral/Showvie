@@ -10,12 +10,14 @@ Android launchers crop an app's adaptive icon to their own shape, and stores app
 
 Showvie's icon is a capital S drawn as a folded bookmark ribbon: the S stands for Showvie, and the bookmark for watchlists and lists. The ribbon is blue, its middle turns over to show a white back, and it sits on a dark background.
 
+The S takes its shape from [Righteous](https://fonts.google.com/specimen/Righteous), a Google font. Marketing images that show the name next to the logo set it in the same font.
+
 The source files for Showvie's icon live in `branding/`.
 
 - `icon-foreground.svg`, `icon-background.svg` and `icon-monochrome.svg`: the adaptive icon's layers, on its 108 by 108 canvas.
 - `icon.svg`: the full icon as a square, without corners.
 - `mark.svg`: the ribbon S alone, on a transparent background.
-- `png/`: exports for stores, the web and marketing.
+- `png/`: exports for stores, the web and marketing. `banner.png` shows the logo and the name beside the store screenshots, for posts and announcements.
 
 These files supply the icons used in the app and on the web.
 
@@ -56,5 +58,6 @@ Errors stay red, so they always read as errors.
 ## Consequences
 
 - A change to the icon starts in `branding/`, and every asset above is exported again from it.
+- New store screenshots also mean a new banner.
 - No asset is drawn by hand on its own, so they all match.
 - A new color in the app comes from the icon's palette, or stays a neutral gray.
