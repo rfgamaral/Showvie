@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Improved
+
+- The toolbar is slightly larger, with bigger labels and icons.
+
 ## 1.0.1 - 2026-12-29
 
 ### Improved
