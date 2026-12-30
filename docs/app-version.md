@@ -18,6 +18,7 @@ A change gets a line when users will notice it. Refactors, documents, tests and 
 - Each line is one short sentence, without technical terms.
 - A change that adjusts something unreleased edits its line instead of adding another.
 - Whoever commits the change shows the line to the user.
+- Every release has at least one line. When there's nothing users will notice, it's a generic one under Improved: "Minor fixes and improvements."
 
 Releases are started by hand, with the Release Android App workflow on GitHub. It picks the version from the changelog: a minor one when there's something under New, and a patch when there are only Improved or Fixed changes. A major version is picked by hand, for big changes. A version in `versions.gradle` that was never released goes out as it is, which is how the first release is 1.0.0.
 
