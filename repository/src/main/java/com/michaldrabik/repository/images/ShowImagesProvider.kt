@@ -35,7 +35,7 @@ class ShowImagesProvider @Inject constructor(
   private var translationsRepository: TranslationsRepository,
 ) {
 
-  private val unavailableCache = mutableSetOf<IdTmdb>()
+  private val unavailableCache = mutableSetOf<Pair<IdTmdb, String>>()
   private var awsImagesCache: AwsImages? = null
 
   suspend fun findCachedImage(
@@ -46,7 +46,7 @@ class ShowImagesProvider @Inject constructor(
       val image = localSource.showImages.getByShowId(show.ids.tmdb.id, type.key)
       when (image) {
         null -> {
-          if (unavailableCache.contains(show.ids.tmdb)) {
+          if (unavailableCache.contains(show.ids.tmdb to type.key)) {
             Image.createUnavailable(type, SHOW)
           } else {
             Image.createUnknown(type, SHOW)
@@ -130,7 +130,7 @@ class ShowImagesProvider @Inject constructor(
 
       when (image.status) {
         UNAVAILABLE -> {
-          unavailableCache.add(show.ids.tmdb)
+          unavailableCache.add(show.ids.tmdb to type.key)
           localSource.showImages.deleteByShowId(tmdbId.id, image.type.key)
         }
         else -> {

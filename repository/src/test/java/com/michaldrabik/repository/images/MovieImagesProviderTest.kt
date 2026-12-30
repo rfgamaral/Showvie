@@ -11,6 +11,7 @@ import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.ImageStatus.AVAILABLE
 import com.michaldrabik.ui_model.ImageStatus.UNAVAILABLE
 import com.michaldrabik.ui_model.ImageStatus.UNKNOWN
+import com.michaldrabik.ui_model.ImageType.FANART
 import com.michaldrabik.ui_model.ImageType.POSTER
 import com.michaldrabik.ui_model.Movie
 import io.mockk.coEvery
@@ -52,6 +53,16 @@ class MovieImagesProviderTest : BaseMockTest() {
       assertThat(SUT.findCachedImage(movie, POSTER).status).isEqualTo(UNKNOWN)
       coVerify(exactly = 0) { localImages.deleteByMovieId(any(), any()) }
 
+      assertThat(SUT.loadRemoteImage(movie, POSTER).status).isEqualTo(AVAILABLE)
+    }
+
+  @Test
+  fun `Should load a poster after a missing wide image`() =
+    runBlocking {
+      val images = TmdbImages.EMPTY.copy(posters = listOf(TmdbImage("poster", 0F, 0, "en")))
+      coEvery { cloud.tmdb.fetchMovieImages(1) } returns images
+
+      assertThat(SUT.loadRemoteImage(movie, FANART).status).isEqualTo(UNAVAILABLE)
       assertThat(SUT.loadRemoteImage(movie, POSTER).status).isEqualTo(AVAILABLE)
     }
 

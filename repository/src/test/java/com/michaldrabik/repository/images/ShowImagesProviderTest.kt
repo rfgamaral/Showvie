@@ -12,6 +12,7 @@ import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.ImageStatus.AVAILABLE
 import com.michaldrabik.ui_model.ImageStatus.UNAVAILABLE
 import com.michaldrabik.ui_model.ImageStatus.UNKNOWN
+import com.michaldrabik.ui_model.ImageType.FANART
 import com.michaldrabik.ui_model.ImageType.POSTER
 import com.michaldrabik.ui_model.Show
 import io.mockk.coEvery
@@ -54,6 +55,17 @@ class ShowImagesProviderTest : BaseMockTest() {
       assertThat(SUT.findCachedImage(show, POSTER).status).isEqualTo(UNKNOWN)
       coVerify(exactly = 0) { localImages.deleteByShowId(any(), any()) }
 
+      assertThat(SUT.loadRemoteImage(show, POSTER).status).isEqualTo(AVAILABLE)
+    }
+
+  @Test
+  fun `Should load a poster after a missing wide image`() =
+    runBlocking {
+      val images = TmdbImages.EMPTY.copy(posters = listOf(TmdbImage("poster", 0F, 0, "en")))
+      coEvery { cloud.tmdb.fetchShowImages(1) } returns images
+      coEvery { cloud.tmdb.fetchSeasons(1) } returns emptyList()
+
+      assertThat(SUT.loadRemoteImage(show, FANART).status).isEqualTo(UNAVAILABLE)
       assertThat(SUT.loadRemoteImage(show, POSTER).status).isEqualTo(AVAILABLE)
     }
 
