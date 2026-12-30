@@ -1,4 +1,4 @@
-def name = '1.1.0'
+def name = '1.1.1'
 def (major, minor, patch) = name.tokenize('.')*.toInteger()
 assert minor < 100 && patch < 100
 
