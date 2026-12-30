@@ -16,6 +16,7 @@ import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageFamily
 import com.michaldrabik.ui_model.ImageSource
+import com.michaldrabik.ui_model.ImageStatus
 import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.UserRating
@@ -154,6 +155,39 @@ class StatisticsViewModelTest : BaseMockTest() {
       assertThat(result.totalWatchedEpisodesShows).isEqualTo(3)
       assertThat(result.topGenres?.size).isEqualTo(3)
       assertThat(result.topGenres).containsExactly(Genre.WAR, Genre.ANIMATION, Genre.DRAMA)
+
+      job.cancel()
+    }
+
+  @Test
+  internal fun `Should fill a missing poster in both lists and mark it unavailable if it fails`() =
+    runTest {
+      val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(1)))
+      val failing = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(2)))
+      val missing = Image.createUnknown(ImageType.POSTER)
+      val poster = Image.createAvailable(show.ids, ImageType.POSTER, ImageFamily.SHOW, "poster", ImageSource.TMDB)
+      coEvery { imagesProvider.findCachedImage(any(), any()) } returns missing
+      coEvery { imagesProvider.loadRemoteImage(show, ImageType.POSTER, false) } returns poster
+      coEvery { imagesProvider.loadRemoteImage(failing, ImageType.POSTER, false) } throws Throwable("Test error")
+      coEvery { showsRepository.myShows.loadAll() } returns listOf(show, failing)
+      coEvery { showsRepository.watchlistShows.loadAll() } returns emptyList()
+      coEvery { showsRepository.hiddenShows.loadAll() } returns emptyList()
+      coEvery { ratingsCase.loadRatings() } returns
+        listOf(show, failing).map { StatisticsRatingItem(it, missing, false, UserRating.EMPTY) }
+
+      val job = launch(UnconfinedTestDispatcher()) { SUT.uiState.toList(stateResult) }
+      SUT.loadData(initialDelay = 0)
+      SUT.loadRatings()
+
+      SUT.loadMissingImage(show, force = false)
+      SUT.loadMissingImage(failing, force = false)
+
+      val result = stateResult.last()
+      val expected = listOf(ImageStatus.AVAILABLE, ImageStatus.UNAVAILABLE)
+      assertThat(result.mostWatchedShows?.map { it.image.status }).isEqualTo(expected)
+      assertThat(result.ratings?.map { it.image.status }).isEqualTo(expected)
+      assertThat(result.ratings?.first()?.image).isEqualTo(poster)
+      assertThat(result.ratings?.any { it.isLoading }).isFalse()
 
       job.cancel()
     }

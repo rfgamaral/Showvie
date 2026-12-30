@@ -31,6 +31,7 @@ class StatisticsMostWatchedShowsView : ConstraintLayout {
 
   var onLoadMoreClickListener: ((Int) -> Unit)? = null
   var onShowClickListener: ((Show) -> Unit)? = null
+  var missingImageListener: ((Show, Boolean) -> Unit)? = null
 
   init {
     layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
@@ -41,6 +42,7 @@ class StatisticsMostWatchedShowsView : ConstraintLayout {
     layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
     adapter = MostWatchedAdapter(
       itemClickListener = { onShowClickListener?.invoke(it.show) },
+      missingImageListener = { item, force -> missingImageListener?.invoke(item.show, force) },
     )
     binding.viewMostWatchedShowsRecycler.apply {
       adapter = this@StatisticsMostWatchedShowsView.adapter

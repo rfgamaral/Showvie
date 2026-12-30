@@ -9,6 +9,7 @@ import com.michaldrabik.ui_statistics_movies.views.ratings.StatisticsMoviesRateI
 
 class StatisticsMoviesRatingsAdapter(
   private val itemClickListener: (StatisticsMoviesRatingItem) -> Unit,
+  private val missingImageListener: (StatisticsMoviesRatingItem, Boolean) -> Unit,
 ) : BaseMovieAdapter<StatisticsMoviesRatingItem>() {
 
   override val asyncDiffer = AsyncListDiffer(this, StatisticsMoviesRatingsDiffCallback())
@@ -19,6 +20,7 @@ class StatisticsMoviesRatingsAdapter(
   ) = ViewHolderShow(
     StatisticsMoviesRateItemView(parent.context).apply {
       itemClickListener = this@StatisticsMoviesRatingsAdapter.itemClickListener
+      missingImageListener = this@StatisticsMoviesRatingsAdapter.missingImageListener
     },
   )
 

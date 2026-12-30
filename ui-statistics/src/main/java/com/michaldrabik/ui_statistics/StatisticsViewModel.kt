@@ -25,6 +25,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -103,6 +104,34 @@ class StatisticsViewModel @Inject constructor(
       } catch (t: Throwable) {
         ratingsState.value = emptyList()
       }
+    }
+  }
+
+  fun loadMissingImage(
+    show: Show,
+    force: Boolean,
+  ) {
+    viewModelScope.launch {
+      updateImage(show, Image.createUnknown(POSTER), isLoading = true)
+      val image = try {
+        imagesProvider.loadRemoteImage(show, POSTER, force)
+      } catch (t: Throwable) {
+        Image.createUnavailable(POSTER)
+      }
+      updateImage(show, image)
+    }
+  }
+
+  private fun updateImage(
+    show: Show,
+    image: Image,
+    isLoading: Boolean = false,
+  ) {
+    mostWatchedShowsState.update { items ->
+      items?.map { if (it.show.tmdbId == show.tmdbId) it.copy(image = image, isLoading = isLoading) else it }
+    }
+    ratingsState.update { items ->
+      items?.map { if (it.show.tmdbId == show.tmdbId) it.copy(image = image, isLoading = isLoading) else it }
     }
   }
 

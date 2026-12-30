@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.repository.movies.MoviesRepository
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_model.Genre
+import com.michaldrabik.ui_model.Image
+import com.michaldrabik.ui_model.ImageType.POSTER
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_statistics_movies.cases.StatisticsMoviesLoadRatingsCase
 import com.michaldrabik.ui_statistics_movies.views.ratings.recycler.StatisticsMoviesRatingItem
@@ -14,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -48,6 +51,31 @@ class StatisticsMoviesViewModel @Inject constructor(
       } catch (t: Throwable) {
         ratingsState.value = emptyList()
       }
+    }
+  }
+
+  fun loadMissingImage(
+    movie: Movie,
+    force: Boolean,
+  ) {
+    viewModelScope.launch {
+      updateImage(movie, Image.createUnknown(POSTER), isLoading = true)
+      val image = try {
+        ratingsCase.loadImage(movie, force)
+      } catch (t: Throwable) {
+        Image.createUnavailable(POSTER)
+      }
+      updateImage(movie, image)
+    }
+  }
+
+  private fun updateImage(
+    movie: Movie,
+    image: Image,
+    isLoading: Boolean = false,
+  ) {
+    ratingsState.update { items ->
+      items?.map { if (it.movie.tmdbId == movie.tmdbId) it.copy(image = image, isLoading = isLoading) else it }
     }
   }
 

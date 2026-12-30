@@ -56,10 +56,12 @@ class StatisticsFragment : BaseFragment<StatisticsViewModel>(R.layout.fragment_s
         onShowClickListener = {
           openShowDetails(it.tmdbId)
         }
+        missingImageListener = viewModel::loadMissingImage
       }
       statisticsRatings.onShowClickListener = {
         openShowDetails(it.show.tmdbId)
       }
+      statisticsRatings.missingImageListener = viewModel::loadMissingImage
     }
   }
 

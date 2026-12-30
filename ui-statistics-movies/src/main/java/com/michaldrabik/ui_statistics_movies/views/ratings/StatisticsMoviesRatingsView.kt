@@ -13,6 +13,7 @@ import com.michaldrabik.ui_base.common.MovieListItem
 import com.michaldrabik.ui_base.utilities.extensions.addDivider
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
+import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_statistics_movies.R
 import com.michaldrabik.ui_statistics_movies.databinding.ViewStatisticsMoviesCardRatingsBinding
 import com.michaldrabik.ui_statistics_movies.views.ratings.recycler.StatisticsMoviesRatingItem
@@ -30,11 +31,13 @@ class StatisticsMoviesRatingsView : MaterialCardView {
   private val adapter by lazy {
     StatisticsMoviesRatingsAdapter(
       itemClickListener = { onMovieClickListener?.invoke(it) },
+      missingImageListener = { item, force -> missingImageListener?.invoke(item.movie, force) },
     )
   }
   private val layoutManager by lazy { LinearLayoutManager(context, HORIZONTAL, false) }
 
   var onMovieClickListener: ((MovieListItem) -> Unit)? = null
+  var missingImageListener: ((Movie, Boolean) -> Unit)? = null
 
   init {
     layoutParams = LayoutParams(MATCH_PARENT, MATCH_PARENT)

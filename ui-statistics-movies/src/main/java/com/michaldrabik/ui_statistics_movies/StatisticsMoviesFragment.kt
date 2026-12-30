@@ -53,6 +53,7 @@ class StatisticsMoviesFragment : BaseFragment<StatisticsMoviesViewModel>(R.layou
       statisticsMoviesRatings.onMovieClickListener = {
         openMovieDetails(it.movie.tmdbId)
       }
+      statisticsMoviesRatings.missingImageListener = viewModel::loadMissingImage
     }
   }
 

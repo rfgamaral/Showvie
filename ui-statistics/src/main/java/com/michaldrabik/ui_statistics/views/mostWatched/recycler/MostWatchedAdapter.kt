@@ -9,6 +9,7 @@ import com.michaldrabik.ui_statistics.views.mostWatched.StatisticsMostWatchedIte
 
 class MostWatchedAdapter(
   private val itemClickListener: (StatisticsMostWatchedItem) -> Unit,
+  private val missingImageListener: (StatisticsMostWatchedItem, Boolean) -> Unit,
 ) : BaseAdapter<StatisticsMostWatchedItem>() {
 
   override val asyncDiffer = AsyncListDiffer(this, MostWatchedItemDiffCallback())
@@ -19,6 +20,7 @@ class MostWatchedAdapter(
   ) = BaseViewHolder(
     StatisticsMostWatchedItemView(parent.context).apply {
       itemClickListener = this@MostWatchedAdapter.itemClickListener
+      missingImageListener = this@MostWatchedAdapter.missingImageListener
     },
   )
 

@@ -9,6 +9,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.michaldrabik.ui_base.common.views.ShowView
+import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_statistics.databinding.ViewStatisticsMostWatchedItemBinding
 
@@ -51,6 +52,7 @@ class StatisticsMostWatchedItemView : ShowView<StatisticsMostWatchedItem> {
   }
 
   private fun clear() {
+    binding.viewMostWatchedItemPlaceholder.gone()
     Glide.with(this).clear(binding.viewMostWatchedItemImage)
   }
 }

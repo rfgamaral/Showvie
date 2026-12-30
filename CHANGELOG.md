@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Posters in Statistics no longer stay blank.
+
 ## 1.0.2 - 2026-12-29
 
 ### Improved

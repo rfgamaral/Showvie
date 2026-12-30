@@ -13,6 +13,7 @@ import com.michaldrabik.ui_base.common.ListItem
 import com.michaldrabik.ui_base.utilities.extensions.addDivider
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
+import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_statistics.R
 import com.michaldrabik.ui_statistics.databinding.ViewStatisticsCardRatingsBinding
 import com.michaldrabik.ui_statistics.views.ratings.recycler.StatisticsRatingItem
@@ -31,6 +32,7 @@ class StatisticsRatingsView : MaterialCardView {
   private val layoutManager by lazy { LinearLayoutManager(context, HORIZONTAL, false) }
 
   var onShowClickListener: ((ListItem) -> Unit)? = null
+  var missingImageListener: ((Show, Boolean) -> Unit)? = null
 
   init {
     layoutParams = LayoutParams(MATCH_PARENT, MATCH_PARENT)
@@ -45,6 +47,7 @@ class StatisticsRatingsView : MaterialCardView {
   private fun setupRecycler() {
     adapter = StatisticsRatingsAdapter(
       itemClickListener = { onShowClickListener?.invoke(it) },
+      missingImageListener = { item, force -> missingImageListener?.invoke(item.show, force) },
     )
     binding.viewRatingsRecycler.apply {
       setHasFixedSize(true)

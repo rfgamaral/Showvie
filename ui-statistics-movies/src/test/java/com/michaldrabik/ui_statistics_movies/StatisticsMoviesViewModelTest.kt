@@ -9,6 +9,9 @@ import com.michaldrabik.ui_model.Genre
 import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Image
+import com.michaldrabik.ui_model.ImageFamily
+import com.michaldrabik.ui_model.ImageSource
+import com.michaldrabik.ui_model.ImageStatus
 import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.UserRating
@@ -106,6 +109,32 @@ class StatisticsMoviesViewModelTest : BaseMockTest() {
       assertThat(result.totalTimeSpentMinutes).isEqualTo(6)
       assertThat(result.topGenres?.size).isEqualTo(3)
       assertThat(result.topGenres).containsExactly(Genre.WAR, Genre.ANIMATION, Genre.DRAMA)
+
+      job.cancel()
+    }
+
+  @Test
+  internal fun `Should fill a missing poster and mark it unavailable if it fails`() =
+    runTest {
+      val movie = Movie.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(1)))
+      val failing = Movie.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(2)))
+      val poster = Image.createAvailable(movie.ids, ImageType.POSTER, ImageFamily.MOVIE, "poster", ImageSource.TMDB)
+      coEvery { ratingsCase.loadRatings() } returns listOf(movie, failing).map {
+        StatisticsMoviesRatingItem(it, Image.createUnknown(ImageType.POSTER), false, UserRating.EMPTY)
+      }
+      coEvery { ratingsCase.loadImage(movie, false) } returns poster
+      coEvery { ratingsCase.loadImage(failing, false) } throws Throwable("Test error")
+
+      val job = launch(UnconfinedTestDispatcher()) { SUT.uiState.toList(stateResult) }
+      SUT.loadRatings()
+
+      SUT.loadMissingImage(movie, force = false)
+      SUT.loadMissingImage(failing, force = false)
+
+      val ratings = stateResult.last().ratings
+      assertThat(ratings?.map { it.image.status }).isEqualTo(listOf(ImageStatus.AVAILABLE, ImageStatus.UNAVAILABLE))
+      assertThat(ratings?.first()?.image).isEqualTo(poster)
+      assertThat(ratings?.any { it.isLoading }).isFalse()
 
       job.cancel()
     }

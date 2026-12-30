@@ -9,6 +9,7 @@ import com.michaldrabik.ui_statistics.views.ratings.StatisticsRateItemView
 
 class StatisticsRatingsAdapter(
   private val itemClickListener: (StatisticsRatingItem) -> Unit,
+  private val missingImageListener: (StatisticsRatingItem, Boolean) -> Unit,
 ) : BaseAdapter<StatisticsRatingItem>() {
 
   override val asyncDiffer = AsyncListDiffer(this, StatisticsRatingsDiffCallback())
@@ -19,6 +20,7 @@ class StatisticsRatingsAdapter(
   ) = ViewHolderShow(
     StatisticsRateItemView(parent.context).apply {
       itemClickListener = this@StatisticsRatingsAdapter.itemClickListener
+      missingImageListener = this@StatisticsRatingsAdapter.missingImageListener
     },
   )
 
