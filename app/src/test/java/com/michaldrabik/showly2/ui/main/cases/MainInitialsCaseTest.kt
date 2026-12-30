@@ -18,8 +18,7 @@ class MainInitialsCaseTest : BaseMockTest() {
 
   companion object {
     private const val VERSION = BuildConfig.VERSION_CODE
-    private const val PREVIOUS_MINOR_VERSION = VERSION - 100
-    private const val OTHER_PATCH_VERSION = VERSION / 100 * 100 + 99
+    private const val PREVIOUS_VERSION = VERSION - 1
   }
 
   @MockK
@@ -45,16 +44,16 @@ class MainInitialsCaseTest : BaseMockTest() {
   }
 
   @Test
-  fun `Should show what's new since the last seen version after a minor update`() {
-    setLastSeenVersion(PREVIOUS_MINOR_VERSION)
+  fun `Should show what's new since the last seen version after an update`() {
+    setLastSeenVersion(PREVIOUS_VERSION)
 
-    assertThat(SUT.checkWhatsNew(isInitialRun = false)).isEqualTo(PREVIOUS_MINOR_VERSION)
+    assertThat(SUT.checkWhatsNew(isInitialRun = false)).isEqualTo(PREVIOUS_VERSION)
     verify { sharedPreferencesEditor.putInt("APP_VERSION", VERSION) }
   }
 
   @Test
-  fun `Should keep the last seen version after a patch update so its notes show later`() {
-    setLastSeenVersion(OTHER_PATCH_VERSION)
+  fun `Should not show what's new again when the version hasn't changed`() {
+    setLastSeenVersion(VERSION)
 
     assertThat(SUT.checkWhatsNew(isInitialRun = false)).isNull()
     verify(exactly = 0) { sharedPreferences.edit() }
@@ -78,7 +77,7 @@ class MainInitialsCaseTest : BaseMockTest() {
 
   @Test
   fun `Should not show what's new when there are no newer notes`() {
-    setLastSeenVersion(PREVIOUS_MINOR_VERSION)
+    setLastSeenVersion(PREVIOUS_VERSION)
     every { changelog.loadNewerThan(any()) } returns emptyList()
 
     assertThat(SUT.checkWhatsNew(isInitialRun = false)).isNull()

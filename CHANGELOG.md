@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- What's New opens after every update.
+
 ## 1.1.0 - 2026-12-30
 
 ### New

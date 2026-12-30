@@ -82,8 +82,7 @@ class MainInitialsCase @Inject constructor(
     val version = BuildConfig.VERSION_CODE
     val lastSeen = miscPreferences.getInt(key, 0)
 
-    val isPatchUpdate = version / 100 == lastSeen / 100
-    if (isPatchUpdate) return null
+    if (version == lastSeen) return null
 
     miscPreferences.edit { putInt(key, version) }
 
