@@ -76,6 +76,7 @@ class ShowImagesProvider @Inject constructor(
 
       var source = TMDB
       val images = remoteSource.tmdb.fetchShowImages(tmdbId.id)
+        ?: return@withContext Image.createUnavailable(type, SHOW)
 
       var typeImages = when (type) {
         POSTER -> images.posters ?: emptyList()
@@ -165,7 +166,7 @@ class ShowImagesProvider @Inject constructor(
   ): List<Image> =
     withContext(dispatchers.IO) {
       val tmdbId = show.ids.tmdb
-      val remoteImages = remoteSource.tmdb.fetchShowImages(tmdbId.id)
+      val remoteImages = remoteSource.tmdb.fetchShowImages(tmdbId.id) ?: return@withContext emptyList()
       val typeImages = when (type) {
         POSTER -> remoteImages.posters ?: emptyList()
         FANART, FANART_WIDE -> remoteImages.backdrops ?: emptyList()

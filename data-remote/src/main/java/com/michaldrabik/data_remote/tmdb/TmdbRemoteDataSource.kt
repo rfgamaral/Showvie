@@ -74,7 +74,7 @@ interface TmdbRemoteDataSource {
 
   suspend fun fetchMovieCollectionItems(collectionId: Long): List<TmdbTitle>
 
-  suspend fun fetchShowImages(tmdbId: Long): TmdbImages
+  suspend fun fetchShowImages(tmdbId: Long): TmdbImages?
 
   suspend fun fetchEpisodeImage(
     showTmdbId: Long?,
@@ -82,7 +82,7 @@ interface TmdbRemoteDataSource {
     episode: Int?,
   ): TmdbImage?
 
-  suspend fun fetchMovieImages(tmdbId: Long): TmdbImages
+  suspend fun fetchMovieImages(tmdbId: Long): TmdbImages?
 
   suspend fun fetchMoviePeople(tmdbId: Long): Map<TmdbPerson.Type, List<TmdbPerson>>
 

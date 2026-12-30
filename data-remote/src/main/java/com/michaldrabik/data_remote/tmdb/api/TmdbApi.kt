@@ -2,6 +2,7 @@ package com.michaldrabik.data_remote.tmdb.api
 
 import com.michaldrabik.data_remote.tmdb.model.TmdbTitle
 import com.michaldrabik.data_remote.tmdb.model.TmdbPage
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -10,6 +11,7 @@ import com.michaldrabik.data_remote.tmdb.model.TmdbImages
 import com.michaldrabik.data_remote.tmdb.model.TmdbPerson
 import com.michaldrabik.data_remote.tmdb.model.TmdbStreamingCountry
 import com.michaldrabik.data_remote.tmdb.model.TmdbTranslation
+import retrofit2.HttpException
 
 internal class TmdbApi(
   private val service: TmdbService,
@@ -144,12 +146,7 @@ internal class TmdbApi(
       .orEmpty()
       .sortedBy { it.release_date?.ifBlank { null } ?: "9999" }
 
-  override suspend fun fetchShowImages(tmdbId: Long) =
-    try {
-      if (tmdbId <= 0) TmdbImages.EMPTY else service.fetchShowImages(tmdbId)
-    } catch (error: Throwable) {
-      TmdbImages.EMPTY
-    }
+  override suspend fun fetchShowImages(tmdbId: Long) = fetchTitleImages(tmdbId, service::fetchShowImages)
 
   override suspend fun fetchEpisodeImage(
     showTmdbId: Long?,
@@ -165,12 +162,7 @@ internal class TmdbApi(
     null
   }
 
-  override suspend fun fetchMovieImages(tmdbId: Long) =
-    try {
-      if (tmdbId <= 0) TmdbImages.EMPTY else service.fetchMovieImages(tmdbId)
-    } catch (error: Throwable) {
-      TmdbImages.EMPTY
-    }
+  override suspend fun fetchMovieImages(tmdbId: Long) = fetchTitleImages(tmdbId, service::fetchMovieImages)
 
   override suspend fun fetchMoviePeople(tmdbId: Long): Map<TmdbPerson.Type, List<TmdbPerson>> {
     val result = service.fetchMoviePeople(tmdbId)
@@ -235,5 +227,19 @@ internal class TmdbApi(
       if (tmdbId <= 0) TmdbImages.EMPTY else service.fetchPersonImages(tmdbId)
     } catch (error: Throwable) {
       TmdbImages.EMPTY
+    }
+
+  private suspend fun fetchTitleImages(
+    tmdbId: Long,
+    fetch: suspend (Long) -> TmdbImages,
+  ): TmdbImages? =
+    try {
+      if (tmdbId <= 0) TmdbImages.EMPTY else fetch(tmdbId)
+    } catch (error: CancellationException) {
+      throw error
+    } catch (error: HttpException) {
+      if (error.code() == 404) TmdbImages.EMPTY else null
+    } catch (error: Throwable) {
+      null
     }
 }

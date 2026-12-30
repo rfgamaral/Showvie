@@ -3,6 +3,7 @@ package com.michaldrabik.data_remote.tmdb
 import com.michaldrabik.data_remote.di.module.RetrofitModule
 import com.michaldrabik.data_remote.tmdb.api.TmdbApi
 import com.michaldrabik.data_remote.tmdb.api.TmdbService
+import com.michaldrabik.data_remote.tmdb.model.TmdbImages
 import com.michaldrabik.data_remote.tmdb.model.TmdbPerson
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -71,13 +72,14 @@ class TmdbApiTest {
             {"iso_639_1":"pt","iso_3166_1":"PT","data":{"title":"O comboio"}}
           ]}
         """
+        "/3/tv/404/images", "/3/movie/404/images", "/3/tv/500/images", "/3/movie/500/images" -> "{}"
         else -> error("Unexpected path ${url.encodedPath}")
       }
       Response
         .Builder()
         .request(request)
         .protocol(Protocol.HTTP_1_1)
-        .code(200)
+        .code(if (url.encodedPath.endsWith("/images")) url.pathSegments[2].toInt() else 200)
         .message("test")
         .body(json.toResponseBody())
         .build()
@@ -136,5 +138,14 @@ class TmdbApiTest {
       assertEquals("O trem", api.fetchTranslation("movie", 13, "pt-BR")?.data?.title)
       assertEquals("O comboio", api.fetchTranslation("movie", 13, "pt-PT")?.data?.title)
       assertNull(api.fetchTranslation("movie", 13, "es"))
+    }
+
+  @Test
+  fun `only a missing title means it has no images and any other failure returns nothing`() =
+    runBlocking {
+      assertEquals(TmdbImages.EMPTY, api.fetchShowImages(404))
+      assertEquals(TmdbImages.EMPTY, api.fetchMovieImages(404))
+      assertNull(api.fetchShowImages(500))
+      assertNull(api.fetchMovieImages(500))
     }
 }

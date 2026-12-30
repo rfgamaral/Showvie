@@ -5,6 +5,7 @@
 ### Fixed
 
 - Posters in Statistics no longer stay blank.
+- Images that fail to download are tried again.
 
 ## 1.0.2 - 2026-12-29
 
