@@ -19,7 +19,7 @@ Showvie keeps its store images in `metadata/` so [Orion can find them automatica
 
 The first four screenshots use the same captures as the [README](../README.md#screenshots), in the same order. Orion Store gets the full-resolution PNGs from the emulator without the phone frames so the text stays legible.
 
-The other four show a custom list, statistics, MDBList sync and the home screen widget. All eight use the same sample library and leave out sign-in forms and account identifiers.
+The other four show a custom list, statistics, Profile and the home screen widget. All eight use the same sample library. They leave out sign-in forms and real accounts, so Profile shows a made-up one.
 
 ## Consequences
 
