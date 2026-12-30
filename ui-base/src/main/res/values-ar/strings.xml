@@ -163,7 +163,7 @@
   <string name="channelMoviesDescription">إعلانات عن الأفلام</string>
   <string name="textMdbListSync">مزامنة MDBList</string>
   <string name="textMdbListUploadTitle">هل تريد رفع البيانات الحالية إلى MDBList؟</string>
-  <string name="textMdbListUploadMessage">وجد Showvie بيانات يمكن رفعها على هذا الجهاز.\n\n%1$s\n\nيمكنك أيضًا رفعها لاحقًا من قسم مزامنة MDBList.</string>
+  <string name="textMdbListUploadMessage">وجد Showvie بيانات يمكن رفعها على هذا الجهاز.\n\n%1$s\n\nيمكنك أيضًا رفعها لاحقًا من الإعدادات.</string>
   <string name="textMdbListUploadMovies">الأفلام التي شاهدتها · %1$d</string>
   <string name="textMdbListUploadEpisodes">الحلقات التي شاهدتها · %1$d</string>
   <string name="textMdbListUploadWatchlist">عناصر قائمة المشاهدة · %1$d</string>
@@ -176,6 +176,8 @@
   <string name="textMdbListUploadChanged">تغيّرت بياناتك. راجعها مجددًا قبل رفعها.</string>
   <string name="textMdbListSyncComplete">إكتملت المزامنة بنجاح.</string>
   <string name="textMdbListSyncRunning">بدء المزامنة…</string>
+  <string name="textMdbListSynchronize">إستيراد البيانات من MDBList</string>
+  <string name="textMdbListOffline">أنت غير متصل بالإنترنت.</string>
   <string name="textMdbListSyncError">فشلت المزامنة مع MDBList.</string>
   <string name="textMdbListSyncErrorFull">تعذّر إكمال المزامنة مع MDBList. تحقّق من اتصالك وحسابك ثم حاول مجددًا.</string>
   <string name="textRemoveFromMdbList">حذف من MDBList؟</string>

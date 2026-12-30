@@ -76,12 +76,6 @@ Two options in **Tracking** ask for a rating. **Quick Ratings** opens the rating
 
 With an MDBList account, an internet connection and Instant Upload on, people can add a public comment to a movie, show or episode rating and mark it as a spoiler. A single rating has a one-line field. In a list, each field opens on request so several ratings fit on screen.
 
-### Collection search
-
-Local search in Shows, Movies and Lists ignores leading and trailing spaces so a space added by the keyboard won’t hide a match. The field keeps the text as typed. A query containing only spaces shows all results allowed by the other filters.
-
-Opening a result keeps the search active. Back returns to the filtered results at the same scroll position with the keyboard closed, so people can check several matches without retyping the query. Closing the search clears the filter.
-
 ### Collection layouts
 
 The button beside the filters shows the current layout. Tapping it cycles through a detailed list, a compact list, posters with titles and posters only. Each layout has a distinct icon. A screen reader announces both the current layout and the next one.
@@ -96,7 +90,7 @@ The [movie History sheet](sync.md#what-to-sync) uses Today, Yesterday and Last f
 
 ### MDBList
 
-**MDBList Account** shows who is signed in and offers sign-out. **Automatic Import** checks for changes in the background and when Showvie opens. **Instant Upload** sends new edits to MDBList as the user makes them. These switches sit together so users can control each direction independently. The MDBList icon in Progress opens the [sync screen](sync.md).
+**MDBList Account** shows who is signed in and offers sign-out. **Automatic Import** checks for changes in the background and when Showvie opens. **Instant Upload** sends new edits to MDBList as the user makes them. These switches sit together so users can control each direction independently. **Upload Existing Data** sends what's already on the device. When it isn't available, the row stays in place, disabled, and says why. [Sync](sync.md) itself starts from [Profile](navigation.md#profile).
 
 **Sync Removals** covers both prompts and automatic removals. Showvie offers to remove watch history, Watchlist entries and entire linked lists from MDBList. With Instant Upload also on, removing an item from a custom list or moving back in Quick Progress queues the removal without a second prompt.
 

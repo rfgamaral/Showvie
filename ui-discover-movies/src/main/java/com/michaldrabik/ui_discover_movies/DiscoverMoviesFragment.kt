@@ -26,7 +26,6 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
-import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
@@ -55,19 +54,17 @@ internal class DiscoverMoviesFragment :
   override val navigationId = R.id.discoverMoviesFragment
 
   private val swipeRefreshStartOffset by lazy { requireContext().dimenToPx(R.dimen.swipeRefreshStartOffset) }
-  private val swipeRefreshEndOffset by lazy { requireContext().dimenToPx(R.dimen.swipeRefreshEndOffset) }
+  private val swipeRefreshEndOffset by lazy { requireContext().dimenToPx(R.dimen.discoverSwipeRefreshEndOffset) }
 
   private var adapter: DiscoverMoviesAdapter? = null
   private var layoutManager: GridLayoutManager? = null
 
-  private var searchViewPosition = 0F
   private var tabsViewPosition = 0F
   private var filtersViewPosition = 0F
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     savedInstanceState?.let {
-      searchViewPosition = it.getFloat("ARG_SEARCH_POS", 0F)
       tabsViewPosition = it.getFloat("ARG_TABS_POS", 0F)
       filtersViewPosition = it.getFloat("ARG_FILTERS_POS", 0F)
     }
@@ -75,7 +72,6 @@ internal class DiscoverMoviesFragment :
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putFloat("ARG_SEARCH_POS", searchViewPosition)
     outState.putFloat("ARG_TABS_POS", tabsViewPosition)
     outState.putFloat("ARG_FILTERS_POS", filtersViewPosition)
   }
@@ -88,7 +84,6 @@ internal class DiscoverMoviesFragment :
   override fun onPause() {
     enableUi()
     with(binding) {
-      searchViewPosition = discoverMoviesSearchView.translationY
       tabsViewPosition = discoverMoviesTabsView.translationY
       filtersViewPosition = discoverMoviesFiltersView.translationY
     }
@@ -118,20 +113,11 @@ internal class DiscoverMoviesFragment :
 
   private fun setupView() {
     with(binding) {
-      discoverMoviesSearchView.run {
-        translationY = searchViewPosition
-        settingsIconVisible = true
-        isEnabled = false
-        onClick { openSearch() }
-        onSettingsClickListener = {
-          hideNavigation()
-          navigateToSafe(R.id.actionDiscoverMoviesFragmentToSettingsFragment)
-        }
-      }
       discoverMoviesTabsView.run {
         configure(trackingMode)
         translationY = tabsViewPosition
         onModeSelected = { mode = it }
+        onProfileClick = { openProfile() }
         selectMovies()
       }
       discoverMoviesFiltersView.run {
@@ -150,16 +136,12 @@ internal class DiscoverMoviesFragment :
         val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
         val statusBarSize = systemBars.top + tabletOffset
         val bottomPadding = dimenToPx(R.dimen.bottomNavigationHeightPadded) + systemBars.bottom
-        val top = if (trackingMode.both) R.dimen.discoverRecyclerPadding else R.dimen.discoverRecyclerPaddingNoTabs
-        val filters = if (trackingMode.both) R.dimen.collectionFiltersMargin else R.dimen.collectionFiltersMarginNoTabs
         discoverMoviesRecycler
-          .updatePadding(top = statusBarSize + dimenToPx(top), bottom = bottomPadding)
-        (discoverMoviesSearchView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
+          .updatePadding(top = statusBarSize + dimenToPx(R.dimen.discoverRecyclerPadding), bottom = bottomPadding)
         (discoverMoviesTabsView.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionTabsMargin))
         (discoverMoviesFiltersView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(filters))
+          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionFiltersMargin))
         discoverMoviesSwipeRefresh.setProgressViewOffset(
           true,
           swipeRefreshStartOffset + statusBarSize,
@@ -191,7 +173,6 @@ internal class DiscoverMoviesFragment :
       setProgressBackgroundColorSchemeColor(requireContext().colorFromAttr(R.attr.colorSearchViewBackground))
       setColorSchemeColors(color, color, color)
       setOnRefreshListener {
-        searchViewPosition = 0F
         tabsViewPosition = 0F
         viewModel.loadMovies(pullToRefresh = true)
       }
@@ -209,15 +190,7 @@ internal class DiscoverMoviesFragment :
   private fun openSearch() {
     disableUi()
     hideNavigation()
-    with(binding) {
-      discoverMoviesTabsView.fadeOut(duration = 200).add(animations)
-      discoverMoviesFiltersView.fadeOut(duration = 200).add(animations)
-      discoverMoviesEmptyView.fadeOut(duration = 200).add(animations)
-      discoverMoviesRecycler
-        .fadeOut(duration = 200) {
-          navigateToSafe(R.id.actionDiscoverMoviesFragmentToSearchFragment)
-        }.add(animations)
-    }
+    navigateTo(R.id.actionNavigateSearchFragment)
   }
 
   private fun openDetails(item: DiscoverMovieListItem) {
@@ -241,7 +214,6 @@ internal class DiscoverMoviesFragment :
 
   private fun animateItemsExit(item: DiscoverMovieListItem) {
     with(binding) {
-      discoverMoviesSearchView.fadeOut().add(animations)
       discoverMoviesTabsView.fadeOut().add(animations)
       discoverMoviesFiltersView.fadeOut().add(animations)
 
@@ -289,13 +261,9 @@ internal class DiscoverMoviesFragment :
           discoverMoviesRecycler.fadeIn(200, withHardware = true)
         }
         discoverMoviesEmptyView.visibleIf(isEmpty)
-        isSyncing?.let {
-          discoverMoviesSearchView.setMdbListProgress(it)
-          discoverMoviesSearchView.isEnabled = !it
-        }
+        isSyncing?.let { discoverMoviesTabsView.setSyncing(it) }
         isLoading?.let {
           discoverMoviesSwipeRefresh.isRefreshing = it
-          discoverMoviesSearchView.isEnabled = !it
           discoverMoviesTabsView.isEnabled = !it
           discoverMoviesFiltersView.isEnabled = !it
           discoverMoviesRecycler.isEnabled = !it

@@ -14,6 +14,7 @@
   <string name="textSettingsMdbListQuickSyncSummary">Showvie’de yaptığınız değişiklikleri anında MDBList’e otomatik olarak yükle.</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Kaldırma İşlemlerini Eşitle</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Öğelerin MDBList’ten de kaldırılıp kaldırılmayacağını sor. Anında Yükleme açıksa özel listelerden ve Hızlı İlerleme’den kaldırılan öğeler otomatik olarak eşitlenir.</string>
+  <string name="textSettingsMdbListUploadTitle">Mevcut verileri yükle</string>
   <string name="textSettingsGeneral">Genel ve Arayüz</string>
   <string name="textSettingsTracking">Takip</string>
   <string name="textSettingsRecentShowsTitle">Son Eklenenler Miktarı</string>

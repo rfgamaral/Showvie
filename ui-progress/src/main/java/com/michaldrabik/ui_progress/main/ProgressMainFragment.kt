@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateMargins
-import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.clearFragmentResultListener
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
@@ -24,20 +23,14 @@ import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottom
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.add
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
-import com.michaldrabik.ui_base.utilities.extensions.disableUi
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.enableUi
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
-import com.michaldrabik.ui_base.utilities.extensions.gone
-import com.michaldrabik.ui_base.utilities.extensions.hideKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
-import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
-import com.michaldrabik.ui_base.utilities.extensions.showKeyboard
-import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_episodes.details.EpisodeDetailsBottomSheet
 import com.michaldrabik.ui_model.Episode
@@ -71,19 +64,17 @@ class ProgressMainFragment :
 
   private var adapter: ProgressMainAdapter? = null
 
-  private var searchViewTranslation = 0F
   private var tabsTranslation = 0F
-  private var sideIconTranslation = 0F
   private var currentPage = 0
-  private var isSearching = false
+  internal var isSearching = false
+    private set
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     savedInstanceState?.let {
-      searchViewTranslation = it.getFloat("ARG_SEARCH_POSITION")
       tabsTranslation = it.getFloat("ARG_TABS_POSITION")
-      sideIconTranslation = it.getFloat("ARG_SIDE_ICON_POSITION")
       currentPage = it.getInt("ARG_PAGE")
+      isSearching = it.getBoolean("ARG_SEARCHING")
     }
   }
 
@@ -106,10 +97,9 @@ class ProgressMainFragment :
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putFloat("ARG_SEARCH_POSITION", searchViewTranslation)
     outState.putFloat("ARG_TABS_POSITION", tabsTranslation)
-    outState.putFloat("ARG_SIDE_ICON_POSITION", sideIconTranslation)
     outState.putInt("ARG_PAGE", currentPage)
+    outState.putBoolean("ARG_SEARCHING", isSearching)
   }
 
   override fun onResume() {
@@ -119,11 +109,7 @@ class ProgressMainFragment :
 
   override fun onPause() {
     enableUi()
-    with(binding) {
-      tabsTranslation = progressMainTabs.translationY
-      searchViewTranslation = progressMainSearchView.translationY
-      sideIconTranslation = progressMainSideIcons.translationY
-    }
+    tabsTranslation = binding.progressMainTabs.translationY
     super.onPause()
   }
 
@@ -138,34 +124,23 @@ class ProgressMainFragment :
 
   private fun setupView() {
     with(binding) {
-      with(progressMainSearchIcon) {
-        onClick { if (!isSearching) enterSearch() else exitSearch() }
-      }
-
-      with(progressMainSearchView) {
-        hint = getString(R.string.textSearchFor)
-        settingsIconVisible = true
-        mdbListIconVisible = true
-        isClickable = false
-        onClick { openMainSearch() }
-        onSettingsClickListener = { openSettings() }
-        onMdbListClickListener = { openMdbListSync() }
-      }
-
-      with(progressMainSearchLocalView) {
-        onCloseClickListener = { exitSearch() }
-      }
-
       with(progressMainPagerModeTabs) {
         configure(trackingMode)
+        filter.run {
+          bind(R.string.textFilterShows, isSearching, viewModel::onSearchQuery)
+          onOpenClickListener = { enterSearch() }
+          onCloseClickListener = { exitSearch() }
+        }
         onModeSelected = { mode = it }
+        onProfileClick = {
+          exitSearch()
+          openProfile()
+        }
         selectShows()
       }
 
       progressMainTabs.translationY = tabsTranslation
       progressMainPagerModeTabs.translationY = tabsTranslation
-      progressMainSearchView.translationY = searchViewTranslation
-      progressMainSideIcons.translationY = sideIconTranslation
     }
   }
 
@@ -186,27 +161,10 @@ class ProgressMainFragment :
       progressMainRoot.doOnApplyWindowInsets { _, insets, _, _ ->
         val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
         val statusBarSize = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top + tabletOffset
-        val progressTabsMargin = if (trackingMode.both) {
-          R.dimen.progressSearchViewPadding
-        } else {
-          R.dimen.progressSearchViewPaddingNoModes
-        }
-
-        val progressMainSearchLocalMargin = if (trackingMode.both) {
-          R.dimen.progressSearchLocalViewPadding
-        } else {
-          R.dimen.progressSearchLocalViewPaddingNoModes
-        }
-        (progressMainSearchView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
-        (progressMainSearchLocalView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(progressMainSearchLocalMargin))
         (progressMainPagerModeTabs.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionTabsMargin))
-        arrayOf(progressMainTabs, progressMainSideIcons).forEach {
-          val margin = statusBarSize + dimenToPx(progressTabsMargin)
-          (it.layoutParams as ViewGroup.MarginLayoutParams).updateMargins(top = margin)
-        }
+        (progressMainTabs.layoutParams as ViewGroup.MarginLayoutParams)
+          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.progressSearchViewPadding))
       }
     }
   }
@@ -221,26 +179,6 @@ class ProgressMainFragment :
         activity?.onBackPressed()
       }
     }
-  }
-
-  private fun openMainSearch() {
-    with(binding) {
-      disableUi()
-      hideNavigation()
-      progressMainPagerModeTabs.fadeOut(duration = 200).add(animations)
-      progressMainTabs.fadeOut(duration = 200).add(animations)
-      progressMainSideIcons.fadeOut(duration = 200).add(animations)
-      progressMainPager
-        .fadeOut(duration = 200) {
-          navigateToSafe(R.id.actionProgressFragmentToSearch)
-        }.add(animations)
-    }
-  }
-
-  fun openMdbListSync() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionProgressFragmentToMdbListSyncFragment)
   }
 
   fun openShowDetails(show: Show) {
@@ -306,41 +244,18 @@ class ProgressMainFragment :
     navigateToSafe(R.id.actionProgressFragmentToDateSelection, options)
   }
 
-  private fun openSettings() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionProgressFragmentToSettingsFragment)
-  }
-
   private fun enterSearch() {
-    resetTranslations()
-    with(binding) {
-      progressMainSearchLocalView.fadeIn(150)
-      with(progressMainSearchLocalView.binding.searchViewLocalInput) {
-        setText("")
-        doAfterTextChanged { viewModel.onSearchQuery(it?.toString()) }
-        visible()
-        showKeyboard()
-        requestFocus()
-      }
-    }
     isSearching = true
+    resetTranslations()
+    binding.progressMainPagerModeTabs.filter.open()
     childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onEnterSearch() }
   }
 
   private fun exitSearch() {
     isSearching = false
-    childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onExitSearch() }
     resetTranslations()
-    with(binding) {
-      progressMainSearchLocalView.gone()
-      with(progressMainSearchLocalView.binding.searchViewLocalInput) {
-        setText("")
-        gone()
-        hideKeyboard()
-        clearFocus()
-      }
-    }
+    binding.progressMainPagerModeTabs.filter.close()
+    childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onExitSearch() }
   }
 
   fun toggleCalendarMode() {
@@ -363,11 +278,8 @@ class ProgressMainFragment :
     if (view == null) return
     with(binding) {
       arrayOf(
-        progressMainSearchView,
         progressMainTabs,
         progressMainPagerModeTabs,
-        progressMainSideIcons,
-        progressMainSearchLocalView,
       ).forEach {
         it
           .animate()
@@ -383,10 +295,7 @@ class ProgressMainFragment :
     childFragmentManager.fragments.forEach { (it as? OnScrollResetListener)?.onScrollReset() }
 
   private fun render(uiState: ProgressMainUiState) {
-    with(binding) {
-      progressMainSearchView.setMdbListProgress(uiState.isSyncing, withIcon = true)
-      progressMainSearchView.isEnabled = !uiState.isSyncing
-    }
+    binding.progressMainPagerModeTabs.setSyncing(uiState.isSyncing)
   }
 
   private fun handleEvent(event: Event<*>) {

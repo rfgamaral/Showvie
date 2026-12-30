@@ -4,8 +4,11 @@ import android.content.Context
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.michaldrabik.repository.RatingPromptsRepository
+import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.events.EventsManager
+import com.michaldrabik.ui_base.events.MdbListSyncError
+import com.michaldrabik.ui_base.events.MdbListSyncResult
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.RatingRemindersChanged
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncRunner
@@ -14,9 +17,13 @@ import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
+import java.io.IOException
 
 class MdbListSyncWorkerTest {
   private val events = mockk<EventsManager>(relaxUnitFun = true)
@@ -26,6 +33,7 @@ class MdbListSyncWorkerTest {
   private val collection = mockk<MdbListCollection>(relaxUnitFun = true)
   private val lists = mockk<MdbListLists>(relaxUnitFun = true)
   private val quickSync = mockk<QuickSyncRunner>()
+  private val sync = MutableStateFlow<MdbListStatus.Sync?>(null)
 
   @Test
   fun `opening the app releases reminders after ratings and before the rest of the library`() =
@@ -57,6 +65,22 @@ class MdbListSyncWorkerTest {
       }
     }
 
+  @Test
+  fun `a first sync that fails is reported and no longer shown as running`() =
+    runBlocking {
+      coEvery { quickSync.run() } coAnswers {
+        assertEquals(MdbListStatus.Sync(isUpload = false), sync.value)
+        throw IOException()
+      }
+      foregroundSync().doWork()
+
+      coVerifyOrder {
+        events.sendEvent(MdbListSyncError)
+        events.sendEvent(MdbListSyncResult(R.string.textMdbListSyncError, isError = true))
+      }
+      assertNull(sync.value)
+    }
+
   private fun foregroundSync(): MdbListSyncWorker {
     val params = mockk<WorkerParameters>(relaxed = true)
     every { params.inputData } returns workDataOf("automatic" to true, "MDBLIST_FOREGROUND" to true)
@@ -68,7 +92,10 @@ class MdbListSyncWorkerTest {
         every { syncLock } returns Mutex()
         coEvery { shouldCheck(true) } returns true
       },
-      session = mockk { every { isAuthorized() } returns true },
+      session = mockk {
+        every { isAuthorized() } returns true
+        every { isRateLimited } returns false
+      },
       remote = mockk(relaxed = true),
       events = events,
       history = history,
@@ -78,6 +105,7 @@ class MdbListSyncWorkerTest {
       ratingPrompts = prompts,
       quickSync = quickSync,
       uploads = mockk(),
+      syncStatus = mockk { every { sync } returns this@MdbListSyncWorkerTest.sync },
       preferences = mockk(relaxed = true),
     )
   }

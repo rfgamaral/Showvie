@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">المزامنة الآن</string>
+  <string name="textMdbListSyncDescription">اتصل لمزامنة سجل المشاهدة وقائمة المشاهدة والتقييمات والمسلسلات المتروكة والمعلّقة والقوائم المخصّصة.</string>
+  <string name="textMdbListSyncLastTimestamp">وقت آخر مزامنة: %s</string>
+  <string name="textMdbListWaiting">في انتظار المزامنة الأولى.</string>
+  <string name="textMdbListPending">في انتظار رفع تغييراتك.</string>
+  <string name="textMdbListChanged">تغيّرت بياناتك.</string>
+</resources>

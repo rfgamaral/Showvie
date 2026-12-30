@@ -37,13 +37,11 @@ import com.michaldrabik.ui_base.utilities.extensions.enableUi
 import com.michaldrabik.ui_base.utilities.extensions.fadeIf
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
-import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.updateTopMargin
-import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_lists.R
@@ -81,7 +79,6 @@ class ListsFragment :
   private var adapter: ListsAdapter? = null
   private var layoutManager: LayoutManager? = null
 
-  private var searchViewTranslation = 0F
   private var tabsTranslation = 0F
   private var isFabHidden = false
   private var isSearching = false
@@ -90,7 +87,6 @@ class ListsFragment :
     super.onCreate(savedInstanceState)
 
     savedInstanceState?.let {
-      searchViewTranslation = it.getFloat("ARG_SEARCH_POSITION")
       tabsTranslation = it.getFloat("ARG_TABS_POSITION")
       isFabHidden = it.getBoolean("ARG_FAB_HIDDEN")
       isSearching = it.getBoolean("ARG_SEARCHING")
@@ -120,7 +116,6 @@ class ListsFragment :
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putFloat("ARG_SEARCH_POSITION", searchViewTranslation)
     outState.putFloat("ARG_TABS_POSITION", tabsTranslation)
     outState.putBoolean("ARG_FAB_HIDDEN", isFabHidden)
     outState.putBoolean("ARG_SEARCHING", isSearching)
@@ -130,7 +125,6 @@ class ListsFragment :
     enableUi()
     with(binding) {
       tabsTranslation = fragmentListsModeTabs.translationY
-      searchViewTranslation = fragmentListsSearchView.translationY
       isFabHidden = fragmentListsCreateListButton.visibility != VISIBLE
     }
     super.onPause()
@@ -138,19 +132,18 @@ class ListsFragment :
 
   private fun setupView() {
     with(binding) {
-      fragmentListsSearchView.run {
-        hint = getString(R.string.textSearchFor)
-        onSettingsClickListener = { openSettings() }
-      }
-      with(fragmentListsSearchLocalView) {
-        bind(isSearching, viewModel::onSearchQuery)
-        translationY = tabsTranslation
-        onCloseClickListener = { exitSearch() }
-      }
-      fragmentListsIcons.visibleIf(!isSearching)
       fragmentListsModeTabs.run {
         onModeSelected = { (requireActivity() as ModeHost).setMode(it, force = true) }
+        onProfileClick = {
+          exitSearch()
+          openProfile()
+        }
         configure(trackingMode, withLists = true)
+        filter.run {
+          bind(R.string.textFilterLists, isSearching, viewModel::onSearchQuery)
+          onOpenClickListener = { enterSearch() }
+          onCloseClickListener = { exitSearch() }
+        }
         selectLists()
       }
       fragmentListsCreateListButton.run {
@@ -160,14 +153,9 @@ class ListsFragment :
       fragmentListsFilters.onSortClickListener = { sortOrder, sortType ->
         showSortOrderDialog(sortOrder, sortType)
       }
-      fragmentListsSearchButton.run {
-        onClick { if (!isSearching) enterSearch() else exitSearch() }
-      }
-      fragmentListsSearchView.onClick { openMainSearch() }
 
-      fragmentListsSearchView.translationY = searchViewTranslation
       fragmentListsModeTabs.translationY = tabsTranslation
-      fragmentListsIcons.translationY = tabsTranslation
+      fragmentListsFilters.translationY = tabsTranslation
     }
   }
 
@@ -182,11 +170,8 @@ class ListsFragment :
             top = statusBarSize + dimenToPx(R.dimen.listsRecyclerPaddingTop),
             bottom = inset.bottom + dimenToPx(R.dimen.listsBottomPadding),
           )
-        fragmentListsSearchView.applyWindowInsetBehaviour(dimenToPx(R.dimen.spaceNormal) + statusBarSize)
-        fragmentListsSearchView.updateTopMargin(dimenToPx(R.dimen.spaceMedium) + statusBarSize)
         fragmentListsModeTabs.updateTopMargin(dimenToPx(R.dimen.collectionTabsMargin) + statusBarSize)
-        fragmentListsIcons.updateTopMargin(dimenToPx(R.dimen.listsIconsPadding) + statusBarSize)
-        fragmentListsSearchLocalView.updateTopMargin(dimenToPx(R.dimen.listsSearchLocalViewPadding) + statusBarSize)
+        fragmentListsFilters.updateTopMargin(dimenToPx(R.dimen.listsFiltersPadding) + statusBarSize)
         fragmentListsEmptyView.root.updateTopMargin(statusBarSize)
         fragmentListsSnackHost.updateLayoutParams<MarginLayoutParams> {
           updateMargins(bottom = inset.bottom + dimenToPx(R.dimen.listsFabBottomPadding))
@@ -258,22 +243,19 @@ class ListsFragment :
   }
 
   private fun enterSearch() {
+    isSearching = true
     resetTranslations()
     with(binding) {
-      fragmentListsSearchLocalView.open()
-      fragmentListsIcons.gone()
+      fragmentListsModeTabs.filter.open()
       fragmentListsRecycler.smoothScrollToPosition(0)
     }
-    isSearching = true
   }
 
   private fun exitSearch() {
+    isSearching = false
+    resetTranslations()
     with(binding) {
-      isSearching = false
-      resetTranslations()
-      fragmentListsSearchLocalView.close()
-      fragmentListsIcons.visible()
-      fragmentListsRecycler.translationY = 0F
+      fragmentListsModeTabs.filter.close()
       fragmentListsRecycler.postDelayed(200) { layoutManager?.scrollToPosition(0) }
     }
   }
@@ -299,7 +281,7 @@ class ListsFragment :
       with(binding) {
         items?.let {
           fragmentListsEmptyView.root.fadeIf(it.isEmpty() && !isSearching)
-          fragmentListsSearchButton.visibleIf(it.isNotEmpty() || isSearching)
+          fragmentListsModeTabs.filter.visibleIf(it.isNotEmpty() || isSearching)
 
           val resetScroll = resetScroll.consume() == true
           adapter?.setItems(it, resetScroll)
@@ -307,42 +289,20 @@ class ListsFragment :
         sortOrder?.let {
           fragmentListsFilters.setSorting(it.first, it.second)
         }
-        isSyncing?.let {
-          fragmentListsSearchView.setMdbListProgress(it)
-          fragmentListsSearchView.isEnabled = !it
-        }
+        isSyncing?.let { fragmentListsModeTabs.setSyncing(it) }
       }
-    }
-  }
-
-  private fun openMainSearch() {
-    disableUi()
-    hideNavigation()
-    with(binding) {
-      fragmentListsModeTabs.fadeOut(duration = 200).add(animations)
-      fragmentListsIcons.fadeOut(duration = 200).add(animations)
-      fragmentListsRecycler
-        .fadeOut(duration = 200) {
-          super.navigateTo(R.id.actionListsFragmentToSearch, null)
-        }.add(animations)
     }
   }
 
   private fun openListDetails(listItem: ListsItem) {
     disableUi()
     hideNavigation()
-    binding.fragmentListsSearchLocalView.dismissKeyboard()
+    binding.fragmentListsModeTabs.filter.dismissKeyboard()
     binding.fragmentListsRoot
       .fadeOut(150) {
         val bundle = bundleOf(ARG_LIST to listItem.list)
         navigateToSafe(R.id.actionListsFragmentToDetailsFragment, bundle)
       }.add(animations)
-  }
-
-  private fun openSettings() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionListsFragmentToSettingsFragment)
   }
 
   private fun openCreateList() {
@@ -354,10 +314,8 @@ class ListsFragment :
     if (view == null) return
     with(binding) {
       arrayOf(
-        fragmentListsSearchView,
         fragmentListsModeTabs,
-        fragmentListsIcons,
-        fragmentListsSearchLocalView,
+        fragmentListsFilters,
       ).forEach {
         it
           .animate()

@@ -88,6 +88,11 @@ abstract class BaseFragment<T : ViewModel>(
     navController.navigate(destination, bundle)
   }
 
+  protected fun openProfile() {
+    hideNavigation()
+    navigateTo(R.id.actionNavigateProfileFragment)
+  }
+
   override fun isTipShown(tip: Tip) = (requireActivity() as TipsHost).isTipShown(tip)
 
   override fun showTip(tip: Tip) = (requireActivity() as TipsHost).showTip(tip)

@@ -14,6 +14,7 @@
   <string name="textSettingsMdbListQuickSyncSummary">Upload automatisk ændringer til MDBList, så snart du foretager dem i Showvie.</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Synkroniser fjernelser</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Spørg, om elementer også skal fjernes fra MDBList. Når Upload med det samme er slået til, synkroniseres fjernelser fra egne lister og Hurtigt fremskridt automatisk.</string>
+  <string name="textSettingsMdbListUploadTitle">Upload eksisterende data</string>
   <string name="textSettingsGeneral">Generelt og udseende</string>
   <string name="textSettingsTracking">Sporing</string>
   <string name="textSettingsRecentShowsTitle">Senest Tilføjet Antal</string>

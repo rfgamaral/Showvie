@@ -21,7 +21,6 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
-import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.updateTopMargin
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Show
@@ -46,7 +45,6 @@ class FollowedShowsFragment :
   override val viewModel by viewModels<FollowedShowsViewModel>()
   private val binding by viewBinding(FragmentFollowedShowsBinding::bind)
 
-  private var searchViewTranslation = 0F
   private var tabsViewTranslation = 0F
   private var currentPage = 0
   internal var isSearching = false
@@ -56,7 +54,6 @@ class FollowedShowsFragment :
     super.onCreate(savedInstanceState)
 
     savedInstanceState?.let {
-      searchViewTranslation = it.getFloat("ARG_SEARCH_POSITION")
       tabsViewTranslation = it.getFloat("ARG_TABS_POSITION")
       currentPage = it.getInt("ARG_PAGE")
       isSearching = it.getBoolean("ARG_SEARCHING")
@@ -83,7 +80,6 @@ class FollowedShowsFragment :
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putFloat("ARG_SEARCH_POSITION", searchViewTranslation)
     outState.putFloat("ARG_TABS_POSITION", tabsViewTranslation)
     outState.putInt("ARG_PAGE", currentPage)
     outState.putBoolean("ARG_SEARCHING", isSearching)
@@ -97,7 +93,6 @@ class FollowedShowsFragment :
   override fun onPause() {
     enableUi()
     tabsViewTranslation = binding.followedShowsTabs.translationY
-    searchViewTranslation = binding.followedShowsSearchView.translationY
     super.onPause()
   }
 
@@ -108,38 +103,29 @@ class FollowedShowsFragment :
 
   private fun setupView() {
     with(binding) {
-      followedShowsSearchView.run {
-        hint = getString(R.string.textSearchFor)
-        statsIconVisible = true
-        onClick { openMainSearch() }
-        onSettingsClickListener = { openSettings() }
-        onStatsClickListener = { openStatistics() }
-      }
-      with(followedShowsSearchLocalView) {
-        bind(isSearching, viewModel::onSearchQuery)
-        translationY = tabsViewTranslation
-        onCloseClickListener = { exitSearch() }
-      }
       followedShowsModeTabs.run {
         onModeSelected = { mode = it }
         onListsSelected = { navigateTo(R.id.actionNavigateListsFragment) }
+        onProfileClick = {
+          exitSearch()
+          openProfile()
+        }
         configure(trackingMode, withLists = true)
+        filter.run {
+          bind(R.string.textFilterShows, isSearching, viewModel::onSearchQuery)
+          onOpenClickListener = { enterSearch() }
+          onCloseClickListener = { exitSearch() }
+        }
         selectShows()
       }
-      followedShowsSearchIcon.onClick {
-        if (!isSearching) enterSearch() else exitSearch()
-      }
-      followedShowsSearchView.translationY = searchViewTranslation
       followedShowsTabs.translationY = tabsViewTranslation
       followedShowsModeTabs.translationY = tabsViewTranslation
-      followedShowsIcons.translationY = tabsViewTranslation
     }
   }
 
   private fun setupPager() {
     with(binding) {
       followedShowsPager.run {
-        translationY = searchOffset()
         offscreenPageLimit = FollowedPagesAdapter.PAGES_COUNT
         adapter = FollowedPagesAdapter(childFragmentManager, requireContext())
         addOnPageChangeListener(pageChangeListener)
@@ -153,12 +139,8 @@ class FollowedShowsFragment :
       followedShowsRoot.doOnApplyWindowInsets { _, insets, _, _ ->
         val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
         val statusBarSize = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top + tabletOffset
-        followedShowsSearchView.applyWindowInsetBehaviour(dimenToPx(R.dimen.spaceNormal) + statusBarSize)
-        followedShowsSearchView.updateTopMargin(dimenToPx(R.dimen.spaceMedium) + statusBarSize)
         followedShowsModeTabs.updateTopMargin(dimenToPx(R.dimen.collectionTabsMargin) + statusBarSize)
         followedShowsTabs.updateTopMargin(dimenToPx(R.dimen.myShowsSearchViewPadding) + statusBarSize)
-        followedShowsIcons.updateTopMargin(dimenToPx(R.dimen.myShowsSearchViewPadding) + statusBarSize)
-        followedShowsSearchLocalView.updateTopMargin(dimenToPx(R.dimen.myShowsSearchLocalViewPadding) + statusBarSize)
       }
     }
   }
@@ -176,43 +158,26 @@ class FollowedShowsFragment :
   }
 
   private fun enterSearch() {
-    binding.followedShowsSearchLocalView.open()
+    binding.followedShowsModeTabs.filter.open()
     setSearching(true)
   }
 
   private fun exitSearch() {
     if (!isSearching) return
-    binding.followedShowsSearchLocalView.close()
+    binding.followedShowsModeTabs.filter.close()
     setSearching(false)
   }
 
   private fun setSearching(active: Boolean) {
     isSearching = active
     resetTranslations()
-    binding.followedShowsPager.translationY = searchOffset()
     childFragmentManager.fragments.forEach { (it as? OnScrollResetListener)?.onScrollReset() }
-  }
-
-  private fun searchOffset() = if (isSearching) dimenToPx(R.dimen.myShowsSearchLocalOffset).toFloat() else 0F
-
-  private fun openMainSearch() {
-    with(binding) {
-      disableUi()
-      hideNavigation()
-      followedShowsModeTabs.fadeOut(duration = 200).add(animations)
-      followedShowsTabs.fadeOut(duration = 200).add(animations)
-      followedShowsIcons.fadeOut(duration = 200).add(animations)
-      followedShowsPager
-        .fadeOut(duration = 200) {
-          super.navigateTo(R.id.actionFollowedShowsFragmentToSearch, null)
-        }.add(animations)
-    }
   }
 
   fun openShowDetails(show: Show) {
     disableUi()
     hideNavigation()
-    binding.followedShowsSearchLocalView.dismissKeyboard()
+    binding.followedShowsModeTabs.filter.dismissKeyboard()
     binding.followedShowsRoot
       .fadeOut(150) {
         val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.tmdbId) }
@@ -231,18 +196,6 @@ class FollowedShowsFragment :
     navigateToSafe(R.id.actionFollowedShowsFragmentToItemMenu, bundle)
   }
 
-  private fun openSettings() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionFollowedShowsFragmentToSettingsFragment)
-  }
-
-  private fun openStatistics() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionFollowedShowsFragmentToStatisticsFragment)
-  }
-
   override fun onTabReselected() {
     if (view == null) return
     resetTranslations(duration = 0)
@@ -256,11 +209,8 @@ class FollowedShowsFragment :
     if (view == null) return
     with(binding) {
       arrayOf(
-        followedShowsSearchView,
         followedShowsTabs,
         followedShowsModeTabs,
-        followedShowsIcons,
-        followedShowsSearchLocalView,
       ).forEach {
         it
           .animate()
@@ -273,10 +223,7 @@ class FollowedShowsFragment :
   }
 
   private fun render(uiState: FollowedShowsUiState) {
-    uiState.isSyncing?.let {
-      binding.followedShowsSearchView.setMdbListProgress(it)
-      binding.followedShowsSearchView.isEnabled = !it
-    }
+    uiState.isSyncing?.let { binding.followedShowsModeTabs.setSyncing(it) }
   }
 
   private val pageChangeListener = object : ViewPager.OnPageChangeListener {

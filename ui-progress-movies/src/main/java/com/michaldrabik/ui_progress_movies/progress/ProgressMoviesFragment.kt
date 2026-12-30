@@ -14,12 +14,15 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
+import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.common.OnScrollResetListener
 import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
+import com.michaldrabik.ui_base.mdblist.MdbListSyncStatus
+import com.michaldrabik.ui_base.mdblist.bindMdbListSync
 import com.michaldrabik.ui_base.utilities.NavigationHost
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.add
@@ -30,6 +33,7 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeIf
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
+import com.michaldrabik.ui_base.utilities.extensions.openMdbListSignIn
 import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.ProgressDateSelectionType.ALWAYS_ASK
@@ -80,6 +84,8 @@ class ProgressMoviesFragment :
     const val OVERSCROLL_OFFSET_TRANSLATION = 4.5F
   }
 
+  @Inject lateinit var session: MdbListSession
+  @Inject lateinit var syncStatus: MdbListSyncStatus
   @Inject lateinit var settings: SettingsViewModeRepository
 
   private val parentViewModel by viewModels<ProgressMoviesMainViewModel>({ requireParentFragment() })
@@ -93,7 +99,7 @@ class ProgressMoviesFragment :
   private var overscroll: IOverScrollDecor? = null
   private var overscrollJob: Job? = null
   private var overscrollEnabled = true
-  private var isSearching = false
+  private val isSearching get() = requireMainFragment().isSearching
 
   override fun onViewCreated(
     view: View,
@@ -114,13 +120,20 @@ class ProgressMoviesFragment :
           launch { messageFlow.collect { showSnack(it) } }
           launch { eventFlow.collect { handleEvent(it) } }
         }
+        launch {
+          syncStatus.status.collect {
+            binding.progressMoviesEmptyView.progressMoviesEmptyMdbListButton.bindMdbListSync(it, session.isConfigured)
+          }
+        }
       }
     }
   }
 
   private fun setupView() {
     with(binding) {
-      progressMoviesEmptyView.progressMoviesEmptyMdbListButton.onClick { requireMainFragment().openMdbListSync() }
+      progressMoviesEmptyView.progressMoviesEmptyMdbListButton.onClick {
+        if (session.isAuthorized()) viewModel.startMdbListSync() else openMdbListSignIn(session, ::showSnack)
+      }
       progressMoviesEmptyView.progressMoviesEmptyDiscoverButton.onClick {
         (requireActivity() as NavigationHost).navigateToDiscover()
       }
@@ -241,24 +254,14 @@ class ProgressMoviesFragment :
         val systemInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 
         statusBarHeight = systemInsets.top + tabletOffset
-        val top = if (trackingMode.both) {
-          R.dimen.progressMoviesTabsViewPadding
-        } else {
-          R.dimen.progressMoviesTabsViewPaddingNoModes
-        }
-        val overscroll = if (trackingMode.both) {
-          R.dimen.progressMoviesOverscrollPadding
-        } else {
-          R.dimen.progressMoviesOverscrollPaddingNoModes
-        }
         progressMoviesMainRecycler.updatePadding(
-          top = statusBarHeight + dimenToPx(top),
+          top = statusBarHeight + dimenToPx(R.dimen.progressMoviesTabsViewPadding),
           bottom = systemInsets.bottom + dimenToPx(R.dimen.bottomNavigationHeightPadded),
         )
         (progressMoviesEmptyView.rootLayout.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarHeight + dimenToPx(R.dimen.spaceBig))
         (progressMoviesOverscroll.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarHeight + dimenToPx(overscroll))
+          .updateMargins(top = statusBarHeight + dimenToPx(R.dimen.progressMoviesOverscrollPadding))
       }
     }
   }
@@ -280,9 +283,6 @@ class ProgressMoviesFragment :
   }
 
   override fun onEnterSearch() {
-    isSearching = true
-
-    binding.progressMoviesMainRecycler.translationY = dimenToPx(R.dimen.progressMoviesSearchLocalOffset).toFloat()
     binding.progressMoviesMainRecycler.smoothScrollToPosition(0)
 
     overscroll?.detach()
@@ -290,9 +290,6 @@ class ProgressMoviesFragment :
   }
 
   override fun onExitSearch() {
-    isSearching = false
-
-    binding.progressMoviesMainRecycler.translationY = 0F
     binding.progressMoviesMainRecycler.smoothScrollToPosition(0)
 
     setupOverscroll()

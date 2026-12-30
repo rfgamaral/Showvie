@@ -12,7 +12,6 @@
   <string name="textResumeShow">استئناف</string>
   <string name="textNoNextEpisode">الحلقة التالية غير متاحة</string>
   <string name="textEpisodeInfo">تفاصيل الحلقة</string>
-  <string name="textMdbListSynchronize">إستيراد البيانات من MDBList</string>
   <string name="textProgressEmpty">قائمة <b>مستوى التقدم</b> فارغة حالياً.\n\nإذهب إلى صفحة <b>إكتشف</b> لإضافة مسلسلات، أو اِستورد البيانات من MDBList.</string>
   <string name="textNewSeason">إفتتاحية الموسم</string>
   <string name="textPremieres">العروض الأولى</string>

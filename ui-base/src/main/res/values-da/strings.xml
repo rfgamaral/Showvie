@@ -135,7 +135,7 @@
   <string name="channelMoviesDescription">Meddelelser om film</string>
   <string name="textMdbListSync">MDBList Synkronisering</string>
   <string name="textMdbListUploadTitle">Upload eksisterende data til MDBList?</string>
-  <string name="textMdbListUploadMessage">Showvie har fundet data på denne enhed, som kan uploades.\n\n%1$s\n\nDu kan også gøre det senere i MDBList-synkronisering.</string>
+  <string name="textMdbListUploadMessage">Showvie har fundet data på denne enhed, som kan uploades.\n\n%1$s\n\nDu kan også gøre det senere i Indstillinger.</string>
   <string name="textMdbListUploadMovies">Sete film · %1$d</string>
   <string name="textMdbListUploadEpisodes">Sete afsnit · %1$d</string>
   <string name="textMdbListUploadWatchlist">Titler i Se senere · %1$d</string>
@@ -148,6 +148,8 @@
   <string name="textMdbListUploadChanged">Dine data er ændret. Gennemgå dem igen, før du uploader.</string>
   <string name="textMdbListSyncComplete">Synkronisering fuldført.</string>
   <string name="textMdbListSyncRunning">Kører…</string>
+  <string name="textMdbListSynchronize">Importer fra MDBList</string>
+  <string name="textMdbListOffline">Du er offline.</string>
   <string name="textMdbListSyncError">MDBList synkronisering mislykkedes.</string>
   <string name="textMdbListSyncErrorFull">Synkroniseringen med MDBList kunne ikke fuldføres. Tjek din forbindelse og din konto, og prøv igen.</string>
   <string name="textRemoveFromMdbList">Fjern fra MDBList?</string>

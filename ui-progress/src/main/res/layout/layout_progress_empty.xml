@@ -49,6 +49,8 @@
     android:layout_gravity="center"
     android:text="@string/textMdbListSynchronize"
     android:textColor="?android:attr/textColorPrimary"
+    app:iconGravity="textStart"
+    app:iconTint="@null"
     app:rippleColor="?android:attr/textColorPrimary"
     />
 

@@ -12,7 +12,6 @@
   <string name="textResumeShow">Jatka</string>
   <string name="textNoNextEpisode">Seuraava jakso ei ole saatavilla</string>
   <string name="textEpisodeInfo">Tiedot</string>
-  <string name="textMdbListSynchronize">Tuo MDBList:sta</string>
   <string name="textProgressEmpty"><b>Katselutila</b> on tyhjä.\n\nLisää sarjoja <b>Etsi</b>-osiosta tai tuo MDBList-kokoelmasi.</string>
   <string name="textNewSeason">Kauden aloitus</string>
   <string name="textPremieres">Ensiesitykset</string>

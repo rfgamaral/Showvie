@@ -14,6 +14,7 @@
   <string name="textSettingsMdbListQuickSyncSummary">Enviar automaticamente as alterações para o MDBList à medida que as fazes no Showvie.</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Sincronizar remoções</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Perguntar se também queres remover os itens do MDBList. Com o envio imediato, as remoções nas listas personalizadas e no Progresso rápido são sincronizadas automaticamente.</string>
+  <string name="textSettingsMdbListUploadTitle">Enviar dados existentes</string>
   <string name="textSettingsGeneral">Geral e interface</string>
   <string name="textSettingsTracking">Acompanhamento</string>
   <string name="textSettingsRecentShowsTitle">Itens recentes</string>

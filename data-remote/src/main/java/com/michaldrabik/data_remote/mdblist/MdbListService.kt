@@ -18,6 +18,7 @@ import com.michaldrabik.data_remote.mdblist.model.MoviePlays
 import com.michaldrabik.data_remote.mdblist.model.MovieState
 import com.michaldrabik.data_remote.mdblist.model.PlayRemoval
 import com.michaldrabik.data_remote.mdblist.model.Posted
+import com.michaldrabik.data_remote.mdblist.model.Profile
 import com.michaldrabik.data_remote.mdblist.model.RatingItem
 import com.michaldrabik.data_remote.mdblist.model.RemovePlays
 import com.michaldrabik.data_remote.mdblist.model.SavedList
@@ -42,6 +43,11 @@ internal interface MdbListService {
     @Path("type") type: String,
     @Path("id") id: String,
   ): Media
+
+  @GET("users/{username}")
+  suspend fun profile(
+    @Path("username") username: String,
+  ): Profile
 
   @GET("discussion/tmdb/{type}/{id}?limit=100")
   suspend fun discussion(

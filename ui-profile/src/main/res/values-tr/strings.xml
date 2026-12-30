@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Şimdi Eşitle</string>
+  <string name="textMdbListSyncDescription">İzleme geçmişinizi, izleme listenizi, oylarınızı, bıraktığınız veya beklemeye aldığınız dizileri ve özel listelerinizi eşitlemek için bağlanın.</string>
+  <string name="textMdbListSyncLastTimestamp">Son Eşitleme: %s</string>
+  <string name="textMdbListWaiting">İlk eşitleme bekleniyor.</string>
+  <string name="textMdbListPending">Değişiklikleriniz yüklenmeyi bekliyor.</string>
+  <string name="textMdbListChanged">Verileriniz değişti.</string>
+</resources>

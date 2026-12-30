@@ -149,7 +149,7 @@
   <string name="channelMoviesDescription">Объявления о фильмах</string>
   <string name="textMdbListSync">Синхронизация MDBList</string>
   <string name="textMdbListUploadTitle">Отправить имеющиеся данные в MDBList?</string>
-  <string name="textMdbListUploadMessage">Showvie нашёл на этом устройстве данные для отправки.\n\n%1$s\n\nИх можно отправить и позже в разделе «Синхронизация MDBList».</string>
+  <string name="textMdbListUploadMessage">Showvie нашёл на этом устройстве данные для отправки.\n\n%1$s\n\nИх можно отправить и позже в настройках.</string>
   <string name="textMdbListUploadMovies">Просмотренные фильмы · %1$d</string>
   <string name="textMdbListUploadEpisodes">Просмотренные серии · %1$d</string>
   <string name="textMdbListUploadWatchlist">Записи в списке «Буду смотреть» · %1$d</string>
@@ -162,6 +162,8 @@
   <string name="textMdbListUploadChanged">Данные изменились. Проверьте их ещё раз перед отправкой.</string>
   <string name="textMdbListSyncComplete">Синхронизация успешно завершена.</string>
   <string name="textMdbListSyncRunning">Запуск…</string>
+  <string name="textMdbListSynchronize">Импортировать из MDBList</string>
+  <string name="textMdbListOffline">Нет подключения к интернету.</string>
   <string name="textMdbListSyncError">Сбой синхронизации MDBList.</string>
   <string name="textMdbListSyncErrorFull">Не удалось завершить синхронизацию с MDBList. Проверьте подключение и учётную запись, затем повторите попытку.</string>
   <string name="textRemoveFromMdbList">Удалить из MDBList?</string>

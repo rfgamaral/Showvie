@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Sincronizar Ahora</string>
+  <string name="textMdbListSyncDescription">Conecta tu cuenta para sincronizar el historial, los pendientes, las valoraciones, las series abandonadas y en espera y las listas personalizadas.</string>
+  <string name="textMdbListSyncLastTimestamp">Última sincronización: %s</string>
+  <string name="textMdbListWaiting">Esperando la primera sincronización.</string>
+  <string name="textMdbListPending">Esperando para subir tus cambios.</string>
+  <string name="textMdbListChanged">Tus datos han cambiado.</string>
+</resources>

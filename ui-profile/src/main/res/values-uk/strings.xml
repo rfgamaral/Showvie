@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Синхронізувати</string>
+  <string name="textMdbListSyncDescription">Підключіться, щоб синхронізувати історію переглядів, список «На потім», оцінки, покинуті й призупинені серіали та власні списки.</string>
+  <string name="textMdbListSyncLastTimestamp">Востаннє синхронізовано: %s</string>
+  <string name="textMdbListWaiting">Очікування першої синхронізації.</string>
+  <string name="textMdbListPending">Зміни чекають на надсилання.</string>
+  <string name="textMdbListChanged">Дані змінилися.</string>
+</resources>

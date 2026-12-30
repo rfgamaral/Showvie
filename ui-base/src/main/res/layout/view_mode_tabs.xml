@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge
   xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
@@ -8,49 +9,107 @@
   tools:parentTag="android.widget.LinearLayout"
   >
 
-  <TextView
-    android:id="@+id/viewShows"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:gravity="center"
-    android:layout_marginEnd="12dp"
-    android:text="@string/textShows"
-    android:textColor="?android:attr/textColorPrimary"
-    android:textSize="25sp"
-    android:textStyle="bold"
-    />
-
-  <TextView
-    android:id="@+id/viewMovies"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:gravity="center"
-    android:layout_marginEnd="12dp"
-    android:text="@string/textMovies"
-    android:textColor="?android:attr/textColorSecondary"
-    android:textSize="25sp"
-    android:textStyle="bold"
-    />
-
-  <Space
-    android:id="@+id/viewSpacer"
+  <FrameLayout
     android:layout_width="0dp"
-    android:layout_height="match_parent"
+    android:layout_height="@dimen/modeTabsHeight"
     android:layout_weight="1"
-    />
+    android:clipChildren="false"
+    >
 
-  <TextView
-    android:id="@+id/viewLists"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginEnd="2dp"
-    android:gravity="end"
-    android:text="@string/textLists"
-    android:textColor="?android:attr/textColorSecondary"
-    android:textSize="25sp"
-    android:textStyle="bold"
-    android:visibility="gone"
-    tools:visibility="visible"
-    />
+    <LinearLayout
+      android:id="@+id/viewTabs"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_vertical"
+      android:layout_marginEnd="@dimen/tabsFilterSize"
+      android:orientation="horizontal"
+      >
+
+      <TextView
+        android:id="@+id/viewShows"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/textShows"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        />
+
+      <TextView
+        android:id="@+id/viewMovies"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/textMovies"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        />
+
+      <TextView
+        android:id="@+id/viewLists"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/textLists"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:visibility="visible"
+        />
+
+    </LinearLayout>
+
+    <com.michaldrabik.ui_base.common.views.TabsFilterView
+      android:id="@+id/viewTabsFilter"
+      android:layout_width="match_parent"
+      android:layout_height="@dimen/tabsFilterSize"
+      android:layout_gravity="center_vertical"
+      android:visibility="gone"
+      />
+
+  </FrameLayout>
+
+  <FrameLayout
+    android:id="@+id/viewProfile"
+    android:layout_width="@dimen/modeTabsHeight"
+    android:layout_height="@dimen/modeTabsHeight"
+    android:contentDescription="@string/textProfile"
+    >
+
+    <com.michaldrabik.ui_base.common.views.AvatarView
+      android:id="@+id/viewProfileAvatar"
+      android:layout_width="34dp"
+      android:layout_height="34dp"
+      android:layout_gravity="end|center_vertical"
+      android:layout_marginEnd="3dp"
+      />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+      android:id="@+id/viewProfileSync"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="end|center_vertical"
+      android:importantForAccessibility="no"
+      android:indeterminate="true"
+      android:visibility="gone"
+      app:indicatorColor="?attr/colorAccent"
+      app:indicatorInset="0dp"
+      app:indicatorSize="40dp"
+      app:trackThickness="2dp"
+      tools:visibility="visible"
+      />
+
+  </FrameLayout>
 
 </merge>

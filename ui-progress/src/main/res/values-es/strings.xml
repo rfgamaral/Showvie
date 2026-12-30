@@ -12,7 +12,6 @@
   <string name="textResumeShow">Retomar</string>
   <string name="textNoNextEpisode">No hay otro episodio disponible</string>
   <string name="textEpisodeInfo">Detalles</string>
-  <string name="textMdbListSynchronize">Importar desde MDBList</string>
   <string name="textProgressEmpty">Tu <b>Progreso</b> actualmente está vacío.\n\nVisita la pestaña <b>Descubrir</b> para añadir series o importar tu colección de MDBList.</string>
   <string name="textNewSeason">Estreno</string>
   <string name="textPremieres">Estrenos</string>

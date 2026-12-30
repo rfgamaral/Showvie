@@ -135,7 +135,7 @@
   <string name="channelMoviesDescription">Filmlerle ilgili duyurular</string>
   <string name="textMdbListSync">MDBList Eşitlemesi</string>
   <string name="textMdbListUploadTitle">Mevcut veriler MDBList’e yüklensin mi?</string>
-  <string name="textMdbListUploadMessage">Showvie bu cihazda yüklenebilecek veriler buldu.\n\n%1$s\n\nBu işlemi daha sonra MDBList Eşitlemesi bölümünden de yapabilirsiniz.</string>
+  <string name="textMdbListUploadMessage">Showvie bu cihazda yüklenebilecek veriler buldu.\n\n%1$s\n\nBu işlemi daha sonra Ayarlar bölümünden de yapabilirsiniz.</string>
   <string name="textMdbListUploadMovies">İzlenen filmler · %1$d</string>
   <string name="textMdbListUploadEpisodes">İzlenen bölümler · %1$d</string>
   <string name="textMdbListUploadWatchlist">İzleme listesindeki öğeler · %1$d</string>
@@ -148,6 +148,8 @@
   <string name="textMdbListUploadChanged">Verileriniz değişti. Yüklemeden önce tekrar inceleyin.</string>
   <string name="textMdbListSyncComplete">Eşitleme başarıyla tamamlandı.</string>
   <string name="textMdbListSyncRunning">Çalışıyor…</string>
+  <string name="textMdbListSynchronize">MDBList hizmetinden aktar</string>
+  <string name="textMdbListOffline">Çevrimdışısınız.</string>
   <string name="textMdbListSyncError">MDBList eşitlemesi başarısız.</string>
   <string name="textMdbListSyncErrorFull">MDBList ile eşitleme tamamlanamadı. Bağlantınızı ve hesabınızı kontrol edip tekrar deneyin.</string>
   <string name="textRemoveFromMdbList">MDBList\'den silinsin mi?</string>

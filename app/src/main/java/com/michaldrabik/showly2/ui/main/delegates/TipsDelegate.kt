@@ -62,7 +62,7 @@ class MainTipsDelegate :
 
   private fun View.alignWith(item: View) {
     item.addOnLayoutChangeListener { _, left, _, right, _, _, _, _, _ ->
-      translationX = (left + right - binding.bottomMenuView.width) / 2F
+      translationX = binding.bottomMenuView.left + (left + right - binding.bottomNavigationWrapper.width) / 2F
     }
   }
 

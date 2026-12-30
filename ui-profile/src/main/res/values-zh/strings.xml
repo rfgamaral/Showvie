@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">立即同步</string>
+  <string name="textMdbListSyncDescription">连接后即可同步观看历史、待看列表、评分、已弃剧和暂缓观看的剧集以及自定义列表。</string>
+  <string name="textMdbListSyncLastTimestamp">上次同步：%s</string>
+  <string name="textMdbListWaiting">正在等待首次同步。</string>
+  <string name="textMdbListPending">更改正在等待上传。</string>
+  <string name="textMdbListChanged">数据已更改。</string>
+</resources>

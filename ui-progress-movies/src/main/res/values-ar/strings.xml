@@ -5,6 +5,5 @@
   <string name="textMoviesCalendarEmpty">لا توجد أفلام جديدة قريبًا.</string>
   <string name="textMoviesCalendarRecentsEmpty">لا توجد أفلام صدرت مؤخرًا.</string>
   <string name="textDiscoverMovies">إكتشف أفلام</string>
-  <string name="textMoviesMdbListSynchronize">إستيراد البيانات من MDBList</string>
   <string name="textMoviesProgressEmpty">قائمة <b>مستوى التقدم</b> فارغة حالياً.\n\nإذهب إلى صفحة <b>إكتشف</b> لإضافة أفلام، أو اِستورد البيانات من MDBList.</string>
 </resources>

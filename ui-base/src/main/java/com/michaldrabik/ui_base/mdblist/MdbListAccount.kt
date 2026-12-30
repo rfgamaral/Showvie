@@ -9,6 +9,7 @@ import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListConnected
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncWorker
+import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_model.MdbListSyncSchedule
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -30,6 +31,13 @@ class MdbListAccount @Inject constructor(
 
   suspend fun checkOnOpen() {
     if (shouldCheck(foreground = true)) MdbListSyncWorker.scheduleCheck(workManager)
+    if (session.isAuthorized() && !session.hasProfile) {
+      try {
+        session.refreshProfile()
+      } catch (error: Exception) {
+        rethrowCancellation(error)
+      }
+    }
   }
 
   suspend fun setAutomaticImport(enabled: Boolean) {

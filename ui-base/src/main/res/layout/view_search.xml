@@ -51,8 +51,7 @@
         android:id="@+id/searchViewInput"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginStart="0dp"
-        android:layout_marginEnd="84dp"
+        android:layout_marginEnd="@dimen/spaceSmall"
         android:background="@android:color/transparent"
         android:gravity="start|center_vertical"
         android:hint="@string/textSearchFor"
@@ -69,71 +68,7 @@
         tools:visibility="visible"
         />
 
-      <ImageView
-        android:id="@+id/searchStatsIcon"
-        android:layout_width="40dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="end"
-        android:layout_marginEnd="40dp"
-        android:padding="8dp"
-        android:visibility="gone"
-        app:srcCompat="@drawable/ic_insight"
-        app:tint="?attr/colorSearchViewControl"
-        tools:visibility="visible"
-        />
-
-      <ImageView
-        android:id="@+id/searchMdbListIcon"
-        android:layout_width="40dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="end"
-        android:layout_marginEnd="40dp"
-        android:contentDescription="@string/textMdbListSync"
-        android:padding="11dp"
-        android:visibility="gone"
-        app:srcCompat="@drawable/ic_mdblist_mono"
-        app:tint="?attr/colorSearchViewControl"
-        tools:visibility="visible"
-        />
-
-      <ImageView
-        android:id="@+id/searchSettingsIcon"
-        android:layout_width="40dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="end"
-        android:padding="9dp"
-        app:srcCompat="@drawable/ic_settings"
-        app:tint="?attr/colorSearchViewControl"
-        />
-
     </FrameLayout>
-
-  </LinearLayout>
-
-  <LinearLayout
-    android:id="@+id/searchViewMdbListSync"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_marginStart="@dimen/spaceMedium"
-    android:layout_marginEnd="@dimen/spaceMicro"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:visibility="gone"
-    >
-
-    <ProgressBar
-      style="@style/ProgressBar.Accent"
-      android:layout_width="20dp"
-      android:layout_height="match_parent"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      />
-
-    <TextView
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:text="@string/textMdbListSync"
-      android:textColor="?attr/colorAccent"
-      />
 
   </LinearLayout>
 

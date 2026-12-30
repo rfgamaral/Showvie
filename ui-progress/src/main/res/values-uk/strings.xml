@@ -12,7 +12,6 @@
   <string name="textResumeShow">Продовжити</string>
   <string name="textNoNextEpisode">Наступна серія недоступна</string>
   <string name="textEpisodeInfo">Подробиці</string>
-  <string name="textMdbListSynchronize">Імпорт з MDBList</string>
   <string name="textProgressEmpty">Ваш <b>Прогрес</b> зараз порожній.\n\nВідвідайте вкладку <b>Огляд</b>, щоб додати серіали або імпортуйте колекцію з MDBList.</string>
   <string name="textNewSeason">Прем\'єра сезону</string>
   <string name="textPremieres">Прем\'єри</string>

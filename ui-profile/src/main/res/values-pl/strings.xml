@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Synchronizuj</string>
+  <string name="textMdbListSyncDescription">Połącz konto, aby synchronizować historię oglądania, listę Na później, oceny, porzucone i wstrzymane seriale oraz własne listy.</string>
+  <string name="textMdbListSyncLastTimestamp">Ostatnio: %s</string>
+  <string name="textMdbListWaiting">Oczekiwanie na pierwszą synchronizację.</string>
+  <string name="textMdbListPending">Zmiany czekają na wysłanie.</string>
+  <string name="textMdbListChanged">Dane uległy zmianie.</string>
+</resources>

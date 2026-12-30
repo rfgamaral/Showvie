@@ -49,6 +49,8 @@ internal interface MdbListAuthService {
 
   data class Profile(
     val username: String,
+    val name: String? = null,
+    val avatar_url: String? = null,
     val rate_limit: Long,
     val rate_limit_remaining: Long,
     val rate_limit_reset: Long,

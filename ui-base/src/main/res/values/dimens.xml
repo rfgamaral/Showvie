@@ -50,12 +50,8 @@
   <dimen name="searchSuggestionViewImageWidth">40dp</dimen>
   <dimen name="searchSuggestionViewImageHeight">60dp</dimen>
 
-  <dimen name="searchLocalViewHeight">32dp</dimen>
-  <dimen name="searchLocalViewCorner">16dp</dimen>
-
   <dimen name="discoverFilterChipStroke">1dp</dimen>
-  <dimen name="discoverRecyclerPadding">159dp</dimen>
-  <dimen name="discoverRecyclerPaddingNoTabs">117dp</dimen>
+  <dimen name="discoverRecyclerPadding">105dp</dimen>
 
   <dimen name="linkItemTileHeight">42dp</dimen>
   <dimen name="linkItemImageWidth">50dp</dimen>
@@ -63,10 +59,15 @@
 
   <dimen name="swipeRefreshStartOffset">8dp</dimen>
   <dimen name="swipeRefreshEndOffset">194dp</dimen>
+  <dimen name="discoverSwipeRefreshEndOffset">140dp</dimen>
 
-  <dimen name="collectionTabsMargin">70dp</dimen>
-  <dimen name="collectionFiltersMargin">106dp</dimen>
-  <dimen name="collectionFiltersMarginNoTabs">66dp</dimen>
+  <dimen name="modeTabsHeight">48dp</dimen>
+  <dimen name="tabsFilterSize">40dp</dimen>
+  <dimen name="tabsFilterIconShift">4dp</dimen>
+  <dimen name="tabsFilterInputShift">24dp</dimen>
+  <dimen name="tabsFilterTabsShift">56dp</dimen>
+  <dimen name="collectionTabsMargin">4dp</dimen>
+  <dimen name="collectionFiltersMargin">52dp</dimen>
   <dimen name="commentViewSpace">16dp</dimen>
   <dimen name="tutorialTipSize">28dp</dimen>
   <dimen name="tutorialTipMargin">32dp</dimen>

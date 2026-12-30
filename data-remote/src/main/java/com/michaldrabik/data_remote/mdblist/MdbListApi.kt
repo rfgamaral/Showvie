@@ -42,6 +42,8 @@ class MdbListApi @Inject internal constructor(
     .ids.tmdb
     .also { require(it > 0) }
 
+  suspend fun fetchProfile(username: String) = service.profile(username)
+
   suspend fun discussion(
     type: String,
     id: Long,

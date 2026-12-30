@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Синхронизировать</string>
+  <string name="textMdbListSyncDescription">Подключите аккаунт, чтобы синхронизировать историю просмотров, список «Буду смотреть», оценки, брошенные и отложенные сериалы и свои списки.</string>
+  <string name="textMdbListSyncLastTimestamp">Последняя синхронизация: %s</string>
+  <string name="textMdbListWaiting">Ожидание первой синхронизации.</string>
+  <string name="textMdbListPending">Изменения ожидают отправки.</string>
+  <string name="textMdbListChanged">Данные изменились.</string>
+</resources>

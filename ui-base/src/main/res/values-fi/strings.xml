@@ -135,7 +135,7 @@
   <string name="channelMoviesDescription">Ilmoitukset elokuvista</string>
   <string name="textMdbListSync">MDBList-synkronointi</string>
   <string name="textMdbListUploadTitle">Lähetetäänkö nykyiset tiedot MDBListiin?</string>
-  <string name="textMdbListUploadMessage">Showvie löysi tältä laitteelta lähetettäviä tietoja.\n\n%1$s\n\nVoit lähettää ne myöhemmin myös kohdassa MDBList-synkronointi.</string>
+  <string name="textMdbListUploadMessage">Showvie löysi tältä laitteelta lähetettäviä tietoja.\n\n%1$s\n\nVoit lähettää ne myöhemmin myös asetuksissa.</string>
   <string name="textMdbListUploadMovies">Katsotut elokuvat · %1$d</string>
   <string name="textMdbListUploadEpisodes">Katsotut jaksot · %1$d</string>
   <string name="textMdbListUploadWatchlist">Katselulistan kohteet · %1$d</string>
@@ -148,6 +148,8 @@
   <string name="textMdbListUploadChanged">Tietosi ovat muuttuneet. Tarkista ne uudelleen ennen lähetystä.</string>
   <string name="textMdbListSyncComplete">Synkronointi suoritettiin.</string>
   <string name="textMdbListSyncRunning">Käynnissä…</string>
+  <string name="textMdbListSynchronize">Tuo MDBList:sta</string>
+  <string name="textMdbListOffline">Ei verkkoyhteyttä.</string>
   <string name="textMdbListSyncError">MDBList-synkronointi epäonnistui.</string>
   <string name="textMdbListSyncErrorFull">Synkronointia MDBListin kanssa ei voitu viimeistellä. Tarkista yhteytesi ja tilisi ja yritä uudelleen.</string>
   <string name="textRemoveFromMdbList">Poistetaanko MDBList-kokoelmastasi?</string>

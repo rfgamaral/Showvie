@@ -3,8 +3,11 @@ package com.michaldrabik.data_remote.mdblist
 import android.annotation.SuppressLint
 import android.content.SharedPreferences
 import com.michaldrabik.data_remote.BuildConfig
+import com.michaldrabik.data_remote.mdblist.MdbListAuthService.Profile
 import com.michaldrabik.data_remote.mdblist.MdbListAuthService.Tokens
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
@@ -36,6 +39,8 @@ class MdbListSession @Inject internal constructor(
     private const val REFRESH = "refresh_token"
     private const val EXPIRES = "expires_at"
     private const val USER = "username"
+    private const val NAME = "name"
+    private const val AVATAR = "avatar"
     private const val LIMIT = "daily_limit"
     private const val REMAINING = "remaining"
     private const val RESET = "reset_at"
@@ -51,6 +56,9 @@ class MdbListSession @Inject internal constructor(
   val resetAt get() = preferences.getLong(RESET, 0)
   val retryAt get() = preferences.getLong(RETRY, 0)
   val isRateLimited get() = System.currentTimeMillis() / 1000 < retryAt
+  val hasProfile get() = preferences.getString(AVATAR, null) != null
+  val account: StateFlow<Account?> get() = accountState
+  private val accountState by lazy { MutableStateFlow(storedAccount()) }
   private val accessToken get() = preferences.getString(ACCESS, null)
 
   fun isAuthorized() = accessToken != null
@@ -124,17 +132,47 @@ class MdbListSession @Inject internal constructor(
             tokens,
             preferences
               .edit()
-              .putString(USER, user.username)
-              .putLong(LIMIT, user.rate_limit)
-              .putLong(REMAINING, user.rate_limit_remaining)
-              .putLong(RESET, user.rate_limit_reset),
+              .putProfile(user),
           )
+          accountState.value = storedAccount()
         } catch (error: Exception) {
           revokeTokens(tokens.access_token, tokens.refresh_token)?.let(error::addSuppressed)
           throw error
         }
       }
     }
+
+  suspend fun refreshProfile() =
+    withContext(Dispatchers.IO) {
+      val bearer = token()
+      val response = auth.profile("Bearer $bearer").execute()
+      val user = response.body() ?: throw HttpException(response)
+      synchronized(this@MdbListSession) {
+        if (accessToken == bearer) {
+          preferences.edit().putProfile(user).apply()
+          accountState.value = storedAccount()
+        }
+      }
+    }
+
+  private fun SharedPreferences.Editor.putProfile(user: Profile) =
+    putString(USER, user.username)
+      .putString(NAME, user.name)
+      .putString(AVATAR, user.avatar_url.orEmpty())
+      .putLong(LIMIT, user.rate_limit)
+      .putLong(REMAINING, user.rate_limit_remaining)
+      .putLong(RESET, user.rate_limit_reset)
+
+  private fun storedAccount(): Account? {
+    if (!isAuthorized()) return null
+    return username?.let { user ->
+      Account(
+        username = user,
+        name = preferences.getString(NAME, null)?.takeIf { it.isNotBlank() } ?: user,
+        avatarUrl = preferences.getString(AVATAR, null)?.takeIf { it.isNotBlank() },
+      )
+    }
+  }
 
   private fun save(
     tokens: Tokens,
@@ -156,6 +194,7 @@ class MdbListSession @Inject internal constructor(
         val access = accessToken
         val refresh = preferences.getString(REFRESH, null)
         check(preferences.edit().clear().commit())
+        accountState.value = null
         revokeTokens(access, refresh)?.let { throw it }
         Unit
       }
@@ -188,7 +227,10 @@ class MdbListSession @Inject internal constructor(
     val response = auth.refresh(refresh).execute()
     val tokens = response.body()
     if (tokens == null) {
-      if (response.code() in listOf(400, 401)) preferences.edit().clear().commit()
+      if (response.code() in listOf(400, 401)) {
+        preferences.edit().clear().commit()
+        accountState.value = null
+      }
       throw IOException("MDBList refresh failed (${response.code()})")
     }
     save(tokens, preferences.edit())
@@ -229,4 +271,10 @@ class MdbListSession @Inject internal constructor(
     }
     return response
   }
+
+  data class Account(
+    val username: String,
+    val name: String,
+    val avatarUrl: String?,
+  )
 }

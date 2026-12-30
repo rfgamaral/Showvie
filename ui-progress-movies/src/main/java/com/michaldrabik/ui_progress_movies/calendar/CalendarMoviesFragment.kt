@@ -49,7 +49,7 @@ class CalendarMoviesFragment :
 
   private var adapter: CalendarMoviesAdapter? = null
   private var layoutManager: LayoutManager? = null
-  private var isSearching = false
+  private val isSearching get() = requireMainFragment().isSearching
 
   override fun onViewCreated(
     view: View,
@@ -103,13 +103,8 @@ class CalendarMoviesFragment :
     binding.progressMoviesCalendarRecycler.doOnApplyWindowInsets { view, insets, padding, _ ->
       val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
       val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-      val top = if (trackingMode.both) {
-        R.dimen.progressMoviesTabsViewPadding
-      } else {
-        R.dimen.progressMoviesTabsViewPaddingNoModes
-      }
       view.updatePadding(
-        top = inset.top + tabletOffset + dimenToPx(top),
+        top = inset.top + tabletOffset + dimenToPx(R.dimen.progressMoviesTabsViewPadding),
         bottom = inset.bottom + padding.bottom,
       )
     }
@@ -118,16 +113,10 @@ class CalendarMoviesFragment :
   override fun onScrollReset() = binding.progressMoviesCalendarRecycler.smoothScrollToPosition(0)
 
   override fun onEnterSearch() {
-    isSearching = true
-
-    binding.progressMoviesCalendarRecycler.translationY = dimenToPx(R.dimen.progressMoviesSearchLocalOffset).toFloat()
     binding.progressMoviesCalendarRecycler.smoothScrollToPosition(0)
   }
 
   override fun onExitSearch() {
-    isSearching = false
-
-    binding.progressMoviesCalendarRecycler.translationY = 0F
     binding.progressMoviesCalendarRecycler.smoothScrollToPosition(0)
   }
 

@@ -52,7 +52,7 @@ class CalendarFragment :
 
   private var adapter: CalendarAdapter? = null
   private var layoutManager: LayoutManager? = null
-  private var isSearching = false
+  private val isSearching get() = requireMainFragment().isSearching
 
   override fun onViewCreated(
     view: View,
@@ -113,37 +113,22 @@ class CalendarFragment :
   }
 
   private fun setupInsets() {
-    val recyclerPadding = if (trackingMode.both) {
-      R.dimen.progressCalendarTabsViewPadding
-    } else {
-      R.dimen.progressCalendarTabsViewPaddingNoModes
-    }
-
     binding.progressCalendarRecycler.doOnApplyWindowInsets { view, insets, padding, _ ->
       val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
       val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
       view.updatePadding(
-        top = inset.top + tabletOffset + dimenToPx(recyclerPadding),
+        top = inset.top + tabletOffset + dimenToPx(R.dimen.progressCalendarTabsViewPadding),
         bottom = inset.bottom + padding.bottom,
       )
     }
   }
 
   override fun onEnterSearch() {
-    isSearching = true
-
-    with(binding) {
-      progressCalendarRecycler.translationY = dimenToPx(R.dimen.progressSearchLocalOffset).toFloat()
-      progressCalendarRecycler.smoothScrollToPosition(0)
-    }
+    binding.progressCalendarRecycler.smoothScrollToPosition(0)
   }
 
   override fun onExitSearch() {
-    isSearching = false
-    with(binding) {
-      progressCalendarRecycler.translationY = 0F
-      progressCalendarRecycler.smoothScrollToPosition(0)
-    }
+    binding.progressCalendarRecycler.smoothScrollToPosition(0)
   }
 
   private fun handleEvent(event: Event<*>) {

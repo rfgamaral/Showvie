@@ -16,6 +16,7 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.ByteString.Companion.encodeUtf8
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -27,6 +28,7 @@ class MdbListSessionTest {
   private val editor = mockk<SharedPreferences.Editor>()
   private val preferences = mockk<SharedPreferences>()
   private val requests = mutableListOf<Request>()
+  private var userName: String? = null
   private val client = OkHttpClient
     .Builder()
     .addInterceptor { chain ->
@@ -40,7 +42,13 @@ class MdbListSessionTest {
           val expires = if (refresh) 2592000 else 60
           """{"access_token":"$access","refresh_token":"refresh-$access","expires_in":$expires}"""
         }
-        "/user" -> """{"username":"tester","rate_limit":25000,"rate_limit_remaining":75,"rate_limit_reset":123}"""
+        "/user" ->
+          """
+          {
+            "username":"tester", "name":${userName?.let { "\"$it\"" }}, "avatar_url":"https://example.com/avatar.png",
+            "rate_limit":25000, "rate_limit_remaining":75, "rate_limit_reset":123
+          }
+        """
         else -> ""
       }
       Response
@@ -192,5 +200,21 @@ class MdbListSessionTest {
     assertEquals(listOf("access_token", "refresh_token"), revocations.map { it.value(1) })
     assertTrue(requests.takeLast(2).all { it.url.encodedPath == "/oauth/revoke_token/" })
     assertThrows(IOException::class.java) { api.newCall(request).execute() }
+  }
+
+  @Test
+  fun `account follows the connected profile until sign out`() {
+    assertNull(session.account.value)
+    val state = session.createAuthorizeUrl().toHttpUrl().queryParameter("state")
+    runBlocking { session.authorize("${MdbListSession.REDIRECT}?code=test&state=$state") }
+    val account = MdbListSession.Account("tester", "tester", "https://example.com/avatar.png")
+    assertEquals(account, session.account.value)
+
+    userName = "Test User"
+    runBlocking { session.refreshProfile() }
+    assertEquals(account.copy(name = "Test User"), session.account.value)
+
+    runBlocking { session.revoke() }
+    assertNull(session.account.value)
   }
 }

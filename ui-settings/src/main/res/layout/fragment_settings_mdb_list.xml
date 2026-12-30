@@ -201,7 +201,7 @@
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsMdbListQuickRemove"
     style="@style/Settings.ItemLayout"
-    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintBottom_toTopOf="@id/settingsMdbListUpload"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsMdbListQuickSync"
@@ -245,5 +245,54 @@
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/settingsMdbListUpload"
+    style="@style/Settings.ItemLayout"
+    android:visibility="gone"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/settingsMdbListQuickRemove"
+    tools:visibility="visible"
+    >
+
+    <TextView
+      android:id="@+id/settingsMdbListUploadTitle"
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsMdbListUploadTitle"
+      app:layout_constraintBottom_toTopOf="@id/settingsMdbListUploadDescription"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintVertical_chainStyle="packed"
+      />
+
+    <TextView
+      android:id="@+id/settingsMdbListUploadDescription"
+      style="@style/Settings.Summary"
+      android:layout_marginEnd="@dimen/spaceSmall"
+      android:accessibilityLiveRegion="polite"
+      app:layout_constrainedWidth="true"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toStartOf="@id/settingsMdbListUploadProgress"
+      app:layout_constraintHorizontal_bias="0"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsMdbListUploadTitle"
+      tools:text="@string/textSettingsMdbListUploadSummary"
+      />
+
+    <ProgressBar
+      android:id="@+id/settingsMdbListUploadProgress"
+      style="@style/ProgressBar.Accent"
+      android:layout_width="24dp"
+      android:layout_height="24dp"
+      android:layout_marginEnd="@dimen/spaceTiny"
+      android:visibility="invisible"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      tools:visibility="visible"
+      />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

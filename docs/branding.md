@@ -28,9 +28,9 @@ These files supply the icons used in the app and on the web.
 - The store icon that [distribution.md](distribution.md) describes.
 - The icon on the website that [website.md](website.md) describes.
 
-The sync screen, Settings and the links for shows, movies and episodes share the [MDBList logo](https://mdblist.com/static/android-chrome-512x512.png) from `ui-base`. They use a circular mask to match Showvie's icon. The app bundles the original logo so it appears before sign-in and offline.
+Profile, Settings and the links for shows, movies and episodes share the [MDBList logo](https://mdblist.com/static/android-chrome-512x512.png) from `ui-base`. They use a circular mask to match Showvie's icon. The app bundles the original logo so it appears before sign-in and offline.
 
-In Progress, Shows and Movies use the same monochrome MDBList logo in the search bar and inside the ring that fills when you pull down to sync. The transparent M lets the logo match the tint of the search controls or the progress ring in either theme.
+In Progress, Shows and Movies use the same monochrome MDBList logo inside the ring that fills when you pull down to sync. The transparent M lets the logo match the tint of the progress ring in either theme.
 
 The S stays inside the adaptive icon's safe zone, so no launcher shape cuts it. The store icon is a full square without rounded corners, since stores and launchers apply their own.
 
@@ -45,7 +45,7 @@ Third-party logos keep their colors. Logos with white or pale lettering have a l
 
 Show and season progress bars keep both blue and gray visible while some episodes are watched and others remain. A single episode can take up less than one pixel on a long show, so the count beside the bar gives the exact progress.
 
-The floating navigation bar shows all three labels. Only the selected tab shows an icon beside its label, with both in white on blue. The bar fits the three labels and one icon, so its width stays the same when switching tabs. It's 52dp tall, because 48dp looked too small and 58dp too large.
+The floating navigation bar shows all three labels. Only the selected tab shows an icon beside its label, with both in white on blue. The bar fits the three labels and one icon, so its width stays the same when switching tabs. It's 52dp tall, because 48dp looked too small and 58dp too large. The round [search](navigation.md) button beside it has the same height and look, so both read as one set of controls.
 
 The selected tab takes its full width immediately so the label stays readable as the tap ripple fades.
 

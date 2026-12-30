@@ -5,6 +5,5 @@
   <string name="textMoviesCalendarEmpty">Es stehen keine neuen Filme an.</string>
   <string name="textMoviesCalendarRecentsEmpty">Es gibt keine kürzlich ausgestrahlten Filme.</string>
   <string name="textDiscoverMovies">Filme entdecken</string>
-  <string name="textMoviesMdbListSynchronize">Von MDBList importieren</string>
   <string name="textMoviesProgressEmpty">Dein <b>Fortschritt</b>ist aktuell leer.\n\nTippe auf den <b>Entdecken</b> Tab, um Filme hinzuzufügen oder deine MDBList-Sammlung zu importieren.</string>
 </resources>

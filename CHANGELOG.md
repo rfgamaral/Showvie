@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### New
+
+- Open your Profile from the main screens to sync with MDBList and see your statistics.
+
+### Improved
+
+- Search has its own button next to the toolbar.
+- Filter your shows, movies and lists right from the header.
+
 ### Fixed
 
 - Posters in Statistics no longer stay blank.

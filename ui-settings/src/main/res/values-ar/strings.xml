@@ -14,6 +14,7 @@
   <string name="textSettingsMdbListQuickSyncSummary">ارفع التغييرات تلقائيًا إلى MDBList فور إجرائها في Showvie.</string>
   <string name="textSettingsMdbListQuickRemoveTitle">مزامنة عمليات الإزالة</string>
   <string name="textSettingsMdbListQuickRemoveSummary">اسأل عن إزالة العناصر من MDBList أيضًا. عند تفعيل الرفع الفوري، تتم تلقائيًا مزامنة عمليات الإزالة من القوائم المخصّصة ومستوى التقدم السريع.</string>
+  <string name="textSettingsMdbListUploadTitle">رفع البيانات الحالية</string>
   <string name="textSettingsGeneral">عام وواجهة المستخدم</string>
   <string name="textSettingsTracking">التتبّع</string>
   <string name="textSettingsRecentShowsTitle">عدد المحتويات الأخيرة</string>

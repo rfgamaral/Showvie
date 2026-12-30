@@ -39,6 +39,10 @@
   <string name="textShows">Shows</string>
   <string name="textMovies">Movies</string>
   <string name="textLists">Lists</string>
+  <string name="textFilterShows">Filter Shows</string>
+  <string name="textFilterMovies">Filter Movies</string>
+  <string name="textFilterLists">Filter Lists</string>
+  <string name="textProfile">Profile</string>
   <string name="textMinutesShort">min</string>
   <string name="textActorRole" translatable="false">%s\n(%s)</string>
   <string name="textNoDescription">Overview not available.</string>
@@ -149,7 +153,7 @@
   <string name="textMdbListName" translatable="false">MDBList</string>
   <string name="textMdbListSync">MDBList Sync</string>
   <string name="textMdbListUploadTitle">Upload existing data to MDBList?</string>
-  <string name="textMdbListUploadMessage">Showvie found data on this device to upload.\n\n%1$s\n\nYou can also do this later from MDBList Sync.</string>
+  <string name="textMdbListUploadMessage">Showvie found data on this device to upload.\n\n%1$s\n\nYou can also do this later in Settings.</string>
   <string name="textMdbListUploadMovies">Watched movies · %1$d</string>
   <string name="textMdbListUploadEpisodes">Watched episodes · %1$d</string>
   <string name="textMdbListUploadWatchlist">Watchlist entries · %1$d</string>
@@ -160,8 +164,12 @@
   <string name="textMdbListUpload">Upload</string>
   <string name="textMdbListUploading">Uploading existing data…</string>
   <string name="textMdbListUploadChanged">Your data changed. Review it again before uploading.</string>
+  <string name="textMdbListUploadComplete">Upload complete.</string>
   <string name="textMdbListSyncComplete">Sync completed successfully.</string>
-  <string name="textMdbListSyncRunning">Running…</string>
+  <string name="textMdbListSyncRunning">Syncing…</string>
+  <string name="textMdbListSynchronize">Sync with MDBList</string>
+  <string name="textMdbListOffline">You’re offline.</string>
+  <string name="textMdbListLimit">Request limit until %s.</string>
   <string name="textMdbListSyncError">MDBList sync failed.</string>
   <string name="textMdbListSyncErrorFull">Could not finish syncing with MDBList. Check your connection and account, then try again.</string>
 
@@ -213,7 +221,7 @@
   <string name="textSyncWatched">Syncing watch history…</string>
   <string name="textSyncRatings">Syncing ratings…</string>
   <string name="textSyncWatchlist">Syncing watchlist…</string>
-  <string name="textSyncDropped">Syncing dropped and on-hold shows…</string>
+  <string name="textSyncDropped">Syncing show statuses…</string>
   <string name="textSyncLists">Syncing lists…</string>
   <string name="textMdbListStatusLocal">Saved on this device. MDBList needs watch history to sync a show’s status.</string>
   <string name="errorMdbListRequestLimit">MDBList has reached its request limit. Try again later.</string>

@@ -10,9 +10,9 @@ The [MDBList API](https://api.mdblist.com/schema/?format=json) exposes activity 
 
 Connecting enables Automatic Import and Instant Upload. Users can turn either one off in [Settings](settings.md#mdblist). Automatic Import checks MDBList for changes. Instant Upload sends new changes made in Showvie.
 
-Tapping the MDBList icon in Progress shows the last sync time, any pending changes and the result of the last attempt. **Sync Now** and pulling down on Progress both send queued changes and import all categories. Neither uploads the rest of the library, even when Instant Upload is on.
+The sync card in [Profile](navigation.md#profile) shows the last sync time, any pending changes and the result of the last attempt. **Sync Now** and pulling down on Progress both send queued changes and import all categories. Neither uploads the rest of the library, even when Instant Upload is on.
 
-After the first successful import, Showvie offers to upload eligible data on the device once per connection. The prompt shows counts by category. **Not Now** keeps the data local. **Upload Existing Data** on the sync screen opens the same review whenever there is data to send and the queue is empty. This separates a one-time decision about existing data from the settings for future edits.
+After the first successful import, Showvie offers to upload eligible data on the device once per connection. The prompt shows counts by category. **Not Now** keeps the data local. **Upload Existing Data** in [Settings](settings.md#mdblist) opens the same review whenever there is data to send and the queue is empty. This separates a one-time decision about existing data from the settings for future edits.
 
 Before uploading, Showvie imports again and checks that the connection and the items still match the review. A change to the selection requires another review even if the counts match. A partially successful upload leaves the remaining items available for review.
 

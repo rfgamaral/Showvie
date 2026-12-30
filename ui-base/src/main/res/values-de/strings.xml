@@ -135,7 +135,7 @@
   <string name="channelMoviesDescription">Ankündigungen zu Filmen</string>
   <string name="textMdbListSync">MDBList-Synchronisierung</string>
   <string name="textMdbListUploadTitle">Vorhandene Daten zu MDBList hochladen?</string>
-  <string name="textMdbListUploadMessage">Showvie hat auf diesem Gerät Daten zum Hochladen gefunden.\n\n%1$s\n\nDu kannst sie auch später über die MDBList-Synchronisierung hochladen.</string>
+  <string name="textMdbListUploadMessage">Showvie hat auf diesem Gerät Daten zum Hochladen gefunden.\n\n%1$s\n\nDu kannst sie auch später in den Einstellungen hochladen.</string>
   <string name="textMdbListUploadMovies">Gesehene Filme · %1$d</string>
   <string name="textMdbListUploadEpisodes">Gesehene Folgen · %1$d</string>
   <string name="textMdbListUploadWatchlist">Einträge auf der Watchlist · %1$d</string>
@@ -148,6 +148,8 @@
   <string name="textMdbListUploadChanged">Deine Daten haben sich geändert. Prüfe sie vor dem Hochladen erneut.</string>
   <string name="textMdbListSyncComplete">Synchronisation erfolgreich abgeschlossen!</string>
   <string name="textMdbListSyncRunning">Läuft…</string>
+  <string name="textMdbListSynchronize">Von MDBList importieren</string>
+  <string name="textMdbListOffline">Du bist offline.</string>
   <string name="textMdbListSyncError">Synchronisation mit MDBList fehlgeschlagen.</string>
   <string name="textMdbListSyncErrorFull">Die Synchronisierung mit MDBList konnte nicht abgeschlossen werden. Prüfe deine Verbindung und dein Konto und versuche es erneut.</string>
   <string name="textRemoveFromMdbList">Von MDBList entfernen?</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Sincronizează acum</string>
+  <string name="textMdbListSyncDescription">Conectează-te pentru a sincroniza istoricul vizionărilor, lista de urmărire, evaluările, serialele abandonate și în așteptare și listele personalizate.</string>
+  <string name="textMdbListSyncLastTimestamp">Ultima sincronizare: %s</string>
+  <string name="textMdbListWaiting">Se așteaptă prima sincronizare.</string>
+  <string name="textMdbListPending">Modificările așteaptă să fie încărcate.</string>
+  <string name="textMdbListChanged">Datele s-au schimbat.</string>
+</resources>

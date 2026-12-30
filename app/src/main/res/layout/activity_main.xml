@@ -77,15 +77,34 @@
       android:id="@+id/bottomMenuView"
       android:layout_width="wrap_content"
       android:layout_height="@dimen/bottomNavigationHeight"
-      android:layout_marginStart="17dp"
-      android:layout_marginEnd="17dp"
+      android:layout_marginStart="@dimen/spaceMedium"
       android:background="@drawable/bg_bottom_menu"
       android:elevation="2dp"
       app:elevation="2dp"
       app:layout_constrainedWidth="true"
-      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintEnd_toStartOf="@id/bottomSearchButton"
+      app:layout_constraintHorizontal_chainStyle="packed"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@id/bottomBanners"
+      />
+
+    <ImageButton
+      android:id="@+id/bottomSearchButton"
+      android:layout_width="@dimen/bottomNavigationHeight"
+      android:layout_height="@dimen/bottomNavigationHeight"
+      android:layout_marginStart="@dimen/spaceSmall"
+      android:layout_marginEnd="@dimen/spaceMedium"
+      android:background="@drawable/bg_bottom_menu"
+      android:contentDescription="@string/textSearchFor"
+      android:elevation="2dp"
+      android:foreground="?attr/selectableItemBackground"
+      android:scaleType="center"
+      app:elevation="2dp"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toEndOf="@id/bottomMenuView"
+      app:layout_constraintTop_toTopOf="@id/bottomMenuView"
+      app:srcCompat="@drawable/ic_search"
+      app:tint="@color/bottomMenuItem"
       />
 
   </androidx.constraintlayout.widget.ConstraintLayout>

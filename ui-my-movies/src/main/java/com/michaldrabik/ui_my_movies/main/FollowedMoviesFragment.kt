@@ -21,7 +21,6 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
-import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.updateTopMargin
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Movie
@@ -45,7 +44,6 @@ class FollowedMoviesFragment :
   override val viewModel by viewModels<FollowedMoviesViewModel>()
   private val binding by viewBinding(FragmentFollowedMoviesBinding::bind)
 
-  private var searchViewTranslation = 0F
   private var tabsViewTranslation = 0F
   private var currentPage = 0
   internal var isSearching = false
@@ -55,7 +53,6 @@ class FollowedMoviesFragment :
     super.onCreate(savedInstanceState)
 
     savedInstanceState?.let {
-      searchViewTranslation = it.getFloat("ARG_SEARCH_POSITION")
       tabsViewTranslation = it.getFloat("ARG_TABS_POSITION")
       currentPage = it.getInt("ARG_PAGE")
       isSearching = it.getBoolean("ARG_SEARCHING")
@@ -78,7 +75,6 @@ class FollowedMoviesFragment :
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putFloat("ARG_SEARCH_POSITION", searchViewTranslation)
     outState.putFloat("ARG_TABS_POSITION", tabsViewTranslation)
     outState.putInt("ARG_PAGE", currentPage)
     outState.putBoolean("ARG_SEARCHING", isSearching)
@@ -92,7 +88,6 @@ class FollowedMoviesFragment :
   override fun onPause() {
     enableUi()
     tabsViewTranslation = binding.followedMoviesTabs.translationY
-    searchViewTranslation = binding.followedMoviesSearchView.translationY
     super.onPause()
   }
 
@@ -103,39 +98,30 @@ class FollowedMoviesFragment :
 
   private fun setupView() {
     with(binding) {
-      followedMoviesSearchView.run {
-        hint = getString(R.string.textSearchFor)
-        statsIconVisible = true
-        onClick { openMainSearch() }
-        onSettingsClickListener = { openSettings() }
-        onStatsClickListener = { openStatistics() }
-      }
-      with(followedMoviesSearchLocalView) {
-        bind(isSearching, viewModel::onSearchQuery)
-        translationY = tabsViewTranslation
-        onCloseClickListener = { exitSearch() }
-      }
       followedMoviesModeTabs.run {
         onModeSelected = { mode = it }
         onListsSelected = { navigateTo(R.id.actionNavigateListsFragment) }
+        onProfileClick = {
+          exitSearch()
+          openProfile()
+        }
         configure(trackingMode, withLists = true)
+        filter.run {
+          bind(R.string.textFilterMovies, isSearching, viewModel::onSearchQuery)
+          onOpenClickListener = { enterSearch() }
+          onCloseClickListener = { exitSearch() }
+        }
         selectMovies()
       }
-      followedMoviesSearchIcon.run {
-        onClick { if (!isSearching) enterSearch() else exitSearch() }
-      }
 
-      followedMoviesSearchView.translationY = searchViewTranslation
       followedMoviesTabs.translationY = tabsViewTranslation
       followedMoviesModeTabs.translationY = tabsViewTranslation
-      followedMoviesIcons.translationY = tabsViewTranslation
     }
   }
 
   private fun setupPager() {
     with(binding) {
       followedMoviesPager.run {
-        translationY = searchOffset()
         offscreenPageLimit = FollowedPagesAdapter.PAGES_COUNT
         adapter = FollowedPagesAdapter(childFragmentManager, requireContext())
         addOnPageChangeListener(pageChangeListener)
@@ -149,12 +135,8 @@ class FollowedMoviesFragment :
       followedMoviesRoot.doOnApplyWindowInsets { _, insets, _, _ ->
         val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
         val statusBarSize = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top + tabletOffset
-        followedMoviesSearchView.applyWindowInsetBehaviour(dimenToPx(R.dimen.spaceNormal) + statusBarSize)
-        followedMoviesSearchView.updateTopMargin(dimenToPx(R.dimen.spaceMedium) + statusBarSize)
         followedMoviesTabs.updateTopMargin(dimenToPx(R.dimen.myMoviesSearchViewPadding) + statusBarSize)
         followedMoviesModeTabs.updateTopMargin(dimenToPx(R.dimen.collectionTabsMargin) + statusBarSize)
-        followedMoviesIcons.updateTopMargin(dimenToPx(R.dimen.myMoviesSearchViewPadding) + statusBarSize)
-        followedMoviesSearchLocalView.updateTopMargin(dimenToPx(R.dimen.myMoviesSearchLocalViewPadding) + statusBarSize)
       }
     }
   }
@@ -172,43 +154,26 @@ class FollowedMoviesFragment :
   }
 
   private fun enterSearch() {
-    binding.followedMoviesSearchLocalView.open()
+    binding.followedMoviesModeTabs.filter.open()
     setSearching(true)
   }
 
   private fun exitSearch() {
     if (!isSearching) return
-    binding.followedMoviesSearchLocalView.close()
+    binding.followedMoviesModeTabs.filter.close()
     setSearching(false)
   }
 
   private fun setSearching(active: Boolean) {
     isSearching = active
     resetTranslations()
-    binding.followedMoviesPager.translationY = searchOffset()
     childFragmentManager.fragments.forEach { (it as? OnScrollResetListener)?.onScrollReset() }
-  }
-
-  private fun searchOffset() = if (isSearching) dimenToPx(R.dimen.myMoviesSearchLocalOffset).toFloat() else 0F
-
-  private fun openMainSearch() {
-    disableUi()
-    hideNavigation()
-    with(binding) {
-      followedMoviesModeTabs.fadeOut(duration = 200).add(animations)
-      followedMoviesTabs.fadeOut(duration = 200).add(animations)
-      followedMoviesIcons.fadeOut(duration = 200).add(animations)
-      followedMoviesPager
-        .fadeOut(duration = 200) {
-          super.navigateTo(R.id.actionFollowedMoviesFragmentToSearch, null)
-        }.add(animations)
-    }
   }
 
   fun openMovieDetails(movie: Movie) {
     disableUi()
     hideNavigation()
-    binding.followedMoviesSearchLocalView.dismissKeyboard()
+    binding.followedMoviesModeTabs.filter.dismissKeyboard()
     binding.followedMoviesRoot
       .fadeOut(150) {
         val bundle = Bundle().apply { putLong(ARG_MOVIE_ID, movie.tmdbId) }
@@ -227,18 +192,6 @@ class FollowedMoviesFragment :
     navigateToSafe(R.id.actionFollowedMoviesFragmentToItemMenu, bundle)
   }
 
-  private fun openSettings() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionFollowedMoviesFragmentToSettingsFragment)
-  }
-
-  private fun openStatistics() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionFollowedMoviesFragmentToStatisticsFragment)
-  }
-
   override fun onTabReselected() {
     if (view == null) return
     resetTranslations(duration = 0)
@@ -252,11 +205,8 @@ class FollowedMoviesFragment :
     if (view == null) return
     with(binding) {
       arrayOf(
-        followedMoviesSearchView,
         followedMoviesTabs,
         followedMoviesModeTabs,
-        followedMoviesIcons,
-        followedMoviesSearchLocalView,
       ).forEach {
         it
           .animate()
@@ -269,10 +219,7 @@ class FollowedMoviesFragment :
   }
 
   private fun render(uiState: FollowedMoviesUiState) {
-    uiState.isSyncing?.let {
-      binding.followedMoviesSearchView.setMdbListProgress(it)
-      binding.followedMoviesSearchView.isEnabled = !it
-    }
+    uiState.isSyncing?.let { binding.followedMoviesModeTabs.setSyncing(it) }
   }
 
   private val pageChangeListener = object : ViewPager.OnPageChangeListener {

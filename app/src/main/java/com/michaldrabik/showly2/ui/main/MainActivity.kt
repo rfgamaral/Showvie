@@ -42,6 +42,7 @@ import com.michaldrabik.showly2.ui.BaseActivity
 import com.michaldrabik.showly2.ui.main.delegates.MainTipsDelegate
 import com.michaldrabik.showly2.ui.main.delegates.TipsDelegate
 import com.michaldrabik.showly2.ui.onboarding.OnboardingDialog
+import com.michaldrabik.showly2.ui.views.softenLightShadow
 import com.michaldrabik.showly2.ui.whatsnew.WhatsNewBottomSheet
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkSource
 import com.michaldrabik.ui_base.common.OnShowsMoviesSyncedListener
@@ -56,6 +57,7 @@ import com.michaldrabik.ui_base.events.MdbListQuickSyncSuccess
 import com.michaldrabik.ui_base.events.MdbListStatusLocal
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.MdbListSyncError
+import com.michaldrabik.ui_base.events.MdbListSyncResult
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.RatingRemindersChanged
 import com.michaldrabik.ui_base.events.ReloadData
@@ -228,6 +230,13 @@ class MainActivity :
       bottomMenuView.trackingMode = trackingMode
       bottomMenuView.onItemSelected = ::selectMenuItem
       bottomMenuView.onModeSelected = { setMode(it) }
+      bottomSearchButton.softenLightShadow()
+      bottomSearchButton.clipToOutline = true
+      bottomSearchButton.onClick {
+        if (!bottomMenuView.isEnabled) return@onClick
+        hideNavigation(true)
+        openSearch()
+      }
       viewMask.onClick { /* NOOP */ }
     }
     setupStatusBar()
@@ -463,6 +472,7 @@ class MainActivity :
         bottomNavigationWrapper.alpha = 1F
         bottomNavigationWrapper.translationY = 0F
         bottomMenuView.gone()
+        bottomSearchButton.gone()
         renderRatingReminder()
         return
       }
@@ -475,6 +485,7 @@ class MainActivity :
         .setInterpolator(decelerateInterpolator)
         .withEndAction {
           bottomMenuView.gone()
+          bottomSearchButton.gone()
           ratingReminderView.gone()
           updateReminderInsets()
         }.start()
@@ -486,6 +497,7 @@ class MainActivity :
     with(binding) {
       showAllTips()
       bottomMenuView.visible()
+      bottomSearchButton.visible()
       bottomMenuView.isEnabled = true
       renderRatingReminder()
       viewModel.loadRatingReminders()
@@ -650,6 +662,11 @@ class MainActivity :
       }
       MdbListSyncSuccess -> offerExistingData()
       MdbListSyncError -> viewModel.loadRatingReminders()
+      is MdbListSyncResult -> {
+        if (findNavControl()?.currentDestination?.id == R.id.profileFragment) return
+        val message = getString(event.message)
+        with(provideSnackbarLayout()) { if (event.isError) showErrorSnackbar(message) else showInfoSnackbar(message) }
+      }
       is MdbListStatusLocal -> {
         provideSnackbarLayout().showInfoSnackbar(getString(R.string.textMdbListStatusLocal))
       }

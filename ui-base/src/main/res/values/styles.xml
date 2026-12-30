@@ -35,8 +35,6 @@
     <item name="colorSearchViewBackground">@color/colorPrimary</item>
     <item name="colorSearchViewControl">@color/colorTextSecondary</item>
 
-    <item name="colorSearchLocalViewBackground">@color/colorGrayDark</item>
-    <item name="colorSearchLocalViewControl">@color/colorTextSecondary</item>
 
     <item name="colorPlaceholderBackground">@color/colorPlaceholderBackground</item>
     <item name="colorPlaceholderStroke">@color/colorPlaceholderStroke</item>

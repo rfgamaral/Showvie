@@ -12,7 +12,6 @@
   <string name="textResumeShow">Продолжить</string>
   <string name="textNoNextEpisode">Следующая серия недоступна</string>
   <string name="textEpisodeInfo">Подробнее</string>
-  <string name="textMdbListSynchronize">Импортировать из MDBList</string>
   <string name="textProgressEmpty">Ваш <b>Прогресс</b> в настоящее время пуст.\n\nПосетите вкладку <b>Открытия</b>, чтобы добавить сериалы или импортировать вашу коллекцию MDBList.</string>
   <string name="textNewSeason">Премьера сезона</string>
   <string name="textPremieres">Премьеры</string>

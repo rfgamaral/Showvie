@@ -141,7 +141,6 @@ class SearchFragment :
       searchViewLayout.binding.searchViewInput.visible()
       searchViewLayout.binding.searchViewText.gone()
       (searchViewLayout.binding.searchViewIcon.drawable as Animatable).start()
-      searchViewLayout.settingsIconVisible = false
 
       viewModel.preloadSuggestions()
 

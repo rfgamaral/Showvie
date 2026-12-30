@@ -14,6 +14,7 @@
   <string name="textSettingsMdbListQuickSyncSummary">Lähetä Showviessa tekemäsi muutokset heti automaattisesti MDBListiin.</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Synkronoi poistot</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Kysy, poistetaanko kohteet myös MDBLististä. Jos välitön lähetys on käytössä, poistot omilta listoilta ja pikakatselutilasta synkronoidaan automaattisesti.</string>
+  <string name="textSettingsMdbListUploadTitle">Lähetä nykyiset tiedot</string>
   <string name="textSettingsGeneral">Yleiset ja käyttöliittymä</string>
   <string name="textSettingsTracking">Seuranta</string>
   <string name="textSettingsRecentShowsTitle">Hiljattain lisättyjen määrä</string>

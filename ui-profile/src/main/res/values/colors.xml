@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="profileSync">#214E80</color>
+  <color name="profileSyncText">#FFFFFF</color>
+  <color name="profileSyncDisabled">#262A35</color>
+</resources>

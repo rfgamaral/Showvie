@@ -25,8 +25,7 @@ import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.MdbListSyncAuthError
 import com.michaldrabik.ui_base.events.MdbListSyncError
-import com.michaldrabik.ui_base.events.MdbListSyncProgress
-import com.michaldrabik.ui_base.events.MdbListSyncStart
+import com.michaldrabik.ui_base.events.MdbListSyncResult
 import com.michaldrabik.ui_base.events.MdbListSyncSuccess
 import com.michaldrabik.ui_base.events.RatingRemindersChanged
 import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncRunner
@@ -35,6 +34,7 @@ import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_model.MdbListSyncSchedule
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.withLock
 import java.util.concurrent.TimeUnit.MINUTES
 import javax.inject.Named
@@ -55,15 +55,18 @@ class MdbListSyncWorker @AssistedInject constructor(
   private val ratingPrompts: RatingPromptsRepository,
   private val quickSync: QuickSyncRunner,
   private val uploads: MdbListUploads,
+  private val syncStatus: MdbListSyncStatus,
   @Named("networkPreferences") private val preferences: SharedPreferences,
 ) : MdbListNotificationWorker(context, workerParams) {
   private class UploadChangedException : Exception()
 
   companion object {
     const val TAG_ID = "MDBLIST_SYNC_WORK_ID"
-    const val KEY_LAST_SYNC_TIMESTAMP = "last_sync"
+    internal const val KEY_LAST_SYNC_TIMESTAMP = "last_sync"
     internal const val LAST_OPEN_CHECK = "last_open_check"
-    const val LAST_FAILED = "sync_failed"
+    internal const val LAST_FAILED = "sync_failed"
+    internal const val FAILED = "failed"
+    internal const val UPLOAD_CHANGED = "changed"
     internal const val LAST_FULL_IMPORT = "last_full_import"
     private const val HISTORY_DATES = "history_dates"
     private const val PERIODIC = "MDBLIST_PERIODIC"
@@ -133,7 +136,7 @@ class MdbListSyncWorker @AssistedInject constructor(
       if (foreground) preferences.edit().putLong(LAST_OPEN_CHECK, nowUtcMillis()).apply()
       var refreshWidgets = false
       try {
-        events.sendEvent(MdbListSyncStart)
+        syncStatus.sync.value = MdbListStatus.Sync(isUpload = confirmation != null)
         val pending = quickSync.run()
         val activity = remote.fetchSyncActivity()
         val versions = SyncPolicy.versions(activity)
@@ -152,7 +155,7 @@ class MdbListSyncWorker @AssistedInject constructor(
           val version = versions.getValue(key)
           if (!force && version == preferences.getString(key, null)) return
           val status = context.getString(message)
-          events.sendEvent(MdbListSyncProgress(status))
+          syncStatus.sync.update { it?.copy(step = status) }
           if (!automatic) notificationManager().notify(PROGRESS, createProgressNotification(status))
           if (key in listOf("history", "watchlist", "dropped")) refreshWidgets = true
           run()
@@ -182,7 +185,7 @@ class MdbListSyncWorker @AssistedInject constructor(
         if (!earlyRatings) releaseReminders()
         if (pending.rejected.isNotEmpty()) throw RejectedItemsException()
         if (confirmation != null) {
-          events.sendEvent(MdbListSyncProgress(context.getString(R.string.textMdbListUploading)))
+          syncStatus.sync.update { it?.copy(step = context.getString(R.string.textMdbListUploading)) }
           if (!uploads.upload(confirmation)) throw UploadChangedException()
         }
         val now = nowUtcMillis()
@@ -191,16 +194,26 @@ class MdbListSyncWorker @AssistedInject constructor(
         if (full) editor.putLong(LAST_FULL_IMPORT, now)
         editor.apply()
         events.sendEvent(MdbListSyncSuccess)
+        if (confirmation != null) events.sendEvent(MdbListSyncResult(R.string.textMdbListUploadComplete))
         if (!automatic) notificationManager().notify(RESULT, createSuccessNotification())
         Result.success()
       } catch (error: Throwable) {
         rethrowCancellation(error)
         val connected = session.isAuthorized()
         if (connected) {
-          val reason = if (error is UploadChangedException) "changed" else "failed"
+          val reason = if (error is UploadChangedException) UPLOAD_CHANGED else FAILED
           preferences.edit().putString(LAST_FAILED, reason).apply()
         }
         events.sendEvent(if (connected) MdbListSyncError else MdbListSyncAuthError)
+        val isFirst = preferences.getLong(KEY_LAST_SYNC_TIMESTAMP, 0) == 0L
+        if (connected && (!automatic || isFirst)) {
+          val message = when {
+            error is UploadChangedException -> R.string.textMdbListUploadChanged
+            session.isRateLimited -> R.string.errorMdbListRequestLimit
+            else -> R.string.textMdbListSyncError
+          }
+          events.sendEvent(MdbListSyncResult(message, isError = true))
+        }
         if (!automatic) {
           val message = when {
             error is UploadChangedException -> R.string.textMdbListUploadChanged
@@ -213,6 +226,7 @@ class MdbListSyncWorker @AssistedInject constructor(
         val retry = automatic && !foreground && connected && error !is RejectedItemsException
         if (retry) Result.retry() else Result.failure()
       } finally {
+        syncStatus.sync.value = null
         if (refreshWidgets) (applicationContext as WidgetsProvider).requestAllWidgetsUpdate()
         if (!automatic) notificationManager().cancel(PROGRESS)
       }

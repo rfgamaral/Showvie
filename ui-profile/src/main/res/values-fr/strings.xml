@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Synchroniser maintenant</string>
+  <string name="textMdbListSyncDescription">Connectez-vous pour synchroniser votre historique, vos titres à voir, vos notes, vos séries abandonnées ou en attente et vos listes personnalisées.</string>
+  <string name="textMdbListSyncLastTimestamp">Dernière synchronisation : %s</string>
+  <string name="textMdbListWaiting">En attente de la première synchronisation.</string>
+  <string name="textMdbListPending">Vos modifications sont en attente d’envoi.</string>
+  <string name="textMdbListChanged">Vos données ont changé.</string>
+</resources>

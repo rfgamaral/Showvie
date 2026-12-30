@@ -26,7 +26,6 @@ import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
-import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.extensions.withSpanSizeLookup
@@ -56,19 +55,17 @@ internal class DiscoverFragment :
   private val binding by viewBinding(FragmentDiscoverBinding::bind)
 
   private val swipeRefreshStartOffset by lazy { requireContext().dimenToPx(R.dimen.swipeRefreshStartOffset) }
-  private val swipeRefreshEndOffset by lazy { requireContext().dimenToPx(R.dimen.swipeRefreshEndOffset) }
+  private val swipeRefreshEndOffset by lazy { requireContext().dimenToPx(R.dimen.discoverSwipeRefreshEndOffset) }
 
   private var adapter: DiscoverAdapter? = null
   private var layoutManager: GridLayoutManager? = null
 
-  private var searchViewPosition = 0F
   private var tabsViewPosition = 0F
   private var filtersViewPosition = 0F
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     savedInstanceState?.let {
-      searchViewPosition = it.getFloat("ARG_SEARCH_POS", 0F)
       tabsViewPosition = it.getFloat("ARG_TABS_POS", 0F)
       filtersViewPosition = it.getFloat("ARG_FILTERS_POS", 0F)
     }
@@ -76,7 +73,6 @@ internal class DiscoverFragment :
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putFloat("ARG_SEARCH_POS", searchViewPosition)
     outState.putFloat("ARG_TABS_POS", tabsViewPosition)
     outState.putFloat("ARG_FILTERS_POS", filtersViewPosition)
   }
@@ -110,7 +106,6 @@ internal class DiscoverFragment :
   override fun onPause() {
     enableUi()
     with(binding) {
-      searchViewPosition = discoverSearchView.translationY
       tabsViewPosition = discoverModeTabsView.translationY
       filtersViewPosition = discoverFiltersView.translationY
     }
@@ -125,20 +120,11 @@ internal class DiscoverFragment :
 
   private fun setupView() {
     with(binding) {
-      discoverSearchView.run {
-        settingsIconVisible = true
-        isEnabled = false
-        onClick { openSearch() }
-        onSettingsClickListener = {
-          hideNavigation()
-          navigateToSafe(R.id.actionDiscoverFragmentToSettingsFragment)
-        }
-        translationY = searchViewPosition
-      }
       discoverModeTabsView.run {
         configure(trackingMode)
         translationY = tabsViewPosition
         onModeSelected = { mode = it }
+        onProfileClick = { openProfile() }
         selectShows()
       }
       discoverFiltersView.run {
@@ -175,7 +161,6 @@ internal class DiscoverFragment :
       setProgressBackgroundColorSchemeColor(requireContext().colorFromAttr(R.attr.colorSearchViewBackground))
       setColorSchemeColors(color, color, color)
       setOnRefreshListener {
-        searchViewPosition = 0F
         tabsViewPosition = 0F
         viewModel.loadShows(pullToRefresh = true)
       }
@@ -190,28 +175,12 @@ internal class DiscoverFragment :
         val statusBarSize = systemBars.top + tabletOffset
         val bottomPadding = dimenToPx(R.dimen.bottomNavigationHeightPadded) + systemBars.bottom
 
-        val recyclerPadding =
-          if (trackingMode.both) {
-            R.dimen.discoverRecyclerPadding
-          } else {
-            R.dimen.discoverRecyclerPaddingNoTabs
-          }
-
-        val filtersPadding =
-          if (trackingMode.both) {
-            R.dimen.collectionFiltersMargin
-          } else {
-            R.dimen.collectionFiltersMarginNoTabs
-          }
-
         discoverRecycler
-          .updatePadding(top = statusBarSize + dimenToPx(recyclerPadding), bottom = bottomPadding)
-        (discoverSearchView.layoutParams as MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
+          .updatePadding(top = statusBarSize + dimenToPx(R.dimen.discoverRecyclerPadding), bottom = bottomPadding)
         (discoverModeTabsView.layoutParams as MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionTabsMargin))
         (discoverFiltersView.layoutParams as MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(filtersPadding))
+          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionFiltersMargin))
         discoverSwipeRefresh.setProgressViewOffset(
           true,
           swipeRefreshStartOffset + statusBarSize,
@@ -232,15 +201,7 @@ internal class DiscoverFragment :
   private fun openSearch() {
     disableUi()
     hideNavigation()
-    with(binding) {
-      discoverModeTabsView.fadeOut(duration = 200).add(animations)
-      discoverFiltersView.fadeOut(duration = 200).add(animations)
-      discoverEmptyView.fadeOut(duration = 200).add(animations)
-      discoverRecycler
-        .fadeOut(duration = 200) {
-          navigateToSafe(R.id.actionDiscoverFragmentToSearchFragment)
-        }.add(animations)
-    }
+    navigateTo(R.id.actionNavigateSearchFragment)
   }
 
   private fun openDetails(item: DiscoverListItem) {
@@ -264,7 +225,6 @@ internal class DiscoverFragment :
 
   private fun animateItemsExit(item: DiscoverListItem) {
     with(binding) {
-      discoverSearchView.fadeOut().add(animations)
       discoverModeTabsView.fadeOut().add(animations)
       discoverFiltersView.fadeOut().add(animations)
 
@@ -312,12 +272,8 @@ internal class DiscoverFragment :
           discoverRecycler.fadeIn(200, withHardware = true)
         }
         discoverEmptyView.visibleIf(isEmpty)
-        isSyncing?.let {
-          discoverSearchView.setMdbListProgress(it)
-          discoverSearchView.isEnabled = !it
-        }
+        isSyncing?.let { discoverModeTabsView.setSyncing(it) }
         isLoading?.let {
-          discoverSearchView.isEnabled = !it
           discoverSwipeRefresh.isRefreshing = it
           discoverModeTabsView.isEnabled = !it
           discoverFiltersView.isEnabled = !it

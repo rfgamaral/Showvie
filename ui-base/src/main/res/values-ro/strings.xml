@@ -142,7 +142,7 @@
   <string name="channelMoviesDescription">Noutăți despre filme</string>
     <string name="textMdbListSync">Sincronizare MDBList</string>
   <string name="textMdbListUploadTitle">Încarci datele existente în MDBList?</string>
-  <string name="textMdbListUploadMessage">Showvie a găsit pe acest dispozitiv date care pot fi încărcate.\n\n%1$s\n\nLe poți încărca și mai târziu din secțiunea Sincronizare MDBList.</string>
+  <string name="textMdbListUploadMessage">Showvie a găsit pe acest dispozitiv date care pot fi încărcate.\n\n%1$s\n\nLe poți încărca și mai târziu din Setări.</string>
   <string name="textMdbListUploadMovies">Filme vizionate · %1$d</string>
   <string name="textMdbListUploadEpisodes">Episoade vizionate · %1$d</string>
   <string name="textMdbListUploadWatchlist">Titluri din lista de urmărire · %1$d</string>
@@ -154,7 +154,9 @@
   <string name="textMdbListUploading">Se încarcă datele existente…</string>
   <string name="textMdbListUploadChanged">Datele s-au schimbat. Verifică-le din nou înainte de încărcare.</string>
     <string name="textMdbListSyncComplete">Sincronizarea s-a finalizat cu succes.</string>
-    <string name="textMdbListSyncRunning">Rulează…</string>
+  <string name="textMdbListSyncRunning">Rulează…</string>
+  <string name="textMdbListSynchronize">Import din MDBList</string>
+  <string name="textMdbListOffline">Nu ai conexiune la internet.</string>
     <string name="textMdbListSyncError">Sincronizarea MDBList a eșuat.</string>
     <string name="textMdbListSyncErrorFull">Sincronizarea cu MDBList nu a putut fi finalizată. Verifică conexiunea și contul, apoi încearcă din nou.</string>
     <string name="textRemoveFromMdbList">Elimină din MDBList?</string>

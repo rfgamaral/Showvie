@@ -12,7 +12,6 @@
   <string name="textResumeShow">Devam et</string>
   <string name="textNoNextEpisode">Sonraki bölüm mevcut değil</string>
   <string name="textEpisodeInfo">Ayrıntılar</string>
-  <string name="textMdbListSynchronize">MDBList hizmetinden aktar</string>
   <string name="textProgressEmpty"><b>İlerlemeniz</b> şu anda boş.\n\nDiziler eklemek için <b>Keşfet</b> sekmesini ziyaret edin veya MDBList koleksiyonunuzdan aktarın.</string>
   <string name="textNewSeason">Sezon Prömiyeri</string>
   <string name="textPremieres">Prömiyerler</string>

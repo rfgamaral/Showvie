@@ -56,7 +56,7 @@ internal class HistoryFragment :
 
   private var adapter: HistoryAdapter? = null
   private var layoutManager: LayoutManager? = null
-  private var isSearching = false
+  private val isSearching get() = requireMainFragment().isSearching
 
   override fun onViewCreated(
     view: View,
@@ -117,37 +117,22 @@ internal class HistoryFragment :
   }
 
   private fun setupInsets() {
-    val recyclerPadding = if (trackingMode.both) {
-      R.dimen.progressHistoryTabsViewPadding
-    } else {
-      R.dimen.progressHistoryTabsViewPaddingNoModes
-    }
-
     binding.recycler.doOnApplyWindowInsets { view, insets, padding, _ ->
       val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
       val systemInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
       view.updatePadding(
-        top = systemInsets.top + tabletOffset + dimenToPx(recyclerPadding),
+        top = systemInsets.top + tabletOffset + dimenToPx(R.dimen.progressHistoryTabsViewPadding),
         bottom = systemInsets.bottom + padding.bottom,
       )
     }
   }
 
   override fun onEnterSearch() {
-    isSearching = true
-
-    with(binding) {
-      recycler.translationY = dimenToPx(R.dimen.progressSearchLocalOffset).toFloat()
-      recycler.smoothScrollToPosition(0)
-    }
+    binding.recycler.smoothScrollToPosition(0)
   }
 
   override fun onExitSearch() {
-    isSearching = false
-    with(binding) {
-      recycler.translationY = 0F
-      recycler.smoothScrollToPosition(0)
-    }
+    binding.recycler.smoothScrollToPosition(0)
   }
 
   private fun render(uiState: HistoryUiState) {

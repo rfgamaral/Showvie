@@ -11,7 +11,10 @@
   <action
     android:id="@+id/actionNavigateSearchFragment"
     app:destination="@id/searchFragment"
+    app:enterAnim="@anim/anim_fade_in_delayed"
+    app:exitAnim="@anim/anim_fade_out"
     app:launchSingleTop="true"
+    app:popExitAnim="@anim/anim_fade_out"
     />
 
   <action
@@ -80,6 +83,14 @@
     app:popUpToInclusive="true"
     />
 
+  <action
+    android:id="@+id/actionNavigateProfileFragment"
+    app:destination="@id/profileFragment"
+    app:enterAnim="@anim/anim_fade_in"
+    app:launchSingleTop="true"
+    app:popExitAnim="@anim/anim_fade_out"
+    />
+
   <fragment
     android:id="@+id/discoverFragment"
     android:name="com.michaldrabik.ui_discover.DiscoverFragment"
@@ -91,16 +102,6 @@
       app:enterAnim="@anim/anim_fade_in"
       app:launchSingleTop="true"
       app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
-      android:id="@+id/actionDiscoverFragmentToSearchFragment"
-      app:destination="@id/searchFragment"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionDiscoverFragmentToSettingsFragment"
-      app:destination="@id/settingsFragment"
-      app:launchSingleTop="true"
       />
     <action
       android:id="@+id/actionDiscoverFragmentToItemMenu"
@@ -137,16 +138,6 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionDiscoverMoviesFragmentToSearchFragment"
-      app:destination="@id/searchFragment"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionDiscoverMoviesFragmentToSettingsFragment"
-      app:destination="@id/settingsFragment"
-      app:launchSingleTop="true"
-      />
-    <action
       android:id="@+id/actionDiscoverMoviesFragmentToItemMenu"
       app:destination="@id/movieItemContextDialog"
       app:launchSingleTop="true"
@@ -176,20 +167,6 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionProgressFragmentToSettingsFragment"
-      app:destination="@id/settingsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
-      android:id="@+id/actionProgressFragmentToMdbListSyncFragment"
-      app:destination="@id/mdbListSyncFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionProgressFragmentToEpisodeDetails"
       app:destination="@id/episodeDetailsDialog"
       app:launchSingleTop="true"
@@ -202,11 +179,6 @@
     <action
       android:id="@+id/actionProgressFragmentToDatesFilter"
       app:destination="@id/historyDatesDialog"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionProgressFragmentToSearch"
-      app:destination="@id/searchFragment"
       app:launchSingleTop="true"
       />
     <action
@@ -239,27 +211,8 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionProgressMoviesFragmentToSettingsFragment"
-      app:destination="@id/settingsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
-      android:id="@+id/actionProgressMoviesFragmentToMdbListSyncFragment"
-      app:destination="@id/mdbListSyncFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionProgressMoviesFragmentToSortOrder"
       app:destination="@id/sortOrderDialog"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionProgressMoviesFragmentToSearch"
-      app:destination="@id/searchFragment"
       app:launchSingleTop="true"
       />
     <action
@@ -527,20 +480,6 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionFollowedShowsFragmentToSettingsFragment"
-      app:destination="@id/settingsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
-      android:id="@+id/actionFollowedShowsFragmentToStatisticsFragment"
-      app:destination="@id/statisticsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionFollowedShowsFragmentToSortOrder"
       app:destination="@id/sortOrderDialog"
       app:launchSingleTop="true"
@@ -553,11 +492,6 @@
     <action
       android:id="@+id/actionFollowedShowsFragmentToGenres"
       app:destination="@id/collectionFiltersGenreDialog"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionFollowedShowsFragmentToSearch"
-      app:destination="@id/searchFragment"
       app:launchSingleTop="true"
       />
     <action
@@ -585,27 +519,8 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionFollowedMoviesFragmentToSettingsFragment"
-      app:destination="@id/settingsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
-      android:id="@+id/actionFollowedMoviesFragmentToStatisticsFragment"
-      app:destination="@id/statisticsMoviesFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionFollowedMoviesFragmentToSortOrder"
       app:destination="@id/sortOrderDialog"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionFollowedMoviesFragmentToSearch"
-      app:destination="@id/searchFragment"
       app:launchSingleTop="true"
       />
     <action
@@ -633,13 +548,6 @@
       app:popExitAnim="@anim/anim_fade_out"
       />
     <action
-      android:id="@+id/actionListsFragmentToSettingsFragment"
-      app:destination="@id/settingsFragment"
-      app:enterAnim="@anim/anim_fade_in"
-      app:launchSingleTop="true"
-      app:popExitAnim="@anim/anim_fade_out"
-      />
-    <action
       android:id="@+id/actionListsFragmentToCreateListDialog"
       app:destination="@id/createListDialog"
       app:launchSingleTop="true"
@@ -647,11 +555,6 @@
     <action
       android:id="@+id/actionListsFragmentToSortOrder"
       app:destination="@id/sortOrderDialog"
-      app:launchSingleTop="true"
-      />
-    <action
-      android:id="@+id/actionListsFragmentToSearch"
-      app:destination="@id/searchFragment"
       app:launchSingleTop="true"
       />
   </fragment>
@@ -720,6 +623,34 @@
       android:id="@+id/actionSearchFragmentToMovieItemMenu"
       app:destination="@id/movieItemContextDialog"
       app:launchSingleTop="true"
+      />
+  </fragment>
+
+  <fragment
+    android:id="@+id/profileFragment"
+    android:name="com.michaldrabik.ui_profile.ProfileFragment"
+    android:label="fragmentProfile"
+    >
+    <action
+      android:id="@+id/actionProfileFragmentToSettingsFragment"
+      app:destination="@id/settingsFragment"
+      app:enterAnim="@anim/anim_fade_in"
+      app:launchSingleTop="true"
+      app:popExitAnim="@anim/anim_fade_out"
+      />
+    <action
+      android:id="@+id/actionProfileFragmentToStatisticsFragment"
+      app:destination="@id/statisticsFragment"
+      app:enterAnim="@anim/anim_fade_in"
+      app:launchSingleTop="true"
+      app:popExitAnim="@anim/anim_fade_out"
+      />
+    <action
+      android:id="@+id/actionProfileFragmentToStatisticsMoviesFragment"
+      app:destination="@id/statisticsMoviesFragment"
+      app:enterAnim="@anim/anim_fade_in"
+      app:launchSingleTop="true"
+      app:popExitAnim="@anim/anim_fade_out"
       />
   </fragment>
 
@@ -805,12 +736,6 @@
       app:launchSingleTop="true"
       />
   </fragment>
-
-  <fragment
-    android:id="@+id/mdbListSyncFragment"
-    android:name="com.michaldrabik.ui_mdblist_sync.MdbListSyncFragment"
-    android:label="fragmentMdbListSync"
-    />
 
   <fragment
     android:id="@+id/backupExportFragment"

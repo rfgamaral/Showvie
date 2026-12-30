@@ -65,18 +65,7 @@ class BottomMenuView : FrameLayout {
     }
 
   init {
-    val mode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-    if (mode == Configuration.UI_MODE_NIGHT_NO) {
-      outlineProvider = object : ViewOutlineProvider() {
-        override fun getOutline(
-          view: View,
-          outline: Outline,
-        ) {
-          BACKGROUND.getOutline(view, outline)
-          outline.alpha *= 0.5F
-        }
-      }
-    }
+    softenLightShadow()
     selectedItemId = R.id.menuProgress
     itemIcons.keys.forEach { item -> item.setOnClickListener { onItemSelected?.invoke(item.id) } }
   }
@@ -155,5 +144,19 @@ class BottomMenuView : FrameLayout {
     TransitionManager.beginDelayedTransition(this, Fade().setDuration(150L))
     binding.bottomNavigationView.isInvisible = show
     binding.bottomMenuModeLayout.isVisible = show
+  }
+}
+
+internal fun View.softenLightShadow() {
+  val mode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+  if (mode != Configuration.UI_MODE_NIGHT_NO) return
+  outlineProvider = object : ViewOutlineProvider() {
+    override fun getOutline(
+      view: View,
+      outline: Outline,
+    ) {
+      BACKGROUND.getOutline(view, outline)
+      outline.alpha *= 0.5F
+    }
   }
 }

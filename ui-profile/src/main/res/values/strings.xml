@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textProfileUsername">\@%1$s</string>
+  <string name="textProfileJoined">\@%1$s · Joined %2$s</string>
+  <plurals name="textProfileFollowers">
+    <item quantity="one">%1$,d follower</item>
+    <item quantity="other">%1$,d followers</item>
+  </plurals>
+  <string name="textProfileFollowing">%1$s · %2$,d following</string>
+  <string name="textMdbListSyncStart">Sync Now</string>
+  <string name="textMdbListSyncRetry">Retry</string>
+  <string name="textMdbListSyncReview">Review</string>
+  <string name="textMdbListSyncDescription">Sync your history, ratings and lists</string>
+  <string name="textMdbListSyncLastTimestamp">Last synced %s</string>
+  <string name="textMdbListWaiting">Waiting for the first sync.</string>
+  <string name="textMdbListPending">Changes not sent yet.</string>
+  <string name="textMdbListChanged">Your data changed.</string>
+  <string name="textMdbListFailed">Sync failed.</string>
+</resources>

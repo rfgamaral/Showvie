@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="34dp"
+  android:layout_height="34dp"
+  tools:parentTag="android.widget.FrameLayout"
+  >
+
+  <ImageView
+    android:id="@+id/avatarIcon"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:srcCompat="@drawable/ic_person_outline"
+    app:tint="?android:attr/textColorSecondary"
+    />
+
+  <TextView
+    android:id="@+id/avatarLetter"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:importantForAccessibility="no"
+    android:includeFontPadding="false"
+    android:textColor="?attr/textColorOnSurface"
+    android:textStyle="bold"
+    tools:text="S"
+    />
+
+  <ImageView
+    android:id="@+id/avatarImage"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    />
+
+</merge>

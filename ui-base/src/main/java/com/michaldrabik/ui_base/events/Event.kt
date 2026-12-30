@@ -1,5 +1,6 @@
 package com.michaldrabik.ui_base.events
 
+import androidx.annotation.StringRes
 import com.michaldrabik.ui_model.RatingPrompt
 
 sealed class Event
@@ -16,16 +17,15 @@ object MdbListConnected : Event()
 
 object MdbListStatusLocal : Event()
 
-object MdbListSyncStart : Event()
-
 object MdbListSyncSuccess : Event()
 
 object MdbListSyncError : Event()
 
 object MdbListSyncAuthError : Event()
 
-data class MdbListSyncProgress(
-  val status: String = "",
+data class MdbListSyncResult(
+  @StringRes val message: Int,
+  val isError: Boolean = false,
 ) : Event()
 
 // MDBList Instant Sync

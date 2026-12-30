@@ -14,6 +14,7 @@
   <string name="textSettingsMdbListQuickSyncSummary">Încarcă automat modificările în MDBList imediat ce le faci în Showvie.</string>
     <string name="textSettingsMdbListQuickRemoveTitle">Sincronizează eliminările</string>
     <string name="textSettingsMdbListQuickRemoveSummary">Întreabă dacă elementele trebuie eliminate și din MDBList. Dacă activezi încărcarea instantanee, eliminările din listele personalizate și din Progres rapid se sincronizează automat.</string>
+  <string name="textSettingsMdbListUploadTitle">Încarcă datele existente</string>
     <string name="textSettingsGeneral">General și interfață</string>
   <string name="textSettingsTracking">Urmărire</string>
     <string name="textSettingsRecentShowsTitle">Numărul de titluri adăugate recent</string>

@@ -5,6 +5,5 @@
   <string name="textMoviesCalendarEmpty">暂无即将上映的电影。</string>
   <string name="textMoviesCalendarRecentsEmpty">最近没有上映的电影。</string>
   <string name="textDiscoverMovies">发现电影</string>
-  <string name="textMoviesMdbListSynchronize">从 MDBList 导入数据</string>
   <string name="textMoviesProgressEmpty">您的 <b>进度</b> 目前为空。\n\n访问 <b>发现</b> 选项卡去添加电影或从 MDBList 导入数据。</string>
 </resources>

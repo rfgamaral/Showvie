@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+  <style name="ProfileCard" parent="Widget.Material3.CardView.Filled">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginStart">@dimen/screenMarginHorizontal</item>
+    <item name="android:layout_marginTop">@dimen/spaceMedium</item>
+    <item name="android:layout_marginEnd">@dimen/screenMarginHorizontal</item>
+    <item name="cardBackgroundColor">?attr/colorCardBackground</item>
+    <item name="cardElevation">@dimen/elevationSmall</item>
+    <item name="strokeWidth">0dp</item>
+  </style>
+
+  <style name="ProfileRow">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:minHeight">72dp</item>
+    <item name="android:orientation">horizontal</item>
+    <item name="android:paddingStart">@dimen/spaceNormal</item>
+    <item name="android:paddingTop">@dimen/spaceMedium</item>
+    <item name="android:paddingEnd">@dimen/spaceMedium</item>
+    <item name="android:paddingBottom">@dimen/spaceMedium</item>
+  </style>
+
+  <style name="ProfileIcon">
+    <item name="android:layout_width">28dp</item>
+    <item name="android:layout_height">28dp</item>
+    <item name="android:layout_marginEnd">@dimen/spaceMedium</item>
+    <item name="android:importantForAccessibility">no</item>
+  </style>
+
+  <style name="ProfileTitle">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">?android:attr/textColorPrimary</item>
+    <item name="android:textSize">16sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="ProfileText">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">?android:attr/textColorSecondary</item>
+    <item name="android:textSize">14sp</item>
+  </style>
+
+  <style name="ProfileSyncButton" parent="RoundMaterialButton">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minWidth">88dp</item>
+    <item name="android:paddingStart">@dimen/spaceMedium</item>
+    <item name="android:paddingEnd">@dimen/spaceMedium</item>
+    <item name="android:textColor">@color/selector_profile_sync_text</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="backgroundTint">@color/selector_profile_sync</item>
+  </style>
+
+  <style name="ProfileButton">
+    <item name="android:layout_width">48dp</item>
+    <item name="android:layout_height">48dp</item>
+    <item name="android:layout_marginStart">6dp</item>
+    <item name="android:layout_marginEnd">6dp</item>
+    <item name="android:background">@drawable/bg_profile_button</item>
+    <item name="android:padding">12dp</item>
+  </style>
+
+</resources>

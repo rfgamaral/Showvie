@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Jetzt Synchronisieren</string>
+  <string name="textMdbListSyncDescription">Verbinde dein Konto, um Verlauf, Watchlist, Bewertungen, abgebrochene und angehaltene Serien sowie eigene Listen zu synchronisieren.</string>
+  <string name="textMdbListSyncLastTimestamp">Letzte Synchronisierung: %s</string>
+  <string name="textMdbListWaiting">Warten auf die erste Synchronisierung.</string>
+  <string name="textMdbListPending">Deine Änderungen warten auf den Upload.</string>
+  <string name="textMdbListChanged">Deine Daten haben sich geändert.</string>
+</resources>

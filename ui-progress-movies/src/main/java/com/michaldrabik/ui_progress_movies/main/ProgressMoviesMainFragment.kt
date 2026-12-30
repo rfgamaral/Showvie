@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateMargins
-import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.clearFragmentResultListener
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
@@ -22,20 +21,14 @@ import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottom
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet.Result
 import com.michaldrabik.ui_base.utilities.extensions.add
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
-import com.michaldrabik.ui_base.utilities.extensions.disableUi
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
 import com.michaldrabik.ui_base.utilities.extensions.enableUi
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.fadeOut
-import com.michaldrabik.ui_base.utilities.extensions.gone
-import com.michaldrabik.ui_base.utilities.extensions.hideKeyboard
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.navigateToSafe
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
-import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
-import com.michaldrabik.ui_base.utilities.extensions.showKeyboard
-import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_navigation.java.NavigationArgs
@@ -61,19 +54,17 @@ class ProgressMoviesMainFragment :
   override val viewModel by viewModels<ProgressMoviesMainViewModel>()
   private val binding by viewBinding(FragmentProgressMainMoviesBinding::bind)
 
-  private var searchViewTranslation = 0F
   private var tabsTranslation = 0F
-  private var sideIconTranslation = 0F
   private var currentPage = 0
-  private var isSearching = false
+  internal var isSearching = false
+    private set
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     savedInstanceState?.let {
-      searchViewTranslation = it.getFloat("ARG_SEARCH_POSITION")
       tabsTranslation = it.getFloat("ARG_TABS_POSITION")
-      sideIconTranslation = it.getFloat("ARG_SIDE_ICON_POSITION")
       currentPage = it.getInt("ARG_PAGE")
+      isSearching = it.getBoolean("ARG_SEARCHING")
     }
   }
 
@@ -94,10 +85,9 @@ class ProgressMoviesMainFragment :
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
-    outState.putFloat("ARG_SEARCH_POSITION", searchViewTranslation)
     outState.putFloat("ARG_TABS_POSITION", tabsTranslation)
-    outState.putFloat("ARG_SIDE_ICON_POSITION", sideIconTranslation)
     outState.putInt("ARG_PAGE", currentPage)
+    outState.putBoolean("ARG_SEARCHING", isSearching)
   }
 
   override fun onResume() {
@@ -107,44 +97,29 @@ class ProgressMoviesMainFragment :
 
   override fun onPause() {
     enableUi()
-    with(binding) {
-      searchViewTranslation = progressMoviesSearchView.translationY
-      tabsTranslation = progressMoviesTabs.translationY
-      sideIconTranslation = progressMoviesSideIcons.translationY
-    }
+    tabsTranslation = binding.progressMoviesTabs.translationY
     super.onPause()
   }
 
   private fun setupView() {
     with(binding) {
-      with(progressMoviesSearchIcon) {
-        onClick { if (!isSearching) enterSearch() else exitSearch() }
-      }
-
-      with(progressMoviesSearchView) {
-        hint = getString(R.string.textSearchFor)
-        settingsIconVisible = true
-        mdbListIconVisible = true
-        isClickable = false
-        onClick { openMainSearch() }
-        onSettingsClickListener = { openSettings() }
-        onMdbListClickListener = { navigateTo(R.id.actionProgressMoviesFragmentToMdbListSyncFragment) }
-      }
-
       with(progressMoviesModeTabs) {
         configure(trackingMode)
+        filter.run {
+          bind(R.string.textFilterMovies, isSearching, viewModel::onSearchQuery)
+          onOpenClickListener = { enterSearch() }
+          onCloseClickListener = { exitSearch() }
+        }
         onModeSelected = { mode = it }
+        onProfileClick = {
+          exitSearch()
+          openProfile()
+        }
         selectMovies()
-      }
-
-      with(progressMoviesSearchLocalView) {
-        onCloseClickListener = { exitSearch() }
       }
 
       progressMoviesTabs.translationY = tabsTranslation
       progressMoviesModeTabs.translationY = tabsTranslation
-      progressMoviesSearchView.translationY = searchViewTranslation
-      progressMoviesSideIcons.translationY = sideIconTranslation
     }
   }
 
@@ -164,26 +139,10 @@ class ProgressMoviesMainFragment :
       progressMoviesRoot.doOnApplyWindowInsets { _, insets, _, _ ->
         val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
         val statusBarSize = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top + tabletOffset
-        (progressMoviesSearchView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
         (progressMoviesModeTabs.layoutParams as ViewGroup.MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.collectionTabsMargin))
-        val searchPadding = if (trackingMode.both) {
-          R.dimen.progressMoviesSearchLocalViewPadding
-        } else {
-          R.dimen.progressMoviesSearchLocalViewPaddingNoModes
-        }
-        (progressMoviesSearchLocalView.layoutParams as ViewGroup.MarginLayoutParams)
-          .updateMargins(top = statusBarSize + dimenToPx(searchPadding))
-        arrayOf(progressMoviesSideIcons, progressMoviesTabs).forEach {
-          val padding = if (trackingMode.both) {
-            R.dimen.progressMoviesSearchViewPadding
-          } else {
-            R.dimen.progressMoviesSearchViewPaddingNoModes
-          }
-          val margin = statusBarSize + dimenToPx(padding)
-          (it.layoutParams as ViewGroup.MarginLayoutParams).updateMargins(top = margin)
-        }
+        (progressMoviesTabs.layoutParams as ViewGroup.MarginLayoutParams)
+          .updateMargins(top = statusBarSize + dimenToPx(R.dimen.progressMoviesSearchViewPadding))
       }
     }
   }
@@ -244,57 +203,18 @@ class ProgressMoviesMainFragment :
     navigateToSafe(R.id.actionProgressMoviesFragmentToDateSelection, options)
   }
 
-  private fun openSettings() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionProgressMoviesFragmentToSettingsFragment)
-  }
-
-  fun openMdbListSync() {
-    hideNavigation()
-    exitSearch()
-    navigateToSafe(R.id.actionProgressMoviesFragmentToMdbListSyncFragment)
-  }
-
-  private fun openMainSearch() {
-    disableUi()
-    hideNavigation()
-    with(binding) {
-      progressMoviesModeTabs.fadeOut(duration = 200).add(animations)
-      progressMoviesTabs.fadeOut(duration = 200).add(animations)
-      progressMoviesSideIcons.fadeOut(duration = 200).add(animations)
-      progressMoviesPager
-        .fadeOut(duration = 200) {
-          navigateToSafe(R.id.actionProgressMoviesFragmentToSearch)
-        }.add(animations)
-    }
-  }
-
   private fun enterSearch() {
-    binding.progressMoviesSearchLocalView.fadeIn(150)
-    resetTranslations()
-    with(binding.progressMoviesSearchLocalView.binding.searchViewLocalInput) {
-      setText("")
-      doAfterTextChanged { viewModel.onSearchQuery(it?.toString() ?: "") }
-      visible()
-      showKeyboard()
-      requestFocus()
-    }
     isSearching = true
+    resetTranslations()
+    binding.progressMoviesModeTabs.filter.open()
     childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onEnterSearch() }
   }
 
   private fun exitSearch() {
     isSearching = false
-    childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onExitSearch() }
-    binding.progressMoviesSearchLocalView.gone()
     resetTranslations()
-    with(binding.progressMoviesSearchLocalView.binding.searchViewLocalInput) {
-      setText("")
-      gone()
-      hideKeyboard()
-      clearFocus()
-    }
+    binding.progressMoviesModeTabs.filter.close()
+    childFragmentManager.fragments.forEach { (it as? OnSearchClickListener)?.onExitSearch() }
   }
 
   fun toggleCalendarMode() {
@@ -317,11 +237,8 @@ class ProgressMoviesMainFragment :
     if (view == null) return
     with(binding) {
       arrayOf(
-        progressMoviesSearchView,
         progressMoviesTabs,
         progressMoviesModeTabs,
-        progressMoviesSideIcons,
-        progressMoviesSearchLocalView,
       ).forEach {
         it
           .animate()
@@ -337,10 +254,7 @@ class ProgressMoviesMainFragment :
     childFragmentManager.fragments.forEach { (it as? OnScrollResetListener)?.onScrollReset() }
 
   private fun render(uiState: ProgressMoviesMainUiState) {
-    with(binding) {
-      progressMoviesSearchView.setMdbListProgress(uiState.isSyncing, withIcon = true)
-      progressMoviesSearchView.isEnabled = !uiState.isSyncing
-    }
+    binding.progressMoviesModeTabs.setSyncing(uiState.isSyncing)
   }
 
   private val pageChangeListener = object : ViewPager.OnPageChangeListener {

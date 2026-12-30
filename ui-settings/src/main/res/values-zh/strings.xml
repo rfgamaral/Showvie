@@ -14,6 +14,7 @@
   <string name="textSettingsMdbListQuickSyncSummary">在 Showvie 中进行更改后立即自动上传到 MDBList。</string>
   <string name="textSettingsMdbListQuickRemoveTitle">同步移除操作</string>
   <string name="textSettingsMdbListQuickRemoveSummary">询问是否也从 MDBList 移除条目。开启即时上传后，在自定义列表和“快速设置进度”中移除条目的操作会自动同步。</string>
+  <string name="textSettingsMdbListUploadTitle">上传已有数据</string>
   <string name="textSettingsGeneral">常规和界面</string>
   <string name="textSettingsTracking">追踪</string>
   <string name="textSettingsRecentShowsTitle">最近添加的数量</string>

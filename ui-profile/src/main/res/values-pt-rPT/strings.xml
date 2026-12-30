@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Sincronizar agora</string>
+  <string name="textMdbListSyncDescription">Liga a tua conta para sincronizar o histórico de visualizações, a lista «Para ver», as classificações, as séries abandonadas e em pausa e as listas personalizadas.</string>
+  <string name="textMdbListSyncLastTimestamp">Última sincronização: %s</string>
+  <string name="textMdbListWaiting">A aguardar a primeira sincronização.</string>
+  <string name="textMdbListPending">A aguardar o envio das tuas alterações.</string>
+  <string name="textMdbListChanged">Os dados foram alterados.</string>
+</resources>

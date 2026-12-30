@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <dimen name="listsRecyclerPaddingTop">156dp</dimen>
+  <dimen name="listsRecyclerPaddingTop">102dp</dimen>
   <dimen name="listsRecyclerPaddingHorizontal">0dp</dimen>
-  <dimen name="listsIconsPadding">112dp</dimen>
+  <dimen name="listsFiltersPadding">60dp</dimen>
   <dimen name="listsBottomPadding">90dp</dimen>
   <dimen name="listsFabBottomPadding">72dp</dimen>
   <dimen name="listsFabPadding">16dp</dimen>
-
-  <dimen name="listsSearchLocalViewPadding">114dp</dimen>
 
   <dimen name="listsImageHeight">120dp</dimen>
   <dimen name="listsImageWidth">80dp</dimen>

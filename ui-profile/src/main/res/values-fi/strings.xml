@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="textMdbListSyncStart">Synkronoi nyt</string>
+  <string name="textMdbListSyncDescription">Yhdistä tili synkronoidaksesi katseluhistorian, katselulistan, arviot, kesken jätetyt ja tauolla olevat sarjat sekä omat listat.</string>
+  <string name="textMdbListSyncLastTimestamp">Viimeisin synkronointi: %s</string>
+  <string name="textMdbListWaiting">Odotetaan ensimmäistä synkronointia.</string>
+  <string name="textMdbListPending">Muutokset odottavat lähetystä.</string>
+  <string name="textMdbListChanged">Tietosi ovat muuttuneet.</string>
+</resources>

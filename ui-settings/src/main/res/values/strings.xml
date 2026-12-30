@@ -15,6 +15,13 @@
   <string name="textSettingsMdbListQuickSyncSummary">Automatically upload changes to MDBList as you make them in Showvie.</string>
   <string name="textSettingsMdbListQuickRemoveTitle">Sync Removals</string>
   <string name="textSettingsMdbListQuickRemoveSummary">Offer to remove items from MDBList too. With Instant Upload, removals from custom lists and Quick Progress sync automatically.</string>
+  <string name="textSettingsMdbListUploadTitle">Upload Existing Data</string>
+  <string name="textSettingsMdbListUploadSummary">Review and send what’s only on this device.</string>
+  <string name="textSettingsMdbListUploadChanged">Your data changed. Tap to review it again.</string>
+  <string name="textSettingsMdbListUploadNothing">Nothing to upload right now.</string>
+  <string name="textSettingsMdbListUploadSyncing">Available when the sync finishes.</string>
+  <string name="textSettingsMdbListUploadFirstSync">Available after the first sync.</string>
+  <string name="textSettingsMdbListUploadPending">Available when your latest changes are sent.</string>
   <string name="textSettingsGeneral">General &amp; UX</string>
   <string name="textSettingsTracking">Tracking</string>
   <string name="textSettingsRecentShowsTitle">Recently Added Amount</string>
