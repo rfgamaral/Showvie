@@ -134,6 +134,27 @@ abstract class CopyChangelog extends DefaultTask {
   }
 }
 
+abstract class SetShortcutsPackage extends DefaultTask {
+  @InputFile
+  abstract RegularFileProperty getShortcuts()
+
+  @Input
+  abstract Property<String> getApplicationId()
+
+  @OutputDirectory
+  abstract DirectoryProperty getResources()
+
+  @TaskAction
+  void generate() {
+    def output = resources.file('xml/shortcuts.xml').get().asFile
+    output.parentFile.mkdirs()
+    output.setText(
+        shortcuts.get().asFile.getText('UTF-8')
+            .replaceAll(/(android:targetPackage=)"[^"]+"/, "\$1\"${applicationId.get()}\""),
+        'UTF-8')
+  }
+}
+
 def copyChangelog = tasks.register('copyChangelog', CopyChangelog) {
   changelog = rootProject.layout.projectDirectory.file('CHANGELOG.md')
 }
@@ -141,6 +162,12 @@ def copyChangelog = tasks.register('copyChangelog', CopyChangelog) {
 androidComponents {
   onVariants(selector().all()) { variant ->
     variant.sources.assets.addGeneratedSourceDirectory(copyChangelog) { it.assets }
+
+    def setShortcutsPackage = tasks.register("set${variant.name.capitalize()}ShortcutsPackage", SetShortcutsPackage) {
+      shortcuts = layout.projectDirectory.file('src/main/res/xml/shortcuts.xml')
+      applicationId = variant.applicationId
+    }
+    variant.sources.res.addGeneratedSourceDirectory(setShortcutsPackage) { it.resources }
 
     def port = rootProject.mdblistRedirectUri.port
     def redirect = port == -1 ? 'mdblist' : 'mdblistWithPort'
