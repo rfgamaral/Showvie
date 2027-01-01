@@ -25,10 +25,23 @@ class SettingsViewModelTest {
   }
 
   @Test
+  fun `Should show Developer section at first only in development builds`() =
+    runTest {
+      every { preferences.getBoolean("DEVELOPER_VISIBLE", any()) } answers { secondArg() }
+
+      listOf(true, false).forEach { isDevelopment ->
+        val viewModel = SettingsViewModel(preferences, isDevelopment)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+
+        assertThat(viewModel.uiState.value.isDeveloperVisible).isEqualTo(isDevelopment)
+      }
+    }
+
+  @Test
   fun `Should show and save Developer section on the seventh version click`() =
     runTest {
       every { preferences.getBoolean("DEVELOPER_VISIBLE", any()) } returns false
-      val viewModel = SettingsViewModel(preferences)
+      val viewModel = SettingsViewModel(preferences, isDevelopment = false)
       backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
       val clicksLeft = List(6) { viewModel.onVersionClick() }
@@ -46,7 +59,7 @@ class SettingsViewModelTest {
   fun `Should hide and save Developer section and need all clicks to show it again`() =
     runTest {
       every { preferences.getBoolean("DEVELOPER_VISIBLE", any()) } returns true
-      val viewModel = SettingsViewModel(preferences)
+      val viewModel = SettingsViewModel(preferences, isDevelopment = false)
       backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
       viewModel.onVersionClick()

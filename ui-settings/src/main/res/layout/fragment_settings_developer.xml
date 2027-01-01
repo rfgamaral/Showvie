@@ -34,6 +34,24 @@
   </LinearLayout>
 
   <LinearLayout
+    android:id="@+id/settingsDeveloperWhatsNew"
+    style="@style/Settings.ItemLayout"
+    android:layout_width="match_parent"
+    >
+
+    <TextView
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsDeveloperWhatsNewTitle"
+      />
+
+    <TextView
+      style="@style/Settings.Summary"
+      android:text="@string/textSettingsDeveloperWhatsNewSummary"
+      />
+
+  </LinearLayout>
+
+  <LinearLayout
     android:id="@+id/settingsDeveloperShowTips"
     style="@style/Settings.ItemLayout"
     android:layout_width="match_parent"

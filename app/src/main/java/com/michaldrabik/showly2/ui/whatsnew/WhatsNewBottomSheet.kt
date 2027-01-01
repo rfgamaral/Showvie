@@ -41,6 +41,8 @@ class WhatsNewBottomSheet : BaseBottomSheetFragment(R.layout.view_whats_new_shee
       WhatsNewBottomSheet().apply {
         arguments = bundleOf(ARG_LAST_SEEN_VERSION to lastSeenVersion)
       }
+
+    fun createForDeveloper() = WhatsNewBottomSheet()
   }
 
   @Inject lateinit var changelog: Changelog
@@ -59,7 +61,10 @@ class WhatsNewBottomSheet : BaseBottomSheetFragment(R.layout.view_whats_new_shee
     val dateFormat = DateTimeFormatter
       .ofLocalizedDate(FormatStyle.LONG)
       .withLocale(resources.configuration.locales[0])
-    changelog.loadNewerThan(requireArguments().getInt(ARG_LAST_SEEN_VERSION)).forEach { release ->
+    val lastSeenVersion = arguments?.getInt(ARG_LAST_SEEN_VERSION)
+    if (lastSeenVersion == null) addUnreleased()
+    val releases = lastSeenVersion?.let { changelog.loadNewerThan(it) } ?: changelog.loadLatest()
+    releases.forEach { release ->
       addText(R.layout.view_whats_new_version, "${release.versionName} · ${dateFormat.format(release.date)}")
       release.notes.forEach(::addNote)
     }
@@ -70,6 +75,13 @@ class WhatsNewBottomSheet : BaseBottomSheetFragment(R.layout.view_whats_new_shee
     screenHeight: Int,
   ) {
     behavior.maxHeight = (screenHeight * 0.9).toInt()
+  }
+
+  private fun addUnreleased() {
+    val notes = changelog.loadUnreleased()
+    if (notes.isEmpty()) return
+    addText(R.layout.view_whats_new_version, getString(R.string.textWhatsNewUnreleased))
+    notes.forEach(::addNote)
   }
 
   private fun addNote(note: String) {

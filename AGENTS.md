@@ -8,11 +8,14 @@ An Android app for tracking TV shows and movies, forked from Showly to become an
 
 ## Commands
 
-- Build: `./gradlew :app:assembleDebug`
+- Build: `./gradlew :app:assemblePreview`
+- Build for debugging: `./gradlew :app:assembleDebug`
 - Test: `./gradlew testDebugUnitTest`
 - Lint: `./gradlew ktlint`
 
-Debug builds need `tmdbApiKey` in `local.properties` and use the included `app/debug.keystore`. To test MDBList sign-in, set `mdblistClientId` and `mdblistRedirectUri` as described in the [README](README.md#building-from-source). Only release builds need `app/keystore.properties` and `app/release.keystore`.
+Use Preview for everyday work: it's optimized like Release and installs beside it. Debug installs over Preview and keeps its data. It runs slower, so it's only for debugging a crash, or when Preview and Release aren't enough. [docs/builds.md](docs/builds.md) compares the three.
+
+Every build needs `tmdbApiKey` in `local.properties`. Preview and Debug use the included `app/debug.keystore`. To test MDBList sign-in, set `mdblistClientId` and `mdblistRedirectUri` as described in the [README](README.md#building-from-source). Only release builds need `app/keystore.properties` and `app/release.keystore`.
 
 ## Modules
 
@@ -47,7 +50,7 @@ Debug builds need `tmdbApiKey` in `local.properties` and use the included `app/d
 3. Keep Showly's changes easy to merge, as [docs/upstream.md](docs/upstream.md) describes.
 4. Leave no dead code: what only served a removed feature goes with it.
 5. New UI reuses the layout, views and styles of existing screens.
-6. Build Debug after a change. Build Release only when asked.
+6. Build Preview after a change. Build Debug only when [docs/builds.md](docs/builds.md) calls for it, and Release only when asked.
 7. Write in US English: code, documents and the app's own strings.
 8. Fix a problem at its cause, everywhere it occurs.
 9. Remove temporary code once it has served: switches, alternatives, logs.

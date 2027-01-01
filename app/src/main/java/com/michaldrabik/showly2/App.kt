@@ -7,6 +7,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.jakewharton.processphoenix.ProcessPhoenix
 import com.michaldrabik.repository.settings.SettingsRepository
+import com.michaldrabik.showly2.di.module.IS_DEVELOPMENT
 import com.michaldrabik.ui_base.common.AppScopeProvider
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.fcm.NotificationChannel
@@ -76,7 +77,7 @@ class App :
 
     if (ProcessPhoenix.isPhoenixProcess(this)) return
 
-    if (BuildConfig.DEBUG) {
+    if (IS_DEVELOPMENT) {
       Timber.plant(Timber.DebugTree())
     }
 

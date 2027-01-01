@@ -38,4 +38,13 @@ class ChangelogTest {
     assertThat(Changelog.parse(changelog)).isEqualTo(expected)
     assertThat(Changelog.parse(changelog.replace("\n", "\r\n"))).isEqualTo(expected)
   }
+
+  @Test
+  fun `Should read only unreleased changes`() {
+    val release = "## 1.0.0 - 2026-12-30\n\n- Released.\n"
+    val changelog = "# Changelog\n\n## Unreleased\n\n### New\n\n- Not out yet.\n\n$release"
+
+    assertThat(Changelog.parseUnreleased(changelog)).containsExactly("### New", "- Not out yet.").inOrder()
+    assertThat(Changelog.parseUnreleased("# Changelog\n\n$release")).isEmpty()
+  }
 }

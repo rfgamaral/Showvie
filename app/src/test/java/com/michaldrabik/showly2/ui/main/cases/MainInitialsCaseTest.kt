@@ -40,7 +40,7 @@ class MainInitialsCaseTest : BaseMockTest() {
     every { sharedPreferences.edit() } returns sharedPreferencesEditor
     every { changelog.loadNewerThan(any()) } returns listOf(mockk())
 
-    SUT = MainInitialsCase(mockk(), mockk(), changelog, sharedPreferences)
+    SUT = createCase(isDevelopment = false)
   }
 
   @Test
@@ -82,6 +82,16 @@ class MainInitialsCaseTest : BaseMockTest() {
 
     assertThat(SUT.checkWhatsNew(isInitialRun = false)).isNull()
   }
+
+  @Test
+  fun `Should not show what's new in development builds`() {
+    setLastSeenVersion(PREVIOUS_VERSION)
+
+    assertThat(createCase(isDevelopment = true).checkWhatsNew(isInitialRun = false)).isNull()
+  }
+
+  private fun createCase(isDevelopment: Boolean) =
+    MainInitialsCase(mockk(), mockk(), changelog, sharedPreferences, isDevelopment)
 
   private fun setLastSeenVersion(version: Int) {
     every { sharedPreferences.getInt("APP_VERSION", any()) } returns version

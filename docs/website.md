@@ -14,7 +14,7 @@ Showvie has a small static website at `https://showvie.ricardoamaral.dev`, hoste
 
 Gradle uses Showvie's registered redirect by default. Setting `mdblistRedirectUri` in `local.properties` changes the OAuth redirect and Android intent filter together. When the redirect specifies a port, the filter matches only that port.
 
-For [local testing](../README.md#testing-mdblist-locally), the browser reaches the same page through `adb reverse` on `127.0.0.1`. The debug redirect must specify the local server's port. The server runs with request logging off to keep authorization codes out of the terminal. Release builds reject loopback redirects because they depend on the developer's machine.
+For [local testing](../README.md#testing-mdblist-locally), the browser reaches the same page through `adb reverse` on `127.0.0.1`. The local redirect must specify the local server's port. The server runs with request logging off to keep authorization codes out of the terminal. Release builds reject loopback redirects because they depend on the developer's machine.
 
 Title links have a separate purpose. Android can open public TMDB, IMDb and MDBList show and movie links in Showvie. An IMDb ID can be resolved through TMDB for everyone. Only a connected account can resolve an opaque MDBList ID, so a signed-out user opens that link in the browser. Shared MDBList links use an IMDb ID when available so recipients can follow them without signing in to Showvie. TMDB and MDBList season and episode links keep the season and episode numbers. The app opens the matching season or episode after loading that show's TMDB data.
 

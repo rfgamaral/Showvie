@@ -12,6 +12,7 @@ The decisions behind Showvie and the direction it's taking, one document for eac
 - [legal.md](legal.md): the GPLv3 license and what every release needs.
 - [branding.md](branding.md): the icon, its source files and the assets made from them, and the app's colors.
 - [website.md](website.md): the website for sign-in redirects, app links and the public icon.
+- [builds.md](builds.md): the Preview, Debug and Release builds, and when to use each.
 - [signing.md](signing.md): the release keystore, debug keys, and signing on CI.
 - [email.md](email.md) covers developer contact and the test inbox for MDBList sign-in codes.
 - [mdblist.md](mdblist.md) covers connecting an account and sharing its request budget.

@@ -26,7 +26,7 @@ The workflow commits the version and the dated changelog to `main`, adds the tag
 
 A test run stops before publishing and attaches the APK to its page instead. That APK has the next version and the release key, so it installs over the released app. Android then refuses lower versions until it's uninstalled, which matters after a Major test run.
 
-What's New opens after every update, patches included, so users always see what changed. It has the notes of every version since the last one they opened, and stays closed after a first install, where nothing is new yet.
+What's New opens after every update, patches included, so users always see what changed. It has the notes of every version since the last one they opened, and stays closed after a first install, where nothing is new yet. [Preview and debug builds](builds.md) don't open it, because it's for users.
 
 ## Consequences
 

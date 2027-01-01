@@ -88,6 +88,22 @@ android {
           appIconRound: "@mipmap/ic_launcher_round"
       ]
     }
+    preview {
+      initWith release
+      setDefault(true)
+      applicationIdSuffix '.debug'
+      versionNameSuffix '-preview'
+      signingConfig signingConfigs.debug
+      matchingFallbacks = ['release']
+      manifestPlaceholders = [
+          appIcon     : "@mipmap/ic_launcher_gray",
+          appIconRound: "@mipmap/ic_launcher_round_gray"
+      ]
+    }
+  }
+
+  sourceSets {
+    preview.res.srcDir 'src/debug/res'
   }
 
   lint {
@@ -136,7 +152,7 @@ androidComponents {
     if (rootProject.mdblistLoopback) {
       variant.lifecycleTasks.registerPreBuild(tasks.register('checkReleaseMdbListRedirect') {
         doLast {
-          throw new GradleException('Loopback redirects are for debug builds only. Set mdblistRedirectUri to your registered HTTPS URL in local.properties.')
+          throw new GradleException('Loopback redirects are for preview and debug builds only. Set mdblistRedirectUri to your registered HTTPS URL in local.properties.')
         }
       })
     }

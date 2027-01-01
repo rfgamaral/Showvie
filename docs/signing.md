@@ -8,7 +8,7 @@ Android only installs an update when it's signed with the same key as the instal
 
 Showvie signs release builds with one PKCS12 keystore, kept at `app/release.keystore` with its alias and password in `app/keystore.properties`. Git ignores both files, and they never enter the repository. A backup of the keystore and its password is kept outside the repository.
 
-Gradle signs debug builds with the included `app/debug.keystore` and Android's standard debug alias and password. The key is public so contributors can build and test App Links without access to release credentials. Only release builds require `app/keystore.properties`.
+Gradle signs [preview and debug builds](builds.md) with the included `app/debug.keystore` and Android's standard debug alias and password. The key is public so contributors can build and test App Links without access to release credentials. Only release builds require `app/keystore.properties`.
 
 The Release Android App workflow on GitHub signs with the same keystore, kept with its passwords as GitHub Secrets. The alias is written in the workflow instead, because it's also the app's name and GitHub hides a secret's value everywhere in the logs. Before publishing, it checks that the APK's certificate is the release one in `assetlinks.json`.
 

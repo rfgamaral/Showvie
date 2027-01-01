@@ -26,6 +26,7 @@ class MainInitialsCase @Inject constructor(
   private val settingsRepository: SettingsRepository,
   private val changelog: Changelog,
   @Named("miscPreferences") private var miscPreferences: SharedPreferences,
+  @Named("isDevelopment") private val isDevelopment: Boolean,
 ) {
 
   suspend fun setInitialRun(value: Boolean) {
@@ -78,6 +79,8 @@ class MainInitialsCase @Inject constructor(
   fun checkInitialLanguage() = AppLanguage.deviceLanguage()
 
   fun checkWhatsNew(isInitialRun: Boolean): Int? {
+    if (isDevelopment) return null
+
     val key = "APP_VERSION"
     val version = BuildConfig.VERSION_CODE
     val lastSeen = miscPreferences.getInt(key, 0)

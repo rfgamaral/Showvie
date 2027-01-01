@@ -17,6 +17,7 @@ class SettingsDeveloperFragment : BaseFragment<SettingsDeveloperViewModel>(R.lay
 
   companion object {
     const val REQUEST_ONBOARDING = "requestOnboarding"
+    const val REQUEST_WHATS_NEW = "requestWhatsNew"
   }
 
   private val parentViewModel by viewModels<SettingsViewModel>({ requireParentFragment() })
@@ -38,6 +39,9 @@ class SettingsDeveloperFragment : BaseFragment<SettingsDeveloperViewModel>(R.lay
     with(binding) {
       settingsDeveloperOnboarding.onClick {
         requireActivity().supportFragmentManager.setFragmentResult(REQUEST_ONBOARDING, Bundle.EMPTY)
+      }
+      settingsDeveloperWhatsNew.onClick {
+        requireActivity().supportFragmentManager.setFragmentResult(REQUEST_WHATS_NEW, Bundle.EMPTY)
       }
       settingsDeveloperShowTips.onClick { viewModel.showTips() }
       settingsDeveloperHideTips.onClick { viewModel.hideTips() }

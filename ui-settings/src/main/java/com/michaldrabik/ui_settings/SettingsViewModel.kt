@@ -21,6 +21,7 @@ import javax.inject.Named
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
   @Named("miscPreferences") private val miscPreferences: SharedPreferences,
+  @Named("isDevelopment") isDevelopment: Boolean,
 ) : ViewModel(),
   ChannelsDelegate by DefaultChannelsDelegate() {
 
@@ -30,7 +31,7 @@ class SettingsViewModel @Inject constructor(
   }
 
   private val filterState = MutableStateFlow<SettingsFilter?>(null)
-  private val developerState = MutableStateFlow(miscPreferences.getBoolean(DEVELOPER_VISIBLE, BuildConfig.DEBUG))
+  private val developerState = MutableStateFlow(miscPreferences.getBoolean(DEVELOPER_VISIBLE, isDevelopment))
   private var versionClicks = 0
 
   fun setFilter(filter: SettingsFilter?) {

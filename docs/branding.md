@@ -23,7 +23,7 @@ These files supply the icons used in the app and on the web.
 
 - The adaptive launcher icon, drawn as vector drawables, with a monochrome layer for themed icons.
 - Fixed launcher icons for Android versions without adaptive icons.
-- A grayscale copy for debug builds, so they're easy to tell apart from releases.
+- A grayscale copy for [preview and debug builds](builds.md), so they're easy to tell apart from releases.
 - The round logo on screens and widgets, and the notification icon.
 - The store icon that [distribution.md](distribution.md) describes.
 - The icon on the website that [website.md](website.md) describes.

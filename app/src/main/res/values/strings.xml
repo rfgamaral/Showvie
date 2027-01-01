@@ -13,6 +13,7 @@
   <string name="textLeaveEnglish">No, I prefer English</string>
 
   <string name="textWhatsNewTitle">What\'s New</string>
+  <string name="textWhatsNewUnreleased" translatable="false">Unreleased</string>
 
   <string name="shortcutDiscover">Discover</string>
   <string name="shortcutCollection">Collection</string>

@@ -152,6 +152,7 @@ class MainActivity :
     registerTipsDelegate(viewModel, binding)
 
     setupOnboarding()
+    setupWhatsNew()
     setupViewModel()
     setupNavigation()
     setupView()
@@ -548,7 +549,7 @@ class MainActivity :
         }
         showWhatsNew?.let { event ->
           event.consume()?.let {
-            WhatsNewBottomSheet.create(it).show(supportFragmentManager, WhatsNewBottomSheet.TAG)
+            openWhatsNew(WhatsNewBottomSheet.create(it))
           }
         }
         initialLanguage?.let { event ->
@@ -598,6 +599,16 @@ class MainActivity :
     val dialog = OnboardingDialog()
     dialog.arguments = bundleOf(OnboardingDialog.INITIAL to initial)
     dialog.show(supportFragmentManager, OnboardingDialog.TAG)
+  }
+
+  private fun setupWhatsNew() {
+    supportFragmentManager.setFragmentResultListener(SettingsDeveloperFragment.REQUEST_WHATS_NEW, this) { _, _ ->
+      openWhatsNew(WhatsNewBottomSheet.createForDeveloper())
+    }
+  }
+
+  private fun openWhatsNew(sheet: WhatsNewBottomSheet) {
+    sheet.show(supportFragmentManager, WhatsNewBottomSheet.TAG)
   }
 
   private fun showWelcomeLanguageDialog(language: AppLanguage) {

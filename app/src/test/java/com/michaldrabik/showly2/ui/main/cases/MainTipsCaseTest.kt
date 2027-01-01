@@ -3,7 +3,6 @@ package com.michaldrabik.showly2.ui.main.cases
 import BaseMockTest
 import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
-import com.michaldrabik.showly2.BuildConfig
 import com.michaldrabik.ui_model.Tip
 import io.mockk.Runs
 import io.mockk.every
@@ -30,7 +29,7 @@ class MainTipsCaseTest : BaseMockTest() {
     every { sharedPreferencesEditor.putBoolean(any(), any()) } returns sharedPreferencesEditor
     every { sharedPreferences.edit() } returns sharedPreferencesEditor
 
-    SUT = MainTipsCase(sharedPreferences)
+    SUT = MainTipsCase(sharedPreferences, isDevelopment = false)
   }
 
   @Test
@@ -50,11 +49,15 @@ class MainTipsCaseTest : BaseMockTest() {
   }
 
   @Test
-  fun `Should count new tips as shown only in debug builds`() {
+  fun `Should count new tips as shown only in development builds`() {
     val tip = Tip.MENU_DISCOVER
     every { sharedPreferences.getBoolean(tip.name, any()) } answers { secondArg() }
 
-    assertThat(SUT.isTipShown(tip)).isEqualTo(BuildConfig.DEBUG)
+    listOf(true, false).forEach { isDevelopment ->
+      val case = MainTipsCase(sharedPreferences, isDevelopment)
+
+      assertThat(case.isTipShown(tip)).isEqualTo(isDevelopment)
+    }
   }
 
   @Test

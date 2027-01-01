@@ -81,13 +81,15 @@ You'll need JDK 21 and Android SDK Platform 37. Set `ANDROID_HOME` to your Andro
    tmdbApiKey="your TMDB read access token"
    ```
 
-3. Run `./gradlew :app:assembleDebug` to build the APK. Gradle signs it with the included `app/debug.keystore`.
+3. Run `./gradlew :app:assemblePreview` to build the APK. Gradle signs it with the included `app/debug.keystore`.
+
+The preview build is optimized like a release and installs beside it, with a gray icon. To attach a debugger or read network requests, run `./gradlew :app:assembleDebug` instead. It installs over Preview and keeps its data. [Builds](docs/builds.md) explains the differences.
 
 Run `./gradlew testDebugUnitTest ktlint` for unit tests and lint checks. The build and tests work without an MDBList account.
 
 ### Testing MDBList locally
 
-Debug builds can use a local redirect with an explicit port. Release builds require an HTTPS redirect on a domain you control.
+Preview and debug builds can use a local redirect with an explicit port. Release builds require an HTTPS redirect on a domain you control.
 
 To test sign-in locally, you'll need `adb` from Android SDK Platform-Tools and an emulator or a device connected via USB.
 
@@ -108,11 +110,11 @@ Use a test account. Sync can change your MDBList data, and comments you post are
    jwebserver -p 8000 -o none
    ```
 
-4. In a second terminal at the project root, forward the device's port to your computer and install the debug build.
+4. In a second terminal at the project root, forward the device's port to your computer and install the preview build.
 
    ```sh
    adb reverse tcp:8000 tcp:8000
-   ./gradlew :app:installDebug
+   ./gradlew :app:installPreview
    ```
 
 5. In Showvie, go to **Settings → Connect to MDBList** and approve access in the browser. If the browser stays open, tap **Open Showvie**. If Android asks which app to open, choose the gray Showvie icon.

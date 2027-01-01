@@ -98,11 +98,13 @@ Sync Removals also enables individual play removal in movie History while online
 
 ### Developer
 
-The **Developer** section has tools for testing the app. It starts visible in debug builds and hidden in release builds, where most people don't need it. Tapping the app version or the ID below it seven times shows the section, with a countdown for the last three taps. **Hide This Section** hides it again. The choice survives a restart. Its text is in English only.
+The **Developer** section has tools for testing the app. It starts visible in [preview and debug builds](builds.md) and hidden in release builds, where most people don't need it. Tapping the app version or the ID below it seven times shows the section, with a countdown for the last three taps. **Hide This Section** hides it again. The choice survives a restart. Its text is in English only.
 
 **Run Onboarding** opens setup with the current settings so developers can try the flow without clearing their library. The system Back button on the welcome screen cancels this replay.
 
-Tips start hidden in debug builds so they don't get in the way of everyday work. **Show All Tips** brings back every tip as on a new release install, and opening a tip dismisses only that one. **Hide All Tips** dismisses them all.
+**Show What's New** opens the unreleased notes, if there are any, and the latest release. Preview and debug builds don't open [What's New](app-version.md) on their own, so this is where to check how new notes read. Older releases are left out to keep it short.
+
+Tips start hidden in preview and debug builds so they don't get in the way of everyday work, even after clearing the app's data. **Show All Tips** brings back every tip as on a new release install, and opening a tip dismisses only that one. **Hide All Tips** dismisses them all.
 
 ## Consequences
 
