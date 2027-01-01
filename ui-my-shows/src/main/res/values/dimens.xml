@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <dimen name="myShowsTabsTranslation">-7dp</dimen>
+  <dimen name="myShowsTabsTranslation">-12dp</dimen>
   <dimen name="myShowsSearchViewPadding">50dp</dimen>
   <dimen name="myShowsTabsViewPadding">82dp</dimen>
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="menuMyShows">Minhas Séries</string>
+  <string name="menuMyShows">Histórico</string>
   <string name="menuWatchlist">Quero ver</string>
   <string name="menuHidden">Ocultos</string>
-  <string name="textMyShowsEmpty">Sua coleção de séries está vazia no momento.\n\nVisite a guia <b>Explorar</b> para adicionar sua primeira série.</string>
+  <string name="textMyShowsEmpty">Seu <b>Histórico</b> está vazio no momento.\n\nAs séries aparecem aqui quando você marca um episódio como assistido.</string>
   <string name="textWatchlistEmpty">Sua lista <b>Quero ver</b> está vazia.\n\nAcesse a aba <b>Explorar</b> para adicionar séries que quer assistir mais tarde.</string>
   <string name="textHiddenEmpty">Sua lista de <b>Ocultos</b> está vazia.\n\nAdicione a <b>Ocultos</b> os títulos que não interessam a você.\n\nEles não aparecerão mais em <b>Progresso</b>, <b>Explorar</b> e outras seções.</string>
 </resources>

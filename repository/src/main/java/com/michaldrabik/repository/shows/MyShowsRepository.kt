@@ -31,9 +31,9 @@ class MyShowsRepository @Inject constructor(
       .getAll(ids.map { it.id })
       .map { mappers.show.fromDatabase(it) }
 
-  suspend fun loadAllRecent(amount: Int) =
+  suspend fun loadHistory() =
     myShowsLocalSource
-      .getAllRecent(amount)
+      .getHistory()
       .map { mappers.show.fromDatabase(it) }
 
   suspend fun loadAllIds() = myShowsLocalSource.getAllTmdbIds()

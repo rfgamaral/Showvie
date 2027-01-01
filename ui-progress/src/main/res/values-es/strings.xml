@@ -7,6 +7,7 @@
   <string name="textRecentsEmpty">No hay episodios emitidos recientemente.</string>
   <string name="textHistoryEmpty">No hay nada en tu historial.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">En Espera</string>
+  <string name="textLater" comment="This is a header for Progress subsection. It will contain shows that premiere later than the Upcoming setting allows, or have no date yet.">Más adelante</string>
   <string name="textDiscoverShows">Descubrir Series</string>
   <string name="textDropped">Abandonadas</string>
   <string name="textResumeShow">Retomar</string>

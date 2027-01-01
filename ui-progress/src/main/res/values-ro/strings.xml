@@ -7,6 +7,7 @@
     <string name="textRecentsEmpty">Nu există episoade difuzate recent.</string>
     <string name="textHistoryEmpty">Nu există nimic în istoricul tău.</string>
     <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">În așteptare</string>
+    <string name="textLater" comment="This is a header for Progress subsection. It will contain shows that premiere later than the Upcoming setting allows, or have no date yet.">Mai târziu</string>
     <string name="textDiscoverShows">Descoperă emisiuni</string>
   <string name="textDropped">Abandonate</string>
   <string name="textResumeShow">Reia</string>

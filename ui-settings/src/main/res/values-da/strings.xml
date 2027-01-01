@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">Senest Tilføjet Antal</string>
   <string name="textSettingsRecentShowsSummary">Antallet af senest tilføjede elementer der vises i \'Samling\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Kommende Sektion</string>
-  <string name="textSettingsUpcomingSectionSummary">Aktiver/deaktiver \'Kommende\' sektion i \'Fremskridt-fanen.</string>
+  <string name="textSettingsUpcomingSectionSummary">Aktiver/deaktiver \'Kommende\' sektion i \'Fremskridt-fanen. Serier, du ikke er begyndt på, og som har premiere senere eller endnu ikke har en dato, vises under \'Senere\'.</string>
   <string name="textSettingsThemeTitle">Tema</string>
   <string name="textSettingsThemeSummary">Vælg hovedtema.</string>
   <string name="textSettingsMyShowsCountryTitle">Område</string>

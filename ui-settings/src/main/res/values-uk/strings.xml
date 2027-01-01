@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">Кількість нещодавно доданих</string>
   <string name="textSettingsRecentShowsSummary">Кількість нещодавно доданих елементів для показу в розділі \'Колекція\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Розділ Незабаром</string>
-  <string name="textSettingsUpcomingSectionSummary">Увімкнути/вимкнути розділ \'Незабаром\' у вкладці \'Прогрес\'.</string>
+  <string name="textSettingsUpcomingSectionSummary">Увімкнути/вимкнути розділ \'Незабаром\' у вкладці \'Прогрес\'. Нерозпочаті серіали з пізнішою прем’єрою або ще без дати потрапляють до розділу \'Пізніше\'.</string>
   <string name="textSettingsThemeTitle">Тема</string>
   <string name="textSettingsThemeSummary">Оберіть основну тему.</string>
   <string name="textSettingsMyShowsCountryTitle">Регіон</string>

@@ -7,6 +7,7 @@
   <string name="textRecentsEmpty">最近没有播出的新集。</string>
   <string name="textHistoryEmpty">您的历史记录中没有任何内容。</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">暂缓观看</string>
+  <string name="textLater" comment="This is a header for Progress subsection. It will contain shows that premiere later than the Upcoming setting allows, or have no date yet.">以后</string>
   <string name="textDiscoverShows">发现剧集</string>
   <string name="textDropped">已弃剧</string>
   <string name="textResumeShow">继续观看</string>

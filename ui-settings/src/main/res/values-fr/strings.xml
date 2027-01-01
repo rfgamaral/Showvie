@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">Nombre d\'éléments récents</string>
   <string name="textSettingsRecentShowsSummary">Nombre d\'éléments récents à afficher dans \'Collection\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Section à venir</string>
-  <string name="textSettingsUpcomingSectionSummary">Activer/désactiver la section \'À venir\' dans l\'onglet \'Progression\'.</string>
+  <string name="textSettingsUpcomingSectionSummary">Activer/désactiver la section \'À venir\' dans l\'onglet \'Progression\'. Les séries non commencées dont la première est plus lointaine, ou encore sans date, vont dans \'Plus tard\'.</string>
   <string name="textSettingsThemeTitle">Thème</string>
   <string name="textSettingsThemeSummary">Sélectionnez le thème principal.</string>
   <string name="textSettingsMyShowsCountryTitle">Région</string>

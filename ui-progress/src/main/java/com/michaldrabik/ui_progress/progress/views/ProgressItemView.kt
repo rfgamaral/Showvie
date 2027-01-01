@@ -196,6 +196,7 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
 
     with(binding) {
       progressItemInfoButton.visibleIf(hasAired && item.season != null)
+      progressItemCheckButton.visibleIf(item.isDropped || item.isLater || item.episode != null, gone = false)
       if (item.isDropped) {
         progressItemCheckButton.run {
           layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, checkButtonHeight)
@@ -215,7 +216,7 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
           layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, checkButtonHeight)
           text = durationPrinter.print(item.episode?.firstAired)
           icon = null
-          onClick { detailsClickListener?.invoke(item) }
+          onClick { if (item.episode == null) itemClickListener?.invoke(item) else detailsClickListener?.invoke(item) }
         }
       }
       progressItemCheckButton.setTextColor(context.colorFromAttr(color))

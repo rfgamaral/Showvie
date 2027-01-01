@@ -158,8 +158,10 @@ class MyShowAllView : ShowView<MyShowsItem> {
     with(binding) {
       collectionShowTitle.text = ""
       collectionShowDescription.text = ""
+      collectionShowDescription.isClickable = false
       collectionShowNetwork.text = ""
       collectionShowRating.text = ""
+      collectionShowRating.isClickable = false
       collectionShowPlaceholder.gone()
       collectionShowUserStarIcon.gone()
       collectionShowUserRating.gone()

@@ -53,4 +53,7 @@ dependencies {
   implementation libs.android.gridlayout
 
   coreLibraryDesugaring libs.android.desugar
+
+  testImplementation libs.bundles.testing
+  testImplementation project(':common-test')
 }

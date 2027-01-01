@@ -27,7 +27,7 @@
   <string name="textSettingsRecentShowsTitle">Recently Added Amount</string>
   <string name="textSettingsRecentShowsSummary">Number of recent items to display in \'Collection\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Upcoming Section</string>
-  <string name="textSettingsUpcomingSectionSummary">Enable/disable \'Upcoming\' section in \'Progress\' tab.</string>
+  <string name="textSettingsUpcomingSectionSummary">Enable/disable \'Upcoming\' section in \'Progress\' tab. Shows you haven\'t started that premiere later, or have no date yet, go to \'Later\'.</string>
   <string name="textSettingsThemeTitle">Theme</string>
   <string name="textSettingsThemeSummary">Select main theme.</string>
   <string name="textSettingsMyShowsCountryTitle">Region</string>

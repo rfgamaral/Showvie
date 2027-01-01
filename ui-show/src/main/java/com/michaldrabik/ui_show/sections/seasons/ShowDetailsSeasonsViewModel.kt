@@ -13,6 +13,7 @@ import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_show.R
 import com.michaldrabik.ui_show.ShowDetailsEvent
+import com.michaldrabik.ui_show.episodes.cases.EpisodesAnnouncementsCase
 import com.michaldrabik.ui_show.episodes.cases.EpisodesMarkWatchedCase
 import com.michaldrabik.ui_show.episodes.cases.EpisodesSetSeasonWatchedCase
 import com.michaldrabik.ui_show.episodes.cases.EpisodesSetSeasonWatchedCase.Result
@@ -37,6 +38,7 @@ class ShowDetailsSeasonsViewModel @Inject constructor(
   private val quickProgressCase: ShowDetailsQuickProgressCase,
   private val watchedSeasonCase: EpisodesSetSeasonWatchedCase,
   private val markWatchedCase: EpisodesMarkWatchedCase,
+  private val announcementsCase: EpisodesAnnouncementsCase,
   private val seasonsCache: SeasonsCache,
   private val settingsRepository: SettingsRepository,
 ) : ViewModel(),
@@ -111,6 +113,7 @@ class ShowDetailsSeasonsViewModel @Inject constructor(
         eventChannel.send(event)
       }
       refreshSeasons()
+      announcementsCase.refreshAnnouncements(show.ids.tmdb)
     }
   }
 
@@ -142,6 +145,7 @@ class ShowDetailsSeasonsViewModel @Inject constructor(
       val seasonItems = seasonsState.value?.toList() ?: emptyList()
       quickProgressCase.setQuickProgress(item, seasonItems, show, customDate)
       refreshSeasons()
+      announcementsCase.refreshAnnouncements(show.ids.tmdb)
 
       messageChannel.send(MessageEvent.Info(R.string.textShowQuickProgressDone))
     }

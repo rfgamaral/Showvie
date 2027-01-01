@@ -268,11 +268,9 @@ class EpisodesManager @Inject constructor(
     id: IdTmdb,
     importedLastWatch: Long? = null,
   ) {
-    val saved = showsRepository.watchlistShows.exists(id)
-    if (saved) showsRepository.watchlistShows.delete(id)
+    if (showsRepository.watchlistShows.exists(id)) showsRepository.watchlistShows.delete(id)
     val last = importedLastWatch ?: episodesLocalSource.getLatestWatchTime(id.id) ?: 0L
-    val track = saved || importedLastWatch != null
-    if (track && !showsRepository.myShows.exists(id) && !showsRepository.hiddenShows.exists(id)) {
+    if (!showsRepository.myShows.exists(id) && !showsRepository.hiddenShows.exists(id)) {
       val addedAt = importedLastWatch?.let { episodesLocalSource.getFirstWatchTime(id.id) }
       showsRepository.myShows.insert(id, last, addedAt = addedAt)
     } else {

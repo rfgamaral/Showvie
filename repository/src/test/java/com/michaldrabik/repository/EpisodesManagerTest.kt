@@ -40,6 +40,31 @@ class EpisodesManagerTest : BaseMockTest() {
   }
 
   @Test
+  fun `watching a show on no list starts tracking it`() {
+    runBlocking {
+      val tracked = shows.myShows
+      coEvery { episodes.getLatestWatchTime(id.id) } returns 123L
+
+      manager().setEpisodeWatched(bundle, null)
+
+      coVerify { tracked.insert(id, 123L) }
+    }
+  }
+
+  @Test
+  fun `watching a hidden show keeps it out of My Shows`() {
+    runBlocking {
+      val tracked = shows.myShows
+      val hidden = shows.hiddenShows
+      coEvery { hidden.exists(id) } returns true
+
+      manager().setEpisodeWatched(bundle, null)
+
+      coVerify(exactly = 0) { tracked.insert(any(), any()) }
+    }
+  }
+
+  @Test
   fun `watching a show on both lists keeps its original My Shows entry`() {
     runBlocking {
       val tracked = shows.myShows

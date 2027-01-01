@@ -57,6 +57,7 @@ class SettingsRepository @Inject constructor(
     private const val PROGRESS_UPCOMING_COLLAPSED = "PROGRESS_UPCOMING_COLLAPSED"
     private const val PROGRESS_UPCOMING_DAYS = "PROGRESS_UPCOMING_DAYS"
     private const val PROGRESS_ON_HOLD_COLLAPSED = "PROGRESS_ON_HOLD_COLLAPSED"
+    private const val PROGRESS_LATER_COLLAPSED = "PROGRESS_LATER_COLLAPSED"
     private const val PROGRESS_NEXT_EPISODE_TYPE = "PROGRESS_NEXT_EPISODE_TYPE"
     private const val WATCHLIST_ADDITION = "WATCHLIST_ADDITION"
     private const val PROGRESS_DATE_SELECTION_TYPE = "PROGRESS_DATE_SELECTION_TYPE"
@@ -101,6 +102,7 @@ class SettingsRepository @Inject constructor(
   var progressUpcomingDays by LongPreference(preferences, PROGRESS_UPCOMING_DAYS, 30)
   var isProgressUpcomingCollapsed by BooleanPreference(preferences, PROGRESS_UPCOMING_COLLAPSED)
   var isProgressOnHoldCollapsed by BooleanPreference(preferences, PROGRESS_ON_HOLD_COLLAPSED)
+  var isProgressLaterCollapsed by BooleanPreference(preferences, PROGRESS_LATER_COLLAPSED, true)
   var progressNextEpisodeType by EnumPreference(
     preferences,
     PROGRESS_NEXT_EPISODE_TYPE,

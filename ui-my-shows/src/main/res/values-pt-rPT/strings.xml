@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="menuMyShows">As minhas séries</string>
+  <string name="menuMyShows">Histórico</string>
   <string name="menuWatchlist">Para ver</string>
   <string name="menuHidden">Ocultos</string>
-  <string name="textMyShowsEmpty">Ainda não tens séries na tua coleção.\n\nAbre o separador <b>Descobrir</b> para adicionar a primeira série.</string>
+  <string name="textMyShowsEmpty">O teu <b>Histórico</b> ainda está vazio.\n\nAs séries aparecem aqui quando marcas um episódio como visto.</string>
   <string name="textWatchlistEmpty">A lista <b>Para ver</b> está vazia.\n\nAbre o separador <b>Descobrir</b> para adicionar séries que queres ver mais tarde.</string>
   <string name="textHiddenEmpty">A lista <b>Ocultos</b> está vazia.\n\nGuarda em <b>Ocultos</b> os títulos que não te interessam.\n\nOs títulos ocultos deixam de aparecer em <b>Progresso</b>, <b>Descobrir</b> e noutras secções.</string>
 </resources>

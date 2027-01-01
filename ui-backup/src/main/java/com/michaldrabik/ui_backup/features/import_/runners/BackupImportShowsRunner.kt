@@ -48,12 +48,13 @@ internal class BackupImportShowsRunner @Inject constructor(
   private suspend fun runImport(backup: BackupShows) {
     withContext(dispatchers.IO) {
       importShowsCollection(backup)
-      val shows = backup.collectionHistory.associateBy { it.tmdbId }
+      val firstWatches = backup.collectionHistory.associate { it.tmdbId to it.firstWatchedAt } +
+        backup.progressFirstWatches
       for ((showId, episodes) in backup.progressEpisodes.groupBy { it.showTmdbId }) {
         val watched = episodes.associate { it.tmdbId to it.addedAt?.toUtcDateTime() }
         catalog.ensureEpisodes(showId, watched.keys)
         episodesManager.mergeWatchedEpisodes(showId, watched)
-        val first = shows[showId]?.firstWatchedAt?.toUtcDateTime()?.toMillis() ?: continue
+        val first = firstWatches[showId]?.toUtcDateTime()?.toMillis() ?: continue
         val current = localSource.episodes.getFirstWatchTime(showId) ?: continue
         if (first < current) {
           localSource.mdbListSyncLog.record(listOf(MdbListSyncLog(FIRST_SHOW_WATCH, showId, first)))

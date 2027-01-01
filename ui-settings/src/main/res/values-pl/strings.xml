@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">Liczba ostatnio dodanych tytułów</string>
   <string name="textSettingsRecentShowsSummary">Liczba ostatnio dodanych elementów w zakładce \'Kolekcja\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Sekcja \'Nadchodzące\'</string>
-  <string name="textSettingsUpcomingSectionSummary">Włącz/wyłącz sekcję \"Nadchodzące\" w zakładce \"Postęp\".</string>
+  <string name="textSettingsUpcomingSectionSummary">Włącz/wyłącz sekcję \"Nadchodzące\" w zakładce \"Postęp\". Nierozpoczęte seriale z późniejszą premierą lub jeszcze bez daty trafiają do sekcji \"Później\".</string>
   <string name="textSettingsThemeTitle">Motyw</string>
   <string name="textSettingsThemeSummary">Wybierz główny motyw.</string>
   <string name="textSettingsMyShowsCountryTitle">Region</string>

@@ -103,15 +103,15 @@ class MyShowsRepositoryTest : BaseMockTest() {
   }
 
   @Test
-  fun `Should load and map all recents shows using amount`() {
+  fun `Should load and map the history`() {
     runBlocking {
-      coEvery { myShowsLocalSource.getAllRecent(any()) } returns listOf(showDb, showDb)
+      coEvery { myShowsLocalSource.getHistory() } returns listOf(showDb, showDb)
       coEvery { mappers.show.fromDatabase(any()) } returns Show.EMPTY
 
-      val shows = SUT.loadAllRecent(2)
+      val shows = SUT.loadHistory()
 
       assertThat(shows).hasSize(2)
-      coVerify(exactly = 1) { myShowsLocalSource.getAllRecent(2) }
+      coVerify(exactly = 1) { myShowsLocalSource.getHistory() }
       coVerify(exactly = 2) { mappers.show.fromDatabase(showDb) }
     }
   }

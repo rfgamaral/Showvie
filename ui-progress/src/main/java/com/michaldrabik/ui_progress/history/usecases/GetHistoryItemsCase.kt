@@ -33,7 +33,6 @@ import com.michaldrabik.ui_progress.history.entities.HistoryListItem
 import com.michaldrabik.ui_progress.history.utilities.groupers.HistoryItemsGrouper
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -58,12 +57,8 @@ internal class GetHistoryItemsCase @Inject constructor(
 
   suspend fun loadItems(searchQuery: String? = "") =
     withContext(dispatchers.IO) {
-      val shows = coroutineScope {
-        val async1 = async { showsRepository.myShows.loadAll() }
-        val async2 = async { showsRepository.watchlistShows.loadAll() }
-        awaitAll(async1, async2).flatten()
-      }
-      val showsIds = shows.map { it.tmdbId }.distinct().chunked(250)
+      val shows = showsRepository.myShows.loadHistory()
+      val showsIds = shows.map { it.tmdbId }.chunked(250)
 
       val periodFilter = settingsRepository.filters.historyShowsPeriod
       val periodRange = getPeriodRange(periodFilter)

@@ -19,7 +19,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
-import com.michaldrabik.data_local.database.model.Episode as EpisodeDb
 import com.michaldrabik.data_local.database.model.Season as SeasonDb
 
 @ViewModelScoped
@@ -109,26 +108,25 @@ class ShowMembershipCase @Inject constructor(
       announcementManager.refreshShowsAnnouncements()
     }
 
-  private suspend fun storeSeasons(
+  suspend fun storeSeasons(
     show: Show,
     seasons: List<Season>,
-  ) {
-    val existingSeasons = localSource.seasons.getAllByShowId(show.tmdbId).mapTo(mutableSetOf()) { it.idTmdb }
-    val existingEpisodes = localSource.episodes.getAllByShowId(show.tmdbId).mapTo(mutableSetOf()) { it.idTmdb }
-    val seasonsToAdd = mutableListOf<SeasonDb>()
-    val episodesToAdd = mutableListOf<EpisodeDb>()
-    for (season in seasons) {
-      if (season.ids.tmdb.id !in existingSeasons) {
-        seasonsToAdd.add(mappers.season.toDatabase(season, show.ids.tmdb, false))
-      }
-      for (episode in season.episodes) {
-        if (episode.ids.tmdb.id !in existingEpisodes) {
-          episodesToAdd.add(mappers.episode.toDatabase(episode, season, show.ids.tmdb, false, null))
+  ) = transactions.withTransaction {
+    val watched = localSource.episodes.getAllWatchedForShows(listOf(show.tmdbId)).associateBy { it.idTmdb }
+    localSource.seasons.upsert(
+      seasons.map { season ->
+        val watchedCount = season.episodes.count { it.ids.tmdb.id in watched }
+        mappers.season.toDatabase(season, show.ids.tmdb, watchedCount > 0 && watchedCount == season.episodeCount)
+      },
+    )
+    localSource.episodes.upsert(
+      seasons.flatMap { season ->
+        season.episodes.map { episode ->
+          val previous = watched[episode.ids.tmdb.id]
+          mappers.episode.toDatabase(episode, season, show.ids.tmdb, previous != null, previous?.lastWatchedAt)
         }
-      }
-    }
-    localSource.seasons.upsert(seasonsToAdd)
-    localSource.episodes.upsert(episodesToAdd)
+      },
+    )
   }
 
   suspend fun removeFromMyShows(

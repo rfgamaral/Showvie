@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">Hiljattain lisättyjen määrä</string>
   <string name="textSettingsRecentShowsSummary">Kokoelmassa näytettävien, hiljattain lisättyjen kohteiden määrä.</string>
   <string name="textSettingsUpcomingSectionTitle">Tulossa-osio</string>
-  <string name="textSettingsUpcomingSectionSummary">Ota Katselutilan Tulossa-osio käyttöön/poista se käytöstä.</string>
+  <string name="textSettingsUpcomingSectionSummary">Ota Katselutilan Tulossa-osio käyttöön/poista se käytöstä. Aloittamattomat sarjat, joiden ensi-ilta on myöhemmin tai joilla ei ole vielä päivää, näkyvät Myöhemmin-osiossa.</string>
   <string name="textSettingsThemeTitle">Teema</string>
   <string name="textSettingsThemeSummary">Valitse pääteema.</string>
   <string name="textSettingsMyShowsCountryTitle">Sijainti</string>

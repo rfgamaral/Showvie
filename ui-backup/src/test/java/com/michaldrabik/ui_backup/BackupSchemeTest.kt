@@ -35,6 +35,7 @@ class BackupSchemeTest {
         shows = BackupShows(
           collectionHistory = listOf(BackupShow(55, "Show", date, date)),
           progressEpisodes = listOf(BackupEpisode(12, 55, 3, 1, date)),
+          progressFirstWatches = mapOf(56L to date),
           progressOnHold = listOf(55),
           ratingsSeasons = listOf(BackupSeasonRating(13, 55, 1, 8.5F, date)),
         ),
@@ -48,6 +49,7 @@ class BackupSchemeTest {
       assertTrue(json.contains(""""version":1"""))
       assertTrue(json.contains(""""tmId":12,"stmId":55"""))
       assertTrue(json.contains(""""mdbId":103"""))
+      assertTrue(json.contains(""""pF":{"56":"$date"}"""))
       assertEquals(scheme, parse(json).getOrThrow())
       assertTrue(parse(json.replace("\"ic\":2", "\"ic\":1")).isFailure)
       assertTrue(parse(json.replace("\"movie\"", "\"show\"")).isFailure)

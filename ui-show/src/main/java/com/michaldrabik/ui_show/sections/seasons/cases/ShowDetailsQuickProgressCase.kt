@@ -5,6 +5,7 @@ import com.michaldrabik.ui_base.mdblist.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.EpisodeBundle
 import com.michaldrabik.ui_model.SeasonBundle
 import com.michaldrabik.ui_model.Show
+import com.michaldrabik.ui_show.episodes.cases.EpisodesStoreSeasonsCase
 import com.michaldrabik.ui_show.quicksetup.QuickSetupListItem
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
 import dagger.hilt.android.scopes.ViewModelScoped
@@ -16,6 +17,7 @@ import javax.inject.Inject
 @ViewModelScoped
 class ShowDetailsQuickProgressCase @Inject constructor(
   private val episodesManager: EpisodesManager,
+  private val storeSeasonsCase: EpisodesStoreSeasonsCase,
   private val quickSyncManager: QuickSyncManager,
 ) {
 
@@ -38,6 +40,7 @@ class ShowDetailsQuickProgressCase @Inject constructor(
       quickSyncManager.clearEpisodes(removed)
       quickSyncManager.scheduleUnwatched(removed)
     }
+    storeSeasonsCase.storeSeasons(show)
     val added = mutableListOf<Long>()
     for (season in seasons.filter { it.number < selected }) {
       val episodes = episodesManager.setSeasonWatched(SeasonBundle(season, show), customDate)

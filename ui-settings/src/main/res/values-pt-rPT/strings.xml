@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">Itens recentes</string>
   <string name="textSettingsRecentShowsSummary">Número de itens recentes a apresentar na Coleção.</string>
   <string name="textSettingsUpcomingSectionTitle">Secção «Em breve»</string>
-  <string name="textSettingsUpcomingSectionSummary">Mostrar ou ocultar a secção «Em breve» no separador Progresso.</string>
+  <string name="textSettingsUpcomingSectionSummary">Mostrar ou ocultar a secção «Em breve» no separador Progresso. As séries por começar que estreiam mais tarde, ou ainda sem data, ficam em «Mais tarde».</string>
   <string name="textSettingsThemeTitle">Tema</string>
   <string name="textSettingsThemeSummary">Escolhe o tema da aplicação.</string>
   <string name="textSettingsMyShowsCountryTitle">Região</string>

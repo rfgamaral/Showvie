@@ -7,6 +7,7 @@
   <string name="textRecentsEmpty">لا توجد حلقات عُرضت مؤخرًا.</string>
   <string name="textHistoryEmpty">لا يوجد شيء في تاريخك.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">المعلقة</string>
+  <string name="textLater" comment="This is a header for Progress subsection. It will contain shows that premiere later than the Upcoming setting allows, or have no date yet.">لاحقاً</string>
   <string name="textDiscoverShows">إكتشف مسلسلات</string>
   <string name="textDropped">المتروكة</string>
   <string name="textResumeShow">استئناف</string>

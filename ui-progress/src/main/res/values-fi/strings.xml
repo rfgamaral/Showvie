@@ -7,6 +7,7 @@
   <string name="textRecentsEmpty">Hiljattain esitettyjä jaksoja ei ole.</string>
   <string name="textHistoryEmpty">Historiassasi ei ole mitään.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">Tauolla</string>
+  <string name="textLater" comment="This is a header for Progress subsection. It will contain shows that premiere later than the Upcoming setting allows, or have no date yet.">Myöhemmin</string>
   <string name="textDiscoverShows">Etsi sarjoja</string>
   <string name="textDropped">Kesken jätetyt</string>
   <string name="textResumeShow">Jatka</string>

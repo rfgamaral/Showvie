@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">عدد المحتويات الأخيرة</string>
   <string name="textSettingsRecentShowsSummary">عدد العناوين المضافة مؤخرًا التي تظهر في «المجموعة».</string>
   <string name="textSettingsUpcomingSectionTitle">المحتويات القادمة</string>
-  <string name="textSettingsUpcomingSectionSummary">تفعيل/إلغاء تفعيل \"المحتويات القادمة\" في صفحة \"مستوى التقدم\".</string>
+  <string name="textSettingsUpcomingSectionSummary">تفعيل/إلغاء تفعيل \"المحتويات القادمة\" في صفحة \"مستوى التقدم\". المسلسلات التي لم تبدأها وتُعرض بعد ذلك، أو ليس لها موعد بعد، تظهر في \"لاحقاً\".</string>
   <string name="textSettingsThemeTitle">المظهر</string>
   <string name="textSettingsThemeSummary">إختر المظهر الرئيسي.</string>
   <string name="textSettingsMyShowsCountryTitle">المنطقة</string>

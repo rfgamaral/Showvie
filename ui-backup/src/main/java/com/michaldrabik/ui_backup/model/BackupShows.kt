@@ -7,6 +7,7 @@ data class BackupShows(
   @Json(name = "cW") val collectionWatchlist: List<BackupShow> = emptyList(),
   @Json(name = "cHid") val collectionHidden: List<BackupShow> = emptyList(),
   @Json(name = "pEp") val progressEpisodes: List<BackupEpisode> = emptyList(),
+  @Json(name = "pF") val progressFirstWatches: Map<Long, String> = emptyMap(),
   @Json(name = "pP") val progressPinned: List<Long> = emptyList(),
   @Json(name = "pOH") val progressOnHold: List<Long> = emptyList(),
   @Json(name = "rS") val ratingsShows: List<BackupShowRating> = emptyList(),

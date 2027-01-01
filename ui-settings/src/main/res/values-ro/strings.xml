@@ -20,7 +20,7 @@
     <string name="textSettingsRecentShowsTitle">Numărul de titluri adăugate recent</string>
     <string name="textSettingsRecentShowsSummary">Câte titluri adăugate recent se afișează în „Colecție”.</string>
     <string name="textSettingsUpcomingSectionTitle">Secțiunea urmează</string>
-    <string name="textSettingsUpcomingSectionSummary">Activează/dezactivează secțiunea „Urmează” din fila „Progres”.</string>
+    <string name="textSettingsUpcomingSectionSummary">Activează/dezactivează secțiunea „Urmează” din fila „Progres”. Serialele neîncepute cu premiera mai târziu sau încă fără dată apar în „Mai târziu”.</string>
     <string name="textSettingsThemeTitle">Teme</string>
     <string name="textSettingsThemeSummary">Selectează tema principală.</string>
     <string name="textSettingsMyShowsCountryTitle">Regiune</string>

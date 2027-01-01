@@ -11,6 +11,8 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.time.ZoneOffset
+import java.time.ZonedDateTime
 
 @RunWith(AndroidJUnit4::class)
 class MyShowsDaoTest : BaseDaoTest() {
@@ -54,17 +56,31 @@ class MyShowsDaoTest : BaseDaoTest() {
   }
 
   @Test
-  fun shouldReturnMostRecentAddedShows() {
+  fun shouldReturnHistoryOfWatchedShowsOnly() {
     runBlocking {
-      val myShow1 = MyShow.fromTmdbId(shows[0].idTmdb, 0, 0, 0)
-      val myShow2 = MyShow.fromTmdbId(shows[1].idTmdb, 999, 999, 999)
+      val episode = TestData.createEpisode()
+      database.myShowsDao().insert(listOf(MyShow.fromTmdbId(shows[2].idTmdb, 0, 0, 0)))
+      database.seasonsDao().upsert(
+        listOf(
+          TestData.createSeason().copy(idTmdb = 1, idShowTmdb = shows[0].idTmdb),
+          TestData.createSeason().copy(idTmdb = 3, idShowTmdb = shows[2].idTmdb),
+        ),
+      )
+      database.episodesDao().upsert(
+        listOf(
+          episode.copy(
+            idTmdb = 1,
+            idSeason = 1,
+            idShowTmdb = shows[0].idTmdb,
+            isWatched = true,
+            lastWatchedAt = ZonedDateTime.of(2026, 1, 1, 0, 0, 0, 0, ZoneOffset.UTC),
+          ),
+          episode.copy(idTmdb = 3, idSeason = 3, idShowTmdb = shows[2].idTmdb),
+        ),
+      )
 
-      database.myShowsDao().insert(listOf(myShow1))
-      database.myShowsDao().insert(listOf(myShow2))
-
-      val result = database.myShowsDao().getAllRecent(10)
-      assertThat(result[0]).isEqualTo(shows[1])
-      assertThat(result[1]).isEqualTo(shows[0])
+      val result = database.myShowsDao().getHistory()
+      assertThat(result.map { it.idTmdb }).containsExactly(shows[0].idTmdb)
     }
   }
 

@@ -4,6 +4,7 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.common.extensions.dateIsoStringFromMillis
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.data_local.LocalDataSource
+import com.michaldrabik.data_local.database.model.MdbListSyncLog.Companion.FIRST_SHOW_WATCH
 import com.michaldrabik.repository.OnHoldItemsRepository
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.repository.shows.ratings.ShowsRatingsRepository
@@ -38,7 +39,7 @@ internal class BackupExportShowsRunner @Inject constructor(
     withContext(dispatchers.IO) {
       val backupShowsCollection = exportShowsCollection()
       val backupShowsProgress = exportShowsProgress()
-      val backupEpisodesProgress = exportEpisodesProgress()
+      val backupEpisodesProgress = exportEpisodesProgress(backupShowsCollection.collectionHistory)
 
       val backupShowsRatings = exportShowsRatings()
       val backupSeasonsRatings = exportSeasonsRatings()
@@ -49,6 +50,7 @@ internal class BackupExportShowsRunner @Inject constructor(
         collectionWatchlist = backupShowsCollection.collectionWatchlist,
         collectionHidden = backupShowsCollection.collectionHidden,
         progressEpisodes = backupEpisodesProgress.progressEpisodes,
+        progressFirstWatches = backupEpisodesProgress.progressFirstWatches,
         progressPinned = backupShowsProgress.progressPinned,
         progressOnHold = backupShowsProgress.progressOnHold,
         ratingsShows = backupShowsRatings.ratingsShows,
@@ -100,7 +102,7 @@ internal class BackupExportShowsRunner @Inject constructor(
       )
     }
 
-  private suspend fun exportEpisodesProgress(): BackupShows =
+  private suspend fun exportEpisodesProgress(myShows: List<BackupShow>): BackupShows =
     withContext(dispatchers.IO) {
       val watchedEpisodes = localSource.episodes.getAllWatched()
       val progressEpisodes = watchedEpisodes.map { episode ->
@@ -113,8 +115,15 @@ internal class BackupExportShowsRunner @Inject constructor(
         )
       }
 
+      val untrackedIds = watchedEpisodes.map { it.idShowTmdb }.toSet() - myShows.map { it.tmdbId }.toSet()
+      val firstWatches = localSource.mdbListSyncLog
+        .get(FIRST_SHOW_WATCH)
+        .filter { it.id in untrackedIds }
+        .associate { it.id to dateIsoStringFromMillis(it.version) }
+
       BackupShows(
         progressEpisodes = progressEpisodes,
+        progressFirstWatches = firstWatches,
       )
     }
 

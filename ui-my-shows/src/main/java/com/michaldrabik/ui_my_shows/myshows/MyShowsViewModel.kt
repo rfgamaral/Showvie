@@ -23,7 +23,6 @@ import com.michaldrabik.ui_model.MyShowsSection.RECENTS
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
-import com.michaldrabik.ui_model.SpoilersSettings
 import com.michaldrabik.ui_model.UserRating
 import com.michaldrabik.ui_my_shows.main.FollowedShowsUiState
 import com.michaldrabik.ui_my_shows.myshows.cases.MyShowsLoadShowsCase
@@ -95,10 +94,11 @@ class MyShowsViewModel @Inject constructor(
       val sortOrder = settingsRepository.sorting.myShowsAllSortOrder
       val networks = settingsRepository.filters.myShowsNetworks
       val genres = settingsRepository.filters.myShowsGenres
-      val spoilers = settingsRepository.spoilers.getAll()
 
-      val shows = loadShowsCase
-        .loadAllShows()
+      val history = loadShowsCase.loadAllShows()
+      val trackedIds = loadShowsCase.loadTrackedIds()
+      val spoilers = loadShowsCase.loadSpoilers(history, trackedIds)
+      val shows = history
         .map {
           toListItemAsync(
             itemType = Type.ALL_SHOWS_ITEM,
@@ -106,7 +106,7 @@ class MyShowsViewModel @Inject constructor(
             type = POSTER,
             userRating = ratings[it.ids.tmdb],
             sortOrder = sortOrder,
-            spoilers = spoilers,
+            spoilers = spoilers.getValue(it.tmdbId),
           )
         }.awaitAll()
 
@@ -114,16 +114,25 @@ class MyShowsViewModel @Inject constructor(
       val allShows = loadShowsCase.filterSectionShows(
         allShows = shows,
         allSeasons = seasons,
+        trackedIds = trackedIds,
         searchQuery = searchQuery,
         networks = networks.flatMap { network -> network.channels.map { it } },
         genres = genres.map { it.slug },
       )
 
       val recentShows = if (settings.myRecentsAmount > 0) {
-        loadShowsCase
-          .loadRecentShows()
+        history
+          .sortedWith(compareByDescending<Show> { it.createdAt }.thenByDescending { it.tmdbId })
+          .take(settings.myRecentsAmount)
           .map {
-            toListItemAsync(Type.RECENT_SHOWS, it, ImageType.FANART, ratings[it.ids.tmdb], null, spoilers)
+            toListItemAsync(
+              itemType = Type.RECENT_SHOWS,
+              show = it,
+              type = ImageType.FANART,
+              userRating = ratings[it.ids.tmdb],
+              sortOrder = null,
+              spoilers = spoilers.getValue(it.tmdbId),
+            )
           }.awaitAll()
       } else {
         emptyList()
@@ -218,7 +227,7 @@ class MyShowsViewModel @Inject constructor(
     type: ImageType = POSTER,
     userRating: UserRating?,
     sortOrder: SortOrder?,
-    spoilers: SpoilersSettings,
+    spoilers: MyShowsItem.Spoilers,
   ) = async {
     val image = imagesProvider.findCachedImage(show, type)
     val translation = translationsCase.loadTranslation(show, true)
@@ -232,11 +241,7 @@ class MyShowsViewModel @Inject constructor(
       translation = translation,
       userRating = userRating?.rating,
       sortOrder = sortOrder,
-      spoilers = MyShowsItem.Spoilers(
-        isSpoilerHidden = spoilers.isMyShowsHidden,
-        isSpoilerRatingsHidden = spoilers.isMyShowsRatingsHidden,
-        isSpoilerTapToReveal = spoilers.isTapToReveal,
-      ),
+      spoilers = spoilers,
     )
   }
 

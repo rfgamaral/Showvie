@@ -29,13 +29,41 @@ class MyShowsLoadShowsCase @Inject constructor(
 
   suspend fun loadAllShows() =
     withContext(dispatchers.IO) {
-      showsRepository.myShows.loadAll()
+      showsRepository.myShows.loadHistory()
     }
 
-  suspend fun loadRecentShows(): List<Show> =
+  suspend fun loadTrackedIds() =
     withContext(dispatchers.IO) {
-      val amount = settingsRepository.load().myRecentsAmount
-      showsRepository.myShows.loadAllRecent(amount)
+      showsRepository.myShows.loadAllIds().toSet()
+    }
+
+  suspend fun loadSpoilers(
+    shows: List<Show>,
+    trackedIds: Set<Long>,
+  ): Map<Long, MyShowsItem.Spoilers> =
+    withContext(dispatchers.IO) {
+      val settings = settingsRepository.spoilers.getAll()
+      val watchlistIds = showsRepository.watchlistShows.loadAllIds().toSet()
+      val hiddenIds = showsRepository.hiddenShows.loadAllIds().toSet()
+
+      shows.associate { show ->
+        val isMyShow = show.tmdbId in trackedIds
+        val isWatchlist = show.tmdbId in watchlistIds
+        val isHidden = show.tmdbId in hiddenIds
+        val isNotCollected = !isMyShow && !isWatchlist && !isHidden
+
+        show.tmdbId to MyShowsItem.Spoilers(
+          isSpoilerHidden = (isMyShow && settings.isMyShowsHidden) ||
+            (isWatchlist && settings.isWatchlistShowsHidden) ||
+            (isHidden && settings.isHiddenShowsHidden) ||
+            (isNotCollected && settings.isNotCollectedShowsHidden),
+          isSpoilerRatingsHidden = (isMyShow && settings.isMyShowsRatingsHidden) ||
+            (isWatchlist && settings.isWatchlistShowsRatingsHidden) ||
+            (isHidden && settings.isHiddenShowsRatingsHidden) ||
+            (isNotCollected && settings.isNotCollectedShowsRatingsHidden),
+          isSpoilerTapToReveal = settings.isTapToReveal,
+        )
+      }
     }
 
   suspend fun loadSeasonsForShows(
@@ -59,6 +87,7 @@ class MyShowsLoadShowsCase @Inject constructor(
   fun filterSectionShows(
     allShows: List<MyShowsItem>,
     allSeasons: List<Season>,
+    trackedIds: Set<Long>,
     searchQuery: String? = null,
     networks: List<String>,
     genres: List<String>,
@@ -67,17 +96,19 @@ class MyShowsLoadShowsCase @Inject constructor(
       .filter { showItem ->
         val seasons = allSeasons.filter { it.idShowTmdb == showItem.show.tmdbId }
         val airedSeasons = seasons.filter { it.seasonFirstAired?.isBefore(nowUtc()) == true }
+        val isTracked = showItem.show.tmdbId in trackedIds
+        val hasAllSeasons = isTracked || seasons.sumOf { it.episodesCount } >= showItem.show.airedEpisodes
 
         when (val type = settingsRepository.filters.myShowsType) {
           WATCHING -> {
-            airedSeasons.any { !it.isWatched }
+            isTracked && airedSeasons.any { !it.isWatched }
           }
           FINISHED -> {
-            type.allowedStatuses.contains(showItem.show.status) && seasons.all { it.isWatched }
+            type.allowedStatuses.contains(showItem.show.status) && hasAllSeasons && seasons.all { it.isWatched }
           }
           UPCOMING -> {
             type.allowedStatuses.contains(showItem.show.status) ||
-              (showItem.show.status == RETURNING && airedSeasons.all { it.isWatched })
+              (showItem.show.status == RETURNING && hasAllSeasons && airedSeasons.all { it.isWatched })
           }
           else -> {
             true

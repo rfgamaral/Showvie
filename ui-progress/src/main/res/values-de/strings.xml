@@ -7,6 +7,7 @@
   <string name="textRecentsEmpty">Es gibt keine kürzlich ausgestrahlten Folgen.</string>
   <string name="textHistoryEmpty">Es gibt nichts in deinem Verlauf.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">Angehalten</string>
+  <string name="textLater" comment="This is a header for Progress subsection. It will contain shows that premiere later than the Upcoming setting allows, or have no date yet.">Später</string>
   <string name="textDiscoverShows">Shows entdecken</string>
   <string name="textDropped">Abgebrochen</string>
   <string name="textResumeShow">Fortsetzen</string>

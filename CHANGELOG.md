@@ -7,6 +7,7 @@
 - Posters and other images show a plain tile while they load, then fade in.
 - Discover has a new icon, a compass instead of a magnifying glass.
 - The layout button in Collection is now aligned to the right.
+- Shows now work like movies, with what you've watched under History in Collection and what's left to watch in Progress.
 
 ### Fixed
 

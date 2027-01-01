@@ -12,7 +12,7 @@ TMDB identifies each show, movie, season, episode, collection and person. Refere
 
 A custom list has a local key and an optional MDBList list ID. Linking a list leaves its local items intact. Pending [sync](sync.md) changes and the last confirmed account values are separate from the user's library, so disconnecting can clear both without losing local progress.
 
-My Shows stores the original addition date separately from episode history. A first watch saved in `mdblist_sync_log` can predate every episode's latest play. Disconnecting keeps that date for shows with watched episodes so the local collection stays in order. The same table holds the watches waiting for a [rating reminder](settings.md#rating-prompts) and the dismissed ones. Disconnecting clears both.
+My Shows stores the original addition date separately from episode history. A first watch saved in `mdblist_sync_log` can predate every episode's latest play. Disconnecting keeps that date for shows with watched episodes so History stays in order. The same table holds the watches waiting for a [rating reminder](settings.md#rating-prompts) and the dismissed ones. Disconnecting clears both.
 
 A rating and its pending upload are written in one transaction. Each upload keeps its original value, time and parent information. That lets a season rating be removed after the local record disappears and prevents a later local-only change from being sent by an earlier upload.
 

@@ -18,9 +18,7 @@ import com.michaldrabik.ui_base.dates.DateFormatProvider
 import com.michaldrabik.ui_base.utilities.extensions.removeDiacritics
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageType
-import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType.LAST_WATCHED
-import com.michaldrabik.ui_model.ProgressNextEpisodeType.OLDEST
 import com.michaldrabik.ui_model.ProgressType
 import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.helpers.ProgressItemsSorter
@@ -77,7 +75,19 @@ class ProgressItemsCase @Inject constructor(
       val items = shows
         .map { show ->
           async {
-            val nextEpisode = findNextEpisode(show.tmdbId, nextEpisodeType, nowUtc.toMillis(), upcomingLimit)
+            val isOnHold = !dropped && onHoldItemsRepository.isOnHold(show)
+            val lastWatched = localSource.episodes.getLastWatched(show.tmdbId)
+            val resumeFrom = lastWatched.takeIf { nextEpisodeType == LAST_WATCHED }
+            val inProgress = findNextEpisode(show.tmdbId, resumeFrom, nowUtc.toMillis(), upcomingLimit)
+            val isLater = inProgress == null &&
+              !dropped &&
+              !isWidget &&
+              lastWatched == null
+            val nextEpisode = if (isLater || (inProgress == null && isOnHold && !isWidget)) {
+              findNextEpisode(show.tmdbId, resumeFrom, nowUtc.toMillis(), Long.MAX_VALUE)
+            } else {
+              inProgress
+            }
 
             val episodeUi = nextEpisode?.let { mappers.episode.fromDatabase(it) }
             val seasonUi = nextEpisode?.let { ep ->
@@ -101,8 +111,9 @@ class ProgressItemsCase @Inject constructor(
               isWatched = nextEpisode?.isWatched == true,
               isUpcoming = isUpcoming,
               isPinned = false,
-              isOnHold = false,
+              isOnHold = isOnHold,
               isDropped = dropped,
+              isLater = isLater,
               spoilers = spoilers,
               dateFormat = dateFormat,
               sortOrder = filtersItem.sortOrder,
@@ -111,7 +122,10 @@ class ProgressItemsCase @Inject constructor(
         }.awaitAll()
 
       val validItems = items.filter {
-        dropped || ((isUpcomingEnabled || !it.isUpcoming) && it.episode?.firstAired != null)
+        dropped ||
+          it.isLater ||
+          (it.isOnHold && !isWidget) ||
+          ((isUpcomingEnabled || !it.isUpcoming) && it.episode?.firstAired != null)
       }
 
       val filledItems = validItems
@@ -120,7 +134,6 @@ class ProgressItemsCase @Inject constructor(
             val image = imagesProvider.findCachedImage(it.show, ImageType.POSTER)
             val rating = ratingsRepository.shows.loadRatings(listOf(it.show))
             val isPinned = !dropped && pinnedItemsRepository.isItemPinned(it.show)
-            val isOnHold = !dropped && onHoldItemsRepository.isOnHold(it.show)
 
             var translations: TranslationsBundle? = null
             if (language != Config.DEFAULT_LANGUAGE) {
@@ -151,7 +164,6 @@ class ProgressItemsCase @Inject constructor(
             it.copy(
               image = image,
               isPinned = isPinned,
-              isOnHold = isOnHold,
               translations = translations,
               userRating = rating.firstOrNull()?.rating,
               watchedCount = watched,
@@ -181,22 +193,17 @@ class ProgressItemsCase @Inject constructor(
 
   private suspend fun findNextEpisode(
     showId: Long,
-    nextEpisodeType: ProgressNextEpisodeType,
+    resumeFrom: Episode?,
     now: Long,
     upcomingLimit: Long,
-  ): Episode? {
-    val lastWatched = when (nextEpisodeType) {
-      LAST_WATCHED -> localSource.episodes.getLastWatched(showId)
-      OLDEST -> null
-    }
-    return localSource.episodes.getNextUnwatched(
+  ): Episode? =
+    localSource.episodes.getNextUnwatched(
       showTmdbId = showId,
       now = now,
       upcomingLimit = upcomingLimit,
-      lastSeason = lastWatched?.seasonNumber ?: 0,
-      lastEpisode = lastWatched?.episodeNumber ?: 0,
+      lastSeason = resumeFrom?.seasonNumber ?: 0,
+      lastEpisode = resumeFrom?.episodeNumber ?: 0,
     )
-  }
 
   private fun filterByQuery(
     query: String,
@@ -254,8 +261,9 @@ class ProgressItemsCase @Inject constructor(
         },
       )
 
-      val groupedItems = (items - newItems.toSet() - pinnedItems.toSet() - onHoldItems.toSet())
-        .groupBy { !it.isUpcoming }
+      val (laterItems, currentItems) = (items - newItems.toSet() - pinnedItems.toSet() - onHoldItems.toSet())
+        .partition { it.isLater }
+      val groupedItems = currentItems.groupBy { !it.isUpcoming }
 
       val (airedItems, upcomingItems) = awaitAll(
         async {
@@ -290,6 +298,11 @@ class ProgressItemsCase @Inject constructor(
           val onHoldHeader = ProgressListItem.Header.create(Type.ON_HOLD, R.string.textOnHold, isCollapsed)
           addAll(listOf(onHoldHeader))
           if (!isCollapsed) addAll(onHoldItems)
+        }
+        if (laterItems.isNotEmpty() && hasNoFiltersActive) {
+          val isCollapsed = settingsRepository.isProgressLaterCollapsed
+          add(ProgressListItem.Header.create(Type.LATER, R.string.textLater, isCollapsed))
+          if (!isCollapsed) addAll(laterItems.sortedWith(compareBy(nullsLast()) { it.episode?.firstAired?.toMillis() }))
         }
       }
     }

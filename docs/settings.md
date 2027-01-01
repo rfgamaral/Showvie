@@ -58,11 +58,17 @@ In the light theme, status bar icons turn white while the language prompt or a t
 
 A show already on the Watchlist keeps its place without a prompt. Adding to the Watchlist alone leaves Progress unchanged. Removing a show from either list leaves the other alone. Hiding a show removes it from both.
 
+Marking an episode as watched adds the show to My Shows, whether or not it was on a list, because someone who watches an episode is following the show. Hidden shows stay hidden.
+
 ### Shows in Progress
 
 **Tracking → Next Episode** chooses which episode Progress shows for each show, not whether the show appears. **Last watched episode** continues from the latest watch. When nothing after it has aired, Progress goes back to the oldest skipped episode, so a show stays until every aired episode is watched. Episodes marked together share a watch date, so the latest of them counts as the last watched. With either option, aired episodes come before upcoming ones because people can already watch them. To clear an episode skipped on purpose, mark it as watched or drop the show. Specials don't count.
 
 **Upcoming**, **On Hold** and **Dropped** are mutually exclusive. Tap the selected filter again to return to regular Progress. A hidden show appears under Dropped only after at least one episode has been watched. This keeps titles hidden before watching out of Progress. Dropped shows stay off the home screen widget.
+
+**Tracking → Upcoming Section** sets how far ahead Progress looks for new episodes. A show in My Shows that hasn't been started and premieres after that, or has no date yet, goes to **Later**. It isn't in History either, so without this section it wouldn't appear anywhere. Later comes last, starts collapsed and only appears when it has shows. It stays off the home screen widget.
+
+A show on hold stays under **On Hold** even when there's nothing left to watch, because someone chose to keep it there. The home screen widget only shows it when it has an episode to watch or one airing soon.
 
 The Dropped filter shows the next unwatched episode when available. **Resume** returns a show to My Shows without marking an episode watched. Showvie keeps its watch dates and sends the status change to MDBList when Instant Upload is on.
 
@@ -77,6 +83,14 @@ Two options in **Tracking** ask for a rating. **Quick Ratings** opens the rating
 - Dismissing the bar stops reminders for the items in it. **Undo** brings them back. Closing the rating sheet without saving keeps the bar and leaves the item watched.
 
 With an MDBList account, an internet connection and Instant Upload on, people can add a public comment to a movie, show or episode rating and mark it as a spoiler. A single rating has a one-line field. In a list, each field opens on request so several ratings fit on screen.
+
+### Shows in Collection
+
+**History** lists every show with at least one watched episode, as it does for movies. Removing, hiding or dropping a show keeps it there, because it was still watched. History in Progress lists the episodes of the same shows. My Shows only decides what's left to watch there.
+
+A show in History follows the spoiler choices of the list it's in, or the ones for shows outside the collection once it's removed.
+
+The **Watching** filter leaves out shows that aren't in My Shows. Removing a show can delete the seasons nobody started, so **Finished** and **Returning & Upcoming** check that none are missing before they count it as caught up.
 
 ### Collection layouts
 

@@ -20,6 +20,10 @@ class ProgressHeadersCase @Inject constructor(
         val isCollapsed = settingsRepository.isProgressOnHoldCollapsed
         settingsRepository.isProgressOnHoldCollapsed = !isCollapsed
       }
+      Type.LATER -> {
+        val isCollapsed = settingsRepository.isProgressLaterCollapsed
+        settingsRepository.isProgressLaterCollapsed = !isCollapsed
+      }
     }
   }
 }

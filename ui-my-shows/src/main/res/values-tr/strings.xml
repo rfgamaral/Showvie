@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="menuMyShows">Dizilerim</string>
+  <string name="menuMyShows">Geçmiş</string>
   <string name="menuWatchlist">İzleme Listesi</string>
   <string name="menuHidden">Gizlenmiş</string>
-  <string name="textMyShowsEmpty">Dizi koleksiyonunuz şu anda boştur.\n\nİlk dizinizi eklemek için <b>Keşfet</b> sekmesini ziyaret edin.</string>
+  <string name="textMyShowsEmpty"><b>Geçmiş</b> şu anda boş.\n\nBir bölümü izlendi olarak işaretlediğinizde diziler burada görünür.</string>
   <string name="textWatchlistEmpty"><b>İzleme Listeniz</b> şu anda boş.\n\nDaha sonra izlemek istediğiniz dizileri eklemek için <b>Keşfet</b> sekmesine gidin.</string>
   <string name="textHiddenEmpty"><b>Gizlenmiş</b> listeniz şu anda boş.\n\n<b>Gizlenmiş</b> listesinde ilgilenmediğiniz öğeler yer alır.\n\nGizlediğiniz öğeler artık <b>İlerleme</b>, <b>Keşfet</b> ve diğer bölümlerde görünmez.</string>
 </resources>

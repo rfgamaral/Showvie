@@ -61,6 +61,7 @@ class ProgressItemDiffCallback : DiffUtil.ItemCallback<ProgressListItem>() {
     oldItem.spoilers == newItem.spoilers &&
     oldItem.isOnHold == newItem.isOnHold &&
     oldItem.isDropped == newItem.isDropped &&
+    oldItem.isLater == newItem.isLater &&
     oldItem.userRating == newItem.userRating &&
     oldItem.isPinned == newItem.isPinned
 

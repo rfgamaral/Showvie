@@ -36,6 +36,7 @@ sealed class ProgressListItem(
     val isPinned: Boolean,
     val isOnHold: Boolean,
     val isDropped: Boolean,
+    val isLater: Boolean,
     val translations: TranslationsBundle? = null,
     val dateFormat: DateTimeFormatter? = null,
     val sortOrder: SortOrder? = null,
@@ -80,6 +81,7 @@ sealed class ProgressListItem(
     enum class Type {
       UPCOMING,
       ON_HOLD,
+      LATER,
     }
   }
 

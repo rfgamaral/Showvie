@@ -7,6 +7,7 @@
   <string name="textRecentsEmpty">Немає нещодавно випущених серій.</string>
   <string name="textHistoryEmpty">У вашій історії нічого немає.</string>
   <string name="textOnHold" comment="This is a header for Progress subsection. It will contain pending shows marked by user.">Призупинено</string>
+  <string name="textLater" comment="This is a header for Progress subsection. It will contain shows that premiere later than the Upcoming setting allows, or have no date yet.">Пізніше</string>
   <string name="textDiscoverShows">Знайти серіали</string>
   <string name="textDropped">Покинуті</string>
   <string name="textResumeShow">Продовжити</string>

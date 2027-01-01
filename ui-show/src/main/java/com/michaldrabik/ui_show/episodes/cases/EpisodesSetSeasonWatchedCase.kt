@@ -18,6 +18,7 @@ import javax.inject.Inject
 @ViewModelScoped
 class EpisodesSetSeasonWatchedCase @Inject constructor(
   private val episodesManager: EpisodesManager,
+  private val storeSeasonsCase: EpisodesStoreSeasonsCase,
   private val quickSyncManager: QuickSyncManager,
   private val session: MdbListSession,
   private val settingsRepository: SettingsRepository,
@@ -33,6 +34,7 @@ class EpisodesSetSeasonWatchedCase @Inject constructor(
     val bundle = SeasonBundle(season, show)
     if (isChecked) {
       withContext(NonCancellable) {
+        storeSeasonsCase.storeSeasons(show)
         val added = episodesManager.setSeasonWatched(bundle, customDate)
         quickRatings.ask(RatingType.SEASON, added.map { it.ids.tmdb })
         quickSyncManager.scheduleEpisodes(added.map { it.ids.tmdb.id })

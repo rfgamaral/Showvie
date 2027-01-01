@@ -20,7 +20,7 @@
   <string name="textSettingsRecentShowsTitle">Anzahl der zuletzt hinzugefügten Titel</string>
   <string name="textSettingsRecentShowsSummary">Wie viele zuletzt hinzugefügte Titel in der Sammlung angezeigt werden.</string>
   <string name="textSettingsUpcomingSectionTitle">\'Demnächst\' Abschnitt</string>
-  <string name="textSettingsUpcomingSectionSummary">Aktiviere/deaktiviere den Abschnitt \'Demnächst\' in \'Fortschritte\'.</string>
+  <string name="textSettingsUpcomingSectionSummary">Aktiviere/deaktiviere den Abschnitt \'Demnächst\' in \'Fortschritte\'. Noch nicht begonnene Serien, die später starten oder noch kein Datum haben, stehen unter \'Später\'.</string>
   <string name="textSettingsThemeTitle">Thema</string>
   <string name="textSettingsThemeSummary">Thema auswählen.</string>
   <string name="textSettingsMyShowsCountryTitle">Region</string>
