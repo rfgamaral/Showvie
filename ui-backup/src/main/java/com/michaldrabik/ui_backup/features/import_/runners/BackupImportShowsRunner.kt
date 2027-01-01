@@ -55,8 +55,8 @@ internal class BackupImportShowsRunner @Inject constructor(
         catalog.ensureEpisodes(showId, watched.keys)
         episodesManager.mergeWatchedEpisodes(showId, watched)
         val first = firstWatches[showId]?.toUtcDateTime()?.toMillis() ?: continue
-        val current = localSource.episodes.getFirstWatchTime(showId) ?: continue
-        if (first < current) {
+        val current = localSource.episodes.getFirstWatchTime(showId)
+        if (current == null || first < current) {
           localSource.mdbListSyncLog.record(listOf(MdbListSyncLog(FIRST_SHOW_WATCH, showId, first)))
         }
       }
