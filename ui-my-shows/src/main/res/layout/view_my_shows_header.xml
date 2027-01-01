@@ -29,26 +29,22 @@
       tools:text="Section Label"
       />
 
-    <LinearLayout
+    <FrameLayout
       android:id="@+id/myShowsFilterRow"
-      android:layout_width="wrap_content"
+      android:layout_width="0dp"
       android:layout_height="wrap_content"
       android:layout_marginTop="14dp"
       android:layout_marginBottom="@dimen/spaceSmall"
-      app:layout_constrainedWidth="true"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintHorizontal_bias="0"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@id/myShowsHeaderLabel"
-      android:gravity="center_vertical"
-      android:orientation="horizontal"
       >
 
       <HorizontalScrollView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
+        android:layout_marginEnd="@dimen/spaceHuge"
         android:fadingEdgeLength="@dimen/spaceNormal"
         android:overScrollMode="never"
         android:requiresFadingEdge="horizontal"
@@ -102,10 +98,10 @@
       <com.google.android.material.chip.Chip
         android:id="@+id/collectionLayoutChip"
         style="@style/ShowlyChip.Filter.Layout"
-        android:layout_marginStart="@dimen/spaceSmall"
+        android:layout_gravity="end|center_vertical"
         />
 
-    </LinearLayout>
+    </FrameLayout>
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 

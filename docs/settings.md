@@ -80,7 +80,7 @@ With an MDBList account, an internet connection and Instant Upload on, people ca
 
 The button beside the filters shows the current layout. Tapping it cycles through a detailed list, a compact list, posters with titles and posters only. Each layout has a distinct icon. A screen reader announces both the current layout and the next one.
 
-Each Collection tab remembers its own choice. The button stays visible when the filters scroll sideways. Custom lists share a choice and use the detailed list while reordering so the drag handles stay available. Switching layouts keeps the same sort, filters and Recently Added section.
+Each Collection tab remembers its own choice. The button is aligned to the right, so it stays in the same place when the filters change or scroll sideways. Custom lists share a choice and use the detailed list while reordering so the drag handles stay available. Switching layouts keeps the same sort, filters and Recently Added section.
 
 Movie History defaults to **Recently Added**, which sorts by first watch. Choose **Recently Watched** to bring rewatches to the top of the All list. The Recently Added grid always uses the first watch.
 
