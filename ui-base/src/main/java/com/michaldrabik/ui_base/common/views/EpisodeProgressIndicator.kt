@@ -30,9 +30,13 @@ class EpisodeProgressIndicator(
 
   private fun updateIndicator() {
     if (width <= 0) return
-    val filled = episodeProgressWidth(progress, max, width, trackThickness, indicatorTrackGapSize) ?: return
+    val filled = episodeProgressWidth(progress, max, width, trackThickness, indicatorTrackGapSize)
     progressDrawable?.apply {
-      level = (10_000 * filled / width).roundToInt()
+      val target = filled?.let { (10_000 * it / width).roundToInt() } ?: level
+      val animationStart = if (target == 0) 1 else target - 1
+      level = animationStart
+      jumpToCurrentState()
+      level = target
       jumpToCurrentState()
     }
   }
