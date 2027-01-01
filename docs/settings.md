@@ -60,6 +60,8 @@ A show already on the Watchlist keeps its place without a prompt. Adding to the 
 
 ### Shows in Progress
 
+**Tracking → Next Episode** chooses which episode Progress shows for each show, not whether the show appears. **Last watched episode** continues from the latest watch. When nothing after it has aired, Progress goes back to the oldest skipped episode, so a show stays until every aired episode is watched. Episodes marked together share a watch date, so the latest of them counts as the last watched. With either option, aired episodes come before upcoming ones because people can already watch them. To clear an episode skipped on purpose, mark it as watched or drop the show. Specials don't count.
+
 **Upcoming**, **On Hold** and **Dropped** are mutually exclusive. Tap the selected filter again to return to regular Progress. A hidden show appears under Dropped only after at least one episode has been watched. This keeps titles hidden before watching out of Progress. Dropped shows stay off the home screen widget.
 
 The Dropped filter shows the next unwatched episode when available. **Resume** returns a show to My Shows without marking an episode watched. Showvie keeps its watch dates and sends the status change to MDBList when Instant Upload is on.

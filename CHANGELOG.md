@@ -11,6 +11,7 @@
 ### Fixed
 
 - Show and movie pages no longer crash when the theme or text size changes.
+- Shows with skipped episodes no longer disappear from Progress.
 
 ## 1.1.1 - 2026-12-30
 

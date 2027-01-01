@@ -14,6 +14,57 @@ import java.time.ZonedDateTime
 class EpisodesDaoTest : BaseDaoTest() {
 
   @Test
+  fun lastWatchedIsTheLatestEpisodeWhenTheyShareADate() {
+    runBlocking {
+      val dao = database.episodesDao()
+      val date = ZonedDateTime.parse("2026-03-20T13:00Z")
+      val episode = TestData.createEpisode().copy(isWatched = true, lastWatchedAt = date)
+      database.seasonsDao().upsert(
+        listOf(TestData.createSeason(), TestData.createSeason().copy(idTmdb = 2, seasonNumber = 2)),
+      )
+      dao.upsert(
+        listOf(
+          episode.copy(idTmdb = 1, episodeNumber = 9),
+          episode.copy(idTmdb = 2, idSeason = 2, seasonNumber = 2, episodeNumber = 1),
+          episode.copy(idTmdb = 3, idSeason = 2, seasonNumber = 2, episodeNumber = 2),
+        ),
+      )
+
+      assertThat(dao.getLastWatched(1)?.idTmdb).isEqualTo(3)
+    }
+  }
+
+  @Test
+  fun nextUnwatchedIsTheNextAiredEpisodeThenASkippedOneThenAnUpcomingOne() =
+    runBlocking {
+      val dao = database.episodesDao()
+      val today = ZonedDateTime.parse("2026-03-20T13:00Z")
+      val tomorrow = today.plusDays(1)
+      val now = today.toInstant().toEpochMilli()
+      val limit = tomorrow.toInstant().toEpochMilli()
+      val skipped = TestData.createEpisode().copy(firstAired = today.minusDays(5))
+      val watched = skipped.copy(idTmdb = 2, episodeNumber = 2, isWatched = true, lastWatchedAt = today)
+      val next = skipped.copy(idTmdb = 3, episodeNumber = 3)
+      val upcoming = skipped.copy(idTmdb = 4, episodeNumber = 4, firstAired = tomorrow)
+      val special = skipped.copy(idTmdb = 5, seasonNumber = 0)
+      database.seasonsDao().upsert(listOf(TestData.createSeason()))
+      dao.upsert(listOf(skipped, watched, next, upcoming, special))
+
+      assertThat(dao.getNextUnwatched(1, now, limit, 1, 2)?.idTmdb).isEqualTo(next.idTmdb)
+      assertThat(dao.getNextUnwatched(1, now, limit, 0, 0)?.idTmdb).isEqualTo(skipped.idTmdb)
+
+      dao.upsert(listOf(skipped.copy(firstAired = tomorrow)))
+      assertThat(dao.getNextUnwatched(1, now, limit, 0, 0)?.idTmdb).isEqualTo(next.idTmdb)
+
+      dao.upsert(listOf(skipped, next.copy(isWatched = true, lastWatchedAt = today)))
+      assertThat(dao.getNextUnwatched(1, now, limit, 1, 3)?.idTmdb).isEqualTo(skipped.idTmdb)
+
+      dao.upsert(listOf(skipped.copy(isWatched = true, lastWatchedAt = today)))
+      assertThat(dao.getNextUnwatched(1, now, limit, 1, 3)?.idTmdb).isEqualTo(upcoming.idTmdb)
+      assertThat(dao.getNextUnwatched(1, now, now, 1, 3)).isNull()
+    }
+
+  @Test
   fun latestWatchTimeReflectsBackdatedWatchesAndRemovals() =
     runBlocking {
       val dao = database.episodesDao()

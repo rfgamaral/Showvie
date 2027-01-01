@@ -68,14 +68,6 @@ interface EpisodesDao : EpisodesLocalDataSource {
   override suspend fun getAllByShowsIdsChunk(showTmdbIds: List<Long>): List<Episode>
 
   @Query(
-    "SELECT * from episodes where id_show_tmdb = :showTmdbId AND is_watched = 0 AND season_number != 0 AND first_aired <= :toTime ORDER BY season_number ASC, episode_number ASC LIMIT 1",
-  )
-  override suspend fun getFirstUnwatched(
-    showTmdbId: Long,
-    toTime: Long,
-  ): Episode?
-
-  @Query(
     "SELECT * from episodes where id_show_tmdb = :showTmdbId AND is_watched = 0 AND season_number != 0 AND first_aired > :fromTime AND first_aired <= :toTime ORDER BY season_number ASC, episode_number ASC LIMIT 1",
   )
   override suspend fun getFirstUnwatched(
@@ -88,15 +80,18 @@ interface EpisodesDao : EpisodesLocalDataSource {
     "SELECT * from episodes where id_show_tmdb = :showTmdbId " +
       "AND is_watched = 0 " +
       "AND season_number != 0 " +
-      "AND ((season_number * 10000) + episode_number) > ((:seasonNumber * 10000) + :episodeNumber) " +
-      "AND first_aired <= :toTime " +
-      "ORDER BY season_number ASC, episode_number ASC LIMIT 1",
+      "AND first_aired <= :upcomingLimit " +
+      "ORDER BY CASE " +
+      "WHEN first_aired > :now THEN 2 " +
+      "WHEN season_number > :lastSeason OR (season_number = :lastSeason AND episode_number > :lastEpisode) THEN 0 " +
+      "ELSE 1 END, season_number ASC, episode_number ASC LIMIT 1",
   )
-  override suspend fun getFirstUnwatchedAfterEpisode(
+  override suspend fun getNextUnwatched(
     showTmdbId: Long,
-    seasonNumber: Int,
-    episodeNumber: Int,
-    toTime: Long,
+    now: Long,
+    upcomingLimit: Long,
+    lastSeason: Int,
+    lastEpisode: Int,
   ): Episode?
 
   @Query(
@@ -119,7 +114,8 @@ interface EpisodesDao : EpisodesLocalDataSource {
   override suspend fun getLatestWatchTime(showTmdbId: Long): Long?
 
   @Query(
-    "SELECT * from episodes where id_show_tmdb = :showTmdbId AND is_watched = 1 AND season_number != 0 ORDER BY last_watched_at DESC LIMIT 1",
+    "SELECT * from episodes where id_show_tmdb = :showTmdbId AND is_watched = 1 AND season_number != 0 " +
+      "ORDER BY last_watched_at DESC, season_number DESC, episode_number DESC LIMIT 1",
   )
   override suspend fun getLastWatched(showTmdbId: Long): Episode?
 

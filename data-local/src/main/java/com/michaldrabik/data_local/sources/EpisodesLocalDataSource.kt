@@ -37,20 +37,16 @@ interface EpisodesLocalDataSource {
 
   suspend fun getFirstUnwatched(
     showTmdbId: Long,
-    toTime: Long,
-  ): Episode?
-
-  suspend fun getFirstUnwatched(
-    showTmdbId: Long,
     fromTime: Long,
     toTime: Long,
   ): Episode?
 
-  suspend fun getFirstUnwatchedAfterEpisode(
+  suspend fun getNextUnwatched(
     showTmdbId: Long,
-    seasonNumber: Int,
-    episodeNumber: Int,
-    toTime: Long,
+    now: Long,
+    upcomingLimit: Long,
+    lastSeason: Int,
+    lastEpisode: Int,
   ): Episode?
 
   suspend fun getFirstWatchTime(showTmdbId: Long): Long?

@@ -77,7 +77,7 @@ class ProgressItemsCase @Inject constructor(
       val items = shows
         .map { show ->
           async {
-            val nextEpisode = findNextEpisode(show.tmdbId, nextEpisodeType, upcomingLimit)
+            val nextEpisode = findNextEpisode(show.tmdbId, nextEpisodeType, nowUtc.toMillis(), upcomingLimit)
 
             val episodeUi = nextEpisode?.let { mappers.episode.fromDatabase(it) }
             val seasonUi = nextEpisode?.let { ep ->
@@ -182,24 +182,21 @@ class ProgressItemsCase @Inject constructor(
   private suspend fun findNextEpisode(
     showId: Long,
     nextEpisodeType: ProgressNextEpisodeType,
+    now: Long,
     upcomingLimit: Long,
-  ): Episode? =
-    when (nextEpisodeType) {
-      LAST_WATCHED -> {
-        when (val lastWatchedEpisode = localSource.episodes.getLastWatched(showId)) {
-          null -> localSource.episodes.getFirstUnwatched(showId, upcomingLimit)
-          else -> localSource.episodes.getFirstUnwatchedAfterEpisode(
-            showId,
-            lastWatchedEpisode.seasonNumber,
-            lastWatchedEpisode.episodeNumber,
-            upcomingLimit,
-          )
-        }
-      }
-      OLDEST -> {
-        localSource.episodes.getFirstUnwatched(showId, upcomingLimit)
-      }
+  ): Episode? {
+    val lastWatched = when (nextEpisodeType) {
+      LAST_WATCHED -> localSource.episodes.getLastWatched(showId)
+      OLDEST -> null
     }
+    return localSource.episodes.getNextUnwatched(
+      showTmdbId = showId,
+      now = now,
+      upcomingLimit = upcomingLimit,
+      lastSeason = lastWatched?.seasonNumber ?: 0,
+      lastEpisode = lastWatched?.episodeNumber ?: 0,
+    )
+  }
 
   private fun filterByQuery(
     query: String,
