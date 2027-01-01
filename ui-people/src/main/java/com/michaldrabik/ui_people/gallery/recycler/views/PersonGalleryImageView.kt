@@ -8,9 +8,15 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
+import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
+import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
+import com.michaldrabik.ui_base.utilities.extensions.visible
+import com.michaldrabik.ui_base.utilities.extensions.withFailListener
+import com.michaldrabik.ui_base.utilities.extensions.withSuccessListener
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_people.R
 import com.michaldrabik.ui_people.databinding.ViewPersonGalleryImageBinding
@@ -28,7 +34,7 @@ class PersonGalleryImageView : ConstraintLayout {
     binding.viewPersonGalleryImage.reloadOnResize()
   }
 
-  private val cornerRadius by lazy { context.dimenToPx(R.dimen.galleryImageCorner) }
+  private val cornerRadius by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
   var onItemClickListener: (() -> Unit)? = null
 
   fun bind(image: Image) {
@@ -42,10 +48,14 @@ class PersonGalleryImageView : ConstraintLayout {
       .with(this)
       .load(image.fullFileUrl)
       .transform(CenterCrop(), RoundedCorners(cornerRadius))
+      .transition(DrawableTransitionOptions.withCrossFade(Config.IMAGE_FADE_DURATION_MS))
+      .withSuccessListener { binding.viewPersonGalleryPlaceholder.gone() }
+      .withFailListener { binding.viewPersonGalleryPlaceholder.visible() }
       .into(binding.viewPersonGalleryImage)
   }
 
   private fun clear() {
+    binding.viewPersonGalleryPlaceholder.gone()
     Glide.with(this).clear(binding.viewPersonGalleryImage)
   }
 }

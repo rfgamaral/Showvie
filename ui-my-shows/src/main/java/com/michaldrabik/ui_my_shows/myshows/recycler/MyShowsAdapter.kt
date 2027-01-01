@@ -102,6 +102,7 @@ class MyShowsAdapter(
         title = item.translation?.title?.takeIf { it.isNotBlank() } ?: item.show.title,
         showTitle = listViewMode == ListViewMode.GRID_TITLES,
         image = item.image,
+        isMovie = false,
         isLoading = item.isLoading,
         onClick = { itemClickListener(item) },
         onLongClick = { itemLongClickListener(item) },

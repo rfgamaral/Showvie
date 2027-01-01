@@ -24,4 +24,21 @@
     app:layout_constraintWidth_percent="@dimen/personGalleryImageRatio"
     />
 
+  <ImageView
+    android:id="@+id/viewPersonGalleryPlaceholder"
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:background="@drawable/bg_media_view_placeholder"
+    android:elevation="@dimen/elevationTiny"
+    android:padding="80dp"
+    android:visibility="gone"
+    app:layout_constraintBottom_toBottomOf="@id/viewPersonGalleryImage"
+    app:layout_constraintEnd_toEndOf="@id/viewPersonGalleryImage"
+    app:layout_constraintStart_toStartOf="@id/viewPersonGalleryImage"
+    app:layout_constraintTop_toTopOf="@id/viewPersonGalleryImage"
+    app:srcCompat="@drawable/ic_person_outline"
+    app:tint="?attr/colorPlaceholderIcon"
+    tools:visibility="visible"
+    />
+
 </merge>

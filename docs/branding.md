@@ -41,6 +41,8 @@ The app takes its colors from the icon:
 - In the dark theme, the background and surfaces are dark, with the same blue tint as the icon's background.
 - In the light theme, surfaces are white on a pale gray background with the same blue tint. The accent is a darker shade of the ribbon's blue so text in it stays readable on white.
 
+While a poster, backdrop or photo loads, its place shows a plain filled tile, and the image fades in over it. An icon appears only when the image is missing or fails to load, so it never looks like something is still loading. Tiles on sheets and cards use a lighter shade in the dark theme because the usual one matches those surfaces.
+
 Third-party logos keep their colors. Logos with white or pale lettering have a light theme version with dark lettering.
 
 Show and season progress bars keep both blue and gray visible while some episodes are watched and others remain. A single episode can take up less than one pixel on a long show, so the count beside the bar gives the exact progress.

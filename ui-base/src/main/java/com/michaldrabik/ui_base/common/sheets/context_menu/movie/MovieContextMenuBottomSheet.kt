@@ -55,6 +55,7 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
   override fun setupView() {
     super.setupView()
     with(binding) {
+      contextMenuItemPlaceholder.setImageResource(R.drawable.ic_film)
       contextMenuItemMoveToMyButton.text = getString(R.string.textMoveToMyMovies)
       contextMenuItemRemoveFromMyButton.text = getString(R.string.textRemoveFromMyMovies)
 

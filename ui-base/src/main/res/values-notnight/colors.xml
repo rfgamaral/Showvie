@@ -15,6 +15,7 @@
   <color name="colorSheetNavigationBar">@color/colorBlackTranslucentMedium</color>
   <color name="colorProgressIndicator">#A3ABB9</color>
   <color name="colorProgressTrack">#D5DAE3</color>
+  <color name="colorImageLoading">#DDE2EA</color>
   <color name="colorPlaceholderBackground">#6B7688</color>
   <color name="colorPlaceholderStroke">#6B7688</color>
   <color name="colorPlaceholderIcon">#D5DAE3</color>

@@ -20,7 +20,7 @@
       android:id="@+id/viewRateItemImageLayout"
       android:layout_width="match_parent"
       android:layout_height="@dimen/statisticsRatingItemHeight"
-      android:background="@drawable/bg_media_view_elevation_card"
+      android:background="@drawable/bg_media_view_elevation_sheet"
       android:elevation="@dimen/elevationSmall"
       android:foreground="?attr/selectableItemBackground"
       >
@@ -33,9 +33,10 @@
 
       <ImageView
         android:id="@+id/viewRateItemPlaceholder"
-        android:layout_width="@dimen/showTilePlaceholder"
-        android:layout_height="@dimen/showTilePlaceholder"
-        android:layout_gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_media_view_placeholder"
+        android:padding="14dp"
         android:visibility="gone"
         app:srcCompat="@drawable/ic_television"
         app:tint="?attr/colorPlaceholderIcon"

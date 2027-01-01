@@ -71,6 +71,8 @@ class ListsTripleImageView : FrameLayout {
       placeholderView.visible()
       return
     }
+    imageView.visible()
+    placeholderView.invisible()
     if (itemImage.image.status == ImageStatus.UNKNOWN) {
       missingImageListener?.invoke(itemImage, true)
       return

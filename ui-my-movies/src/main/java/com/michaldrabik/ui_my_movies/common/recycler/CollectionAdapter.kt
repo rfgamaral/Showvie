@@ -87,6 +87,7 @@ class CollectionAdapter(
             title = item.translation?.title?.takeIf { it.isNotBlank() } ?: item.movie.title,
             showTitle = listViewMode == ListViewMode.GRID_TITLES,
             image = item.image,
+            isMovie = true,
             isLoading = item.isLoading,
             onClick = { itemClickListener(item) },
             onLongClick = { itemLongClickListener(item) },

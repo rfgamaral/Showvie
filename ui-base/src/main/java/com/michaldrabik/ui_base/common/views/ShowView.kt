@@ -14,6 +14,7 @@ import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.ListItem
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
+import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.isTablet
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.withFailListener
@@ -83,8 +84,10 @@ abstract class ShowView<Item : ListItem> : FrameLayout {
       .load(item.image.fullFileUrl)
       .transform(centerCropTransformation, cornersTransformation)
       .transition(withCrossFade(IMAGE_FADE_DURATION_MS))
-      .withSuccessListener { onImageLoadSuccess() }
-      .withFailListener { onImageLoadFail(item) }
+      .withSuccessListener {
+        placeholderView.gone()
+        onImageLoadSuccess()
+      }.withFailListener { onImageLoadFail(item) }
       .into(imageView)
   }
 

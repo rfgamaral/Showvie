@@ -9,9 +9,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
+import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.databinding.ViewCollectionPosterBinding
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
+import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
 import com.michaldrabik.ui_base.utilities.extensions.visible
@@ -34,6 +37,7 @@ class CollectionPoster(
     title: String,
     showTitle: Boolean,
     image: Image,
+    isMovie: Boolean,
     isLoading: Boolean,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)?,
@@ -48,15 +52,30 @@ class CollectionPoster(
       posterTitle.text = title
       posterFallback.text = title
       posterFallback.visibleIf(!showTitle && image.status == ImageStatus.UNAVAILABLE)
+      posterPlaceholder.setImageResource(if (isMovie) R.drawable.ic_film else R.drawable.ic_television)
+      posterPlaceholder.visibleIf(image.status == ImageStatus.UNAVAILABLE)
       posterProgress.visibleIf(isLoading)
+      poster.setBackgroundResource(
+        if (image.status == ImageStatus.UNAVAILABLE) {
+          R.drawable.bg_media_view_placeholder
+        } else {
+          R.drawable.bg_media_view_elevation
+        },
+      )
       Glide.with(poster).clear(poster)
       if (image.status == ImageStatus.AVAILABLE) {
         Glide
           .with(poster)
           .load(image.fullFileUrl)
           .transform(CenterCrop(), corners)
-          .withSuccessListener { loadTranslation() }
-          .withFailListener {
+          .transition(DrawableTransitionOptions.withCrossFade(Config.IMAGE_FADE_DURATION_MS))
+          .withSuccessListener {
+            posterPlaceholder.gone()
+            posterFallback.gone()
+            loadTranslation()
+          }.withFailListener {
+            poster.setBackgroundResource(R.drawable.bg_media_view_placeholder)
+            posterPlaceholder.visible()
             if (!showTitle) posterFallback.visible()
             loadTranslation()
           }.into(poster)

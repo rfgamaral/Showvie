@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Improved
+
+- Posters and other images show a plain tile while they load, then fade in.
+
 ## 1.1.1 - 2026-12-30
 
 ### Fixed
