@@ -6,7 +6,7 @@ Progress, Discover and Collection are the main screens. From any of them, people
 
 ## Decision
 
-The [floating navigation bar](branding.md) switches between the main screens. A round button beside it opens search across the catalog from all three. This keeps search within reach of the thumb and leaves the top of the screen to the content.
+The [floating navigation bar](branding.md) switches between the main screens. A round button beside it opens search across the catalog from all three. This keeps search within reach of the thumb and leaves the top of the screen to the content. Discover uses a compass so it’s easy to tell apart from the magnifying glass on the Search button.
 
 ### Filter
 

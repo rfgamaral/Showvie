@@ -44,7 +44,7 @@
 
   <shortcut
     android:enabled="true"
-    android:icon="@drawable/ic_shortcut_search"
+    android:icon="@drawable/ic_shortcut_compass"
     android:shortcutId="shortcutDiscover"
     android:shortcutLongLabel="@string/shortcutDiscover"
     android:shortcutShortLabel="@string/shortcutDiscover"

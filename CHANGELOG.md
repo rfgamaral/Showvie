@@ -5,6 +5,7 @@
 ### Improved
 
 - Posters and other images show a plain tile while they load, then fade in.
+- Discover has a new icon, a compass instead of a magnifying glass.
 
 ### Fixed
 

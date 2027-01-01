@@ -30,7 +30,7 @@
       android:id="@+id/menuDiscover"
       style="@style/ShowvieBottomMenuItem"
       android:text="@string/menuDiscover"
-      app:icon="@drawable/ic_search"
+      app:icon="@drawable/ic_compass"
       />
 
     <com.google.android.material.button.MaterialButton
