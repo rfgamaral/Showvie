@@ -4,6 +4,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_model.Episode
 
 class EpisodesAdapter(
@@ -39,7 +40,7 @@ class EpisodesAdapter(
   override fun onCreateViewHolder(
     parent: ViewGroup,
     viewType: Int,
-  ) = ViewHolderShow(EpisodeView(parent.context))
+  ) = ViewHolderShow(EpisodeView(parent.context).apply { revealedSpoilers = parent.revealedSpoilers() })
 
   override fun onBindViewHolder(
     holder: RecyclerView.ViewHolder,

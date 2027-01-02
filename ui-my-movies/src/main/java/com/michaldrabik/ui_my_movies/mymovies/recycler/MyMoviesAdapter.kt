@@ -7,6 +7,7 @@ import com.michaldrabik.ui_base.BaseAdapter
 import com.michaldrabik.ui_base.BaseMovieAdapter
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_base.common.views.CollectionPoster
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
@@ -57,6 +58,7 @@ class MyMoviesAdapter(
     VIEW_TYPE_RECENTS_SECTION -> BaseViewHolder(MyMoviesRecentsView(parent.context))
     VIEW_TYPE_MOVIE_ITEM, VIEW_TYPE_COMPACT -> BaseAdapter.BaseViewHolder(
       MyMovieAllView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         if (viewType == VIEW_TYPE_COMPACT) useCompactLayout()
         itemClickListener = this@MyMoviesAdapter.itemClickListener
         itemLongClickListener = this@MyMoviesAdapter.itemLongClickListener

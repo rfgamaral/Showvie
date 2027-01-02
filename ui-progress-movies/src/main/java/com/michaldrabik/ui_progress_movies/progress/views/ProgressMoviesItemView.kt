@@ -8,9 +8,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.common.views.MovieView
 import com.michaldrabik.ui_base.utilities.extensions.addRipple
 import com.michaldrabik.ui_base.utilities.extensions.bump
@@ -82,27 +80,19 @@ class ProgressMoviesItemView : MovieView<ProgressMovieListItem.MovieItem> {
   }
 
   private fun bindDescription(item: ProgressMovieListItem.MovieItem) {
-    var description = if (item.translation?.overview.isNullOrBlank()) {
+    val description = if (item.translation?.overview.isNullOrBlank()) {
       item.movie.overview.ifBlank { context.getString(R.string.textNoDescription) }
     } else {
       item.translation?.overview
     }
 
-    with(binding) {
-      if (item.spoilers.isWatchlistMoviesHidden) {
-        progressMovieItemSubtitle.tag = description
-        description = SPOILERS_REGEX.replace(description.toString(), SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isTapToReveal) {
-          progressMovieItemSubtitle.onClick { view ->
-            view.tag?.let { progressMovieItemSubtitle.text = it.toString() }
-            view.isClickable = false
-          }
-        }
-      }
-
-      progressMovieItemSubtitle.text = description
-    }
+    revealedSpoilers.bind(
+      view = binding.progressMovieItemSubtitle,
+      itemId = item.movie.tmdbId,
+      text = description.orEmpty(),
+      isHidden = item.spoilers.isWatchlistMoviesHidden,
+      isTapToReveal = item.spoilers.isTapToReveal,
+    )
   }
 
   private fun bindRating(item: ProgressMovieListItem.MovieItem) {
@@ -112,21 +102,14 @@ class ProgressMoviesItemView : MovieView<ProgressMovieListItem.MovieItem> {
           progressMovieItemRating.visible()
           progressMovieItemRatingStar.visible()
           progressMovieItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.colorAccent)
-          val rating = String.format(Locale.ENGLISH, "%.1f", item.movie.rating)
-          if (item.spoilers.isMyShowsRatingsHidden) {
-            progressMovieItemRating.tag = rating
-            progressMovieItemRating.text = SPOILERS_RATINGS_HIDE_SYMBOL
-            if (item.spoilers.isTapToReveal) {
-              progressMovieItemRating.onClick { view ->
-                view.tag?.let {
-                  progressMovieItemRating.text = it.toString()
-                }
-                view.isClickable = false
-              }
-            }
-          } else {
-            progressMovieItemRating.text = rating
-          }
+          revealedSpoilers.bind(
+            view = progressMovieItemRating,
+            itemId = item.movie.tmdbId,
+            text = String.format(Locale.ENGLISH, "%.1f", item.movie.rating),
+            isHidden = item.spoilers.isMyShowsRatingsHidden,
+            isTapToReveal = item.spoilers.isTapToReveal,
+            hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+          )
         }
         USER_RATING -> {
           val hasRating = item.userRating != null
@@ -134,6 +117,7 @@ class ProgressMoviesItemView : MovieView<ProgressMovieListItem.MovieItem> {
           progressMovieItemRatingStar.visibleIf(hasRating)
           progressMovieItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.textColorPrimary)
           progressMovieItemRating.text = item.userRating.ratingText()
+          progressMovieItemRating.isClickable = false
         }
         else -> {
           progressMovieItemRating.gone()

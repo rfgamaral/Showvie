@@ -8,8 +8,6 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.common.views.ShowView
 import com.michaldrabik.ui_base.utilities.extensions.addRipple
@@ -91,15 +89,7 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
 
       val isNewSeason = item.episode.number == 1
       if (isNewSeason) {
-        val title = String.format(ENGLISH, context.getString(R.string.textSeason), item.episode.season)
         calendarItemSubtitle.text = context.getString(R.string.textNewSeason)
-        calendarItemSubtitle2.text =
-          if (item.isSpoilerHidden && item.spoilers?.isEpisodeTitleHidden == true) {
-            calendarItemSubtitle2.tag = title
-            SPOILERS_REGEX.replace(title, SPOILERS_HIDE_SYMBOL)
-          } else {
-            title
-          }
       } else {
         calendarItemSubtitle.text = String
           .format(
@@ -110,21 +100,18 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
           ).plus(
             item.episode.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "",
           )
-        calendarItemSubtitle2.text =
-          if (item.isSpoilerHidden && item.spoilers?.isEpisodeTitleHidden == true) {
-            calendarItemSubtitle2.tag = episodeTitle
-            SPOILERS_REGEX.replace(episodeTitle, SPOILERS_HIDE_SYMBOL)
-          } else {
-            episodeTitle
-          }
       }
-
-      if (item.isSpoilerHidden && item.spoilers?.isTapToReveal == true) {
-        calendarItemSubtitle2.onClick { view ->
-          view.tag?.let { calendarItemSubtitle2.text = it.toString() }
-          view.isClickable = false
-        }
-      }
+      revealedSpoilers.bind(
+        view = calendarItemSubtitle2,
+        itemId = if (isNewSeason) item.show.tmdbId to item.episode.season else item.episode.ids.tmdb,
+        text = if (isNewSeason) {
+          String.format(ENGLISH, context.getString(R.string.textSeason), item.episode.season)
+        } else {
+          episodeTitle
+        },
+        isHidden = item.isSpoilerHidden && item.spoilers?.isEpisodeTitleHidden == true,
+        isTapToReveal = item.spoilers?.isTapToReveal == true,
+      )
 
       calendarItemCheckButton.visibleIf(!item.isWatched && !item.isWatchlist)
       calendarItemInfoButton.visibleIf(!item.isWatchlist)

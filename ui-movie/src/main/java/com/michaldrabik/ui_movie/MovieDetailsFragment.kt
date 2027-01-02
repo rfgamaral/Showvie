@@ -20,12 +20,11 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade
 import com.google.android.material.snackbar.Snackbar
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.extensions.dateFromMillis
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet.Result
@@ -98,6 +97,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
   val binding by viewBinding(FragmentMovieDetailsBinding::bind)
 
   override val viewModel by viewModels<MovieDetailsViewModel>()
+  private val revealedSpoilers by viewModels<RevealedSpoilers>()
 
   private val movieId by lazy { IdTmdb(requireLong(ARG_MOVIE_ID)) }
 
@@ -289,22 +289,16 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
       val isHiddenMovieHidden = spoilersSettings.isHiddenMoviesHidden && followedState.isHidden
       val isNotCollectedHidden = spoilersSettings.isNotCollectedMoviesHidden && (!followedState.isInCollection())
 
-      if (isMyMovieHidden || isWatchlistHidden || isHiddenMovieHidden || isNotCollectedHidden) {
-        movieDetailsDescription.tag = description
-        description = SPOILERS_REGEX.replace(description, SPOILERS_HIDE_SYMBOL)
-
-        if (spoilersSettings.isTapToReveal) {
-          with(movieDetailsDescription) {
-            onClick {
-              tag?.let { text = it.toString() }
-              enableFoldOnClick()
-            }
-          }
-        }
-      }
-
       movieDetailsTitle.text = title
-      movieDetailsDescription.text = description.ifBlank { getString(R.string.textNoDescription) }
+      revealedSpoilers.bind(
+        view = movieDetailsDescription,
+        itemId = movieId,
+        text = description.ifBlank { getString(R.string.textNoDescription) },
+        isHidden = description.isNotBlank() &&
+          (isMyMovieHidden || isWatchlistHidden || isHiddenMovieHidden || isNotCollectedHidden),
+        isTapToReveal = spoilersSettings.isTapToReveal,
+        onRevealed = { movieDetailsDescription.enableFoldOnClick() },
+      )
     }
   }
 

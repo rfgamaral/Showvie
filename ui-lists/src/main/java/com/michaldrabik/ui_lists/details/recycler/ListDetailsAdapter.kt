@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_base.common.views.CollectionPoster
 import com.michaldrabik.ui_lists.details.helpers.ListItemDragListener
 import com.michaldrabik.ui_lists.details.helpers.ListItemSwipeListener
@@ -73,6 +74,7 @@ class ListDetailsAdapter(
     VIEW_TYPE_POSTER -> CollectionPoster(parent)
     VIEW_TYPE_SHOW, VIEW_TYPE_COMPACT -> {
       val view = ListDetailsShowItemView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         if (viewType == VIEW_TYPE_COMPACT) useCompactLayout()
         itemClickListener = { item -> this@ListDetailsAdapter.itemClickListener(item) }
         missingImageListener = { item, force -> this@ListDetailsAdapter.missingImageListener(item, force) }
@@ -86,6 +88,7 @@ class ListDetailsAdapter(
     }
     VIEW_TYPE_MOVIE, VIEW_TYPE_COMPACT_MOVIE -> {
       val view = ListDetailsMovieItemView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         if (viewType == VIEW_TYPE_COMPACT_MOVIE) useCompactLayout()
         itemClickListener = { item -> this@ListDetailsAdapter.itemClickListener(item) }
         missingImageListener = { item, force -> this@ListDetailsAdapter.missingImageListener(item, force) }

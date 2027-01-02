@@ -13,9 +13,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
@@ -159,7 +157,7 @@ class ListDetailsShowItemView : ListDetailsItemView {
     item: ListDetailsItem,
     show: Show,
   ) {
-    var description = when {
+    val description = when {
       item.translation?.overview.isNullOrBlank() -> show.overview.ifBlank {
         context.getString(R.string.textNoDescription)
       }
@@ -169,46 +167,32 @@ class ListDetailsShowItemView : ListDetailsItemView {
     val isMyHidden = item.spoilers.isMyShowsHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistShowsHidden && item.isWatchlist
     val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden && (!item.isWatched && !item.isWatchlist)
-    if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-      binding.listDetailsShowDescription.tag = description
-      description = SPOILERS_REGEX.replace(description.toString(), SPOILERS_HIDE_SYMBOL)
-    }
-
-    binding.listDetailsShowDescription.text = description
-    if (item.spoilers.isTapToReveal) {
-      with(binding.listDetailsShowDescription) {
-        onClick {
-          tag?.let { text = it.toString() }
-          isClickable = false
-        }
-      }
-    }
+    revealedSpoilers.bind(
+      view = binding.listDetailsShowDescription,
+      itemId = show.tmdbId,
+      text = description.orEmpty(),
+      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isTapToReveal = item.spoilers.isTapToReveal,
+    )
   }
 
   private fun bindRating(
     item: ListDetailsItem,
     show: Show,
   ) {
-    var rating = String.format(ENGLISH, "%.1f", show.rating)
+    val rating = String.format(ENGLISH, "%.1f", show.rating)
 
     val isMyHidden = item.spoilers.isMyShowsRatingsHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistShowsRatingsHidden && item.isWatchlist
     val isNotCollectedHidden = item.spoilers.isNotCollectedShowsRatingsHidden && (!item.isWatched && !item.isWatchlist)
-    if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-      binding.listDetailsShowRating.tag = rating
-      rating = SPOILERS_RATINGS_HIDE_SYMBOL
-    }
-
     binding.listDetailsShowRating.visibleIf(!item.isManageMode)
-    binding.listDetailsShowRating.text = rating
-
-    if (item.spoilers.isTapToReveal) {
-      with(binding.listDetailsShowRating) {
-        onClick {
-          tag?.let { text = it.toString() }
-          isClickable = false
-        }
-      }
-    }
+    revealedSpoilers.bind(
+      view = binding.listDetailsShowRating,
+      itemId = show.tmdbId,
+      text = rating,
+      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isTapToReveal = item.spoilers.isTapToReveal,
+      hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+    )
   }
 }

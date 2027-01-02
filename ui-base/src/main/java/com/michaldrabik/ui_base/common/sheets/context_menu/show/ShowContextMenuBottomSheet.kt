@@ -6,10 +6,9 @@ import android.view.View
 import androidx.core.os.bundleOf
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.viewModels
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.R
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.common.sheets.context_menu.ContextMenuBottomSheet
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.FinishUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
@@ -31,6 +30,7 @@ import java.util.Locale
 class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private val viewModel by viewModels<ShowContextMenuViewModel>()
+  private val revealedSpoilers by viewModels<RevealedSpoilers>()
 
   override fun onViewCreated(
     view: View,
@@ -146,7 +146,7 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private fun renderItemDescription(item: ShowContextItem) {
     with(binding) {
-      contextMenuItemDescription.text =
+      val description =
         if (item.translation?.overview.isNullOrBlank()) {
           item.show.overview
         } else {
@@ -158,49 +158,36 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
       val isHiddenShowHidden = item.spoilers.isHiddenShowsHidden && item.isHidden
       val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden && (!item.isInCollection())
 
-      if (isMyShowHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden) {
-        val spoilerDescription = contextMenuItemDescription.text.toString()
-        val hiddenDescription = SPOILERS_REGEX.replace(contextMenuItemDescription.text.toString(), SPOILERS_HIDE_SYMBOL)
-        contextMenuItemDescription.tag = spoilerDescription
-        contextMenuItemDescription.text = hiddenDescription
-      }
-
-      if (item.spoilers.isTapToReveal) {
-        with(contextMenuItemDescription) {
-          onClick {
-            tag?.let { text = it.toString() }
-            enableFoldOnClick()
-          }
-        }
-      }
+      revealedSpoilers.bind(
+        view = contextMenuItemDescription,
+        itemId = itemId,
+        text = description.orEmpty(),
+        isHidden = isMyShowHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+        onRevealed = { contextMenuItemDescription.enableFoldOnClick() },
+      )
     }
   }
 
   private fun renderItemRating(item: ShowContextItem) {
     with(binding) {
-      var rating = String.format(Locale.ENGLISH, "%.1f", item.show.rating)
+      val rating = String.format(Locale.ENGLISH, "%.1f", item.show.rating)
 
       val isMyShowHidden = item.spoilers.isMyShowsRatingsHidden && item.isMyShow
       val isWatchlistHidden = item.spoilers.isWatchlistShowsRatingsHidden && item.isWatchlist
       val isHiddenShowHidden = item.spoilers.isHiddenShowsRatingsHidden && item.isHidden
       val isNotCollectedHidden = item.spoilers.isNotCollectedShowsRatingsHidden && (!item.isInCollection())
 
-      if (isMyShowHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden) {
-        contextMenuRating.tag = rating
-        rating = SPOILERS_RATINGS_HIDE_SYMBOL
-      }
-
       contextMenuRating.visibleIf(item.show.rating > 0)
       contextMenuRatingStar.visibleIf(item.show.rating > 0)
-      contextMenuRating.text = rating
-
-      if (item.spoilers.isTapToReveal) {
-        with(contextMenuRating) {
-          onClick {
-            tag?.let { text = it.toString() }
-          }
-        }
-      }
+      revealedSpoilers.bind(
+        view = contextMenuRating,
+        itemId = itemId,
+        text = rating,
+        isHidden = isMyShowHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+        hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+      )
     }
   }
 

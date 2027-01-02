@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.BaseAdapter
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_progress.progress.views.ProgressFiltersView
 import com.michaldrabik.ui_progress.progress.views.ProgressHeaderView
 import com.michaldrabik.ui_progress.progress.views.ProgressItemView
@@ -37,6 +38,7 @@ class ProgressAdapter(
   ) = when (viewType) {
     VIEW_TYPE_ITEM -> BaseViewHolder(
       ProgressItemView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         itemClickListener = this@ProgressAdapter.itemClickListener
         itemLongClickListener = this@ProgressAdapter.itemLongClickListener
         missingImageListener = this@ProgressAdapter.missingImageListener

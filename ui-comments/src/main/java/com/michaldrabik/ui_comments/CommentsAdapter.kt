@@ -4,6 +4,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_model.Comment
 import java.time.format.DateTimeFormatter
 
@@ -29,6 +30,7 @@ class CommentsAdapter(
     viewType: Int,
   ) = ViewHolderShow(
     CommentView(parent.context).apply {
+      revealedSpoilers = parent.revealedSpoilers()
       onRepliesClickListener = this@CommentsAdapter.onRepliesClickListener
       onReplyClickListener = this@CommentsAdapter.onReplyClickListener
       onDeleteClickListener = this@CommentsAdapter.onDeleteClickListener

@@ -137,19 +137,6 @@ fun View.updateBottomMargin(margin: Int) {
   (layoutParams as ViewGroup.MarginLayoutParams).updateMargins(bottom = margin)
 }
 
-fun TextView.setTextFade(
-  text: String,
-  duration: Long = 125,
-) {
-  fadeOut(
-    duration = duration,
-    endAction = {
-      setText(text)
-      fadeIn(duration = duration)
-    },
-  )
-}
-
 fun TextView.isSpoilerHidden(): Boolean =
   text
     .toString()

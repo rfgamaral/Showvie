@@ -10,6 +10,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_base.databinding.ViewRatingsStripBinding
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.onClick
@@ -110,9 +111,11 @@ class RatingsStripView : LinearLayout {
     layoutView.visibleIf(ratingsValue?.value != null || ratingsValue?.isLoading == true)
     val rating = ratingsValue?.value
     val isLoading = ratingsValue?.isLoading == true
+    val revealedSpoilers = revealedSpoilers()
+    val isSpoiler = isHidden && !revealedSpoilers.isRevealed(layoutView.id, isTapToReveal)
     with(valueView) {
       visibleIf(!isLoading && !rating.isNullOrBlank(), gone = false)
-      text = if (isHidden) {
+      text = if (isSpoiler) {
         tag = rating
         SPOILERS_RATINGS_HIDE_SYMBOL
       } else {
@@ -122,8 +125,9 @@ class RatingsStripView : LinearLayout {
     }
 
     with(layoutView) {
-      if (isHidden && isTapToReveal && !rating.isNullOrBlank()) {
+      if (isSpoiler && isTapToReveal && !rating.isNullOrBlank()) {
         onClick {
+          revealedSpoilers.reveal(layoutView.id)
           valueView.tag?.let { valueView.text = it.toString() }
           onClick {
             if (!ratings.isAnyLoading()) {

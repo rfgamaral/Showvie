@@ -11,6 +11,7 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
 import com.michaldrabik.ui_base.R
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.visible
@@ -42,6 +43,7 @@ abstract class ListDetailsItemView : FrameLayout {
   var itemDragStartListener: (() -> Unit)? = null
   var itemSwipeStartListener: (() -> Unit)? = null
 
+  lateinit var revealedSpoilers: RevealedSpoilers
   lateinit var item: ListDetailsItem
 
   open fun bind(item: ListDetailsItem) {

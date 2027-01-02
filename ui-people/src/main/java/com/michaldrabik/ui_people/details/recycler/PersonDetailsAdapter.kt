@@ -4,6 +4,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_model.Person
 import com.michaldrabik.ui_people.details.filters.PersonDetailsFilters
 import com.michaldrabik.ui_people.details.recycler.views.PersonDetailsBioView
@@ -60,6 +61,7 @@ class PersonDetailsAdapter(
     VIEW_TYPE_BIO -> BaseViewHolder(PersonDetailsBioView(parent.context))
     VIEW_TYPE_CREDIT_ITEM -> BaseViewHolder(
       PersonDetailsCreditsItemView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         onItemClickListener = this@PersonDetailsAdapter.onItemClickListener
         onImageMissingListener = this@PersonDetailsAdapter.onImageMissingListener
         onTranslationMissingListener = this@PersonDetailsAdapter.onTranslationMissingListener

@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.BaseAdapter
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_search.recycler.SearchListItem
 import com.michaldrabik.ui_search.views.SearchSuggestionView
 
@@ -20,6 +21,7 @@ class SuggestionAdapter(
     viewType: Int,
   ) = BaseViewHolder(
     SearchSuggestionView(parent.context).apply {
+      revealedSpoilers = parent.revealedSpoilers()
       itemClickListener = this@SuggestionAdapter.itemClickListener
       missingImageListener = this@SuggestionAdapter.missingImageListener
       missingTranslationListener = this@SuggestionAdapter.missingTranslationListener

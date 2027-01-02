@@ -11,8 +11,8 @@ import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.michaldrabik.common.Config
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.common.Mode
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.gone
@@ -37,6 +37,7 @@ class PersonDetailsCreditsItemView : FrameLayout {
   var onItemClickListener: ((PersonDetailsItem) -> Unit)? = null
   var onImageMissingListener: ((PersonDetailsItem, Boolean) -> Unit)? = null
   var onTranslationMissingListener: ((PersonDetailsItem) -> Unit)? = null
+  lateinit var revealedSpoilers: RevealedSpoilers
 
   private val cornerRadius by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
   private val spaceNano by lazy { context.dimenToPx(R.dimen.spaceNano).toFloat() }
@@ -101,7 +102,7 @@ class PersonDetailsCreditsItemView : FrameLayout {
         item.translation?.title?.isNotBlank() == true -> item.translation.title
         else -> item.show.title
       }
-      var description = when {
+      val description = when {
         item.translation?.overview?.isNotBlank() == true -> item.translation.overview
         item.show.overview.isNotBlank() -> item.show.overview
         else -> context.getString(R.string.textNoDescription)
@@ -110,21 +111,13 @@ class PersonDetailsCreditsItemView : FrameLayout {
       val isMyHidden = item.spoilers.isMyShowsHidden && item.isMy
       val isWatchlistHidden = item.spoilers.isWatchlistShowsHidden && item.isWatchlist
       val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden && (!item.isMy && !item.isWatchlist)
-      if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-        viewPersonCreditsItemDescription.tag = description
-        description = SPOILERS_REGEX.replace(description, SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isTapToReveal) {
-          viewPersonCreditsItemDescription.onClick { view ->
-            view.tag?.let {
-              viewPersonCreditsItemDescription.text = it.toString()
-            }
-            view.isClickable = false
-          }
-        }
-      }
-
-      viewPersonCreditsItemDescription.text = description
+      revealedSpoilers.bind(
+        view = viewPersonCreditsItemDescription,
+        itemId = Mode.SHOWS to item.show.tmdbId,
+        text = description,
+        isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+      )
     }
   }
 
@@ -135,7 +128,7 @@ class PersonDetailsCreditsItemView : FrameLayout {
         else -> item.movie.title
       }
 
-      var description = when {
+      val description = when {
         item.translation?.overview?.isNotBlank() == true -> item.translation.overview
         item.movie.overview.isNotBlank() -> item.movie.overview
         else -> context.getString(R.string.textNoDescription)
@@ -144,21 +137,13 @@ class PersonDetailsCreditsItemView : FrameLayout {
       val isMyHidden = item.spoilers.isMyMoviesHidden && item.isMy
       val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
       val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isMy && !item.isWatchlist)
-      if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-        viewPersonCreditsItemDescription.tag = description
-        description = SPOILERS_REGEX.replace(description, SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isTapToReveal) {
-          viewPersonCreditsItemDescription.onClick { view ->
-            view.tag?.let {
-              viewPersonCreditsItemDescription.text = it.toString()
-            }
-            view.isClickable = false
-          }
-        }
-      }
-
-      viewPersonCreditsItemDescription.text = description
+      revealedSpoilers.bind(
+        view = viewPersonCreditsItemDescription,
+        itemId = Mode.MOVIES to item.movie.tmdbId,
+        text = description,
+        isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+      )
     }
   }
 

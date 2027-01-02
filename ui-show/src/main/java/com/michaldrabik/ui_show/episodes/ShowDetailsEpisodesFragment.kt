@@ -11,6 +11,7 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet
 import com.michaldrabik.ui_base.common.sheets.date_selection.DateSelectionBottomSheet.Companion.REQUEST_DATE_SELECTION
@@ -74,6 +75,7 @@ class ShowDetailsEpisodesFragment :
   private val binding by viewBinding(FragmentShowDetailsEpisodesBinding::bind)
 
   override val viewModel by viewModels<ShowDetailsEpisodesViewModel>()
+  private val revealedSpoilers by viewModels<RevealedSpoilers>()
 
   private var episodesAdapter: EpisodesAdapter? = null
   private var isLocked = true
@@ -191,21 +193,14 @@ class ShowDetailsEpisodesFragment :
       episodesStarIcon.visibleIf(seasonRating > 0F)
       episodesSeasonRating.visibleIf(seasonRating > 0F)
 
-      val seasonRatingString = String.format(Locale.ENGLISH, "%.1f", seasonRating)
-      if (!season.isWatched && season.isRatingHidden) {
-        episodesSeasonRating.tag = seasonRatingString
-        episodesSeasonRating.text = Config.SPOILERS_RATINGS_HIDE_SYMBOL
-        if (season.isRatingTapToReveal) {
-          with(episodesSeasonRating) {
-            onClick {
-              tag?.let { text = it.toString() }
-              isClickable = false
-            }
-          }
-        }
-      } else {
-        episodesSeasonRating.text = seasonRatingString
-      }
+      revealedSpoilers.bind(
+        view = episodesSeasonRating,
+        itemId = season.id,
+        text = String.format(Locale.ENGLISH, "%.1f", seasonRating),
+        isHidden = !season.isWatched && season.isRatingHidden,
+        isTapToReveal = season.isRatingTapToReveal,
+        hiddenText = Config.SPOILERS_RATINGS_HIDE_SYMBOL,
+      )
 
       val ratingState = season.userRating
       episodesSeasonRateButton.visibleIf(ratingState.userRating == null)

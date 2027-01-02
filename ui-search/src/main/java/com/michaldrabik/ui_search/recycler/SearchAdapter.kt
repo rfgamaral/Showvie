@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.BaseAdapter
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_search.views.SearchItemView
 
 class SearchAdapter(
@@ -22,6 +23,7 @@ class SearchAdapter(
     viewType: Int,
   ) = BaseViewHolder(
     SearchItemView(parent.context).apply {
+      revealedSpoilers = parent.revealedSpoilers()
       itemClickListener = this@SearchAdapter.itemClickListener
       itemLongClickListener = this@SearchAdapter.itemLongClickListener
       missingImageListener = this@SearchAdapter.missingImageListener

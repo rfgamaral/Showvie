@@ -13,6 +13,7 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withC
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.ListItem
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.isTablet
@@ -48,6 +49,7 @@ abstract class ShowView<Item : ListItem> : FrameLayout {
   var imageLoadCompleteListener: (() -> Unit)? = null
   var missingImageListener: ((Item, Boolean) -> Unit)? = null
   var missingTranslationListener: ((Item) -> Unit)? = null
+  lateinit var revealedSpoilers: RevealedSpoilers
 
   open fun bind(item: Item) {
     span = item.image.type.getSpan(isTablet)

@@ -17,10 +17,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
 import com.michaldrabik.common.Config
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.BaseBottomSheetFragment
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
@@ -36,7 +35,6 @@ import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.optionalParcelable
 import com.michaldrabik.ui_base.utilities.extensions.reloadOnResize
 import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
-import com.michaldrabik.ui_base.utilities.extensions.setTextFade
 import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visible
@@ -96,13 +94,12 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
 
   private val discussion by viewModels<CommentsViewModel>()
   private val viewModel by viewModels<EpisodeDetailsViewModel>()
+  private val revealedSpoilers by viewModels<RevealedSpoilers>()
   private val binding by viewBinding(ViewEpisodeDetailsBinding::bind)
 
   private val options by lazy { requireParcelable<Options>(ARG_OPTIONS) }
   private val cornerRadius by lazy { dimenToPx(R.dimen.bottomSheetCorner).toFloat() }
 
-  private var spoilerTitle: String? = null
-  private var spoilerDescription: String? = null
   private var spoilerRating: String? = null
 
   override fun getTheme(): Int = R.style.CustomBottomSheetDialog
@@ -208,6 +205,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       episodeDetailsComments.removeAllViews()
       comments.forEach { item ->
         val view = CommentView(requireContext()).apply {
+          revealedSpoilers = this@EpisodeDetailsBottomSheet.revealedSpoilers
           bind(item, state.dateFormat)
           onRepliesClickListener = discussion::loadCommentReplies
           onReplyClickListener = { openPostCommentSheet(it) }
@@ -227,10 +225,10 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
     spoilersSettings: SpoilersSettings?,
   ) {
     with(binding) {
-      var title =
+      val title =
         if (translation?.title?.isNotBlank() == true) {
           translation.title
-        } else if (episodeDetailsTitle.text.isBlank()) {
+        } else {
           when (options.episode.title) {
             "Episode ${options.episode.number}" -> {
               String.format(ENGLISH, requireContext().getString(R.string.textEpisode), options.episode.number)
@@ -239,29 +237,15 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
               options.episode.title
             }
           }
-        } else {
-          episodeDetailsTitle.text.toString()
         }
 
-      val isEpisodeTitleHidden = !options.isWatched && spoilersSettings?.isEpisodeTitleHidden == true
-      if (isEpisodeTitleHidden) {
-        if (title.any { it.isLetter() }) {
-          spoilerTitle = String(title.toCharArray())
-        }
-        title = SPOILERS_REGEX.replace(title, SPOILERS_HIDE_SYMBOL)
-      }
-
-      if (title.isNotBlank()) {
-        episodeDetailsTitle.setTextFade(title, duration = 0)
-      }
-
-      if (spoilersSettings?.isTapToReveal == true) {
-        episodeDetailsTitle.onClick {
-          spoilerTitle?.let {
-            episodeDetailsTitle.setTextFade(it, duration = 0)
-          }
-        }
-      }
+      revealedSpoilers.bind(
+        view = episodeDetailsTitle,
+        itemId = null,
+        text = title,
+        isHidden = !options.isWatched && spoilersSettings?.isEpisodeTitleHidden == true,
+        isTapToReveal = spoilersSettings?.isTapToReveal == true,
+      )
     }
   }
 
@@ -270,35 +254,22 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
     spoilersSettings: SpoilersSettings?,
   ) {
     with(binding) {
-      var description =
+      val description =
         if (translation?.overview?.isNotBlank() == true) {
           translation.overview
-        } else if (episodeDetailsOverview.text.isBlank()) {
+        } else {
           options.episode.overview.ifBlank {
             getString(R.string.textNoDescription)
           }
-        } else {
-          episodeDetailsOverview.text.toString()
         }
 
-      if (!options.isWatched && spoilersSettings?.isEpisodeDescriptionHidden == true) {
-        if (description.any { it.isLetter() }) {
-          spoilerDescription = String(description.toCharArray())
-        }
-        description = SPOILERS_REGEX.replace(description, SPOILERS_HIDE_SYMBOL)
-      }
-
-      if (description.isNotBlank()) {
-        episodeDetailsOverview.setTextFade(description, duration = 0)
-      }
-
-      if (spoilersSettings?.isTapToReveal == true) {
-        episodeDetailsOverview.onClick {
-          spoilerDescription?.let {
-            episodeDetailsOverview.setTextFade(it, duration = 0)
-          }
-        }
-      }
+      revealedSpoilers.bind(
+        view = episodeDetailsOverview,
+        itemId = null,
+        text = description,
+        isHidden = !options.isWatched && spoilersSettings?.isEpisodeDescriptionHidden == true,
+        isTapToReveal = spoilersSettings?.isTapToReveal == true,
+      )
     }
   }
 
@@ -317,7 +288,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
   private fun renderRating(spoilersSettings: SpoilersSettings) {
     with(binding) {
       val isSpoilerHidden = !options.isWatched && spoilersSettings.isEpisodeRatingHidden
-      if (isSpoilerHidden) {
+      if (isSpoilerHidden && !revealedSpoilers.isRevealed(episodeDetailsRating.id, spoilersSettings.isTapToReveal)) {
         if (spoilerRating == null) {
           spoilerRating = episodeDetailsRating.text.toString()
         }
@@ -327,6 +298,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       if (spoilersSettings.isTapToReveal) {
         episodeDetailsRating.onClick {
           spoilerRating?.let {
+            revealedSpoilers.reveal(episodeDetailsRating.id)
             episodeDetailsRating.text = it
           }
         }
@@ -337,16 +309,17 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
   private fun renderImage(
     image: Image,
     spoilers: SpoilersSettings?,
-    tapToReveal: Boolean = false,
   ) {
     with(binding) {
-      if (!options.isWatched && spoilers?.isEpisodeImageHidden == true && !tapToReveal) {
+      val isRevealed = revealedSpoilers.isRevealed(episodeDetailsImage.id, spoilers?.isTapToReveal == true)
+      if (!options.isWatched && spoilers?.isEpisodeImageHidden == true && !isRevealed) {
         episodeDetailsImage.invisible()
         episodeDetailsImagePlaceholder.visible()
         episodeDetailsImagePlaceholder.setImageResource(R.drawable.ic_eye_no)
         if (spoilers.isTapToReveal) {
           episodeDetailsImagePlaceholder.onClick {
-            renderImage(image, spoilers, tapToReveal = true)
+            revealedSpoilers.reveal(episodeDetailsImage.id)
+            renderImage(image, spoilers)
           }
         }
         return

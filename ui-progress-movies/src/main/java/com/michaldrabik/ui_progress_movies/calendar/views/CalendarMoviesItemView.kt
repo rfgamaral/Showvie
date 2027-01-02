@@ -10,8 +10,6 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.common.views.MovieView
 import com.michaldrabik.ui_base.utilities.extensions.addRipple
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
@@ -82,7 +80,7 @@ class CalendarMoviesItemView : MovieView<CalendarMovieListItem.MovieItem> {
   }
 
   private fun bindDescription(item: CalendarMovieListItem.MovieItem) {
-    var description = if (item.translation?.overview.isNullOrBlank()) {
+    val description = if (item.translation?.overview.isNullOrBlank()) {
       item.movie.overview.ifBlank { context.getString(R.string.textNoDescription) }
     } else {
       item.translation?.overview
@@ -92,19 +90,13 @@ class CalendarMoviesItemView : MovieView<CalendarMovieListItem.MovieItem> {
       val isMyHidden = item.spoilers.isMyMoviesHidden && item.isWatched
       val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
       val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isWatched && !item.isWatchlist)
-      if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-        progressMovieCalendarItemSubtitle.tag = description
-        description = SPOILERS_REGEX.replace(description.toString(), SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isTapToReveal) {
-          progressMovieCalendarItemSubtitle.onClick { view ->
-            view.tag?.let { progressMovieCalendarItemSubtitle.text = it.toString() }
-            view.isClickable = false
-          }
-        }
-      }
-
-      progressMovieCalendarItemSubtitle.text = description
+      revealedSpoilers.bind(
+        view = progressMovieCalendarItemSubtitle,
+        itemId = item.movie.tmdbId,
+        text = description.orEmpty(),
+        isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+      )
     }
   }
 

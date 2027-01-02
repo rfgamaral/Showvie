@@ -9,9 +9,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import android.widget.LinearLayout
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.common.views.ShowView
 import com.michaldrabik.ui_base.utilities.DurationPrinter
 import com.michaldrabik.ui_base.utilities.extensions.addRipple
@@ -105,7 +103,7 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
   }
 
   private fun bindEpisodeTitle(item: ProgressListItem.Episode) {
-    var episodeTitle = when {
+    val episodeTitle = when {
       item.episode?.title?.isBlank() == true -> {
         context.getString(R.string.textTba)
       }
@@ -123,21 +121,13 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
       }
     }
 
-    if (item.spoilers?.isEpisodeTitleHidden == true) {
-      with(binding) {
-        progressItemSubtitle2.tag = episodeTitle
-        episodeTitle = SPOILERS_REGEX.replace(episodeTitle.toString(), SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isTapToReveal) {
-          progressItemSubtitle2.onClick { view ->
-            view.tag?.let { progressItemSubtitle2.text = it.toString() }
-            view.isClickable = false
-          }
-        }
-      }
-    }
-
-    binding.progressItemSubtitle2.text = episodeTitle
+    revealedSpoilers.bind(
+      view = binding.progressItemSubtitle2,
+      itemId = item.episode?.ids?.tmdb,
+      text = episodeTitle.orEmpty(),
+      isHidden = item.spoilers?.isEpisodeTitleHidden == true,
+      isTapToReveal = item.spoilers?.isTapToReveal == true,
+    )
   }
 
   private fun bindRating(episodeItem: ProgressListItem.Episode) {
@@ -149,21 +139,14 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
           progressItemRating.visibleIf(!isNew && !isUpcoming)
           progressItemRatingStar.visibleIf(!isNew && !isUpcoming)
           progressItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.colorAccent)
-          val rating = String.format(ENGLISH, "%.1f", episodeItem.show.rating)
-          if (item.spoilers?.isMyShowsRatingsHidden == true) {
-            progressItemRating.tag = rating
-            progressItemRating.text = SPOILERS_RATINGS_HIDE_SYMBOL
-            if (item.spoilers?.isTapToReveal == true) {
-              progressItemRating.onClick { view ->
-                view.tag?.let {
-                  progressItemRating.text = it.toString()
-                }
-                view.isClickable = false
-              }
-            }
-          } else {
-            progressItemRating.text = rating
-          }
+          revealedSpoilers.bind(
+            view = progressItemRating,
+            itemId = episodeItem.show.tmdbId,
+            text = String.format(ENGLISH, "%.1f", episodeItem.show.rating),
+            isHidden = item.spoilers?.isMyShowsRatingsHidden == true,
+            isTapToReveal = item.spoilers?.isTapToReveal == true,
+            hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+          )
         }
         USER_RATING -> {
           val hasRating = episodeItem.userRating != null
@@ -171,6 +154,7 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
           progressItemRatingStar.visibleIf(!isNew && !isUpcoming && hasRating)
           progressItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.textColorPrimary)
           progressItemRating.text = episodeItem.userRating.ratingText()
+          progressItemRating.isClickable = false
         }
         else -> {
           progressItemRating.gone()

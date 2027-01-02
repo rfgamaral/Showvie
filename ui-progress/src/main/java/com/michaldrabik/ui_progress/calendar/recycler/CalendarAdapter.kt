@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.BaseAdapter
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_model.CalendarMode
 import com.michaldrabik.ui_progress.calendar.views.CalendarFiltersView
 import com.michaldrabik.ui_progress.calendar.views.CalendarHeaderView
@@ -33,6 +34,7 @@ class CalendarAdapter(
   ) = when (viewType) {
     VIEW_TYPE_ITEM -> BaseViewHolder(
       CalendarItemView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         itemClickListener = this@CalendarAdapter.itemClickListener
         missingImageListener = this@CalendarAdapter.missingImageListener
         missingTranslationListener = this@CalendarAdapter.missingTranslationListener

@@ -7,6 +7,7 @@ import com.michaldrabik.ui_base.BaseAdapter
 import com.michaldrabik.ui_base.BaseMovieAdapter
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_base.common.views.CollectionPoster
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
@@ -53,6 +54,7 @@ class CollectionAdapter(
     VIEW_TYPE_POSTER -> CollectionPoster(parent)
     VIEW_TYPE_SHOW, VIEW_TYPE_COMPACT -> BaseMovieAdapter.BaseViewHolder(
       CollectionShowView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         if (viewType == VIEW_TYPE_COMPACT) useCompactLayout()
         itemClickListener = this@CollectionAdapter.itemClickListener
         itemLongClickListener = this@CollectionAdapter.itemLongClickListener

@@ -7,10 +7,9 @@ import androidx.core.os.bundleOf
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.R
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.common.sheets.context_menu.ContextMenuBottomSheet
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.FinishUiEvent
 import com.michaldrabik.ui_base.common.sheets.context_menu.events.RemoveMdbListUiEvent
@@ -36,6 +35,7 @@ import java.util.Locale
 class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private val viewModel by viewModels<MovieContextMenuViewModel>()
+  private val revealedSpoilers by viewModels<RevealedSpoilers>()
 
   override fun onViewCreated(
     view: View,
@@ -137,7 +137,7 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private fun renderItemDescription(item: MovieContextItem) {
     with(binding) {
-      contextMenuItemDescription.text =
+      val description =
         if (item.translation?.overview.isNullOrBlank()) {
           item.movie.overview
         } else {
@@ -149,49 +149,36 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
       val isHiddenMovieHidden = item.spoilers.isHiddenMoviesHidden && item.isHidden
       val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isInCollection())
 
-      if (isMyMovieHidden || isWatchlistHidden || isHiddenMovieHidden || isNotCollectedHidden) {
-        val spoilerDescription = contextMenuItemDescription.text.toString()
-        val hiddenDescription = SPOILERS_REGEX.replace(spoilerDescription, SPOILERS_HIDE_SYMBOL)
-        contextMenuItemDescription.tag = spoilerDescription
-        contextMenuItemDescription.text = hiddenDescription
-      }
-
-      if (item.spoilers.isTapToReveal) {
-        with(contextMenuItemDescription) {
-          onClick {
-            tag?.let { text = it.toString() }
-            enableFoldOnClick()
-          }
-        }
-      }
+      revealedSpoilers.bind(
+        view = contextMenuItemDescription,
+        itemId = itemId,
+        text = description.orEmpty(),
+        isHidden = isMyMovieHidden || isWatchlistHidden || isHiddenMovieHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+        onRevealed = { contextMenuItemDescription.enableFoldOnClick() },
+      )
     }
   }
 
   private fun renderItemRating(item: MovieContextItem) {
     with(binding) {
-      var rating = String.format(Locale.ENGLISH, "%.1f", item.movie.rating)
+      val rating = String.format(Locale.ENGLISH, "%.1f", item.movie.rating)
 
       val isMyHidden = item.spoilers.isMyMoviesRatingsHidden && item.isMyMovie
       val isWatchlistHidden = item.spoilers.isWatchlistMoviesRatingsHidden && item.isWatchlist
       val isHiddenShowHidden = item.spoilers.isHiddenMoviesRatingsHidden && item.isHidden
       val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesRatingsHidden && (!item.isInCollection())
 
-      if (isMyHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden) {
-        contextMenuRating.tag = rating
-        rating = SPOILERS_RATINGS_HIDE_SYMBOL
-      }
-
       contextMenuRating.visibleIf(item.movie.rating > 0)
       contextMenuRatingStar.visibleIf(item.movie.rating > 0)
-      contextMenuRating.text = rating
-
-      if (item.spoilers.isTapToReveal) {
-        with(contextMenuRating) {
-          onClick {
-            tag?.let { text = it.toString() }
-          }
-        }
-      }
+      revealedSpoilers.bind(
+        view = contextMenuRating,
+        itemId = itemId,
+        text = rating,
+        isHidden = isMyHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+        hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+      )
     }
   }
 

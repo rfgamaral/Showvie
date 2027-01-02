@@ -4,6 +4,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_movie.sections.collections.details.recycler.MovieDetailsCollectionItem.HeaderItem
 import com.michaldrabik.ui_movie.sections.collections.details.recycler.MovieDetailsCollectionItem.LoadingItem
 import com.michaldrabik.ui_movie.sections.collections.details.recycler.MovieDetailsCollectionItem.MovieItem
@@ -42,6 +43,7 @@ class MovieDetailsCollectionAdapter(
   ) = when (viewType) {
     VIEW_TYPE_ITEM -> BaseViewHolder(
       MovieDetailsCollectionItemView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         onItemClickListener = this@MovieDetailsCollectionAdapter.onItemClickListener
         onItemLongClickListener = this@MovieDetailsCollectionAdapter.onItemLongClickListener
         onMissingImageListener = this@MovieDetailsCollectionAdapter.onMissingImageListener

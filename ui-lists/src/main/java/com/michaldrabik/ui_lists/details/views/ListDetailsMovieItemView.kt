@@ -13,9 +13,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.common.views.compactCollectionRow
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
@@ -154,7 +152,7 @@ class ListDetailsMovieItemView : ListDetailsItemView {
     item: ListDetailsItem,
     movie: Movie,
   ) {
-    var description =
+    val description =
       when {
         item.translation?.overview.isNullOrBlank() -> movie.overview.ifBlank {
           context.getString(R.string.textNoDescription)
@@ -165,46 +163,32 @@ class ListDetailsMovieItemView : ListDetailsItemView {
     val isMyHidden = item.spoilers.isMyMoviesHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
     val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isWatched && !item.isWatchlist)
-    if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-      binding.listDetailsMovieDescription.tag = description
-      description = SPOILERS_REGEX.replace(description.toString(), Config.SPOILERS_HIDE_SYMBOL)
-    }
-
-    binding.listDetailsMovieDescription.text = description
-    if (item.spoilers.isTapToReveal) {
-      with(binding.listDetailsMovieDescription) {
-        onClick {
-          tag?.let { text = it.toString() }
-          isClickable = false
-        }
-      }
-    }
+    revealedSpoilers.bind(
+      view = binding.listDetailsMovieDescription,
+      itemId = movie.tmdbId,
+      text = description.orEmpty(),
+      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isTapToReveal = item.spoilers.isTapToReveal,
+    )
   }
 
   private fun bindRating(
     item: ListDetailsItem,
     movie: Movie,
   ) {
-    var rating = String.format(ENGLISH, "%.1f", movie.rating)
+    val rating = String.format(ENGLISH, "%.1f", movie.rating)
 
     val isMyHidden = item.spoilers.isMyMoviesRatingsHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistMoviesRatingsHidden && item.isWatchlist
     val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesRatingsHidden && (!item.isWatched && !item.isWatchlist)
-    if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-      binding.listDetailsMovieRating.tag = rating
-      rating = SPOILERS_RATINGS_HIDE_SYMBOL
-    }
-
     binding.listDetailsMovieRating.visibleIf(!item.isManageMode)
-    binding.listDetailsMovieRating.text = rating
-
-    if (item.spoilers.isTapToReveal) {
-      with(binding.listDetailsMovieRating) {
-        onClick {
-          tag?.let { text = it.toString() }
-          isClickable = false
-        }
-      }
-    }
+    revealedSpoilers.bind(
+      view = binding.listDetailsMovieRating,
+      itemId = movie.tmdbId,
+      text = rating,
+      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isTapToReveal = item.spoilers.isTapToReveal,
+      hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+    )
   }
 }

@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.BaseMovieAdapter
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_progress_movies.progress.views.ProgressMoviesFiltersView
@@ -35,6 +36,7 @@ class ProgressMoviesAdapter(
     when (viewType) {
       VIEW_TYPE_MOVIE -> BaseViewHolder(
         ProgressMoviesItemView(parent.context).apply {
+          revealedSpoilers = parent.revealedSpoilers()
           itemClickListener = this@ProgressMoviesAdapter.itemClickListener
           itemLongClickListener = this@ProgressMoviesAdapter.itemLongClickListener
           checkClickListener = this@ProgressMoviesAdapter.checkClickListener

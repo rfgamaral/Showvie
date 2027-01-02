@@ -7,6 +7,7 @@ import com.michaldrabik.ui_base.BaseAdapter
 import com.michaldrabik.ui_base.common.ListItem
 import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_base.common.views.CollectionPoster
 import com.michaldrabik.ui_model.MyShowsSection
 import com.michaldrabik.ui_model.SortOrder
@@ -64,6 +65,7 @@ class MyShowsAdapter(
     VIEW_TYPE_RECENTS_SECTION -> BaseViewHolder(MyShowsRecentsView(parent.context))
     VIEW_TYPE_SHOW_ITEM, VIEW_TYPE_COMPACT -> BaseViewHolder(
       MyShowAllView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         if (viewType == VIEW_TYPE_COMPACT) useCompactLayout()
         itemClickListener = this@MyShowsAdapter.itemClickListener
         itemLongClickListener = this@MyShowsAdapter.itemLongClickListener

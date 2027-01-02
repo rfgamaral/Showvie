@@ -8,8 +8,6 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.ui_base.common.views.ShowView
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
@@ -77,7 +75,7 @@ class SearchItemView : ShowView<SearchListItem> {
   private fun bindDescription(item: SearchListItem) {
     with(view) {
       var isSpoilerHidden = false
-      var overview = if (item.translation?.overview.isNullOrBlank()) {
+      val overview = if (item.translation?.overview.isNullOrBlank()) {
         item.overview
       } else {
         item.translation?.overview
@@ -88,8 +86,6 @@ class SearchItemView : ShowView<SearchListItem> {
         val isWatchlistHidden = item.spoilers.isWatchlistShowsHidden && item.isWatchlist
         val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden && (!item.isFollowed && !item.isWatchlist)
         if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-          showSearchDescription.tag = overview.toString()
-          overview = SPOILERS_REGEX.replace(overview.toString(), SPOILERS_HIDE_SYMBOL)
           isSpoilerHidden = true
         }
       }
@@ -99,22 +95,18 @@ class SearchItemView : ShowView<SearchListItem> {
         val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
         val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isFollowed && !item.isWatchlist)
         if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
-          showSearchDescription.tag = overview.toString()
-          overview = SPOILERS_REGEX.replace(overview.toString(), SPOILERS_HIDE_SYMBOL)
           isSpoilerHidden = true
         }
       }
 
-      with(showSearchDescription) {
-        text = overview
-        visibleIf(item.overview.isNotBlank())
-        if (isSpoilerHidden && item.spoilers.isTapToReveal) {
-          onClick { view ->
-            view.tag?.let { text = it.toString() }
-            view.isClickable = false
-          }
-        }
-      }
+      showSearchDescription.visibleIf(item.overview.isNotBlank())
+      revealedSpoilers.bind(
+        view = showSearchDescription,
+        itemId = item.show.tmdbId to item.movie.tmdbId,
+        text = overview.orEmpty(),
+        isHidden = isSpoilerHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+      )
     }
   }
 

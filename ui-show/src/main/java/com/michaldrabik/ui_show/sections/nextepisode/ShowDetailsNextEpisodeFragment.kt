@@ -7,6 +7,7 @@ import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
@@ -34,6 +35,7 @@ class ShowDetailsNextEpisodeFragment :
 
   private val parentViewModel by viewModels<ShowDetailsViewModel>({ requireParentFragment() })
   override val viewModel by viewModels<ShowDetailsNextEpisodeViewModel>()
+  private val revealedSpoilers by viewModels<RevealedSpoilers>()
 
   override fun onViewCreated(
     view: View,
@@ -52,33 +54,15 @@ class ShowDetailsNextEpisodeFragment :
         nextEpisode?.let { episodeBundle ->
           val episode = episodeBundle.nextEpisode.second
 
-          var episodeTitle = episode.title
-          if (!episodeBundle.isWatched && spoilersSettings?.isEpisodeTitleHidden == true) {
-            showDetailsEpisodeText.tag = episodeTitle
-            episodeTitle = SPOILERS_REGEX.replace(episodeTitle, SPOILERS_HIDE_SYMBOL)
-
-            if (spoilersSettings.isTapToReveal) {
-              showDetailsEpisodeText.onClick { view ->
-                view.tag?.let {
-                  showDetailsEpisodeText.text = String.format(
-                    Locale.ENGLISH,
-                    getString(R.string.textEpisodeTitle),
-                    episode.season,
-                    episode.number,
-                    it.toString(),
-                  )
-                }
-                view.isClickable = false
-              }
-            }
-          }
-
-          showDetailsEpisodeText.text = String.format(
-            Locale.ENGLISH,
-            getString(R.string.textEpisodeTitle),
-            episode.season,
-            episode.number,
-            episodeTitle,
+          val titleFormat = getString(R.string.textEpisodeTitle)
+          val hiddenTitle = SPOILERS_REGEX.replace(episode.title, SPOILERS_HIDE_SYMBOL)
+          revealedSpoilers.bind(
+            view = showDetailsEpisodeText,
+            itemId = episode.ids.tmdb,
+            text = String.format(Locale.ENGLISH, titleFormat, episode.season, episode.number, episode.title),
+            isHidden = !episodeBundle.isWatched && spoilersSettings?.isEpisodeTitleHidden == true,
+            isTapToReveal = spoilersSettings?.isTapToReveal == true,
+            hiddenText = String.format(Locale.ENGLISH, titleFormat, episode.season, episode.number, hiddenTitle),
           )
 
           episode.firstAired?.let { date ->

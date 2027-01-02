@@ -8,9 +8,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.extensions.nowUtcDay
 import com.michaldrabik.ui_base.common.views.MovieView
 import com.michaldrabik.ui_base.common.views.compactCollectionRow
@@ -132,51 +130,36 @@ class CollectionMovieView : MovieView<CollectionListItem.MovieItem> {
 
   private fun bindDescription(item: CollectionListItem.MovieItem) {
     with(binding) {
-      collectionMovieDescription.text =
+      val description =
         if (item.translation?.overview.isNullOrBlank()) {
           item.movie.overview
         } else {
           item.translation?.overview
         }
 
-      if (item.spoilers.isSpoilerHidden) {
-        collectionMovieDescription.tag = collectionMovieDescription.text
-        collectionMovieDescription.text =
-          SPOILERS_REGEX.replace(collectionMovieDescription.text, SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isSpoilerTapToReveal) {
-          collectionMovieDescription.onClick { view ->
-            view.tag?.let {
-              collectionMovieDescription.text = it.toString()
-            }
-            view.isClickable = false
-          }
-        }
-      }
-
+      revealedSpoilers.bind(
+        view = collectionMovieDescription,
+        itemId = item.movie.tmdbId,
+        text = description.orEmpty(),
+        isHidden = item.spoilers.isSpoilerHidden,
+        isTapToReveal = item.spoilers.isSpoilerTapToReveal,
+      )
       collectionMovieDescription.visibleIf(item.movie.overview.isNotBlank())
     }
   }
 
   private fun bindRating(item: CollectionListItem.MovieItem) {
     with(binding) {
-      var rating = String.format(ENGLISH, "%.1f", item.movie.rating)
+      val rating = String.format(ENGLISH, "%.1f", item.movie.rating)
 
-      if (item.spoilers.isSpoilerRatingsHidden) {
-        collectionMovieRating.tag = rating
-        rating = SPOILERS_RATINGS_HIDE_SYMBOL
-
-        if (item.spoilers.isSpoilerTapToReveal) {
-          collectionMovieRating.onClick { view ->
-            view.tag?.let {
-              collectionMovieRating.text = it.toString()
-            }
-            view.isClickable = false
-          }
-        }
-      }
-
-      collectionMovieRating.text = rating
+      revealedSpoilers.bind(
+        view = collectionMovieRating,
+        itemId = item.movie.tmdbId,
+        text = rating,
+        isHidden = item.spoilers.isSpoilerRatingsHidden,
+        isTapToReveal = item.spoilers.isSpoilerTapToReveal,
+        hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+      )
     }
   }
 

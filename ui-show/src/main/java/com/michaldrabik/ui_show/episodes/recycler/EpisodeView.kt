@@ -6,10 +6,9 @@ import android.view.LayoutInflater
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import androidx.constraintlayout.widget.ConstraintLayout
-import com.michaldrabik.common.Config
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
 import com.michaldrabik.common.extensions.toLocalZone
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.utilities.extensions.addRipple
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
 import com.michaldrabik.ui_base.utilities.extensions.gone
@@ -30,6 +29,8 @@ class EpisodeView : ConstraintLayout {
 
   private val binding = ViewEpisodeBinding.inflate(LayoutInflater.from(context), this)
 
+  lateinit var revealedSpoilers: RevealedSpoilers
+
   init {
     layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
     addRipple()
@@ -49,22 +50,15 @@ class EpisodeView : ConstraintLayout {
       episodeCheckbox.isChecked = item.isWatched
       episodeCheckbox.isEnabled = hasAired || !isLocked
 
-      val rating = String.format(ENGLISH, "%.1f", item.episode.rating)
       episodeRating.visibleIf(item.episode.rating != 0F)
-      if (!item.isWatched && item.spoilers.isEpisodeRatingHidden) {
-        episodeRating.tag = rating
-        episodeRating.text = Config.SPOILERS_RATINGS_HIDE_SYMBOL
-        if (item.spoilers.isTapToReveal) {
-          with(episodeRating) {
-            onClick {
-              tag?.let { text = it.toString() }
-              isClickable = false
-            }
-          }
-        }
-      } else {
-        episodeRating.text = rating
-      }
+      revealedSpoilers.bind(
+        view = episodeRating,
+        itemId = item.id,
+        text = String.format(ENGLISH, "%.1f", item.episode.rating),
+        isHidden = !item.isWatched && item.spoilers.isEpisodeRatingHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+        hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+      )
 
       item.myRating?.let {
         episodeMyStarIcon.visible()
@@ -97,27 +91,21 @@ class EpisodeView : ConstraintLayout {
         .format(ENGLISH, context.getString(R.string.textEpisode), item.episode.number)
         .plus(item.episode.numberAbs?.let { if (it > 0 && item.isAnime) " ($it)" else "" } ?: "")
 
-      var overviewText = when {
+      val overviewText = when {
         !item.translation?.title.isNullOrBlank() -> item.translation?.title
         item.episode.title.isEmpty() -> context.getString(R.string.textTba)
         item.episode.title == "Episode ${item.episode.number}" -> titleText
         else -> item.episode.title
       }
 
-      if (!item.isWatched && item.spoilers.isEpisodeTitleHidden) {
-        episodeOverview.tag = overviewText.toString()
-        overviewText = SPOILERS_REGEX.replace(overviewText.toString(), SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isTapToReveal) {
-          episodeOverview.onClick { view ->
-            view.tag?.let { episodeOverview.text = it.toString() }
-            view.isClickable = false
-          }
-        }
-      }
-
       episodeTitle.text = titleText
-      episodeOverview.text = overviewText
+      revealedSpoilers.bind(
+        view = episodeOverview,
+        itemId = item.id,
+        text = overviewText.orEmpty(),
+        isHidden = !item.isWatched && item.spoilers.isEpisodeTitleHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+      )
     }
   }
 

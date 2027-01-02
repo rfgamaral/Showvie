@@ -11,6 +11,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CircleCrop
 import com.michaldrabik.common.extensions.toLocalZone
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.expandTouch
@@ -52,6 +53,8 @@ class CommentView : ConstraintLayout {
     }
   }
 
+  lateinit var revealedSpoilers: RevealedSpoilers
+
   var onRepliesClickListener: ((Comment) -> Unit)? = null
   var onReplyClickListener: ((Comment) -> Unit)? = null
   var onDeleteClickListener: ((Comment) -> Unit)? = null
@@ -87,22 +90,23 @@ class CommentView : ConstraintLayout {
       commentDelete.visibleIf(comment.isMe && comment.replies == 0L && !comment.isLoading)
 
       if (comment.hasSpoilers()) {
-        with(commentText) {
-          text = context.getString(R.string.textSpoilersWarning)
-          commentText.setTypeface(null, Typeface.BOLD_ITALIC)
-          commentText.setTextColor(colorTextSecondary)
-          setOnClickListener {
-            text = comment.comment
-            setTypeface(null, Typeface.NORMAL)
-            setTextColor(colorTextPrimary)
-            setOnClickListener(null)
-            setTextIsSelectable(true)
-          }
-        }
-      } else {
-        commentText.text = comment.comment
-        commentText.setTextIsSelectable(true)
+        commentText.setTypeface(null, Typeface.BOLD_ITALIC)
+        commentText.setTextColor(colorTextSecondary)
       }
+      revealedSpoilers.bind(
+        view = commentText,
+        itemId = comment.parentId to comment.id,
+        text = comment.comment,
+        isHidden = comment.hasSpoilers(),
+        isTapToReveal = true,
+        hiddenText = context.getString(R.string.textSpoilersWarning),
+        onRevealed = {
+          commentText.setTypeface(null, Typeface.NORMAL)
+          commentText.setTextColor(colorTextPrimary)
+          commentText.setOnClickListener(null)
+          commentText.setTextIsSelectable(true)
+        },
+      )
 
       if (comment.user.avatarUrl.isNotEmpty()) {
         Glide

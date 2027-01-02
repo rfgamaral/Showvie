@@ -21,9 +21,9 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withC
 import com.google.android.material.snackbar.Snackbar
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
 import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.common.sheets.links.LinksBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation.REMOVE
@@ -85,6 +85,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
   val binding by viewBinding(FragmentShowDetailsBinding::bind)
 
   override val viewModel by viewModels<ShowDetailsViewModel>()
+  private val revealedSpoilers by viewModels<RevealedSpoilers>()
 
   private val showId by lazy { IdTmdb(requireLong(ARG_SHOW_ID)) }
 
@@ -259,22 +260,15 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
       val isHiddenShowHidden = spoilersSettings.isHiddenShowsHidden && followedState.isHidden
       val isNotCollectedHidden = spoilersSettings.isNotCollectedShowsHidden && (!followedState.isInCollection())
 
-      if (isMyShowHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden) {
-        showDetailsDescription.tag = description
-        description = SPOILERS_REGEX.replace(description, SPOILERS_HIDE_SYMBOL)
-
-        if (spoilersSettings.isTapToReveal) {
-          with(showDetailsDescription) {
-            onClick {
-              tag?.let { text = it.toString() }
-              enableFoldOnClick()
-            }
-          }
-        }
-      }
-
       showDetailsTitle.text = title
-      showDetailsDescription.text = description
+      revealedSpoilers.bind(
+        view = showDetailsDescription,
+        itemId = showId,
+        text = description,
+        isHidden = isMyShowHidden || isWatchlistHidden || isHiddenShowHidden || isNotCollectedHidden,
+        isTapToReveal = spoilersSettings.isTapToReveal,
+        onRevealed = { showDetailsDescription.enableFoldOnClick() },
+      )
     }
   }
 

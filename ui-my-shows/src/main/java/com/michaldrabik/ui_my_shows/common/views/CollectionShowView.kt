@@ -8,9 +8,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.ImageView
 import com.bumptech.glide.Glide
-import com.michaldrabik.common.Config
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.common.Config.SPOILERS_RATINGS_HIDE_SYMBOL
 import com.michaldrabik.common.extensions.nowUtc
 import com.michaldrabik.ui_base.common.views.ShowView
 import com.michaldrabik.ui_base.common.views.compactCollectionRow
@@ -118,47 +116,36 @@ class CollectionShowView : ShowView<CollectionListItem.ShowItem> {
 
   private fun bindDescription(item: CollectionListItem.ShowItem) {
     with(binding) {
-      collectionShowDescription.text =
+      val description =
         if (item.translation?.overview.isNullOrBlank()) {
           item.show.overview
         } else {
           item.translation?.overview
         }
 
-      if (item.spoilers.isSpoilerHidden) {
-        collectionShowDescription.tag = collectionShowDescription.text
-        collectionShowDescription.text =
-          SPOILERS_REGEX.replace(collectionShowDescription.text, SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isSpoilerTapToReveal) {
-          collectionShowDescription.onClick { view ->
-            view.tag?.let { collectionShowDescription.text = it.toString() }
-            view.isClickable = false
-          }
-        }
-      }
-
+      revealedSpoilers.bind(
+        view = collectionShowDescription,
+        itemId = item.show.tmdbId,
+        text = description.orEmpty(),
+        isHidden = item.spoilers.isSpoilerHidden,
+        isTapToReveal = item.spoilers.isSpoilerTapToReveal,
+      )
       collectionShowDescription.visibleIf(item.show.overview.isNotBlank())
     }
   }
 
   private fun bindRating(item: CollectionListItem.ShowItem) {
-    var rating = String.format(ENGLISH, "%.1f", item.show.rating)
+    val rating = String.format(ENGLISH, "%.1f", item.show.rating)
 
     with(binding) {
-      if (item.spoilers.isSpoilerRatingsHidden) {
-        collectionShowRating.tag = rating
-        rating = Config.SPOILERS_RATINGS_HIDE_SYMBOL
-
-        if (item.spoilers.isSpoilerTapToReveal) {
-          collectionShowRating.onClick { view ->
-            view.tag?.let { collectionShowRating.text = it.toString() }
-            view.isClickable = false
-          }
-        }
-      }
-
-      collectionShowRating.text = rating
+      revealedSpoilers.bind(
+        view = collectionShowRating,
+        itemId = item.show.tmdbId,
+        text = rating,
+        isHidden = item.spoilers.isSpoilerRatingsHidden,
+        isTapToReveal = item.spoilers.isSpoilerTapToReveal,
+        hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
+      )
     }
   }
 

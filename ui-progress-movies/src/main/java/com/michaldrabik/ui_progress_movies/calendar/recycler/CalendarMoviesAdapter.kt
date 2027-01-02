@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.BaseMovieAdapter
+import com.michaldrabik.ui_base.common.revealedSpoilers
 import com.michaldrabik.ui_model.CalendarMode
 import com.michaldrabik.ui_progress_movies.calendar.views.CalendarMoviesFiltersView
 import com.michaldrabik.ui_progress_movies.calendar.views.CalendarMoviesHeaderView
@@ -31,6 +32,7 @@ class CalendarMoviesAdapter(
   ) = when (viewType) {
     VIEW_TYPE_ITEM -> BaseViewHolder(
       CalendarMoviesItemView(parent.context).apply {
+        revealedSpoilers = parent.revealedSpoilers()
         itemClickListener = this@CalendarMoviesAdapter.itemClickListener
         itemLongClickListener = this@CalendarMoviesAdapter.itemLongClickListener
         missingImageListener = this@CalendarMoviesAdapter.missingImageListener

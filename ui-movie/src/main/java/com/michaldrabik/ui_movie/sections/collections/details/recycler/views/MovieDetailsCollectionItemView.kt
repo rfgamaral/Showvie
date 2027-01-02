@@ -14,8 +14,7 @@ import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
-import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
-import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.ui_base.common.RevealedSpoilers
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.invisible
@@ -43,6 +42,7 @@ class MovieDetailsCollectionItemView : FrameLayout {
   var onItemLongClickListener: ((MovieDetailsCollectionItem) -> Unit)? = null
   var onMissingImageListener: ((MovieDetailsCollectionItem, Boolean) -> Unit)? = null
   var onMissingTranslationListener: ((MovieDetailsCollectionItem) -> Unit)? = null
+  lateinit var revealedSpoilers: RevealedSpoilers
 
   private val cornerRadius by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
   private val centerCropTransformation by lazy { CenterCrop() }
@@ -81,7 +81,7 @@ class MovieDetailsCollectionItemView : FrameLayout {
         else -> item.movie.title
       }
 
-      var description = when {
+      val description = when {
         item.translation?.overview?.isNotBlank() == true -> item.translation.overview
         item.movie.overview.isNotBlank() -> item.movie.overview
         else -> context.getString(R.string.textNoDescription)
@@ -91,21 +91,13 @@ class MovieDetailsCollectionItemView : FrameLayout {
       val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
       val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isMyMovie && !item.isWatchlist)
 
-      if (isMyMovieHidden || isWatchlistHidden || isNotCollectedHidden) {
-        descriptionText.tag = description
-        description = SPOILERS_REGEX.replace(description, SPOILERS_HIDE_SYMBOL)
-
-        if (item.spoilers.isTapToReveal) {
-          with(descriptionText) {
-            onClick {
-              tag?.let { text = it.toString() }
-              isClickable = false
-            }
-          }
-        }
-      }
-
-      descriptionText.text = description
+      revealedSpoilers.bind(
+        view = descriptionText,
+        itemId = item.movie.tmdbId,
+        text = description,
+        isHidden = isMyMovieHidden || isWatchlistHidden || isNotCollectedHidden,
+        isTapToReveal = item.spoilers.isTapToReveal,
+      )
     }
   }
 
