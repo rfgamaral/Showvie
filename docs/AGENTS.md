@@ -9,7 +9,7 @@ The decisions behind Showvie and the direction it's taking, one document for eac
 - [upstream.md](upstream.md): rebasing on Showly, and keeping it simple.
 - [free-app.md](free-app.md): every feature free for everyone.
 - [distribution.md](distribution.md): how Orion Store finds Showvie's icon and screenshots.
-- [legal.md](legal.md): the GPLv3 license and what every release needs.
+- [legal.md](legal.md): the GPLv3 license, what every release needs, and the credits for TMDB.
 - [branding.md](branding.md): the icon, its source files and the assets made from them, and the app's colors.
 - [website.md](website.md): the website for sign-in redirects, app links and the public icon.
 - [builds.md](builds.md): the Preview, Debug and Release builds, and when to use each.

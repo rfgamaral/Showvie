@@ -78,6 +78,7 @@
   <string name="textWidgetOpaque">Opaque</string>
   <string name="textSettingsWidgetsLabelsTitle">Titles</string>
   <string name="textSettingsWidgetsLabelsSummary">Display translucent widgets titles.</string>
+  <string name="textSettingsTmdbNotice" translatable="false">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
   <string name="textSettingsStreamingsDisclaimer">Streaming services data is provided by</string>
   <string name="textSettingsStreamingServicesTitle">Streaming Services</string>
   <string name="textSettingsStreamingServicesMessage">Display streaming services data.</string>

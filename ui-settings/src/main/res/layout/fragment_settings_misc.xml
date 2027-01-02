@@ -116,13 +116,28 @@
       android:layout_marginEnd="@dimen/spaceTiny"
       android:contentDescription="@string/textMdbListName"
       android:padding="@dimen/spaceTiny"
-      app:layout_constraintBottom_toTopOf="@id/settingsJustWatchDisclaimer"
+      app:layout_constraintBottom_toTopOf="@id/settingsTmdbNotice"
       app:layout_constraintEnd_toStartOf="@id/settingsTmdbIcon"
       app:layout_constraintHorizontal_chainStyle="packed"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="parent"
       app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"
       app:srcCompat="@drawable/ic_mdblist"
+      />
+
+    <TextView
+      android:id="@+id/settingsTmdbNotice"
+      style="@style/Settings.Summary"
+      android:layout_width="0dp"
+      android:layout_marginStart="@dimen/spaceNormal"
+      android:layout_marginTop="@dimen/spaceNormal"
+      android:layout_marginEnd="@dimen/spaceNormal"
+      android:gravity="center"
+      android:text="@string/textSettingsTmdbNotice"
+      app:layout_constraintBottom_toTopOf="@id/settingsJustWatchDisclaimer"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsMdbListLink"
       />
 
     <TextView
@@ -136,7 +151,7 @@
       app:layout_constraintEnd_toStartOf="@id/settingsJustWatchIcon"
       app:layout_constraintHorizontal_chainStyle="packed"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsMdbListLink"
+      app:layout_constraintTop_toBottomOf="@id/settingsTmdbNotice"
       />
 
     <ImageView
