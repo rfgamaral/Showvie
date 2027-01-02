@@ -47,6 +47,7 @@ class MovieDetailsRatingSpoilersCase @Inject constructor(
 
       return@withContext ratings.copy(
         isHidden = isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
+        isTapToReveal = spoilers.isTapToReveal,
       )
     }
 }

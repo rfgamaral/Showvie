@@ -56,5 +56,8 @@ dependencies {
 
   implementation libs.circleIndicator
 
+  testImplementation project(':common-test')
+  testImplementation libs.bundles.testing
+
   coreLibraryDesugaring libs.android.desugar
 }

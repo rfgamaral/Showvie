@@ -16,6 +16,7 @@
 - Shows with skipped episodes no longer disappear from Progress.
 - Your picture on the main screens no longer flashes blue when you go back from Profile.
 - Spoilers you reveal no longer hide again while you stay on the same screen.
+- Tap to Reveal now works for hidden ratings on movie pages.
 
 ## 1.1.1 - 2026-12-30
 
