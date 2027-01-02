@@ -43,6 +43,8 @@ The app takes its colors from the icon:
 
 While a poster, backdrop or photo loads, its place shows a plain filled tile, and the image fades in over it. An icon appears only when the image is missing or fails to load, so it never looks like something is still loading. Tiles on sheets and cards use a lighter shade in the dark theme because the usual one matches those surfaces.
 
+The account picture only fades in after a download. Saved on the device, it appears without a fade, because it would otherwise flash each time a screen opens. The circle with the first letter of the name follows the same rule as the icons: it only appears when there's no picture or it fails to load.
+
 Third-party logos keep their colors. Logos with white or pale lettering have a light theme version with dark lettering.
 
 Show and season progress bars keep both blue and gray visible while some episodes are watched and others remain. A single episode can take up less than one pixel on a long show, so the count beside the bar gives the exact progress.

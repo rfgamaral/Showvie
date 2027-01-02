@@ -6,9 +6,12 @@ import com.bumptech.glide.R
 import com.bumptech.glide.RequestBuilder
 import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.bumptech.glide.request.Request
 import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.target.Target
+import com.bumptech.glide.request.transition.DrawableCrossFadeFactory
+import com.bumptech.glide.request.transition.NoTransition
 
 inline fun RequestBuilder<Drawable>.withFailListener(crossinline action: () -> Unit) =
   addListener(object : RequestListener<Drawable?> {
@@ -51,6 +54,13 @@ inline fun RequestBuilder<Drawable>.withSuccessListener(crossinline action: () -
       return false
     }
   })
+
+fun fadeIfDownloaded(duration: Int): DrawableTransitionOptions {
+  val fade = DrawableCrossFadeFactory.Builder(duration).build()
+  return DrawableTransitionOptions.with { source, isFirst ->
+    if (source == DataSource.REMOTE) fade.build(source, isFirst) else NoTransition.get()
+  }
+}
 
 fun ImageView.reloadOnResize() {
   addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
