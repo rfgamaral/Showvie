@@ -106,7 +106,7 @@ class ProgressMoviesItemView : MovieView<ProgressMovieListItem.MovieItem> {
             view = progressMovieItemRating,
             itemId = item.movie.tmdbId,
             text = String.format(Locale.ENGLISH, "%.1f", item.movie.rating),
-            isHidden = item.spoilers.isMyShowsRatingsHidden,
+            isHidden = item.spoilers.isWatchlistMoviesRatingsHidden,
             isTapToReveal = item.spoilers.isTapToReveal,
             hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
           )

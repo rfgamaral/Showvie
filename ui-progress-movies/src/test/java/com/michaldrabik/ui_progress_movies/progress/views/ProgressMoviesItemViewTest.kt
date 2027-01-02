@@ -23,6 +23,7 @@ import io.mockk.unmockkAll
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Before
 import org.junit.Test
 import org.objenesis.ObjenesisStd
 
@@ -41,33 +42,47 @@ class ProgressMoviesItemViewTest {
   @After
   fun tearDown() = unmockkAll()
 
-  @Test
-  fun `your own rating can't be tapped after the hidden rating it replaced`() {
+  @Before
+  fun setUp() {
     mockkStatic("com.michaldrabik.ui_base.utilities.extensions.ContextExtensionsKt")
     mockkConstructor(TypedValue::class)
     every { any<Context>().colorStateListFromAttr(any(), any(), any()) } returns mockk()
     setField("binding", binding)
     row.revealedSpoilers = RevealedSpoilers()
+  }
 
-    bindRating(SortOrder.RATING)
+  @Test
+  fun `ratings follow the Watchlist movies setting`() {
+    bindRating(SortOrder.RATING, SpoilersSettings.INITIAL.copy(isMyShowsRatingsHidden = true))
+    assertEquals("7.5", texts[binding.progressMovieItemRating])
+
+    bindRating(SortOrder.RATING, SpoilersSettings.INITIAL.copy(isWatchlistMoviesRatingsHidden = true))
+    assertEquals("•.•", texts[binding.progressMovieItemRating])
+  }
+
+  @Test
+  fun `your own rating can't be tapped after the hidden rating it replaced`() {
+    val spoilers = SpoilersSettings.INITIAL.copy(isWatchlistMoviesRatingsHidden = true, isTapToReveal = true)
+
+    bindRating(SortOrder.RATING, spoilers)
     assertEquals("•.•", texts[binding.progressMovieItemRating])
     assertEquals(true, clickable[binding.progressMovieItemRating])
 
-    bindRating(SortOrder.USER_RATING)
+    bindRating(SortOrder.USER_RATING, spoilers)
     assertFalse(clickable.getValue(binding.progressMovieItemRating))
   }
 
-  private fun bindRating(sortOrder: SortOrder) {
+  private fun bindRating(
+    sortOrder: SortOrder,
+    spoilers: SpoilersSettings,
+  ) {
     val item = ProgressMovieListItem.MovieItem(
-      movie = Movie.EMPTY,
+      movie = Movie.EMPTY.copy(rating = 7.5F),
       image = Image.createUnknown(ImageType.POSTER),
       isPinned = false,
       sortOrder = sortOrder,
       userRating = 9f,
-      spoilers = mockk<SpoilersSettings> {
-        every { isMyShowsRatingsHidden } returns true
-        every { isTapToReveal } returns true
-      },
+      spoilers = spoilers,
     )
     setField("item", item)
     ProgressMoviesItemView::class.java
