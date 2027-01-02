@@ -162,12 +162,14 @@ class ListDetailsMovieItemView : ListDetailsItemView {
 
     val isMyHidden = item.spoilers.isMyMoviesHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
-    val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isWatched && !item.isWatchlist)
+    val isHiddenHidden = item.spoilers.isHiddenMoviesHidden && item.isHidden
+    val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden &&
+      (!item.isWatched && !item.isWatchlist && !item.isHidden)
     revealedSpoilers.bind(
       view = binding.listDetailsMovieDescription,
       itemId = movie.tmdbId,
       text = description.orEmpty(),
-      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isHidden = isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
       isTapToReveal = item.spoilers.isTapToReveal,
     )
   }
@@ -180,13 +182,15 @@ class ListDetailsMovieItemView : ListDetailsItemView {
 
     val isMyHidden = item.spoilers.isMyMoviesRatingsHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistMoviesRatingsHidden && item.isWatchlist
-    val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesRatingsHidden && (!item.isWatched && !item.isWatchlist)
+    val isHiddenHidden = item.spoilers.isHiddenMoviesRatingsHidden && item.isHidden
+    val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesRatingsHidden &&
+      (!item.isWatched && !item.isWatchlist && !item.isHidden)
     binding.listDetailsMovieRating.visibleIf(!item.isManageMode)
     revealedSpoilers.bind(
       view = binding.listDetailsMovieRating,
       itemId = movie.tmdbId,
       text = rating,
-      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isHidden = isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
       isTapToReveal = item.spoilers.isTapToReveal,
       hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
     )

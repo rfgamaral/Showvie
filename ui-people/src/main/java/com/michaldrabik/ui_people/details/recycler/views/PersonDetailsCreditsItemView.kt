@@ -110,12 +110,14 @@ class PersonDetailsCreditsItemView : FrameLayout {
 
       val isMyHidden = item.spoilers.isMyShowsHidden && item.isMy
       val isWatchlistHidden = item.spoilers.isWatchlistShowsHidden && item.isWatchlist
-      val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden && (!item.isMy && !item.isWatchlist)
+      val isHiddenHidden = item.spoilers.isHiddenShowsHidden && item.isHidden
+      val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden &&
+        (!item.isMy && !item.isWatchlist && !item.isHidden)
       revealedSpoilers.bind(
         view = viewPersonCreditsItemDescription,
         itemId = Mode.SHOWS to item.show.tmdbId,
         text = description,
-        isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+        isHidden = isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
         isTapToReveal = item.spoilers.isTapToReveal,
       )
     }
@@ -136,12 +138,14 @@ class PersonDetailsCreditsItemView : FrameLayout {
 
       val isMyHidden = item.spoilers.isMyMoviesHidden && item.isMy
       val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
-      val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isMy && !item.isWatchlist)
+      val isHiddenHidden = item.spoilers.isHiddenMoviesHidden && item.isHidden
+      val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden &&
+        (!item.isMy && !item.isWatchlist && !item.isHidden)
       revealedSpoilers.bind(
         view = viewPersonCreditsItemDescription,
         itemId = Mode.MOVIES to item.movie.tmdbId,
         text = description,
-        isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+        isHidden = isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
         isTapToReveal = item.spoilers.isTapToReveal,
       )
     }

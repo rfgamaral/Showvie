@@ -17,6 +17,7 @@ data class SearchListItem(
   val order: Int,
   val isFollowed: Boolean = false,
   val isWatchlist: Boolean = false,
+  val isHidden: Boolean = false,
   val translation: Translation? = null,
   val spoilers: SpoilersSettings,
 ) : ListItem {

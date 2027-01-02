@@ -4,6 +4,7 @@ import com.michaldrabik.common.Config.DEFAULT_LANGUAGE
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.repository.images.MovieImagesProvider
+import com.michaldrabik.repository.movies.HiddenMoviesRepository
 import com.michaldrabik.repository.movies.MovieCollectionsRepository
 import com.michaldrabik.repository.movies.MyMoviesRepository
 import com.michaldrabik.repository.movies.WatchlistMoviesRepository
@@ -25,6 +26,7 @@ class MovieDetailsCollectionMoviesCase @Inject constructor(
   private val collectionsRepository: MovieCollectionsRepository,
   private val myMoviesRepository: MyMoviesRepository,
   private val watchlistMoviesRepository: WatchlistMoviesRepository,
+  private val hiddenMoviesRepository: HiddenMoviesRepository,
   private val translationsRepository: TranslationsRepository,
   private val settingsSpoilersRepository: SettingsSpoilersRepository,
   private val imagesProvider: MovieImagesProvider,
@@ -45,6 +47,7 @@ class MovieDetailsCollectionMoviesCase @Inject constructor(
               image = imagesProvider.findCachedImage(movie, POSTER),
               isMyMovie = myMoviesRepository.exists(movie.ids.tmdb),
               isWatchlist = watchlistMoviesRepository.exists(movie.ids.tmdb),
+              isHidden = hiddenMoviesRepository.exists(movie.ids.tmdb),
               translation = loadTranslation(movie, language),
               spoilers = settingsSpoilersRepository.getAll(),
               isLoading = false,

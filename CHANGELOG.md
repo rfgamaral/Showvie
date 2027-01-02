@@ -18,6 +18,7 @@
 - Spoilers you reveal no longer hide again while you stay on the same screen.
 - Tap to Reveal now works for hidden ratings on movie pages.
 - Movie ratings in Progress now follow the spoiler setting for Watchlist movies.
+- Search, credits, lists and movie collections now follow the spoiler settings for Hidden titles.
 
 ## 1.1.1 - 2026-12-30
 

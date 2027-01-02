@@ -46,6 +46,8 @@ class PersonDetailsCreditsCase @Inject constructor(
     val myMoviesIdsAsync = async { moviesRepository.myMovies.loadAllIds() }
     val watchlistShowsIdsAsync = async { showsRepository.watchlistShows.loadAllIds() }
     val watchlistMoviesIdsAsync = async { moviesRepository.watchlistMovies.loadAllIds() }
+    val hiddenShowsIdsAsync = async { showsRepository.hiddenShows.loadAllIds() }
+    val hiddenMoviesIdsAsync = async { moviesRepository.hiddenMovies.loadAllIds() }
     val spoilers = settingsRepository.spoilers.getAll()
 
     val (myShowsIds, myMoviesIds, watchlistShowsId, watchlistMoviesIds) = awaitAll(
@@ -54,6 +56,8 @@ class PersonDetailsCreditsCase @Inject constructor(
       watchlistShowsIdsAsync,
       watchlistMoviesIdsAsync,
     )
+    val hiddenShowsIds = hiddenShowsIdsAsync.await()
+    val hiddenMoviesIds = hiddenMoviesIdsAsync.await()
 
     val showsCollectionIds = (myShowsIds + watchlistShowsId).toSet()
     val moviesCollectionIds = (myMoviesIds + watchlistMoviesIds).toSet()
@@ -86,12 +90,14 @@ class PersonDetailsCreditsCase @Inject constructor(
               show = it.requireShow(),
               myShowsIds = myShowsIds,
               watchlistShowsId = watchlistShowsId,
+              hiddenShowsIds = hiddenShowsIds,
               spoilersSettings = spoilers,
             )
             it.movie != null -> createMovieItem(
               movie = it.requireMovie(),
               myMoviesIds = myMoviesIds,
               watchlistMoviesId = watchlistMoviesIds,
+              hiddenMoviesIds = hiddenMoviesIds,
               spoilersSettings = spoilers,
             )
             else -> throw IllegalStateException()
@@ -107,6 +113,7 @@ class PersonDetailsCreditsCase @Inject constructor(
     show: Show,
     myShowsIds: List<Long>,
     watchlistShowsId: List<Long>,
+    hiddenShowsIds: List<Long>,
     spoilersSettings: SpoilersSettings,
   ) = show.let {
     val isMyShow = it.tmdbId in myShowsIds
@@ -121,6 +128,7 @@ class PersonDetailsCreditsCase @Inject constructor(
       image = image,
       isMy = isMyShow,
       isWatchlist = isWatchlist,
+      isHidden = it.tmdbId in hiddenShowsIds,
       translation = translation,
       spoilers = spoilersSettings,
       showsEnabled = settingsRepository.isShowsEnabled,
@@ -131,6 +139,7 @@ class PersonDetailsCreditsCase @Inject constructor(
     movie: Movie,
     myMoviesIds: List<Long>,
     watchlistMoviesId: List<Long>,
+    hiddenMoviesIds: List<Long>,
     spoilersSettings: SpoilersSettings,
   ) = movie.let {
     val isWatched = it.tmdbId in myMoviesIds
@@ -145,6 +154,7 @@ class PersonDetailsCreditsCase @Inject constructor(
       image = image,
       isMy = isWatched,
       isWatchlist = isWatchlist,
+      isHidden = it.tmdbId in hiddenMoviesIds,
       translation = translation,
       spoilers = spoilersSettings,
       moviesEnabled = settingsRepository.isMoviesEnabled,

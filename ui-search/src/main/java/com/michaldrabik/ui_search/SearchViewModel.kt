@@ -191,8 +191,8 @@ class SearchViewModel @Inject constructor(
     val currentItems = searchItemsState.value?.toMutableList() ?: mutableListOf()
     currentItems.find { it.id == item.id }?.let {
       viewModelScope.launch {
-        val (isFollowed, isWatchlist) = searchInvalidateCase.checkFollowedState(it)
-        updateItem(it.copy(isFollowed = isFollowed, isWatchlist = isWatchlist))
+        val (isFollowed, isWatchlist, isHidden) = searchInvalidateCase.checkFollowedState(it)
+        updateItem(it.copy(isFollowed = isFollowed, isWatchlist = isWatchlist, isHidden = isHidden))
       }
     }
   }

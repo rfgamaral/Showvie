@@ -77,6 +77,13 @@ class SearchSuggestionsCase @Inject constructor(
                 moviesRepository.watchlistMovies.exists(it.movie.ids.tmdb)
               }
 
+            val isHidden =
+              if (it.isShow) {
+                showsRepository.hiddenShows.exists(it.show.ids.tmdb)
+              } else {
+                moviesRepository.hiddenMovies.exists(it.movie.ids.tmdb)
+              }
+
             val image =
               if (it.isShow) {
                 showsImagesProvider.findCachedImage(it.show, ImageType.POSTER)
@@ -92,6 +99,7 @@ class SearchSuggestionsCase @Inject constructor(
               order = it.order,
               isFollowed = isFollowed,
               isWatchlist = isWatchlist,
+              isHidden = isHidden,
               translation = loadTranslation(it),
               spoilers = spoilers,
             )

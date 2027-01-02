@@ -43,11 +43,27 @@ class SearchDescriptionSpoilersTest {
     assertThat(texts[result.showSearchDescription]).isEqualTo("•• •••••")
   }
 
-  private fun createItem(tmdbId: Long) =
-    TestData.SEARCH_LIST_ITEM.copy(
-      show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(tmdbId)), overview = "He dies."),
-      spoilers = SpoilersSettings.INITIAL.copy(isNotCollectedShowsHidden = true, isTapToReveal = true),
-    )
+  @Test
+  fun `a title in Hidden follows the Hidden setting`() {
+    val hidden = createItem(tmdbId = 1, SpoilersSettings.INITIAL.copy(isHiddenShowsHidden = true)).copy(isHidden = true)
+    val visible = hidden.copy(spoilers = SpoilersSettings.INITIAL.copy(isNotCollectedShowsHidden = true))
+
+    bindDescription<SearchSuggestionView>(suggestion, hidden)
+    bindDescription<SearchItemView>(result, hidden)
+    assertThat(texts.values).containsExactly("•• •••••", "•• •••••")
+
+    bindDescription<SearchSuggestionView>(suggestion, visible)
+    bindDescription<SearchItemView>(result, visible)
+    assertThat(texts.values).containsExactly("He dies.", "He dies.")
+  }
+
+  private fun createItem(
+    tmdbId: Long,
+    spoilers: SpoilersSettings = SpoilersSettings.INITIAL.copy(isNotCollectedShowsHidden = true, isTapToReveal = true),
+  ) = TestData.SEARCH_LIST_ITEM.copy(
+    show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(tmdbId)), overview = "He dies."),
+    spoilers = spoilers,
+  )
 
   private inline fun <reified T : ShowView<SearchListItem>> bindDescription(
     binding: Any,

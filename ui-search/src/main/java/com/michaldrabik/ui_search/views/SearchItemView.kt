@@ -84,8 +84,10 @@ class SearchItemView : ShowView<SearchListItem> {
       if (item.isShow) {
         val isMyHidden = item.spoilers.isMyShowsHidden && item.isFollowed
         val isWatchlistHidden = item.spoilers.isWatchlistShowsHidden && item.isWatchlist
-        val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden && (!item.isFollowed && !item.isWatchlist)
-        if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
+        val isHiddenHidden = item.spoilers.isHiddenShowsHidden && item.isHidden
+        val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden &&
+          (!item.isFollowed && !item.isWatchlist && !item.isHidden)
+        if (isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden) {
           isSpoilerHidden = true
         }
       }
@@ -93,8 +95,10 @@ class SearchItemView : ShowView<SearchListItem> {
       if (item.isMovie) {
         val isMyHidden = item.spoilers.isMyMoviesHidden && item.isFollowed
         val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
-        val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isFollowed && !item.isWatchlist)
-        if (isMyHidden || isWatchlistHidden || isNotCollectedHidden) {
+        val isHiddenHidden = item.spoilers.isHiddenMoviesHidden && item.isHidden
+        val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden &&
+          (!item.isFollowed && !item.isWatchlist && !item.isHidden)
+        if (isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden) {
           isSpoilerHidden = true
         }
       }

@@ -15,6 +15,7 @@ class SearchItemDiffCallback : DiffUtil.ItemCallback<SearchListItem>() {
   ) = oldItem.image == newItem.image &&
     oldItem.isFollowed == newItem.isFollowed &&
     oldItem.isWatchlist == newItem.isWatchlist &&
+    oldItem.isHidden == newItem.isHidden &&
     oldItem.isLoading == newItem.isLoading &&
     oldItem.spoilers == newItem.spoilers &&
     oldItem.translation == newItem.translation

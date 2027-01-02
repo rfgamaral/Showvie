@@ -166,12 +166,14 @@ class ListDetailsShowItemView : ListDetailsItemView {
 
     val isMyHidden = item.spoilers.isMyShowsHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistShowsHidden && item.isWatchlist
-    val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden && (!item.isWatched && !item.isWatchlist)
+    val isHiddenHidden = item.spoilers.isHiddenShowsHidden && item.isHidden
+    val isNotCollectedHidden = item.spoilers.isNotCollectedShowsHidden &&
+      (!item.isWatched && !item.isWatchlist && !item.isHidden)
     revealedSpoilers.bind(
       view = binding.listDetailsShowDescription,
       itemId = show.tmdbId,
       text = description.orEmpty(),
-      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isHidden = isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
       isTapToReveal = item.spoilers.isTapToReveal,
     )
   }
@@ -184,13 +186,15 @@ class ListDetailsShowItemView : ListDetailsItemView {
 
     val isMyHidden = item.spoilers.isMyShowsRatingsHidden && item.isWatched
     val isWatchlistHidden = item.spoilers.isWatchlistShowsRatingsHidden && item.isWatchlist
-    val isNotCollectedHidden = item.spoilers.isNotCollectedShowsRatingsHidden && (!item.isWatched && !item.isWatchlist)
+    val isHiddenHidden = item.spoilers.isHiddenShowsRatingsHidden && item.isHidden
+    val isNotCollectedHidden = item.spoilers.isNotCollectedShowsRatingsHidden &&
+      (!item.isWatched && !item.isWatchlist && !item.isHidden)
     binding.listDetailsShowRating.visibleIf(!item.isManageMode)
     revealedSpoilers.bind(
       view = binding.listDetailsShowRating,
       itemId = show.tmdbId,
       text = rating,
-      isHidden = isMyHidden || isWatchlistHidden || isNotCollectedHidden,
+      isHidden = isMyHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
       isTapToReveal = item.spoilers.isTapToReveal,
       hiddenText = SPOILERS_RATINGS_HIDE_SYMBOL,
     )

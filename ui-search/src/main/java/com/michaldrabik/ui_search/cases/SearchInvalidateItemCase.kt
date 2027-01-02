@@ -21,18 +21,20 @@ class SearchInvalidateItemCase @Inject constructor(
     withContext(dispatchers.IO) {
       when {
         item.isShow -> {
-          val (isMy, isWatchlist) = awaitAll(
+          val (isMy, isWatchlist, isHidden) = awaitAll(
             async { showsRepository.myShows.exists(item.show.ids.tmdb) },
             async { showsRepository.watchlistShows.exists(item.show.ids.tmdb) },
+            async { showsRepository.hiddenShows.exists(item.show.ids.tmdb) },
           )
-          Pair(isMy, isWatchlist)
+          Triple(isMy, isWatchlist, isHidden)
         }
         item.isMovie -> {
-          val (isMy, isWatchlist) = awaitAll(
+          val (isMy, isWatchlist, isHidden) = awaitAll(
             async { moviesRepository.myMovies.exists(item.movie.ids.tmdb) },
             async { moviesRepository.watchlistMovies.exists(item.movie.ids.tmdb) },
+            async { moviesRepository.hiddenMovies.exists(item.movie.ids.tmdb) },
           )
-          Pair(isMy, isWatchlist)
+          Triple(isMy, isWatchlist, isHidden)
         }
         else -> {
           throw IllegalStateException()

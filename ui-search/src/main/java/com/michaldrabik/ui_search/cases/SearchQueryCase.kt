@@ -43,8 +43,10 @@ class SearchQueryCase @Inject constructor(
       val withShows = settingsRepository.trackingMode != TrackingMode.MOVIES_ONLY
       val myShowsIds = showsRepository.myShows.loadAllIds()
       val watchlistShowsIds = showsRepository.watchlistShows.loadAllIds()
+      val hiddenShowsIds = showsRepository.hiddenShows.loadAllIds()
       val myMoviesIds = moviesRepository.myMovies.loadAllIds()
       val watchlistMoviesIds = moviesRepository.watchlistMovies.loadAllIds()
+      val hiddenMoviesIds = moviesRepository.hiddenMovies.loadAllIds()
       val spoilers = settingsRepository.spoilers.getAll()
 
       remoteSource.tmdb
@@ -72,6 +74,13 @@ class SearchQueryCase @Inject constructor(
                 result.tmdbId in watchlistMoviesIds
               }
 
+            val isHidden =
+              if (result.isShow) {
+                result.tmdbId in hiddenShowsIds
+              } else {
+                result.tmdbId in hiddenMoviesIds
+              }
+
             val image = loadImage(result)
             val translation = loadTranslation(result)
 
@@ -83,6 +92,7 @@ class SearchQueryCase @Inject constructor(
               order = order,
               isFollowed = isFollowed,
               isWatchlist = isWatchlist,
+              isHidden = isHidden,
               translation = translation,
               spoilers = spoilers,
             )

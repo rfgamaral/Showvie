@@ -11,12 +11,17 @@ import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.repository.movies.MoviesRepository
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.repository.shows.ShowsRepository
+import com.michaldrabik.ui_model.IdTmdb
+import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.ImageType
+import com.michaldrabik.ui_model.Movie
+import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_search.BaseMockTest
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.impl.annotations.RelaxedMockK
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -53,8 +58,10 @@ class SearchQueryCaseTest : BaseMockTest() {
 
     coEvery { showsRepository.myShows.loadAllIds() } returns emptyList()
     coEvery { showsRepository.watchlistShows.loadAllIds() } returns emptyList()
+    coEvery { showsRepository.hiddenShows.loadAllIds() } returns emptyList()
     coEvery { moviesRepository.myMovies.loadAllIds() } returns emptyList()
     coEvery { moviesRepository.watchlistMovies.loadAllIds() } returns emptyList()
+    coEvery { moviesRepository.hiddenMovies.loadAllIds() } returns emptyList()
 
     SUT = SearchQueryCase(
       testDispatchers,
@@ -92,5 +99,25 @@ class SearchQueryCaseTest : BaseMockTest() {
       coVerify(exactly = 1) { tmdbApi.fetchSearch("test", any()) }
       coVerify(exactly = 2) { showImagesProvider.findCachedImage(any(), any()) }
       coVerify(exactly = 1) { movieImagesProvider.findCachedImage(any(), any()) }
+    }
+
+  @Test
+  fun `Should mark titles in Hidden`() =
+    runTest {
+      val show = TmdbTitle(id = 1, media_type = "tv")
+      val movie = TmdbTitle(id = 2, media_type = "movie")
+      coEvery { tmdbApi.fetchSearch(any(), any()) } returns listOf(show, movie, show.copy(id = 2), movie.copy(id = 1))
+      every { mappers.show.fromNetwork(any<TmdbTitle>()) } answers {
+        Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(firstArg<TmdbTitle>().id)))
+      }
+      every { mappers.movie.fromNetwork(any<TmdbTitle>()) } answers {
+        Movie.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(firstArg<TmdbTitle>().id)))
+      }
+      coEvery { showsRepository.hiddenShows.loadAllIds() } returns listOf(1)
+      coEvery { moviesRepository.hiddenMovies.loadAllIds() } returns listOf(2)
+
+      val result = SUT.searchByQuery("test")
+
+      assertThat(result.map { it.isHidden }).containsExactly(true, true, false, false).inOrder()
     }
 }

@@ -22,6 +22,7 @@ sealed class MovieDetailsCollectionItem {
     val image: Image,
     val isMyMovie: Boolean,
     val isWatchlist: Boolean,
+    val isHidden: Boolean,
     val translation: Translation?,
     val spoilers: SpoilersSettings,
     val isLoading: Boolean,

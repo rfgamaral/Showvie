@@ -26,6 +26,7 @@ data class ListDetailsItem(
   val isEnabled: Boolean,
   val isWatched: Boolean,
   val isWatchlist: Boolean,
+  val isHidden: Boolean,
   val listedAt: ZonedDateTime,
   val sortOrder: SortOrder,
   val spoilers: SpoilersSettings,

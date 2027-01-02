@@ -89,13 +89,15 @@ class MovieDetailsCollectionItemView : FrameLayout {
 
       val isMyMovieHidden = item.spoilers.isMyMoviesHidden && item.isMyMovie
       val isWatchlistHidden = item.spoilers.isWatchlistMoviesHidden && item.isWatchlist
-      val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden && (!item.isMyMovie && !item.isWatchlist)
+      val isHiddenHidden = item.spoilers.isHiddenMoviesHidden && item.isHidden
+      val isNotCollectedHidden = item.spoilers.isNotCollectedMoviesHidden &&
+        (!item.isMyMovie && !item.isWatchlist && !item.isHidden)
 
       revealedSpoilers.bind(
         view = descriptionText,
         itemId = item.movie.tmdbId,
         text = description,
-        isHidden = isMyMovieHidden || isWatchlistHidden || isNotCollectedHidden,
+        isHidden = isMyMovieHidden || isWatchlistHidden || isHiddenHidden || isNotCollectedHidden,
         isTapToReveal = item.spoilers.isTapToReveal,
       )
     }

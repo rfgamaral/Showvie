@@ -29,6 +29,7 @@ class ListDetailsDiffCallback(
           oldItem.isRankDisplayed == newItem.isRankDisplayed &&
           oldItem.isEnabled == newItem.isEnabled &&
           oldItem.isWatchlist == newItem.isWatchlist &&
+          oldItem.isHidden == newItem.isHidden &&
           oldItem.isWatched == newItem.isWatched &&
           oldItem.isManageMode == newItem.isManageMode &&
           oldItem.translation == newItem.translation &&
@@ -46,6 +47,7 @@ class ListDetailsDiffCallback(
           oldItem.isRankDisplayed == newItem.isRankDisplayed &&
           oldItem.isManageMode == newItem.isManageMode &&
           oldItem.isWatchlist == newItem.isWatchlist &&
+          oldItem.isHidden == newItem.isHidden &&
           oldItem.isWatched == newItem.isWatched &&
           oldItem.isEnabled == newItem.isEnabled &&
           oldItem.translation == newItem.translation &&
