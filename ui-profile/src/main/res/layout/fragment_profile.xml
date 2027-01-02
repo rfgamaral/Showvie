@@ -30,13 +30,8 @@
         android:id="@+id/profileBackdrop"
         android:layout_width="match_parent"
         android:layout_height="260dp"
+        android:background="@drawable/bg_profile"
         android:importantForAccessibility="no"
-        />
-
-      <View
-        android:id="@+id/profileBackdropFade"
-        android:layout_width="match_parent"
-        android:layout_height="260dp"
         />
 
       <LinearLayout
@@ -150,7 +145,7 @@
           <TextView
             android:id="@+id/profileSyncTitle"
             style="@style/ProfileTitle"
-            android:text="@string/textMdbListSync"
+            android:text="@string/textSettingsMdbListAccount"
             />
 
           <TextView
@@ -231,7 +226,7 @@
           <ImageView
             android:id="@+id/profileShowsIcon"
             style="@style/ProfileIcon"
-            app:srcCompat="@drawable/ic_television"
+            app:srcCompat="@drawable/ic_profile_shows"
             app:tint="?android:attr/textColorPrimary"
             />
 
@@ -273,7 +268,7 @@
           <ImageView
             android:id="@+id/profileMoviesIcon"
             style="@style/ProfileIcon"
-            app:srcCompat="@drawable/ic_film"
+            app:srcCompat="@drawable/ic_profile_movies"
             app:tint="?android:attr/textColorPrimary"
             />
 

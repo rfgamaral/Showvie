@@ -8,6 +8,7 @@
 - Discover has a new icon, a compass instead of a magnifying glass.
 - The layout button in Collection is now aligned to the right.
 - Shows now work like movies, with what you've watched under History in Collection and what's left to watch in Progress.
+- Profile has a new default background and icons, and shows your MDBList details right away, even offline.
 
 ### Fixed
 

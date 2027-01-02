@@ -1,41 +1,33 @@
 package com.michaldrabik.ui_profile.cases
 
-import com.michaldrabik.common.extensions.nowUtcMillis
+import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_remote.mdblist.MdbListApi
 import com.michaldrabik.data_remote.mdblist.MdbListSession
 import com.michaldrabik.data_remote.mdblist.model.Profile
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.TimeUnit.MINUTES
+import com.squareup.moshi.Moshi
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 class ProfileMdbListCase @Inject constructor(
+  private val dispatchers: CoroutineDispatchers,
   private val api: MdbListApi,
   private val session: MdbListSession,
+  private val moshi: Moshi,
 ) {
 
-  companion object {
-    private val CACHE_DURATION = MINUTES.toMillis(15)
-  }
-
-  private val profiles = ConcurrentHashMap<String, Cached>()
-
-  suspend fun loadProfile(username: String): Profile? {
-    val cached = profiles[username]
-    if (cached != null && nowUtcMillis() - cached.time < CACHE_DURATION) return cached.profile
-    return try {
-      session.refreshProfile()
-      api.fetchProfile(username).also { profiles[username] = Cached(it, nowUtcMillis()) }
-    } catch (error: Exception) {
-      rethrowCancellation(error)
-      cached?.profile
-    }
-  }
-
-  private data class Cached(
-    val profile: Profile,
-    val time: Long,
-  )
+  fun loadProfile(username: String) =
+    flow {
+      val adapter = moshi.adapter(Profile::class.java)
+      emit(runCatching { session.savedProfile?.let(adapter::fromJson) }.getOrNull())
+      try {
+        session.refreshProfile()
+        val profile = api.fetchProfile(username)
+        session.saveProfile(username, adapter.toJson(profile))
+        emit(profile)
+      } catch (error: Exception) {
+        rethrowCancellation(error)
+      }
+    }.flowOn(dispatchers.IO)
 }

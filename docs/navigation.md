@@ -20,7 +20,7 @@ Opening a result from Collection keeps the filter active. Back returns to the fi
 
 The picture in the header opens Profile, which leads to [sync](sync.md), statistics and [Settings](settings.md). One entry point keeps the main screens free of a button for each. A ring around the picture shows when a sync is running.
 
-Profile works without an account and offers to connect one. Once connected, it shows the name, picture and followers from MDBList, and opens the public profile there. The background is the one chosen on MDBList, or else artwork from the last title watched, so the page looks personal in both cases.
+Profile works without an account and offers to connect one. Once connected, it shows the name, picture, join date and followers from MDBList. The background is the image pinned there. Profile shows [its own background](branding.md) when nothing is pinned, when the background is turned off on MDBList, and until the image loads, so the header is never empty.
 
 Sync has no page of its own. Its status, progress and result fit on a single card, next to the account they belong to.
 
@@ -28,4 +28,4 @@ Sync has no page of its own. Its status, progress and result fit on a single car
 
 - Search looks and works the same from every main screen.
 - A new account feature belongs in Profile, not in the header.
-- Offline, Profile still shows the name, sync status and statistics. Followers appear once MDBList responds.
+- Offline, Profile still shows the sync status, statistics and the account details [last saved](mdblist.md) on the device.

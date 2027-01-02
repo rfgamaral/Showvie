@@ -15,7 +15,9 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
@@ -31,9 +33,8 @@ class ProfileViewModelTest {
   private val workManager = mockk<WorkManager>(relaxed = true)
   private val viewModel by lazy {
     ProfileViewModel(
-      backdropCase = mockk(),
       mdbListCase = mdbListCase,
-      syncStatus = mockk(),
+      syncStatus = mockk { every { status } returns emptyFlow() },
       uploads = uploads,
       workManager = workManager,
       session = mockk { every { account } returns this@ProfileViewModelTest.account },
@@ -43,8 +44,9 @@ class ProfileViewModelTest {
   @Test
   fun `Should show only the profile of the connected account`() {
     val first = mockk<Profile>()
-    coEvery { mdbListCase.loadProfile("first") } returns first
-    coEvery { mdbListCase.loadProfile("second") } returns null
+    every { mdbListCase.loadProfile("first") } returns flowOf(first)
+    every { mdbListCase.loadProfile("second") } returns flowOf(null)
+    viewModel.load()
     assertThat(viewModel.uiState.value.profile).isEqualTo(first)
 
     account.value = Account("second", "Second", null)
@@ -58,10 +60,19 @@ class ProfileViewModelTest {
   }
 
   @Test
+  fun `Should request the profile every time it opens`() {
+    every { mdbListCase.loadProfile("first") } returns flowOf(null)
+
+    viewModel.load()
+    viewModel.load()
+
+    verify(exactly = 2) { mdbListCase.loadProfile("first") }
+  }
+
+  @Test
   fun `Should review a changed upload or sync when nothing is left to upload`() =
     runTest {
       val review = mockk<UploadReview>()
-      coEvery { mdbListCase.loadProfile(any()) } returns null
       coEvery { uploads.review() } returnsMany listOf(review, null)
 
       viewModel.reviewUpload()
@@ -75,18 +86,18 @@ class ProfileViewModelTest {
     }
 
   @Test
-  fun `Should follow the backdrop choice made on MDBList`() {
+  fun `Should show only a backdrop pinned on MDBList`() {
     val user = Profile.User("first", null, null, null)
 
     fun backdrop(
       mode: String?,
       url: String?,
-    ) = ProfileUiState(profile = Profile(user, Profile.Background(mode, url)), fanart = "fanart").backdrop
+    ) = ProfileUiState(profile = Profile(user, Profile.Background(mode, url))).backdrop
 
     assertThat(backdrop("pinned", "https://example.com/image.jpg")).isEqualTo("https://example.com/image.jpg")
-    assertThat(backdrop("pinned", "http://example.com/image.jpg")).isEqualTo("fanart")
-    assertThat(backdrop("pinned", null)).isEqualTo("fanart")
+    assertThat(backdrop("pinned", "http://example.com/image.jpg")).isNull()
+    assertThat(backdrop("pinned", null)).isNull()
     assertThat(backdrop("off", "https://example.com/image.jpg")).isNull()
-    assertThat(ProfileUiState(fanart = "fanart").backdrop).isEqualTo("fanart")
+    assertThat(ProfileUiState().backdrop).isNull()
   }
 }

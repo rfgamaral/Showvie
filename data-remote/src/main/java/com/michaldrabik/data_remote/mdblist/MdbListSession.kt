@@ -45,6 +45,7 @@ class MdbListSession @Inject internal constructor(
     private const val REMAINING = "remaining"
     private const val RESET = "reset_at"
     private const val RETRY = "retry_at"
+    private const val PROFILE = "profile"
 
     fun isCallback(url: String) = url.substringBefore('?') in setOf(REDIRECT, FALLBACK)
   }
@@ -57,6 +58,7 @@ class MdbListSession @Inject internal constructor(
   val retryAt get() = preferences.getLong(RETRY, 0)
   val isRateLimited get() = System.currentTimeMillis() / 1000 < retryAt
   val hasProfile get() = preferences.getString(AVATAR, null) != null
+  val savedProfile get() = preferences.getString(PROFILE, null)
   val account: StateFlow<Account?> get() = accountState
   private val accountState by lazy { MutableStateFlow(storedAccount()) }
   private val accessToken get() = preferences.getString(ACCESS, null)
@@ -154,6 +156,14 @@ class MdbListSession @Inject internal constructor(
         }
       }
     }
+
+  @Synchronized
+  fun saveProfile(
+    username: String,
+    profile: String,
+  ) {
+    if (username == this.username) preferences.edit().putString(PROFILE, profile).apply()
+  }
 
   private fun SharedPreferences.Editor.putProfile(user: Profile) =
     putString(USER, user.username)

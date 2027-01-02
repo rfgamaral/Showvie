@@ -1,17 +1,15 @@
 package com.michaldrabik.ui_profile
 
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
-import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade
 import com.michaldrabik.common.Mode.MOVIES
 import com.michaldrabik.common.Mode.SHOWS
 import com.michaldrabik.data_remote.mdblist.MdbListSession
@@ -19,15 +17,14 @@ import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.mdblist.MdbListStatus
 import com.michaldrabik.ui_base.mdblist.showUploadReview
 import com.michaldrabik.ui_base.utilities.events.Event
-import com.michaldrabik.ui_base.utilities.extensions.add
 import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.doOnApplyWindowInsets
-import com.michaldrabik.ui_base.utilities.extensions.fadeIn
+import com.michaldrabik.ui_base.utilities.extensions.fadeIfDownloaded
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openMdbListSignIn
-import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
+import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_profile.databinding.FragmentProfileBinding
@@ -38,7 +35,6 @@ import javax.inject.Inject
 class ProfileFragment : BaseFragment<ProfileViewModel>(R.layout.fragment_profile) {
 
   companion object {
-    private const val MDBLIST_URL = "https://mdblist.com"
     private const val MIN_ROW_WIDTH = 250
   }
 
@@ -71,15 +67,6 @@ class ProfileFragment : BaseFragment<ProfileViewModel>(R.layout.fragment_profile
 
   private fun setupView() {
     with(binding) {
-      val background = requireContext().colorFromAttr(android.R.attr.windowBackground)
-      profileBackdropFade.background = GradientDrawable(
-        GradientDrawable.Orientation.TOP_BOTTOM,
-        intArrayOf(
-          ColorUtils.setAlphaComponent(background, 100),
-          ColorUtils.setAlphaComponent(background, 140),
-          background,
-        ),
-      )
       profileBackButton.onClick { activity?.onBackPressed() }
       profileSettingsButton.onClick { navigateTo(R.id.actionProfileFragmentToSettingsFragment) }
       profileShows.visibleIf(SHOWS in trackingMode.tabs)
@@ -126,12 +113,12 @@ class ProfileFragment : BaseFragment<ProfileViewModel>(R.layout.fragment_profile
     val account = uiState.account
     val user = uiState.profile?.user
     with(binding) {
-      profileBackdropFade.visibleIf(uiState.backdrop != null)
       Glide
         .with(this@ProfileFragment)
         .load(uiState.backdrop)
-        .transform(CenterCrop())
-        .transition(withCrossFade(300))
+        .transform(CenterCrop(), BackdropFade(requireContext().colorFromAttr(android.R.attr.windowBackground)))
+        .diskCacheStrategy(DiskCacheStrategy.ALL)
+        .transition(fadeIfDownloaded(300))
         .into(profileBackdrop)
 
       profileAvatar.bind(account)
@@ -148,13 +135,7 @@ class ProfileFragment : BaseFragment<ProfileViewModel>(R.layout.fragment_profile
       } else {
         val text = resources.getQuantityString(R.plurals.textProfileFollowers, followers, followers)
         profileFollowers.text = getString(R.string.textProfileFollowing, text, following)
-        profileFollowers.fadeIn().add(animations)
-      }
-      if (account != null) {
-        profileHeader.onClick { openWebUrl("$MDBLIST_URL/@${account.username}") }
-      } else {
-        profileHeader.setOnClickListener(null)
-        profileHeader.isClickable = false
+        profileFollowers.visible()
       }
     }
   }
@@ -168,7 +149,7 @@ class ProfileFragment : BaseFragment<ProfileViewModel>(R.layout.fragment_profile
       if (isConnected) {
         profileSync.setOnClickListener(null)
         profileSync.isClickable = false
-        profileSyncTitle.setText(R.string.textMdbListSync)
+        profileSyncTitle.setText(R.string.textSettingsMdbListAccount)
         renderSyncStatus(uiState.status)
       } else {
         profileSync.onClick { openMdbListSignIn(session, ::showSnack) }

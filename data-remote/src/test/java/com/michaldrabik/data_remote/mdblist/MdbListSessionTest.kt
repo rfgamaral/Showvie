@@ -217,4 +217,19 @@ class MdbListSessionTest {
     runBlocking { session.revoke() }
     assertNull(session.account.value)
   }
+
+  @Test
+  fun `profile is saved only for the connected account and deleted on sign out`() {
+    val state = session.createAuthorizeUrl().toHttpUrl().queryParameter("state")
+    runBlocking { session.authorize("${MdbListSession.REDIRECT}?code=test&state=$state") }
+    session.saveProfile("another-user", "another")
+    assertNull(session.savedProfile)
+    session.saveProfile("tester", "profile")
+    assertEquals("profile", session.savedProfile)
+
+    runBlocking { session.revoke() }
+    assertNull(session.savedProfile)
+    session.saveProfile("tester", "late")
+    assertNull(session.savedProfile)
+  }
 }
